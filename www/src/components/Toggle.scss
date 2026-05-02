@@ -1,0 +1,55 @@
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 0;
+
+  .toggle-prefix {
+    margin-right: 0.4rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  button {
+    padding: 0.3rem 0.6rem;
+    min-width: 2rem;
+    border: 1px solid var(--border);
+    background: var(--bg-surface);
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--text);
+    transition: background 0.15s, color 0.15s;
+
+    &:first-of-type { border-radius: 4px 0 0 4px; }
+    &:last-of-type  { border-radius: 0 4px 4px 0; }
+    &:only-of-type  { border-radius: 4px; }
+    &:not(:first-of-type) { border-left: none; }
+
+    &.active {
+      background: var(--link);
+      color: #fff;
+      border-color: var(--link);
+    }
+    &:hover:not(.active) { background: var(--bg-hover); }
+  }
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  align-items: center;
+}
+
+.toggle-tooltip {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  white-space: nowrap;
+  z-index: 1000;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}

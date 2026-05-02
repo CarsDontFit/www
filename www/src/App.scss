@@ -107,6 +107,23 @@
   }
 }
 
+// Inline label + select pair, used for state/county/year selectors in the toolbar.
+.select-row {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  font-size: .85rem;
+
+  select {
+    padding: .25rem .35rem;
+    background: var(--bg-surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: .85rem;
+  }
+}
+
 .loading {
   color: var(--text-muted);
   font-style: italic;

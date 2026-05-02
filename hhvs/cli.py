@@ -66,23 +66,27 @@ def fetch_cmd(level, release, year, state, force, cache_dir):
 
 
 def _fetch_one(dataset: str, year: int, level: str, states: tuple, cache_dir: str, force: bool):
-    """Fetch (and cache) raw API responses for one (dataset, year, level)."""
+    """Fetch (and cache) raw API responses for one (dataset, year, level).
+
+    `state`/`county`/`place` accept `state:*` (wildcard), so one API call
+    covers the whole country. `county subdivision` requires a specific
+    state, so we iterate.
+    """
     err(f"\n=== {dataset} {year} {level} ===")
     if level == "state":
-        # One request covers all states
-        fetch_release(dataset, year, Geo.state(), level, cache_dir)
+        fetch_release(dataset, year, Geo.state(), level, cache_dir, force=force)
         return
+    if level == "county":
+        fetch_release(dataset, year, Geo.county(), level, cache_dir, force=force)
+        return
+    if level == "place":
+        fetch_release(dataset, year, Geo.place(), level, cache_dir, force=force)
+        return
+    if level != "cousub":
+        raise ValueError(level)
     for st in states:
-        if level == "county":
-            geo = Geo.county(st)
-        elif level == "place":
-            geo = Geo.place(st)
-        elif level == "cousub":
-            geo = Geo.county_subdivision(st)
-        else:
-            raise ValueError(level)
         try:
-            fetch_release(dataset, year, geo, level, cache_dir)
+            fetch_release(dataset, year, Geo.county_subdivision(st), level, cache_dir, force=force)
         except Exception as e:
             err(f"  ! {FIPS_STATE.get(st, st)}: {e}")
 
@@ -127,17 +131,15 @@ def _build_one(dataset: str, year: int, level: str, cache_dir: str) -> DataFrame
     """Read all cached responses for (dataset, year, level) and concat to one frame."""
     if level == "state":
         return fetch_release(dataset, year, Geo.state(), level, cache_dir, cached_only=True)
+    if level == "county":
+        return fetch_release(dataset, year, Geo.county(), level, cache_dir, cached_only=True)
+    if level == "place":
+        return fetch_release(dataset, year, Geo.place(), level, cache_dir, cached_only=True)
+    if level != "cousub":
+        raise ValueError(level)
     parts = []
     for st in ALL_STATE_FIPS:
-        if level == "county":
-            geo = Geo.county(st)
-        elif level == "place":
-            geo = Geo.place(st)
-        elif level == "cousub":
-            geo = Geo.county_subdivision(st)
-        else:
-            raise ValueError(level)
-        df = fetch_release(dataset, year, geo, level, cache_dir, cached_only=True)
+        df = fetch_release(dataset, year, Geo.county_subdivision(st), level, cache_dir, cached_only=True)
         if not df.empty:
             parts.append(df)
     if not parts:
@@ -154,8 +156,9 @@ def _build_one(dataset: str, year: int, level: str, cache_dir: str) -> DataFrame
 def export_cmd(in_dir, out_dir):
     """Copy processed parquet files into the Vite app's data dir.
 
-    The web app loads these via hyparquet — far more compact than JSON
-    and lazily loadable column-by-column.
+    Files are split per-state for `place` and `cousub` levels (sub-state
+    geos with high cardinality). State and county fit comfortably as
+    single all-states files. The web app loads via hyparquet.
     """
     Path(out_dir).mkdir(parents=True, exist_ok=True)
     in_path = Path(in_dir)
@@ -166,16 +169,15 @@ def export_cmd(in_dir, out_dir):
     for p in parquets:
         df = pd.read_parquet(p)
         df = df.dropna(subset=["estimate"])
-        # Re-derive these from filename in the front-end; saves space.
         constants = {
             c: df[c].iloc[0]
             for c in ["release", "geo_level"]
             if df[c].nunique() == 1
         }
+        level = constants.get("geo_level")
         df = df.drop(columns=list(constants.keys()))
-        # Narrow integer dtypes — keeps file size down AND avoids INT64 →
-        # JS BigInt on the browser side (which makes `===` comparisons against
-        # plain numbers silently fail).
+        # Narrow integer dtypes — saves bytes AND avoids INT64 → JS BigInt
+        # (which silently broke `===` comparisons against plain Numbers).
         df = df.assign(
             year=df["year"].astype("int16"),
             hh_size=df["hh_size"].astype("int8"),
@@ -183,12 +185,23 @@ def export_cmd(in_dir, out_dir):
             estimate=df["estimate"].astype("Int32"),
             moe=df["moe"].astype("Int32"),
         )
-        out = Path(out_dir) / (p.stem + ".parquet")
-        # snappy because hyparquet (browser-side reader) doesn't support zstd
-        # without the optional `hyparquet-compressors` plugin.
-        df.to_parquet(out, index=False, compression="snappy")
-        size = out.stat().st_size
-        err(f"wrote {out}: {len(df):,} rows, {size:,} bytes ({size / 1e6:.2f} MB)")
+
+        if level in ("place", "cousub"):
+            # Split per-state — first 2 chars of GEOID = state FIPS.
+            df = df.assign(_st=df["geoid"].str[:2])
+            for st, group in df.groupby("_st"):
+                out = Path(out_dir) / f"{p.stem}_{st}.parquet"
+                _write_parquet(group.drop(columns=["_st"]), out)
+        else:
+            out = Path(out_dir) / (p.stem + ".parquet")
+            _write_parquet(df, out)
+
+
+def _write_parquet(df: DataFrame, out: Path) -> None:
+    # snappy because hyparquet doesn't support zstd without an optional plugin.
+    df.to_parquet(out, index=False, compression="snappy")
+    size = out.stat().st_size
+    err(f"wrote {out}: {len(df):,} rows, {size:,} bytes ({size / 1e6:.2f} MB)")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 import { PlotlyProvider } from 'pltly/react'
-import HudsonStackedPct from './components/HudsonStackedPct'
+import Explorer from './components/Explorer'
 import './App.scss'
 
 function App() {
@@ -18,8 +18,7 @@ function App() {
         </header>
         <main>
           <section>
-            <h2>Hudson County, NJ — % of households by vehicle count (ACS 5Y 2023)</h2>
-            <HudsonStackedPct year={2023} />
+            <Explorer />
           </section>
         </main>
         <footer>

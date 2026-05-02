@@ -39,6 +39,11 @@ export function useParquet<T extends Record<string, unknown>>(
     setError(null)
     setTiming(null)
 
+    if (!url) {
+      setLoading(false)
+      return
+    }
+
     async function load() {
       try {
         const fetchStart = performance.now()

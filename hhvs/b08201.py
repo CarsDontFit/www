@@ -105,13 +105,14 @@ def fetch_release(
     geo_level: str,
     cache_dir: Path | str,
     cached_only: bool = False,
+    force: bool = False,
 ) -> DataFrame:
     """Fetch B08201 (estimates + MOEs) for one (dataset, year, geo) and return long format.
 
     Returns a DataFrame with columns:
       release, year, geo_level, geoid, name, hh_size, n_vehicles, estimate, moe
     """
-    rows = fetch(dataset, year, ALL_VARS, geo, cache_dir=cache_dir, cached_only=cached_only)
+    rows = fetch(dataset, year, ALL_VARS, geo, cache_dir=cache_dir, cached_only=cached_only, force=force)
     if not rows:
         return DataFrame(
             columns=["release", "year", "geo_level", "geoid", "name",

@@ -1,0 +1,43 @@
+import { codeParam } from 'use-prms'
+import type { Param } from 'use-prms'
+import type { Release, GeoLevel } from './types'
+
+// ?r=1y / 5y (default 5y → omitted from URL)
+export const releaseParam = codeParam<Release>('5Y', [
+  ['5Y', '5y'],
+  ['1Y', '1y'],
+])
+
+// ?l=s / c / p / cs (default state → omitted)
+export const levelParam = codeParam<GeoLevel>('cousub', [
+  ['cousub', 'cs'],
+  ['state', 's'],
+  ['county', 'c'],
+  ['place', 'p'],
+])
+
+// ?v=p / n (default p → omitted from URL)
+export type ViewMode = 'pct' | 'count'
+export const viewParam = codeParam<ViewMode>('pct', [
+  ['pct', 'p'],
+  ['count', 'n'],
+])
+
+// Year (numeric), default 2023
+export const yearParam: Param<number> = {
+  encode: (v) => (v === 2023 ? undefined : String(v)),
+  decode: (e) => (e ? Number(e) : 2023),
+}
+
+// State FIPS prefix (2 chars, or '' for all). Default 34 = NJ.
+export const stateParam: Param<string> = {
+  encode: (v) => (v === '34' ? undefined : v || ''),
+  decode: (e) => (e === undefined ? '34' : e),
+}
+
+// Optional county FIPS for further filtering at cousub/place level.
+// 3-char FIPS within state. Default '' = no filter.
+export const countyParam: Param<string> = {
+  encode: (v) => (v ? v : undefined),
+  decode: (e) => e ?? '',
+}

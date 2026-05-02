@@ -41,7 +41,7 @@ class Geo:
         return cls(for_clause="county:*", in_clause=f"state:{state_fips}")
 
     @classmethod
-    def place(cls, state_fips: str) -> "Geo":
+    def place(cls, state_fips: str = "*") -> "Geo":
         return cls(for_clause="place:*", in_clause=f"state:{state_fips}")
 
     @classmethod
@@ -78,6 +78,29 @@ def _cache_path(cache_dir: Path, dataset: str, year: int, geo: Geo, batch_idx: i
     return cache_dir / f"{dataset.replace('/', '-')}__{year}__{geo.cache_key()}__b{batch_idx}.json.gz"
 
 
+def _write_cache(cache_file: Path, payload) -> None:
+    """Write `payload` as gzipped JSON to `cache_file`, atomically.
+
+    Without `os.rename`, an interrupted write leaves a truncated `.gz`
+    which then fails to decompress on later reads.
+    """
+    tmp = cache_file.with_suffix(cache_file.suffix + ".tmp")
+    with gzip.open(tmp, "wt") as f:
+        json.dump(payload, f)
+    tmp.replace(cache_file)
+
+
+def _read_cache(cache_file: Path):
+    """Read gzipped JSON cache. Deletes + returns None on corruption."""
+    try:
+        with gzip.open(cache_file, "rt") as f:
+            return json.load(f)
+    except (EOFError, OSError, json.JSONDecodeError) as e:
+        err(f"  ! corrupt cache {cache_file.name}: {e} — deleting")
+        cache_file.unlink()
+        return None
+
+
 def fetch(
     dataset: str,
     year: int,
@@ -110,26 +133,22 @@ def fetch(
     try:
         for i, batch_vars in enumerate(batches):
             cache_file = _cache_path(cache_dir, dataset, year, geo, i)
-            if cache_file.exists() and not force:
-                with gzip.open(cache_file, "rt") as f:
-                    raw = json.load(f)
-            elif cached_only:
-                return []
-            else:
+            raw = _read_cache(cache_file) if (cache_file.exists() and not force) else None
+            if raw is None:
+                if cached_only:
+                    return []
                 url = _build_url(dataset, year, batch_vars, geo)
                 err(f"GET {url}")
                 resp = client.get(url)
                 if 400 <= resp.status_code < 500:
-                    # 400 = bad params (often means dataset/year/geo combo doesn't exist),
-                    # 404 = dataset not found. Either way: no data, mark with empty cache.
+                    # 400 = bad params (e.g. dataset/year/geo combo unsupported),
+                    # 404 = not found. Either way: no data — cache an empty list.
                     err(f"  {resp.status_code}: skipping (no data for this combo)")
-                    with gzip.open(cache_file, "wt") as f:
-                        json.dump([], f)
+                    _write_cache(cache_file, [])
                     return []
                 resp.raise_for_status()
                 raw = resp.json()
-                with gzip.open(cache_file, "wt") as f:
-                    json.dump(raw, f)
+                _write_cache(cache_file, raw)
             rows_by_batch.append(raw)
     finally:
         if own_client and client is not None:
