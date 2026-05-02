@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Set theme before first paint to avoid flash
+      (function() {
+        var p = new URLSearchParams(location.search).get('T')
+        var t = p === 'l' ? 'light' : p === 's' ? 'system' : 'dark'
+        document.documentElement.setAttribute('data-theme', t)
+      })()
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Household Vehicles</title>
+    <meta property="og:title" content="Household Vehicles" />
+    <meta property="og:description" content="US Census ACS B08201: household vehicle ownership across years, geographies, and household sizes." />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

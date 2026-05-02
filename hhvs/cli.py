@@ -173,8 +173,20 @@ def export_cmd(in_dir, out_dir):
             if df[c].nunique() == 1
         }
         df = df.drop(columns=list(constants.keys()))
+        # Narrow integer dtypes — keeps file size down AND avoids INT64 →
+        # JS BigInt on the browser side (which makes `===` comparisons against
+        # plain numbers silently fail).
+        df = df.assign(
+            year=df["year"].astype("int16"),
+            hh_size=df["hh_size"].astype("int8"),
+            n_vehicles=df["n_vehicles"].astype("int8"),
+            estimate=df["estimate"].astype("Int32"),
+            moe=df["moe"].astype("Int32"),
+        )
         out = Path(out_dir) / (p.stem + ".parquet")
-        df.to_parquet(out, index=False, compression="zstd")
+        # snappy because hyparquet (browser-side reader) doesn't support zstd
+        # without the optional `hyparquet-compressors` plugin.
+        df.to_parquet(out, index=False, compression="snappy")
         size = out.stat().st_size
         err(f"wrote {out}: {len(df):,} rows, {size:,} bytes ({size / 1e6:.2f} MB)")
 

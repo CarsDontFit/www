@@ -1,0 +1,121 @@
+// ── Theme tokens ──────────────────────────────────────────────────────────────
+:root {
+  --bg: #1a1a2e;
+  --bg-surface: #16213e;
+  --bg-hover: #0f3460;
+  --text: #e0e0e0;
+  --text-muted: #a0a0b0;
+  --link: #6b9fd4;
+  --border: #2a2a4a;
+  --plot-bg: rgba(0,0,0,0);
+  --plot-font: #ccc;
+  --plot-grid: #333;
+  // use-kbd dark
+  --kbd-bg: #1a1a2e;
+  --kbd-bg-secondary: #16213e;
+  --kbd-text: #e0e0e0;
+  --kbd-text-secondary: #a0a0b0;
+  --kbd-border: #2a2a4a;
+  --kbd-accent: #6b9fd4;
+  --kbd-accent-hover: #4a6fa5;
+  --kbd-kbd-bg: #2a2a4a;
+  --kbd-kbd-border: #3a3a5a;
+  --kbd-kbd-text: #e0e0e0;
+}
+
+[data-theme="light"] {
+  --bg: #fff;
+  --bg-surface: #fff;
+  --bg-hover: #f0f4f8;
+  --text: #333;
+  --text-muted: #666;
+  --link: #4a6fa5;
+  --border: #eee;
+  --plot-bg: rgba(0,0,0,0);
+  --plot-font: #444;
+  --plot-grid: #e5e5e5;
+  --kbd-bg: #ffffff;
+  --kbd-bg-secondary: #f9fafb;
+  --kbd-text: #1f2937;
+  --kbd-text-secondary: #6b7280;
+  --kbd-border: #e5e7eb;
+  --kbd-accent: #3b82f6;
+  --kbd-accent-hover: #2563eb;
+  --kbd-kbd-bg: #f3f4f6;
+  --kbd-kbd-border: #d1d5db;
+  --kbd-kbd-text: #374151;
+}
+
+@media (prefers-color-scheme: light) {
+  [data-theme="system"] {
+    --bg: #fff;
+    --bg-surface: #fff;
+    --bg-hover: #f0f4f8;
+    --text: #333;
+    --text-muted: #666;
+    --link: #4a6fa5;
+    --border: #eee;
+    --plot-bg: rgba(0,0,0,0);
+    --plot-font: #444;
+    --plot-grid: #e5e5e5;
+  }
+}
+
+// ── Layout ────────────────────────────────────────────────────────────────────
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem;
+
+  header {
+    margin-bottom: 1rem;
+
+    h1 {
+      margin: 0 0 .25rem;
+      font-size: 1.6rem;
+    }
+    p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: .95rem;
+    }
+  }
+
+  main {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  section {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+
+    h2 {
+      margin: 0 0 .75rem;
+      font-size: 1.1rem;
+    }
+  }
+
+  footer {
+    margin-top: 2rem;
+    color: var(--text-muted);
+    font-size: .85rem;
+    p { margin: .25rem 0; }
+  }
+}
+
+.loading {
+  color: var(--text-muted);
+  font-style: italic;
+  padding: 2rem;
+  text-align: center;
+}
+.error {
+  color: #e76f6f;
+  padding: 1rem;
+  font-family: monospace;
+  font-size: .9rem;
+}
