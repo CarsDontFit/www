@@ -1,0 +1,196 @@
+"""Census Data API client.
+
+Reference: https://www.census.gov/data/developers/data-sets.html
+
+Without an API key, calls are limited to 500 requests/IP/day. To register a free
+key, see https://api.census.gov/data/key_signup.html and set the `CENSUS_API_KEY`
+environment variable.
+"""
+
+from __future__ import annotations
+
+import gzip
+import json
+import os
+import sys
+from dataclasses import dataclass
+from functools import partial
+from os.path import join
+from pathlib import Path
+
+import httpx
+
+err = partial(print, file=sys.stderr)
+
+API_BASE = "https://api.census.gov/data"
+MAX_VARS_PER_REQUEST = 49  # Census API limit is 50; reserve 1 for NAME
+
+
+@dataclass(frozen=True)
+class Geo:
+    """A `for=` / `in=` geography spec for the Census Data API."""
+    for_clause: str
+    in_clause: str | None = None
+
+    @classmethod
+    def state(cls, state_fips: str = "*") -> "Geo":
+        return cls(for_clause=f"state:{state_fips}")
+
+    @classmethod
+    def county(cls, state_fips: str = "*") -> "Geo":
+        return cls(for_clause="county:*", in_clause=f"state:{state_fips}")
+
+    @classmethod
+    def place(cls, state_fips: str) -> "Geo":
+        return cls(for_clause="place:*", in_clause=f"state:{state_fips}")
+
+    @classmethod
+    def county_subdivision(cls, state_fips: str, county_fips: str = "*") -> "Geo":
+        return cls(
+            for_clause="county subdivision:*",
+            in_clause=f"state:{state_fips} county:{county_fips}",
+        )
+
+    def cache_key(self) -> str:
+        ks = self.for_clause.replace(":", "-").replace(" ", "_").replace("*", "all")
+        if self.in_clause:
+            ki = self.in_clause.replace(":", "-").replace(" ", "_").replace("*", "all")
+            return f"{ks}__{ki}"
+        return ks
+
+
+def _api_key() -> str | None:
+    return os.environ.get("CENSUS_API_KEY") or None
+
+
+def _build_url(dataset: str, year: int, vars: list[str], geo: Geo) -> str:
+    get = ",".join(["NAME", *vars])
+    parts = [f"{API_BASE}/{year}/{dataset}?get={get}", f"for={geo.for_clause}"]
+    if geo.in_clause:
+        parts.append(f"in={geo.in_clause}")
+    key = _api_key()
+    if key:
+        parts.append(f"key={key}")
+    return "&".join(parts)
+
+
+def _cache_path(cache_dir: Path, dataset: str, year: int, geo: Geo, batch_idx: int) -> Path:
+    return cache_dir / f"{dataset.replace('/', '-')}__{year}__{geo.cache_key()}__b{batch_idx}.json.gz"
+
+
+def fetch(
+    dataset: str,
+    year: int,
+    vars: list[str],
+    geo: Geo,
+    cache_dir: Path | str,
+    client: httpx.Client | None = None,
+    force: bool = False,
+    cached_only: bool = False,
+) -> list[dict]:
+    """Fetch a Census Data API table.
+
+    Auto-batches `vars` into chunks of `MAX_VARS_PER_REQUEST`, caches each
+    raw batch response gzipped under `cache_dir`, and returns a list of dicts
+    (one per geography) merged across batches and joined on the geo key.
+
+    If `cached_only` is True, no network requests are made; cache misses
+    return an empty list.
+    """
+    cache_dir = Path(cache_dir)
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    own_client = client is None and not cached_only
+    client = client or (None if cached_only else httpx.Client(timeout=60))
+
+    batches = [
+        vars[i : i + MAX_VARS_PER_REQUEST]
+        for i in range(0, len(vars), MAX_VARS_PER_REQUEST)
+    ]
+    rows_by_batch: list[list[list[str]]] = []
+    try:
+        for i, batch_vars in enumerate(batches):
+            cache_file = _cache_path(cache_dir, dataset, year, geo, i)
+            if cache_file.exists() and not force:
+                with gzip.open(cache_file, "rt") as f:
+                    raw = json.load(f)
+            elif cached_only:
+                return []
+            else:
+                url = _build_url(dataset, year, batch_vars, geo)
+                err(f"GET {url}")
+                resp = client.get(url)
+                if 400 <= resp.status_code < 500:
+                    # 400 = bad params (often means dataset/year/geo combo doesn't exist),
+                    # 404 = dataset not found. Either way: no data, mark with empty cache.
+                    err(f"  {resp.status_code}: skipping (no data for this combo)")
+                    with gzip.open(cache_file, "wt") as f:
+                        json.dump([], f)
+                    return []
+                resp.raise_for_status()
+                raw = resp.json()
+                with gzip.open(cache_file, "wt") as f:
+                    json.dump(raw, f)
+            rows_by_batch.append(raw)
+    finally:
+        if own_client and client is not None:
+            client.close()
+
+    # If any batch is empty (sentinel for "no data"), the whole query returned nothing.
+    if any(not b for b in rows_by_batch):
+        return []
+    return _merge_batches(rows_by_batch)
+
+
+def _merge_batches(batches: list[list[list[str]]]) -> list[dict]:
+    """Merge a list of Census API responses (each `[header, *rows]`) on geo keys.
+
+    The Census API returns one geography per row; geo identifier columns
+    (e.g. `state`, `county`, `place`) appear after the requested variables.
+    Multiple batches for the same query return rows in the same order, but
+    we merge on geo identifiers to be safe.
+    """
+    if not batches:
+        return []
+
+    merged: dict[tuple, dict] = {}
+    for batch in batches:
+        if not batch:
+            continue
+        header, *data_rows = batch
+        # Geo identifier columns come after `NAME` and the requested vars.
+        # They're whatever isn't NAME or doesn't end in E/M (estimate/MOE markers).
+        geo_cols = [
+            c for c in header
+            if c == "NAME" or not (c.endswith("E") or c.endswith("M"))
+        ]
+        # NAME is shared but we use the FIPS-style geo identifiers as the merge key
+        key_cols = [c for c in geo_cols if c != "NAME"]
+
+        for row in data_rows:
+            d = dict(zip(header, row))
+            key = tuple(d[c] for c in key_cols)
+            if key in merged:
+                merged[key].update(d)
+            else:
+                merged[key] = d
+
+    return list(merged.values())
+
+
+# ── State FIPS ────────────────────────────────────────────────────────────────
+
+STATE_FIPS: dict[str, str] = {
+    "AL": "01", "AK": "02", "AZ": "04", "AR": "05", "CA": "06", "CO": "08",
+    "CT": "09", "DE": "10", "DC": "11", "FL": "12", "GA": "13", "HI": "15",
+    "ID": "16", "IL": "17", "IN": "18", "IA": "19", "KS": "20", "KY": "21",
+    "LA": "22", "ME": "23", "MD": "24", "MA": "25", "MI": "26", "MN": "27",
+    "MS": "28", "MO": "29", "MT": "30", "NE": "31", "NV": "32", "NH": "33",
+    "NJ": "34", "NM": "35", "NY": "36", "NC": "37", "ND": "38", "OH": "39",
+    "OK": "40", "OR": "41", "PA": "42", "RI": "44", "SC": "45", "SD": "46",
+    "TN": "47", "TX": "48", "UT": "49", "VT": "50", "VA": "51", "WA": "53",
+    "WV": "54", "WI": "55", "WY": "56",
+}
+FIPS_STATE: dict[str, str] = {v: k for k, v in STATE_FIPS.items()}
+
+# Sorted list of state FIPS, all 50 + DC (excluding territories)
+ALL_STATE_FIPS: list[str] = sorted(STATE_FIPS.values())
