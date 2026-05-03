@@ -25,6 +25,61 @@ export const levelParam = codeParam<GeoLevel>('cousub', [
   ['place', 'p'],
 ])
 
+// ?V=m (default 'bar' → omitted from URL).
+// 'V' is intentionally upper-case to leave 'v' for the bar-view mode.
+export type AppView = 'bar' | 'map'
+export const appViewParam = codeParam<AppView>('bar', [
+  ['bar', 'b'],
+  ['map', 'm'],
+])
+
+// ?mv=cf|v4|pc (default cf → omitted)
+// Map-view metric: which value to color the choropleth by.
+export type MapMetric = 'cf' | 'v4' | 'pcap'
+export const mapMetricParam = codeParam<MapMetric>('cf', [
+  ['cf', 'cf'],
+  ['v4', 'v4'],
+  ['pcap', 'pc'],
+])
+
+// ?vp=lon,lat,z[,p,b] viewport state for the map view.
+export interface Viewport {
+  longitude: number
+  latitude: number
+  zoom: number
+  pitch?: number
+  bearing?: number
+}
+export const DEFAULT_VIEWPORT: Viewport = { longitude: -96, latitude: 38, zoom: 3.4 }
+export const viewportParam: Param<Viewport> = {
+  encode: (v) => {
+    if (
+      v.longitude === DEFAULT_VIEWPORT.longitude &&
+      v.latitude === DEFAULT_VIEWPORT.latitude &&
+      v.zoom === DEFAULT_VIEWPORT.zoom &&
+      !v.pitch && !v.bearing
+    ) return undefined
+    const parts = [v.longitude.toFixed(2), v.latitude.toFixed(2), v.zoom.toFixed(1)]
+    if (v.pitch || v.bearing) {
+      parts.push((v.pitch ?? 0).toFixed(0))
+      parts.push((v.bearing ?? 0).toFixed(0))
+    }
+    return parts.join(',')
+  },
+  decode: (e) => {
+    if (!e) return DEFAULT_VIEWPORT
+    const parts = e.split(',').map(Number)
+    if (parts.length < 3 || parts.some(Number.isNaN)) return DEFAULT_VIEWPORT
+    return {
+      longitude: parts[0],
+      latitude: parts[1],
+      zoom: parts[2],
+      pitch: parts[3],
+      bearing: parts[4],
+    }
+  },
+}
+
 // ?v=p / n / pc (default p → omitted from URL)
 //   pct  = stacked % (each bar is bucket-share-of-households)
 //   count = stacked counts (each bar is # households)
