@@ -94,7 +94,6 @@ export default function App() {
   return (
     <PlotlyProvider
       loader={() => import('plotly.js/lib/index-basic.js').then((m) => ((m as { default?: unknown }).default ?? m) as typeof import('plotly.js'))}
-      deferAutoMargin
     >
       <HotkeysProvider config={{ storageKey: 'household-vehicles' }}>
         <AppShell />

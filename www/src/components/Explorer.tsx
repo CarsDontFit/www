@@ -5,7 +5,6 @@ import { useUrlState } from 'use-prms'
 import { useActions } from 'use-kbd'
 import Toggle, { type ToggleOption } from './Toggle'
 import { useParquet } from '../lib/useParquet'
-import { usePlotTheme } from '../lib/usePlotTheme'
 import { topLevelByGeoYear } from '../lib/transform'
 import {
   releaseParam,
@@ -164,33 +163,27 @@ export default function Explorer() {
     return { traces, munis, title }
   }, [data, popData, effectiveYear, effectiveRelease, level, stateFips, countyFips, view])
 
-  const plotTheme = usePlotTheme()
   const layout = useMemo<Partial<Layout>>(
     () => ({
-      title: { text: title, font: { size: 13, color: plotTheme.font } },
+      title: { text: title, font: { size: 13 } },
       barmode: view === 'pcap' ? 'group' : 'stack',
       showlegend: view !== 'pcap',
       hovermode: view === 'pcap' ? 'closest' : 'x unified',
-      margin: { t: 40, l: 60, r: 10, b: 120 },
+      margin: { t: 40, l: 60, r: 10, b: 130 },
       yaxis: {
         tickformat: view === 'pct' ? ',.0%' : view === 'pcap' ? '.2f' : ',d',
         range: view === 'pct' ? [0, 1] : undefined,
-        gridcolor: plotTheme.grid,
         title: view === 'pcap' ? { text: 'vehicles / person' } : undefined,
       },
-      xaxis: { tickangle: -45, automargin: true, gridcolor: plotTheme.grid },
+      xaxis: { tickangle: -45, automargin: true },
       legend: {
         orientation: 'h',
-        yanchor: 'bottom',
-        y: 1.02,
-        xanchor: 'center',
         x: 0.5,
+        xanchor: 'center',
+        y: -0.45,
       },
-      paper_bgcolor: plotTheme.bg,
-      plot_bgcolor: plotTheme.bg,
-      font: { color: plotTheme.font },
     }),
-    [title, view, plotTheme],
+    [title, view],
   )
 
   return (
