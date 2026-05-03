@@ -17,7 +17,7 @@ import {
   type SortMode,
 } from '../lib/params'
 import { yearsFor } from '../lib/years'
-import { STATES, NJ_COUNTIES } from '../lib/states'
+import { STATES, NJ_COUNTIES, STRONG_MCD_STATES } from '../lib/states'
 import {
   VEHICLE_LABELS,
   VEHICLE_COLORS,
@@ -45,12 +45,22 @@ function releaseOptions(level: GeoLevel): ToggleOption<Release>[] {
   ]
 }
 
-const LEVEL_OPTIONS: ToggleOption<GeoLevel>[] = [
-  { value: 'state', label: 'State' },
-  { value: 'county', label: 'County' },
-  { value: 'place', label: 'Place', tooltip: 'Census incorporated places (cities, towns, CDPs)' },
-  { value: 'cousub', label: 'MCD', tooltip: '"Minor civil division" / county subdivision (NJ municipalities, NY towns, MA towns, etc.) — 5Y only' },
-]
+function levelOptions(stateFips: string): ToggleOption<GeoLevel>[] {
+  const isStrongMcd = STRONG_MCD_STATES.has(stateFips)
+  // Tooltips reflect whether each level actually carries useful data here.
+  const placeTip = isStrongMcd && stateFips
+    ? 'Census incorporated places (cities, towns, CDPs). Coverage is partial in MCD-strong states — many residents live in MCDs that aren\'t places.'
+    : 'Census incorporated places (cities, towns, CDPs) — the natural sub-county unit outside the MCD-strong Northeast/Upper Midwest.'
+  const cousubTip = isStrongMcd
+    ? '"Minor civil division" — townships, boroughs, towns, cities. Functioning local governments here; covers every parcel.'
+    : '"Minor civil division" / county subdivision. Statistical-only outside MCD-strong states (CT, ME, MA, MI, MN, NH, NJ, NY, PA, RI, VT, WI). 5-year only.'
+  return [
+    { value: 'state', label: 'State' },
+    { value: 'county', label: 'County' },
+    { value: 'place', label: 'Place', tooltip: placeTip },
+    { value: 'cousub', label: 'MCD', tooltip: cousubTip },
+  ]
+}
 
 type ViewMode = 'pct' | 'count' | 'pcap'
 const VIEW_OPTIONS: ToggleOption<ViewMode>[] = [
@@ -234,7 +244,7 @@ export default function Explorer() {
     <div>
       <div className="toolbar">
         <Toggle prefix="release" options={releaseOptions(level)} value={effectiveRelease} onChange={setRelease} />
-        <Toggle prefix="level" options={LEVEL_OPTIONS} value={level} onChange={setLevel} />
+        <Toggle prefix="level" options={levelOptions(stateFips)} value={level} onChange={setLevel} />
         <Toggle prefix="view" options={VIEW_OPTIONS} value={view} onChange={setView} />
         {view !== 'pcap' && (
           <Toggle prefix="sort" options={SORT_OPTIONS} value={sort} onChange={setSort} />
@@ -242,7 +252,15 @@ export default function Explorer() {
         {level !== 'state' && (
           <label className="select-row">
             <span className="toggle-prefix">state</span>
-            <select value={stateFips} onChange={(e) => { setStateFips(e.target.value); setCountyFips('') }}>
+            <select value={stateFips} onChange={(e) => {
+              const next = e.target.value
+              setStateFips(next)
+              setCountyFips('')
+              // Auto-pick the meaningful sub-county level for this state.
+              if (next && (level === 'place' || level === 'cousub')) {
+                setLevel(STRONG_MCD_STATES.has(next) ? 'cousub' : 'place')
+              }
+            }}>
               <option value="">— all —</option>
               {STATES.map(([fips, abbr, name]) => (
                 <option key={fips} value={fips}>{abbr} · {name}</option>

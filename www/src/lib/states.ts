@@ -23,6 +23,27 @@ export const STATE_BY_FIPS: Record<string, string> = Object.fromEntries(
   STATES.map(([fips, , name]) => [fips, name]),
 )
 
+// MCD-strong states. In these, county subdivisions (townships, boroughs,
+// towns, cities) are functioning local governments and cover every parcel
+// — MCD is the unit residents identify with. Elsewhere, MCDs are
+// statistical-only and "place" (incorporated city/town/CDP) is the
+// natural sub-county unit. See:
+//   https://www.census.gov/library/reference/code-lists/ansi.html#cousub
+export const STRONG_MCD_STATES: ReadonlySet<string> = new Set([
+  '09', // CT
+  '23', // ME
+  '25', // MA
+  '26', // MI
+  '27', // MN
+  '33', // NH
+  '34', // NJ
+  '36', // NY
+  '42', // PA
+  '44', // RI
+  '50', // VT
+  '55', // WI
+])
+
 // Hudson County, NJ (state 34, county 017) — the canary.
 export const HUDSON_COUNTY_GEOID = '34017'
 
