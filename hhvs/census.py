@@ -91,11 +91,15 @@ def _write_cache(cache_file: Path, payload) -> None:
 
 
 def _read_cache(cache_file: Path):
-    """Read gzipped JSON cache. Deletes + returns None on corruption."""
+    """Read gzipped JSON cache. Deletes + returns None on corruption.
+
+    Catches a broad `Exception` because corrupt gzips can raise
+    `zlib.error` (which is `Exception`-derived but not `OSError`).
+    """
     try:
         with gzip.open(cache_file, "rt") as f:
             return json.load(f)
-    except (EOFError, OSError, json.JSONDecodeError) as e:
+    except Exception as e:
         err(f"  ! corrupt cache {cache_file.name}: {e} — deleting")
         cache_file.unlink()
         return None

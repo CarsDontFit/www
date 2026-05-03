@@ -2,6 +2,15 @@ import { codeParam } from 'use-prms'
 import type { Param } from 'use-prms'
 import type { Release, GeoLevel } from './types'
 
+export type Theme = 'dark' | 'light' | 'system'
+// ?T=l|s (default 'dark' → omitted). Matches the pre-paint script in
+// `index.html` so first-paint never flashes the wrong theme.
+export const themeParam = codeParam<Theme>('dark', [
+  ['dark', 'd'],
+  ['light', 'l'],
+  ['system', 's'],
+])
+
 // ?r=1y / 5y (default 5y → omitted from URL)
 export const releaseParam = codeParam<Release>('5Y', [
   ['5Y', '5y'],

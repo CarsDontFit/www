@@ -1,7 +1,8 @@
-import { useMemo } from 'react'
+import { useMemo, useCallback } from 'react'
 import { Plot } from 'pltly/react'
 import type { Layout, PlotData } from 'plotly.js'
 import { useUrlState } from 'use-prms'
+import { useActions } from 'use-kbd'
 import Toggle, { type ToggleOption } from './Toggle'
 import { useParquet } from '../lib/useParquet'
 import { topLevelByGeoYear } from '../lib/transform'
@@ -50,6 +51,19 @@ export default function Explorer() {
   const [stateFips, setStateFips] = useUrlState('s', stateParam)
   const [countyFips, setCountyFips] = useUrlState('c', countyParam)
   const [view, setView] = useUrlState('v', viewParam)
+
+  const toggleRelease = useCallback(() => setRelease(release === '5Y' ? '1Y' : '5Y'), [release, setRelease])
+  const toggleView = useCallback(() => setView(view === 'pct' ? 'count' : 'pct'), [view, setView])
+  const cycleLevel = useCallback(() => {
+    const order: ('state' | 'county' | 'place' | 'cousub')[] = ['state', 'county', 'place', 'cousub']
+    setLevel(order[(order.indexOf(level) + 1) % order.length])
+  }, [level, setLevel])
+
+  useActions({
+    'release:toggle': { label: 'Toggle 1Y/5Y', group: 'Filters', defaultBindings: ['r'], handler: toggleRelease },
+    'level:cycle':    { label: 'Cycle geo level', group: 'Filters', defaultBindings: ['l'], handler: cycleLevel },
+    'view:toggle':    { label: 'Toggle %/#', group: 'View',     defaultBindings: ['v'], handler: toggleView },
+  })
 
   // 1Y has no MCD coverage (Census doesn't publish it). Fall back to 5Y.
   const effectiveRelease: Release = level === 'cousub' ? '5Y' : release

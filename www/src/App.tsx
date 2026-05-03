@@ -1,13 +1,64 @@
+import { useCallback, useEffect } from 'react'
+import {
+  HotkeysProvider,
+  LookupModal,
+  Omnibar,
+  ShortcutsModal,
+  SpeedDial,
+  useActions,
+  type SpeedDialAction,
+} from 'use-kbd'
+import { useUrlState } from 'use-prms'
 import { PlotlyProvider } from 'pltly/react'
+import 'use-kbd/styles.css'
 import Explorer from './components/Explorer'
+import { GitHubIcon, ThemeIcon } from './components/SDIcons'
+import { themeParam } from './lib/params'
+import type { Theme } from './lib/params'
 import './App.scss'
 
-function App() {
+const THEMES: Theme[] = ['dark', 'light', 'system']
+
+function AppShell() {
+  const [theme, setTheme] = useUrlState('T', themeParam)
+
+  // Sync theme to <html data-theme> so the SCSS tokens swap.
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme)
+  }, [theme])
+
+  const cycleTheme = useCallback(() => {
+    setTheme(THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length])
+  }, [theme, setTheme])
+
+  useActions({
+    'theme:cycle': {
+      label: 'Cycle theme',
+      group: 'View',
+      defaultBindings: ['shift+t'],
+      handler: cycleTheme,
+    },
+  })
+
+  const sdActions: SpeedDialAction[] = [
+    {
+      key: 'github',
+      label: 'GitHub',
+      icon: <GitHubIcon />,
+      href: 'https://github.com/hudcostreets/household-vehicles',
+    },
+    {
+      key: 'theme',
+      label: 'Cycle theme (Shift+T)',
+      icon: <ThemeIcon />,
+      onClick: cycleTheme,
+    },
+  ]
+
+  const clean = new URLSearchParams(location.search).has('clean')
+
   return (
-    <PlotlyProvider
-      loader={() => import('plotly.js/lib/index-basic.js').then((m) => ((m as { default?: unknown }).default ?? m) as typeof import('plotly.js'))}
-      deferAutoMargin
-    >
+    <>
       <div className="app">
         <header>
           <h1>Household Vehicles</h1>
@@ -23,7 +74,7 @@ function App() {
         </main>
         <footer>
           <p>
-            Data: <a href="https://www.census.gov/data/developers/data-sets/acs-5year.html">US Census ACS 5-Year</a> table B08201
+            Data: <a href="https://www.census.gov/data/developers/data-sets/acs-5year.html">US Census ACS</a> table B08201
             via the <a href="https://www.census.gov/data/developers.html">Census Data API</a>.
           </p>
           <p>
@@ -31,8 +82,23 @@ function App() {
           </p>
         </footer>
       </div>
-    </PlotlyProvider>
+      <Omnibar />
+      <ShortcutsModal editable />
+      <LookupModal />
+      {!clean && <SpeedDial actions={sdActions} chevronMode="badge" />}
+    </>
   )
 }
 
-export default App
+export default function App() {
+  return (
+    <PlotlyProvider
+      loader={() => import('plotly.js/lib/index-basic.js').then((m) => ((m as { default?: unknown }).default ?? m) as typeof import('plotly.js'))}
+      deferAutoMargin
+    >
+      <HotkeysProvider config={{ storageKey: 'household-vehicles' }}>
+        <AppShell />
+      </HotkeysProvider>
+    </PlotlyProvider>
+  )
+}
