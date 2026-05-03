@@ -1,0 +1,5 @@
+outs:
+- md5: 002d882ef9ec54e8f4100c117a243c88
+  size: 97086
+  hash: md5
+  path: b01003_1y_county.parquet

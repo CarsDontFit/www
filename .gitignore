@@ -1,1 +1,7 @@
 data/raw/
+
+# DVX-tracked parquet outputs. The .dvc metadata files (sibling/inside
+# these dirs, depending on `dvx add` granularity) are committed; the
+# binaries live in `.dvc/cache/` and are pushed to a remote later.
+data/processed/*.parquet
+www/public/data/*.parquet

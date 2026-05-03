@@ -1,0 +1,5 @@
+outs:
+- md5: 623828dd279a1ebff182c7996e3f3eeb
+  size: 40037
+  hash: md5
+  path: b08201_1y_place_27.parquet

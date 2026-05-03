@@ -1,0 +1,5 @@
+outs:
+- md5: 062f24e6e19915e31a64a4cb01663e78
+  size: 73713
+  hash: md5
+  path: b01003_5y_cousub_23.parquet
