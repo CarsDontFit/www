@@ -18,6 +18,8 @@ from functools import partial
 from os.path import join
 from pathlib import Path
 
+import re
+
 import httpx
 
 err = partial(print, file=sys.stderr)
@@ -74,8 +76,24 @@ def _build_url(dataset: str, year: int, vars: list[str], geo: Geo) -> str:
     return "&".join(parts)
 
 
-def _cache_path(cache_dir: Path, dataset: str, year: int, geo: Geo, batch_idx: int) -> Path:
-    return cache_dir / f"{dataset.replace('/', '-')}__{year}__{geo.cache_key()}__b{batch_idx}.json.gz"
+_TABLE_RGX = re.compile(r"^([A-Z]\d+)")
+
+
+def _table_name(vars: list[str]) -> str:
+    """Extract the Census table name (e.g. 'B08201') from a variable list.
+
+    Variables are like `B08201_001E` / `B01003_001M`. We use the table
+    prefix in the cache path so two tables with the same (dataset, year,
+    geo) don't collide on disk.
+    """
+    if not vars:
+        return "unknown"
+    m = _TABLE_RGX.match(vars[0])
+    return m.group(1).lower() if m else "unknown"
+
+
+def _cache_path(cache_dir: Path, dataset: str, year: int, geo: Geo, batch_idx: int, table: str) -> Path:
+    return cache_dir / f"{dataset.replace('/', '-')}__{year}__{table}__{geo.cache_key()}__b{batch_idx}.json.gz"
 
 
 def _write_cache(cache_file: Path, payload) -> None:
@@ -133,10 +151,11 @@ def fetch(
         vars[i : i + MAX_VARS_PER_REQUEST]
         for i in range(0, len(vars), MAX_VARS_PER_REQUEST)
     ]
+    table = _table_name(vars)
     rows_by_batch: list[list[list[str]]] = []
     try:
         for i, batch_vars in enumerate(batches):
-            cache_file = _cache_path(cache_dir, dataset, year, geo, i)
+            cache_file = _cache_path(cache_dir, dataset, year, geo, i, table)
             raw = _read_cache(cache_file) if (cache_file.exists() and not force) else None
             if raw is None:
                 if cached_only:

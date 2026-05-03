@@ -11,6 +11,7 @@ from click import Choice, group, option
 from utz.cli import flag, opt
 from pandas import DataFrame, concat
 
+from hhvs import b01003, b08201
 from hhvs.b08201 import fetch_release
 from hhvs.census import ALL_STATE_FIPS, Geo, FIPS_STATE
 from hhvs.paths import PROCESSED, RAW, WWW_DATA
@@ -70,25 +71,28 @@ def _fetch_one(dataset: str, year: int, level: str, states: tuple, cache_dir: st
 
     `state`/`county`/`place` accept `state:*` (wildcard), so one API call
     covers the whole country. `county subdivision` requires a specific
-    state, so we iterate.
+    state, so we iterate. We fetch B08201 (households × vehicles) and
+    B01003 (population) for each combo so the front-end can compute
+    per-capita metrics.
     """
     err(f"\n=== {dataset} {year} {level} ===")
+    geos: list[Geo]
     if level == "state":
-        fetch_release(dataset, year, Geo.state(), level, cache_dir, force=force)
-        return
-    if level == "county":
-        fetch_release(dataset, year, Geo.county(), level, cache_dir, force=force)
-        return
-    if level == "place":
-        fetch_release(dataset, year, Geo.place(), level, cache_dir, force=force)
-        return
-    if level != "cousub":
+        geos = [Geo.state()]
+    elif level == "county":
+        geos = [Geo.county()]
+    elif level == "place":
+        geos = [Geo.place()]
+    elif level == "cousub":
+        geos = [Geo.county_subdivision(st) for st in states]
+    else:
         raise ValueError(level)
-    for st in states:
+    for geo in geos:
         try:
-            fetch_release(dataset, year, Geo.county_subdivision(st), level, cache_dir, force=force)
+            b08201.fetch_release(dataset, year, geo, level, cache_dir, force=force)
+            b01003.fetch_release(dataset, year, geo, level, cache_dir, force=force)
         except Exception as e:
-            err(f"  ! {FIPS_STATE.get(st, st)}: {e}")
+            err(f"  ! {geo.cache_key()}: {e}")
 
 
 # ── build ─────────────────────────────────────────────────────────────────────
@@ -113,33 +117,34 @@ def build_cmd(level, release, cache_dir, out_dir):
         for lvl in levels:
             if lvl == "cousub" and rel == "1Y":
                 continue
-            dfs = []
-            for yr in years:
-                df = _build_one(dataset, yr, lvl, cache_dir)
-                if df is not None and not df.empty:
-                    dfs.append(df)
-            if not dfs:
-                err(f"  ! no data for {rel} {lvl}")
-                continue
-            out = concat(dfs, ignore_index=True)
-            path = Path(out_dir) / f"b08201_{rel.lower()}_{lvl}.parquet"
-            out.to_parquet(path, index=False)
-            err(f"wrote {path}: {len(out):,} rows")
+            for table_name, mod in [("b08201", b08201), ("b01003", b01003)]:
+                dfs = []
+                for yr in years:
+                    df = _build_one(mod, dataset, yr, lvl, cache_dir)
+                    if df is not None and not df.empty:
+                        dfs.append(df)
+                if not dfs:
+                    err(f"  ! no data for {rel} {lvl} ({table_name})")
+                    continue
+                out = concat(dfs, ignore_index=True)
+                path = Path(out_dir) / f"{table_name}_{rel.lower()}_{lvl}.parquet"
+                out.to_parquet(path, index=False)
+                err(f"wrote {path}: {len(out):,} rows")
 
 
-def _build_one(dataset: str, year: int, level: str, cache_dir: str) -> DataFrame | None:
+def _build_one(mod, dataset: str, year: int, level: str, cache_dir: str) -> DataFrame | None:
     """Read all cached responses for (dataset, year, level) and concat to one frame."""
     if level == "state":
-        return fetch_release(dataset, year, Geo.state(), level, cache_dir, cached_only=True)
+        return mod.fetch_release(dataset, year, Geo.state(), level, cache_dir, cached_only=True)
     if level == "county":
-        return fetch_release(dataset, year, Geo.county(), level, cache_dir, cached_only=True)
+        return mod.fetch_release(dataset, year, Geo.county(), level, cache_dir, cached_only=True)
     if level == "place":
-        return fetch_release(dataset, year, Geo.place(), level, cache_dir, cached_only=True)
+        return mod.fetch_release(dataset, year, Geo.place(), level, cache_dir, cached_only=True)
     if level != "cousub":
         raise ValueError(level)
     parts = []
     for st in ALL_STATE_FIPS:
-        df = fetch_release(dataset, year, Geo.county_subdivision(st), level, cache_dir, cached_only=True)
+        df = mod.fetch_release(dataset, year, Geo.county_subdivision(st), level, cache_dir, cached_only=True)
         if not df.empty:
             parts.append(df)
     if not parts:
@@ -162,13 +167,15 @@ def export_cmd(in_dir, out_dir):
     """
     Path(out_dir).mkdir(parents=True, exist_ok=True)
     in_path = Path(in_dir)
-    parquets = sorted(in_path.glob("b08201_*.parquet"))
+    parquets = sorted(in_path.glob("b0*.parquet"))
     if not parquets:
         err(f"no parquet files under {in_path}")
         return
     for p in parquets:
         df = pd.read_parquet(p)
-        df = df.dropna(subset=["estimate"])
+        # B08201 has `estimate`; B01003 has `population`. Drop suppressed cells.
+        value_col = "estimate" if "estimate" in df.columns else "population"
+        df = df.dropna(subset=[value_col])
         constants = {
             c: df[c].iloc[0]
             for c in ["release", "geo_level"]
@@ -178,13 +185,16 @@ def export_cmd(in_dir, out_dir):
         df = df.drop(columns=list(constants.keys()))
         # Narrow integer dtypes — saves bytes AND avoids INT64 → JS BigInt
         # (which silently broke `===` comparisons against plain Numbers).
-        df = df.assign(
-            year=df["year"].astype("int16"),
-            hh_size=df["hh_size"].astype("int8"),
-            n_vehicles=df["n_vehicles"].astype("int8"),
-            estimate=df["estimate"].astype("Int32"),
-            moe=df["moe"].astype("Int32"),
-        )
+        narrow: dict = {"year": df["year"].astype("int16")}
+        if "hh_size" in df.columns:
+            narrow["hh_size"] = df["hh_size"].astype("int8")
+            narrow["n_vehicles"] = df["n_vehicles"].astype("int8")
+        if "estimate" in df.columns:
+            narrow["estimate"] = df["estimate"].astype("Int32")
+        if "population" in df.columns:
+            narrow["population"] = df["population"].astype("Int32")
+        narrow["moe"] = df["moe"].astype("Int32")
+        df = df.assign(**narrow)
 
         if level in ("place", "cousub"):
             # Split per-state — first 2 chars of GEOID = state FIPS.
