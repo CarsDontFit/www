@@ -13,6 +13,8 @@ import {
   stateParam,
   countyParam,
   viewParam,
+  sortParam,
+  type SortMode,
 } from '../lib/params'
 import { yearsFor } from '../lib/years'
 import { STATES, NJ_COUNTIES } from '../lib/states'
@@ -29,10 +31,19 @@ import {
 const VEHICLE_BUCKETS = [0, 1, 2, 3, 4] as const
 const TOP_N = 30
 
-const RELEASE_OPTIONS: ToggleOption<Release>[] = [
-  { value: '5Y', label: '5Y', tooltip: 'ACS 5-year (all geographies, less timely)' },
-  { value: '1Y', label: '1Y', tooltip: 'ACS 1-year (areas with 65k+ pop, more timely)' },
-]
+function releaseOptions(level: GeoLevel): ToggleOption<Release>[] {
+  return [
+    { value: '5Y', label: '5Y', tooltip: 'ACS 5-year (all geographies, less timely)' },
+    {
+      value: '1Y',
+      label: '1Y',
+      tooltip: level === 'cousub'
+        ? 'ACS 1-year is not published for MCDs — only 5-year'
+        : 'ACS 1-year (areas with 65k+ pop, more timely)',
+      disabled: level === 'cousub',
+    },
+  ]
+}
 
 const LEVEL_OPTIONS: ToggleOption<GeoLevel>[] = [
   { value: 'state', label: 'State' },
@@ -48,6 +59,18 @@ const VIEW_OPTIONS: ToggleOption<ViewMode>[] = [
   { value: 'pcap',  label: '/p',  tooltip: 'Total vehicles per capita (joined with B01003 population)' },
 ]
 
+const SORT_OPTIONS: ToggleOption<SortMode>[] = [
+  { value: 'cf', label: 'car-free',  tooltip: '% of households with 0 vehicles, descending' },
+  { value: 'v4', label: '4+ veh',    tooltip: '% of households with 4+ vehicles, descending' },
+  { value: 't',  label: 'total HH',  tooltip: 'Total households, descending (largest first)' },
+]
+
+function sortKey(mode: SortMode, p: { total: number; byVehicleCount: Record<number, number> }): number {
+  if (mode === 't') return p.total
+  if (mode === 'v4') return (p.byVehicleCount[4] ?? 0) / p.total
+  return (p.byVehicleCount[0] ?? 0) / p.total
+}
+
 export default function Explorer() {
   const [release, setRelease] = useUrlState('r', releaseParam)
   const [level, setLevel] = useUrlState('l', levelParam)
@@ -55,9 +78,17 @@ export default function Explorer() {
   const [stateFips, setStateFips] = useUrlState('s', stateParam)
   const [countyFips, setCountyFips] = useUrlState('c', countyParam)
   const [view, setView] = useUrlState('v', viewParam)
+  const [sort, setSort] = useUrlState('o', sortParam)
 
-  const toggleRelease = useCallback(() => setRelease(release === '5Y' ? '1Y' : '5Y'), [release, setRelease])
+  const toggleRelease = useCallback(() => {
+    if (level === 'cousub') return
+    setRelease(release === '5Y' ? '1Y' : '5Y')
+  }, [level, release, setRelease])
   const toggleView = useCallback(() => setView(view === 'pct' ? 'count' : 'pct'), [view, setView])
+  const cycleSort = useCallback(() => {
+    const order: SortMode[] = ['cf', 'v4', 't']
+    setSort(order[(order.indexOf(sort) + 1) % order.length])
+  }, [sort, setSort])
   const cycleLevel = useCallback(() => {
     const order: ('state' | 'county' | 'place' | 'cousub')[] = ['state', 'county', 'place', 'cousub']
     setLevel(order[(order.indexOf(level) + 1) % order.length])
@@ -67,6 +98,7 @@ export default function Explorer() {
     'release:toggle': { label: 'Toggle 1Y/5Y', group: 'Filters', defaultBindings: ['r'], handler: toggleRelease },
     'level:cycle':    { label: 'Cycle geo level', group: 'Filters', defaultBindings: ['l'], handler: cycleLevel },
     'view:toggle':    { label: 'Toggle %/#', group: 'View',     defaultBindings: ['v'], handler: toggleView },
+    'sort:cycle':     { label: 'Cycle sort key', group: 'View', defaultBindings: ['o'], handler: cycleSort },
   })
 
   // 1Y has no MCD coverage (Census doesn't publish it). Fall back to 5Y.
@@ -137,7 +169,7 @@ export default function Explorer() {
 
     const pivoted = topLevelByGeoYear(rows)
       .filter((p) => p.total > 0)
-      .sort((a, b) => b.total - a.total)
+      .sort((a, b) => sortKey(sort, b) - sortKey(sort, a))
       .slice(0, TOP_N)
 
     const munis = pivoted.map((p) => prettifyName(p.name, level, stateFips))
@@ -161,7 +193,7 @@ export default function Explorer() {
 
     const title = `${subset} — households by vehicle count, ACS ${effectiveRelease} ${effectiveYear}`
     return { traces, munis, title }
-  }, [data, popData, effectiveYear, effectiveRelease, level, stateFips, countyFips, view])
+  }, [data, popData, effectiveYear, effectiveRelease, level, stateFips, countyFips, view, sort])
 
   const layout = useMemo<Partial<Layout>>(
     () => ({
@@ -189,9 +221,12 @@ export default function Explorer() {
   return (
     <div>
       <div className="toolbar">
-        <Toggle prefix="release" options={RELEASE_OPTIONS} value={effectiveRelease} onChange={setRelease} />
+        <Toggle prefix="release" options={releaseOptions(level)} value={effectiveRelease} onChange={setRelease} />
         <Toggle prefix="level" options={LEVEL_OPTIONS} value={level} onChange={setLevel} />
         <Toggle prefix="view" options={VIEW_OPTIONS} value={view} onChange={setView} />
+        {view !== 'pcap' && (
+          <Toggle prefix="sort" options={SORT_OPTIONS} value={sort} onChange={setSort} />
+        )}
         {level !== 'state' && (
           <label className="select-row">
             <span className="toggle-prefix">state</span>

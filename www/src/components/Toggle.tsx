@@ -14,6 +14,7 @@ export interface ToggleOption<V extends string = string> {
   value: V
   label: ReactNode
   tooltip?: string
+  disabled?: boolean
 }
 
 interface ToggleProps<V extends string = string> {
@@ -47,6 +48,7 @@ function TooltipButton<V extends string>({
       <button
         ref={refs.setReference}
         className={active ? 'active' : ''}
+        disabled={opt.disabled}
         onClick={onClick}
         {...getReferenceProps()}
       >
@@ -82,7 +84,7 @@ export default function Toggle<V extends string>({
           key={opt.value}
           opt={opt}
           active={opt.value === value}
-          onClick={() => onChange(opt.value)}
+          onClick={() => { if (!opt.disabled) onChange(opt.value) }}
         />
       ))}
     </div>

@@ -36,6 +36,14 @@ export const viewParam = codeParam<ViewMode>('pct', [
   ['pcap', 'pc'],
 ])
 
+// ?o=cf|t|v4 (default cf — % car-free, descending)
+export type SortMode = 'cf' | 't' | 'v4'
+export const sortParam = codeParam<SortMode>('cf', [
+  ['cf', 'cf'],
+  ['t',  't'],
+  ['v4', 'v4'],
+])
+
 // Year (numeric), default 2023
 export const yearParam: Param<number> = {
   encode: (v) => (v === 2023 ? undefined : String(v)),

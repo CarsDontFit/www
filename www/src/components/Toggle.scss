@@ -29,7 +29,11 @@
       color: #fff;
       border-color: var(--link);
     }
-    &:hover:not(.active) { background: var(--bg-hover); }
+    &:hover:not(.active):not(:disabled) { background: var(--bg-hover); }
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.4;
+    }
   }
 }
 
