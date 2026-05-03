@@ -6,12 +6,15 @@ import sys
 from functools import partial
 from pathlib import Path
 
+import click
 import pandas as pd
 from click import Choice, group, option
 from utz.cli import flag, opt
 from pandas import DataFrame, concat
 
-from hhvs import b01003, b08201
+import json
+
+from hhvs import b01003, b08201, places
 from hhvs.b08201 import fetch_release
 from hhvs.census import ALL_STATE_FIPS, Geo, FIPS_STATE
 from hhvs.paths import PROCESSED, RAW, WWW_DATA
@@ -212,6 +215,130 @@ def _write_parquet(df: DataFrame, out: Path) -> None:
     df.to_parquet(out, index=False, compression="snappy")
     size = out.stat().st_size
     err(f"wrote {out}: {len(df):,} rows, {size:,} bytes ({size / 1e6:.2f} MB)")
+
+
+# ── place-county relationship ────────────────────────────────────────────────
+
+
+@cli.command("places-by-county")
+@flag("-f", "--force", help="Re-fetch even if cached")
+@opt("-o", "--out-dir", default=WWW_DATA, show_default=True)
+def places_by_county_cmd(force, out_dir):
+    """Build per-state place→county index, write JSON to www/public/data/.
+
+    For each state, writes `places_by_county_<state>.json`:
+        { "<countyFips3>": {
+              "name": "<short county name>",
+              "places": [
+                  {"p": "<placeFips5>", "n": "<placeName>", "c": "<C5|U1|...>"},
+                  ...
+              ]
+          },
+          ...
+        }
+
+    Multi-county places appear in every county they overlap. The 5-char
+    placeFips can be combined with the state FIPS to reconstruct the
+    7-char place GEOID used by the B08201 parquet files.
+    """
+    err("Fetching place codes for all states…")
+    df = places.fetch_all(force=force)
+    if df.empty:
+        err("no place data fetched")
+        return
+    Path(out_dir).mkdir(parents=True, exist_ok=True)
+    written = 0
+    for state_fips, sdf in df.groupby("state_fips"):
+        county_names = (
+            sdf[["county_fips", "county_short"]]
+            .drop_duplicates("county_fips")
+            .set_index("county_fips")["county_short"]
+            .to_dict()
+        )
+        by_county: dict[str, dict] = {}
+        for cfips, cname in sorted(county_names.items(), key=lambda kv: kv[1]):
+            cdf = sdf[sdf["county_fips"] == cfips].sort_values("place_name")
+            by_county[cfips] = {
+                "name": cname,
+                "places": [
+                    {"p": r["place_fips"], "n": r["place_name"], "c": r["place_class"]}
+                    for _, r in cdf.iterrows()
+                ],
+            }
+        out = Path(out_dir) / f"places_by_county_{state_fips}.json"
+        with open(out, "w") as f:
+            json.dump(by_county, f, separators=(",", ":"))
+        size = out.stat().st_size
+        err(f"wrote {out}: {len(sdf):,} place-county rows across {len(county_names)} counties, {size:,} bytes")
+        written += 1
+    err(f"\n{written} state files written")
+
+
+# ── inspect ──────────────────────────────────────────────────────────────────
+
+
+@cli.command("pq")
+@opt("-c", "--column", help="Show distinct values + counts for this column instead of head rows")
+@opt("-n", "--head", default=5, show_default=True, help="Rows to print (head); ignored with --column")
+@opt("-w", "--where", help="Pandas query string to filter rows (e.g. 'state=\"34\"')")
+@opt("-s", "--select", help="Comma-separated columns to read (default: all)")
+@click.argument("path", type=click.Path(exists=True, dir_okay=False))
+def pq_cmd(column, head, where, select, path):
+    """Inspect a parquet file: schema, row count, head, or a column's distribution.
+
+    Examples:
+      hhvs pq data/processed/b08201_5y_state.parquet
+      hhvs pq -c year data/processed/b08201_5y_county.parquet
+      hhvs pq -c name -w 'geoid.str.startswith("35")' data/processed/b08201_5y_county.parquet
+      hhvs pq -s geoid,name www/public/data/b08201_5y_state.parquet
+    """
+    cols = select.split(",") if select else None
+    df = pd.read_parquet(path, columns=cols)
+    print(f"{path}: {len(df):,} rows, {len(df.columns)} cols")
+    print(f"  columns: {list(df.columns)}")
+    if where:
+        df = df.query(where, engine="python")
+        print(f"  after where: {len(df):,} rows")
+    if column:
+        if column not in df.columns:
+            err(f"  column {column!r} not in {list(df.columns)}")
+            return
+        vc = df[column].value_counts().sort_index()
+        print(f"\n{column}: {len(vc)} distinct values")
+        for val, n in vc.items():
+            print(f"  {val}\t{n:,}")
+    else:
+        print(df.head(head).to_string(index=False))
+
+
+@cli.command("places")
+@opt("-s", "--state", required=True, help="State FIPS (e.g. 34)")
+@opt("-c", "--county", help="County FIPS within state (3 chars, e.g. 017)")
+@opt("-d", "--data-dir", default=WWW_DATA, show_default=True)
+def places_cmd(state, county, data_dir):
+    """Show places-by-county JSON for one state, optionally filtered to one county.
+
+    Examples:
+      hhvs places -s 34
+      hhvs places -s 34 -c 017
+    """
+    path = Path(data_dir) / f"places_by_county_{state}.json"
+    if not path.exists():
+        err(f"{path} missing — run `hhvs places-by-county` first")
+        return
+    by_county = json.loads(path.read_text())
+    if county:
+        entry = by_county.get(county)
+        if not entry:
+            err(f"county {county} not in {path}")
+            return
+        print(f"{state}/{county} {entry['name']}: {len(entry['places'])} places")
+        for p in entry["places"]:
+            print(f"  {p['p']}  {p['c']}  {p['n']}")
+    else:
+        print(f"{state}: {len(by_county)} counties")
+        for cfips, entry in sorted(by_county.items(), key=lambda kv: kv[1]["name"]):
+            print(f"  {cfips}  {entry['name']:<24}  {len(entry['places'])} places")
 
 
 if __name__ == "__main__":
