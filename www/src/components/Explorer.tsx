@@ -5,6 +5,7 @@ import { useUrlState } from 'use-prms'
 import { useActions } from 'use-kbd'
 import Toggle, { type ToggleOption } from './Toggle'
 import { useParquet } from '../lib/useParquet'
+import { usePlacesByCounty } from '../lib/usePlacesByCounty'
 import { topLevelByGeoYear } from '../lib/transform'
 import {
   releaseParam,
@@ -130,6 +131,18 @@ export default function Explorer() {
   const { data, loading, error } = useParquet<B08201Row>(needsStatePick ? '' : b08201Url)
   const { data: popData } = useParquet<B01003Row>(needsStatePick ? '' : b01003Url)
 
+  // Place-level only: load the place→county index when a state is picked.
+  const placesByCountyState = level === 'place' ? stateFips : ''
+  const { counties: placeCounties } = usePlacesByCounty(placesByCountyState)
+  // GEOIDs of places in the currently-selected county (for filtering).
+  // Empty set = no county filter applied.
+  const placeGeoidsInCounty = useMemo(() => {
+    if (level !== 'place' || !stateFips || !countyFips) return null
+    const entry = placeCounties.find((c) => c.fips === countyFips)
+    if (!entry) return null
+    return new Set(entry.places.map((p) => stateFips + p.p))
+  }, [level, stateFips, countyFips, placeCounties])
+
   const availableYears = yearsFor(effectiveRelease)
   const effectiveYear = availableYears.includes(year)
     ? year
@@ -144,7 +157,10 @@ export default function Explorer() {
     if (level === 'cousub' && stateFips && countyFips) {
       rows = rows.filter((r) => r.geoid.startsWith(stateFips + countyFips))
     }
-    const subset = describeSubset(level, stateFips, countyFips)
+    if (level === 'place' && placeGeoidsInCounty) {
+      rows = rows.filter((r) => placeGeoidsInCounty.has(r.geoid))
+    }
+    const subset = describeSubset(level, stateFips, countyFips, placeCounties)
 
     if (view === 'pcap') {
       // Per-capita: join B01003 population on (geoid), sort by vehicles/person.
@@ -209,7 +225,7 @@ export default function Explorer() {
 
     const title = `${subset} — households by vehicle count, ACS ${effectiveRelease} ${effectiveYear}`
     return { traces, munis, title }
-  }, [data, popData, effectiveYear, effectiveRelease, level, stateFips, countyFips, view, sort])
+  }, [data, popData, effectiveYear, effectiveRelease, level, stateFips, countyFips, view, sort, placeGeoidsInCounty, placeCounties])
 
   const { theme } = useTheme()
   const layout = useMemo<Partial<Layout>>(
@@ -279,6 +295,17 @@ export default function Explorer() {
             </select>
           </label>
         )}
+        {level === 'place' && stateFips && placeCounties.length > 0 && (
+          <label className="select-row">
+            <span className="toggle-prefix">county</span>
+            <select value={countyFips} onChange={(e) => setCountyFips(e.target.value)}>
+              <option value="">— all {STATES.find((s) => s[0] === stateFips)?.[1]} —</option>
+              {placeCounties.map((c) => (
+                <option key={c.fips} value={c.fips}>{c.name}</option>
+              ))}
+            </select>
+          </label>
+        )}
         <label className="select-row">
           <span className="toggle-prefix">year</span>
           <select value={effectiveYear} onChange={(e) => setYear(Number(e.target.value))}>
@@ -328,13 +355,21 @@ function prettifyName(name: string, level: GeoLevel, stateFips: string): string 
   return n
 }
 
-function describeSubset(level: GeoLevel, stateFips: string, countyFips: string): string {
+function describeSubset(
+  level: GeoLevel,
+  stateFips: string,
+  countyFips: string,
+  placeCounties: { fips: string; name: string }[],
+): string {
   const stateName = STATES.find((s) => s[0] === stateFips)?.[2]
-  const countyName = NJ_COUNTIES.find((c) => c[0] === countyFips)?.[1]
+  const njCountyName = NJ_COUNTIES.find((c) => c[0] === countyFips)?.[1]
+  const placeCountyName = placeCounties.find((c) => c.fips === countyFips)?.name
   if (level === 'state') return 'States'
   if (level === 'cousub' && countyFips && stateName)
-    return `${countyName ?? `County ${countyFips}`} County, ${stateName} — municipalities`
+    return `${njCountyName ?? `County ${countyFips}`} County, ${stateName} — municipalities`
   if (level === 'cousub' && stateName) return `${stateName} municipalities`
+  if (level === 'place' && countyFips && stateName)
+    return `${placeCountyName ?? `County ${countyFips}`} County, ${stateName} — places`
   if (level === 'place' && stateName) return `${stateName} cities/places`
   if (level === 'county' && stateName) return `${stateName} counties`
   if (level === 'place') return 'Largest places (top 30 by total HH)'
