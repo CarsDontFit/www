@@ -12,12 +12,18 @@
     "tc": "tsc -b"
   },
   "dependencies": {
+    "@deck.gl/core": "^9.3.2",
+    "@deck.gl/layers": "^9.3.2",
+    "@deck.gl/react": "^9.3.2",
     "@floating-ui/react": "^0.27.19",
+    "deck.gl": "^9.3.2",
     "hyparquet": "^1.25.6",
+    "maplibre-gl": "^5.24.0",
     "plotly.js": "https://github.com/runsascoded/plotly.js#4b74cad1dc53d5c14b46a7ce3fbe4a85be8ed709",
     "pltly": "https://gitlab.com/runsascoded/js/pltly/-/archive/923844276b7b569bbe6279dccef54f3bbd0592f2/pltly-923844276b7b569bbe6279dccef54f3bbd0592f2.tar.gz",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
+    "topojson-client": "^3.1.0",
     "use-kbd": "^0.12.0",
     "use-prms": "https://github.com/runsascoded/use-prms#b357b48290740ae53a0ccc5fe837cf312c29f81d"
   },
