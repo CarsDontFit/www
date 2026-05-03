@@ -240,7 +240,7 @@ export default function Explorer() {
         bordercolor: theme.grid,
         font: { color: theme.annFont, size: 12 },
       },
-      margin: { t: 40, l: 60, r: 10, b: 130 },
+      margin: { t: 40, l: 60, r: 10, b: 110 },
       yaxis: {
         tickformat: view === 'pct' ? ',.0%' : view === 'pcap' ? '.2f' : ',d',
         range: view === 'pct' ? [0, 1] : undefined,
@@ -251,73 +251,75 @@ export default function Explorer() {
         orientation: 'h',
         x: 0.5,
         xanchor: 'center',
-        y: -0.45,
+        y: -0.25,
       },
     }),
     [title, view, theme],
   )
 
-  return (
-    <div>
-      <GeoOmnibar setStateFips={setStateFips} setCountyFips={setCountyFips} setLevel={setLevel} />
-      <div className="toolbar">
-        <Toggle prefix="release" options={releaseOptions(level)} value={effectiveRelease} onChange={setRelease} />
-        <Toggle prefix="level" options={levelOptions(stateFips)} value={level} onChange={setLevel} />
-        <Toggle prefix="view" options={VIEW_OPTIONS} value={view} onChange={setView} />
-        {view !== 'pcap' && (
-          <Toggle prefix="sort" options={SORT_OPTIONS} value={sort} onChange={setSort} />
-        )}
-        {level !== 'state' && (
-          <label className="select-row">
-            <span className="toggle-prefix">state</span>
-            <select value={stateFips} onChange={(e) => {
-              const next = e.target.value
-              setStateFips(next)
-              setCountyFips('')
-              // Auto-pick the meaningful sub-county level for this state.
-              if (next && (level === 'place' || level === 'cousub')) {
-                setLevel(STRONG_MCD_STATES.has(next) ? 'cousub' : 'place')
-              }
-            }}>
-              <option value="">— all —</option>
-              {STATES.map(([fips, abbr, name]) => (
-                <option key={fips} value={fips}>{abbr} · {name}</option>
-              ))}
-            </select>
-          </label>
-        )}
-        {level === 'cousub' && stateFips === '34' && (
-          <label className="select-row">
-            <span className="toggle-prefix">county</span>
-            <select value={countyFips} onChange={(e) => setCountyFips(e.target.value)}>
-              <option value="">— all NJ —</option>
-              {NJ_COUNTIES.map(([fips, name]) => (
-                <option key={fips} value={fips}>{name}</option>
-              ))}
-            </select>
-          </label>
-        )}
-        {level === 'place' && stateFips && placeCounties.length > 0 && (
-          <label className="select-row">
-            <span className="toggle-prefix">county</span>
-            <select value={countyFips} onChange={(e) => setCountyFips(e.target.value)}>
-              <option value="">— all {STATES.find((s) => s[0] === stateFips)?.[1]} —</option>
-              {placeCounties.map((c) => (
-                <option key={c.fips} value={c.fips}>{c.name}</option>
-              ))}
-            </select>
-          </label>
-        )}
+  const toolbar = (
+    <div className="toolbar">
+      <Toggle prefix="release" options={releaseOptions(level)} value={effectiveRelease} onChange={setRelease} />
+      <Toggle prefix="level" options={levelOptions(stateFips)} value={level} onChange={setLevel} />
+      <Toggle prefix="view" options={VIEW_OPTIONS} value={view} onChange={setView} />
+      {view !== 'pcap' && (
+        <Toggle prefix="sort" options={SORT_OPTIONS} value={sort} onChange={setSort} />
+      )}
+      {level !== 'state' && (
         <label className="select-row">
-          <span className="toggle-prefix">year</span>
-          <select value={effectiveYear} onChange={(e) => setYear(Number(e.target.value))}>
-            {availableYears.map((y) => (
-              <option key={y} value={y}>{y}</option>
+          <span className="toggle-prefix">state</span>
+          <select value={stateFips} onChange={(e) => {
+            const next = e.target.value
+            setStateFips(next)
+            setCountyFips('')
+            // Auto-pick the meaningful sub-county level for this state.
+            if (next && (level === 'place' || level === 'cousub')) {
+              setLevel(STRONG_MCD_STATES.has(next) ? 'cousub' : 'place')
+            }
+          }}>
+            <option value="">— all —</option>
+            {STATES.map(([fips, abbr, name]) => (
+              <option key={fips} value={fips}>{abbr} · {name}</option>
             ))}
           </select>
         </label>
-      </div>
+      )}
+      {level === 'cousub' && stateFips === '34' && (
+        <label className="select-row">
+          <span className="toggle-prefix">county</span>
+          <select value={countyFips} onChange={(e) => setCountyFips(e.target.value)}>
+            <option value="">— all NJ —</option>
+            {NJ_COUNTIES.map(([fips, name]) => (
+              <option key={fips} value={fips}>{name}</option>
+            ))}
+          </select>
+        </label>
+      )}
+      {level === 'place' && stateFips && placeCounties.length > 0 && (
+        <label className="select-row">
+          <span className="toggle-prefix">county</span>
+          <select value={countyFips} onChange={(e) => setCountyFips(e.target.value)}>
+            <option value="">— all {STATES.find((s) => s[0] === stateFips)?.[1]} —</option>
+            {placeCounties.map((c) => (
+              <option key={c.fips} value={c.fips}>{c.name}</option>
+            ))}
+          </select>
+        </label>
+      )}
+      <label className="select-row">
+        <span className="toggle-prefix">year</span>
+        <select value={effectiveYear} onChange={(e) => setYear(Number(e.target.value))}>
+          {availableYears.map((y) => (
+            <option key={y} value={y}>{y}</option>
+          ))}
+        </select>
+      </label>
+    </div>
+  )
 
+  return (
+    <div>
+      <GeoOmnibar setStateFips={setStateFips} setCountyFips={setCountyFips} setLevel={setLevel} />
       {needsStatePick && <div className="loading">Select a state to view {level === 'place' ? 'places' : 'municipalities'}.</div>}
       {!needsStatePick && loading && <div className="loading">Loading {b08201Url}…</div>}
       {!needsStatePick && error && <div className="error">Error: {error}</div>}
@@ -332,6 +334,7 @@ export default function Explorer() {
           style={{ width: '100%', height: 540 }}
         />
       )}
+      {toolbar}
     </div>
   )
 }
