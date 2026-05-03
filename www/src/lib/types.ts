@@ -31,3 +31,22 @@ export const VEHICLE_COLORS: Record<number, string> = {
   3: '#f28d4e',  // orange
   4: '#d96a6a',  // red
 }
+
+// One row in a B01003 long-format parquet (for per-capita join).
+export interface B01003Row extends Record<string, unknown> {
+  year: number
+  geoid: string
+  name: string
+  population: number
+  moe: number | null
+}
+
+/** Sum-of-N × households-with-N-vehicles, treating "4+" as 4 (slight undercount). */
+export function totalVehiclesFromBuckets(byVehicleCount: Record<number, number>): number {
+  return (
+    1 * (byVehicleCount[1] ?? 0) +
+    2 * (byVehicleCount[2] ?? 0) +
+    3 * (byVehicleCount[3] ?? 0) +
+    4 * (byVehicleCount[4] ?? 0)
+  )
+}

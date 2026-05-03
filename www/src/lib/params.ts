@@ -25,11 +25,15 @@ export const levelParam = codeParam<GeoLevel>('cousub', [
   ['place', 'p'],
 ])
 
-// ?v=p / n (default p → omitted from URL)
-export type ViewMode = 'pct' | 'count'
+// ?v=p / n / pc (default p → omitted from URL)
+//   pct  = stacked % (each bar is bucket-share-of-households)
+//   count = stacked counts (each bar is # households)
+//   pcap = sorted single bar (total vehicles per capita, joined from B01003)
+export type ViewMode = 'pct' | 'count' | 'pcap'
 export const viewParam = codeParam<ViewMode>('pct', [
   ['pct', 'p'],
   ['count', 'n'],
+  ['pcap', 'pc'],
 ])
 
 // Year (numeric), default 2023

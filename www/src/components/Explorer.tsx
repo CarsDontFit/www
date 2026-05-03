@@ -19,7 +19,9 @@ import { STATES, NJ_COUNTIES } from '../lib/states'
 import {
   VEHICLE_LABELS,
   VEHICLE_COLORS,
+  totalVehiclesFromBuckets,
   type B08201Row,
+  type B01003Row,
   type Release,
   type GeoLevel,
 } from '../lib/types'
@@ -39,9 +41,11 @@ const LEVEL_OPTIONS: ToggleOption<GeoLevel>[] = [
   { value: 'cousub', label: 'MCD', tooltip: '"Minor civil division" / county subdivision (NJ municipalities, NY towns, MA towns, etc.) — 5Y only' },
 ]
 
-const VIEW_OPTIONS: ToggleOption<'pct' | 'count'>[] = [
-  { value: 'pct', label: '%', tooltip: 'Stacked percentage' },
-  { value: 'count', label: '#', tooltip: 'Absolute counts' },
+type ViewMode = 'pct' | 'count' | 'pcap'
+const VIEW_OPTIONS: ToggleOption<ViewMode>[] = [
+  { value: 'pct',   label: '%',   tooltip: 'Stacked % of households per vehicle bucket' },
+  { value: 'count', label: '#',   tooltip: 'Stacked household counts per vehicle bucket' },
+  { value: 'pcap',  label: '/p',  tooltip: 'Total vehicles per capita (joined with B01003 population)' },
 ]
 
 export default function Explorer() {
@@ -70,10 +74,13 @@ export default function Explorer() {
   // place + cousub are split by state (sub-state geos with high cardinality)
   const perState = level === 'place' || level === 'cousub'
   const needsStatePick = perState && !stateFips
-  const url = perState
-    ? `/data/b08201_${effectiveRelease.toLowerCase()}_${level}_${stateFips}.parquet`
-    : `/data/b08201_${effectiveRelease.toLowerCase()}_${level}.parquet`
-  const { data, loading, error } = useParquet<B08201Row>(needsStatePick ? '' : url)
+  const fileSuffix = perState
+    ? `${effectiveRelease.toLowerCase()}_${level}_${stateFips}`
+    : `${effectiveRelease.toLowerCase()}_${level}`
+  const b08201Url = `/data/b08201_${fileSuffix}.parquet`
+  const b01003Url = view === 'pcap' ? `/data/b01003_${fileSuffix}.parquet` : ''
+  const { data, loading, error } = useParquet<B08201Row>(needsStatePick ? '' : b08201Url)
+  const { data: popData } = useParquet<B01003Row>(needsStatePick ? '' : b01003Url)
 
   const availableYears = yearsFor(effectiveRelease)
   const effectiveYear = availableYears.includes(year)
@@ -89,6 +96,45 @@ export default function Explorer() {
     if (level === 'cousub' && stateFips && countyFips) {
       rows = rows.filter((r) => r.geoid.startsWith(stateFips + countyFips))
     }
+    const subset = describeSubset(level, stateFips, countyFips)
+
+    if (view === 'pcap') {
+      // Per-capita: join B01003 population on (geoid), sort by vehicles/person.
+      if (!popData) return { traces: [], munis: [], title: '' }
+      const popByGeoid = new Map<string, number>()
+      for (const p of popData) {
+        if (p.year === effectiveYear && p.population > 0) popByGeoid.set(p.geoid, p.population)
+      }
+      const ranked = topLevelByGeoYear(rows)
+        .filter((p) => p.total > 0)
+        .map((p) => {
+          const pop = popByGeoid.get(p.geoid)
+          if (!pop) return null
+          return {
+            ...p,
+            pop,
+            vehicles: totalVehiclesFromBuckets(p.byVehicleCount),
+          }
+        })
+        .filter((x): x is NonNullable<typeof x> => x !== null)
+        .map((p) => ({ ...p, perCapita: p.vehicles / p.pop }))
+        .sort((a, b) => b.perCapita - a.perCapita)
+        .slice(0, TOP_N)
+      const munis = ranked.map((p) => prettifyName(p.name, level, stateFips))
+      const traces: Partial<PlotData>[] = [
+        {
+          type: 'bar',
+          name: 'Vehicles per capita',
+          x: munis,
+          y: ranked.map((p) => p.perCapita),
+          marker: { color: VEHICLE_COLORS[2] },
+          hovertemplate: '%{y:.2f} vehicles/person<extra>%{x}</extra>',
+        },
+      ]
+      const title = `${subset} — vehicles per capita, ACS ${effectiveRelease} ${effectiveYear}`
+      return { traces, munis, title }
+    }
+
     const pivoted = topLevelByGeoYear(rows)
       .filter((p) => p.total > 0)
       .sort((a, b) => b.total - a.total)
@@ -113,21 +159,22 @@ export default function Explorer() {
       }
     })
 
-    const subset = describeSubset(level, stateFips, countyFips)
     const title = `${subset} — households by vehicle count, ACS ${effectiveRelease} ${effectiveYear}`
     return { traces, munis, title }
-  }, [data, effectiveYear, effectiveRelease, level, stateFips, countyFips, view])
+  }, [data, popData, effectiveYear, effectiveRelease, level, stateFips, countyFips, view])
 
   const layout = useMemo<Partial<Layout>>(
     () => ({
       title: { text: title, font: { size: 13, color: 'var(--text)' } },
-      barmode: 'stack',
+      barmode: view === 'pcap' ? 'group' : 'stack',
+      showlegend: view !== 'pcap',
       hovermode: 'x',
       margin: { t: 40, l: 60, r: 10, b: 120 },
       yaxis: {
-        tickformat: view === 'pct' ? ',.0%' : ',d',
+        tickformat: view === 'pct' ? ',.0%' : view === 'pcap' ? '.2f' : ',d',
         range: view === 'pct' ? [0, 1] : undefined,
         gridcolor: 'var(--plot-grid)',
+        title: view === 'pcap' ? { text: 'vehicles / person' } : undefined,
       },
       xaxis: { tickangle: -45, automargin: true },
       legend: {
@@ -183,7 +230,7 @@ export default function Explorer() {
       </div>
 
       {needsStatePick && <div className="loading">Select a state to view {level === 'place' ? 'places' : 'municipalities'}.</div>}
-      {!needsStatePick && loading && <div className="loading">Loading {url}…</div>}
+      {!needsStatePick && loading && <div className="loading">Loading {b08201Url}…</div>}
       {!needsStatePick && error && <div className="error">Error: {error}</div>}
       {!needsStatePick && data && munis.length === 0 && !loading && (
         <div className="loading">No rows for this filter.</div>
