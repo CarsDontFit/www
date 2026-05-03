@@ -217,6 +217,34 @@ def _write_parquet(df: DataFrame, out: Path) -> None:
     err(f"wrote {out}: {len(df):,} rows, {size:,} bytes ({size / 1e6:.2f} MB)")
 
 
+# ── geo names index ──────────────────────────────────────────────────────────
+
+
+@cli.command("counties-json")
+@opt("-i", "--in-path", default=str(Path(PROCESSED) / "b08201_5y_county.parquet"), show_default=True)
+@opt("-o", "--out-path", default=str(Path(WWW_DATA) / "counties.json"), show_default=True)
+def counties_json_cmd(in_path, out_path):
+    """Derive a compact `counties.json` from the 5Y county parquet.
+
+    Output: an array `[[stateFips, countyFips, shortName], ...]`, sorted by
+    state then name. Used by the Omnibar to autocomplete counties without
+    paying for the full parquet load.
+    """
+    df = pd.read_parquet(in_path, columns=["geoid", "name"]).drop_duplicates("geoid")
+    out = []
+    for _, r in df.iterrows():
+        # Census `name` is "Hudson County, New Jersey"
+        head = str(r["name"]).split(",")[0].strip()
+        short = places._strip_county_suffix(head) if hasattr(places, "_strip_county_suffix") else head
+        geoid = str(r["geoid"])
+        out.append([geoid[:2], geoid[2:], short])
+    out.sort(key=lambda r: (r[0], r[2]))
+    Path(out_path).parent.mkdir(parents=True, exist_ok=True)
+    with open(out_path, "w") as f:
+        json.dump(out, f, separators=(",", ":"))
+    err(f"wrote {out_path}: {len(out):,} counties, {Path(out_path).stat().st_size:,} bytes")
+
+
 # ── place-county relationship ────────────────────────────────────────────────
 
 

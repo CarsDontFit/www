@@ -4,6 +4,7 @@ import type { Layout, PlotData } from 'plotly.js'
 import { useUrlState } from 'use-prms'
 import { useActions } from 'use-kbd'
 import Toggle, { type ToggleOption } from './Toggle'
+import { GeoOmnibar } from './GeoOmnibar'
 import { useParquet } from '../lib/useParquet'
 import { usePlacesByCounty } from '../lib/usePlacesByCounty'
 import { topLevelByGeoYear } from '../lib/transform'
@@ -258,6 +259,7 @@ export default function Explorer() {
 
   return (
     <div>
+      <GeoOmnibar setStateFips={setStateFips} setCountyFips={setCountyFips} setLevel={setLevel} />
       <div className="toolbar">
         <Toggle prefix="release" options={releaseOptions(level)} value={effectiveRelease} onChange={setRelease} />
         <Toggle prefix="level" options={levelOptions(stateFips)} value={level} onChange={setLevel} />
