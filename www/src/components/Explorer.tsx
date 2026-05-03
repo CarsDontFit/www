@@ -1,5 +1,5 @@
 import { useMemo, useCallback } from 'react'
-import { Plot } from 'pltly/react'
+import { Plot, useTheme } from 'pltly/react'
 import type { Layout, PlotData } from 'plotly.js'
 import { useUrlState } from 'use-prms'
 import { useActions } from 'use-kbd'
@@ -65,10 +65,16 @@ const SORT_OPTIONS: ToggleOption<SortMode>[] = [
   { value: 't',  label: 'total HH',  tooltip: 'Total households, descending (largest first)' },
 ]
 
-function sortKey(mode: SortMode, p: { total: number; byVehicleCount: Record<number, number> }): number {
+function sortKey(
+  mode: SortMode,
+  view: ViewMode,
+  p: { total: number; byVehicleCount: Record<number, number> },
+): number {
   if (mode === 't') return p.total
-  if (mode === 'v4') return (p.byVehicleCount[4] ?? 0) / p.total
-  return (p.byVehicleCount[0] ?? 0) / p.total
+  // For raw-count view, sort by count; for % view, sort by share.
+  const denom = view === 'count' ? 1 : p.total
+  if (mode === 'v4') return (p.byVehicleCount[4] ?? 0) / denom
+  return (p.byVehicleCount[0] ?? 0) / denom
 }
 
 export default function Explorer() {
@@ -169,7 +175,7 @@ export default function Explorer() {
 
     const pivoted = topLevelByGeoYear(rows)
       .filter((p) => p.total > 0)
-      .sort((a, b) => sortKey(sort, b) - sortKey(sort, a))
+      .sort((a, b) => sortKey(sort, view, b) - sortKey(sort, view, a))
       .slice(0, TOP_N)
 
     const munis = pivoted.map((p) => prettifyName(p.name, level, stateFips))
@@ -195,12 +201,18 @@ export default function Explorer() {
     return { traces, munis, title }
   }, [data, popData, effectiveYear, effectiveRelease, level, stateFips, countyFips, view, sort])
 
+  const { theme } = useTheme()
   const layout = useMemo<Partial<Layout>>(
     () => ({
       title: { text: title, font: { size: 13 } },
       barmode: view === 'pcap' ? 'group' : 'stack',
       showlegend: view !== 'pcap',
       hovermode: view === 'pcap' ? 'closest' : 'x unified',
+      hoverlabel: {
+        bgcolor: theme.annBg,
+        bordercolor: theme.grid,
+        font: { color: theme.annFont, size: 12 },
+      },
       margin: { t: 40, l: 60, r: 10, b: 130 },
       yaxis: {
         tickformat: view === 'pct' ? ',.0%' : view === 'pcap' ? '.2f' : ',d',
@@ -215,7 +227,7 @@ export default function Explorer() {
         y: -0.45,
       },
     }),
-    [title, view],
+    [title, view, theme],
   )
 
   return (

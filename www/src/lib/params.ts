@@ -44,10 +44,10 @@ export const sortParam = codeParam<SortMode>('cf', [
   ['v4', 'v4'],
 ])
 
-// Year (numeric), default 2023
+// Year (numeric), default 2024 (latest published)
 export const yearParam: Param<number> = {
-  encode: (v) => (v === 2023 ? undefined : String(v)),
-  decode: (e) => (e ? Number(e) : 2023),
+  encode: (v) => (v === 2024 ? undefined : String(v)),
+  decode: (e) => (e ? Number(e) : 2024),
 }
 
 // State FIPS prefix (2 chars, or '' for all). Default 34 = NJ.
