@@ -53,6 +53,13 @@ class Geo:
             in_clause=f"state:{state_fips} county:{county_fips}",
         )
 
+    @classmethod
+    def tract(cls, state_fips: str, county_fips: str = "*") -> "Geo":
+        return cls(
+            for_clause="tract:*",
+            in_clause=f"state:{state_fips} county:{county_fips}",
+        )
+
     def cache_key(self) -> str:
         ks = self.for_clause.replace(":", "-").replace(" ", "_").replace("*", "all")
         if self.in_clause:
@@ -236,3 +243,41 @@ FIPS_STATE: dict[str, str] = {v: k for k, v in STATE_FIPS.items()}
 
 # Sorted list of state FIPS, all 50 + DC (excluding territories)
 ALL_STATE_FIPS: list[str] = sorted(STATE_FIPS.values())
+
+
+# ── State → counties helper ───────────────────────────────────────────────────
+
+_STATE_COUNTIES_CACHE: dict[tuple[str, int | None], list[str]] = {}
+
+
+def state_counties(
+    state_fips: str,
+    year: int | None = None,
+    parquet_path: Path | str | None = None,
+) -> list[str]:
+    """Return sorted list of 3-char county FIPS within `state_fips`.
+
+    Reads from the cached `b08201_5y_county.parquet`, which is built by
+    `hhvs build -l county` and covers every (year, state, county) tuple
+    we have ACS data for. If `year` is given, only counties present that
+    year are returned; otherwise the union across all years.
+
+    Used by tract-level fetch to know which (state, county) pairs to
+    iterate over for the API's `in=state:XX county:YYY` clause.
+    """
+    if parquet_path is None:
+        from hhvs.paths import PROCESSED
+        parquet_path = Path(PROCESSED) / "b08201_5y_county.parquet"
+    parquet_path = Path(parquet_path)
+    key = (str(parquet_path), year)
+    if key in _STATE_COUNTIES_CACHE:
+        full = _STATE_COUNTIES_CACHE[key]
+    else:
+        import pandas as pd
+        cols = ["geoid", "year"] if year is not None else ["geoid"]
+        df = pd.read_parquet(parquet_path, columns=cols)
+        if year is not None:
+            df = df[df["year"] == year]
+        full = sorted(df["geoid"].drop_duplicates().tolist())
+        _STATE_COUNTIES_CACHE[key] = full
+    return [g[2:] for g in full if g.startswith(state_fips) and len(g) == 5]

@@ -16,7 +16,7 @@ import json
 
 from hhvs import b01003, b08201, places
 from hhvs.b08201 import fetch_release
-from hhvs.census import ALL_STATE_FIPS, Geo, FIPS_STATE
+from hhvs.census import ALL_STATE_FIPS, Geo, FIPS_STATE, state_counties
 from hhvs.paths import PROCESSED, RAW, WWW_DATA
 
 err = partial(print, file=sys.stderr)
@@ -43,7 +43,7 @@ def cli():
 
 
 @cli.command("fetch")
-@opt("-l", "--level", type=Choice(["state", "county", "place", "cousub"]), multiple=True,
+@opt("-l", "--level", type=Choice(["state", "county", "place", "cousub", "tract"]), multiple=True,
      help="Geo level(s) to fetch (default: all)")
 @opt("-r", "--release", type=Choice(["1Y", "5Y"]), multiple=True,
      help="ACS release(s) (default: both)")
@@ -64,8 +64,9 @@ def fetch_cmd(level, release, year, state, force, cache_dir):
         dataset = f"acs/acs{rel[0]}"
         for yr in years:
             for lvl in levels:
-                if lvl == "cousub" and rel == "1Y":
-                    continue  # county subdivisions only available in 5Y
+                if lvl in ("cousub", "tract") and rel == "1Y":
+                    # County subdivisions and tracts only available in 5Y
+                    continue
                 _fetch_one(dataset, yr, lvl, states, cache_dir, force)
 
 
@@ -88,6 +89,10 @@ def _fetch_one(dataset: str, year: int, level: str, states: tuple, cache_dir: st
         geos = [Geo.place()]
     elif level == "cousub":
         geos = [Geo.county_subdivision(st) for st in states]
+    elif level == "tract":
+        # ACS tracts: state must be specified (no `state:*`), but `county:*`
+        # within a state works — one API call per state per (year, table).
+        geos = [Geo.tract(st) for st in states]
     else:
         raise ValueError(level)
     for geo in geos:
@@ -102,14 +107,16 @@ def _fetch_one(dataset: str, year: int, level: str, states: tuple, cache_dir: st
 
 
 @cli.command("build")
-@opt("-l", "--level", type=Choice(["state", "county", "place", "cousub"]), multiple=True)
+@opt("-l", "--level", type=Choice(["state", "county", "place", "cousub", "tract"]), multiple=True)
 @opt("-r", "--release", type=Choice(["1Y", "5Y"]), multiple=True)
+@opt("-s", "--state", multiple=True, help="State FIPS subset (sub-state geos only); default: all")
 @opt("-c", "--cache-dir", default=RAW, show_default=True)
 @opt("-o", "--out-dir", default=PROCESSED, show_default=True)
-def build_cmd(level, release, cache_dir, out_dir):
+def build_cmd(level, release, state, cache_dir, out_dir):
     """Combine cached raw JSON into long-format parquet under data/processed/."""
     levels = level or ("state", "county", "place", "cousub")
     releases = release or ("1Y", "5Y")
+    states = state or ALL_STATE_FIPS
     Path(out_dir).mkdir(parents=True, exist_ok=True)
 
     for rel in releases:
@@ -118,12 +125,12 @@ def build_cmd(level, release, cache_dir, out_dir):
         )
         dataset = f"acs/acs{rel[0]}"
         for lvl in levels:
-            if lvl == "cousub" and rel == "1Y":
+            if lvl in ("cousub", "tract") and rel == "1Y":
                 continue
             for table_name, mod in [("b08201", b08201), ("b01003", b01003)]:
                 dfs = []
                 for yr in years:
-                    df = _build_one(mod, dataset, yr, lvl, cache_dir)
+                    df = _build_one(mod, dataset, yr, lvl, cache_dir, states)
                     if df is not None and not df.empty:
                         dfs.append(df)
                 if not dfs:
@@ -135,7 +142,14 @@ def build_cmd(level, release, cache_dir, out_dir):
                 err(f"wrote {path}: {len(out):,} rows")
 
 
-def _build_one(mod, dataset: str, year: int, level: str, cache_dir: str) -> DataFrame | None:
+def _build_one(
+    mod,
+    dataset: str,
+    year: int,
+    level: str,
+    cache_dir: str,
+    states: tuple = tuple(ALL_STATE_FIPS),
+) -> DataFrame | None:
     """Read all cached responses for (dataset, year, level) and concat to one frame."""
     if level == "state":
         return mod.fetch_release(dataset, year, Geo.state(), level, cache_dir, cached_only=True)
@@ -143,11 +157,15 @@ def _build_one(mod, dataset: str, year: int, level: str, cache_dir: str) -> Data
         return mod.fetch_release(dataset, year, Geo.county(), level, cache_dir, cached_only=True)
     if level == "place":
         return mod.fetch_release(dataset, year, Geo.place(), level, cache_dir, cached_only=True)
-    if level != "cousub":
+    if level == "cousub":
+        geo_factory = Geo.county_subdivision
+    elif level == "tract":
+        geo_factory = Geo.tract
+    else:
         raise ValueError(level)
     parts = []
-    for st in ALL_STATE_FIPS:
-        df = mod.fetch_release(dataset, year, Geo.county_subdivision(st), level, cache_dir, cached_only=True)
+    for st in states:
+        df = mod.fetch_release(dataset, year, geo_factory(st), level, cache_dir, cached_only=True)
         if not df.empty:
             parts.append(df)
     if not parts:
@@ -199,7 +217,7 @@ def export_cmd(in_dir, out_dir):
         narrow["moe"] = df["moe"].astype("Int32")
         df = df.assign(**narrow)
 
-        if level in ("place", "cousub"):
+        if level in ("place", "cousub", "tract"):
             # Split per-state — first 2 chars of GEOID = state FIPS.
             df = df.assign(_st=df["geoid"].str[:2])
             for st, group in df.groupby("_st"):

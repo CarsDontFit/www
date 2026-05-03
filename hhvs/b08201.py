@@ -82,6 +82,7 @@ GEO_LEVELS: dict[str, GeoLevel] = {
     "county": GeoLevel("county", "county"),
     "place": GeoLevel("place", "place"),
     "cousub": GeoLevel("cousub", "county subdivision"),
+    "tract": GeoLevel("tract", "tract"),
 }
 
 
@@ -95,6 +96,8 @@ def _build_geoid(level: str, row: dict) -> str:
         return row["state"] + row["place"]
     if level == "cousub":
         return row["state"] + row["county"] + row["county subdivision"]
+    if level == "tract":
+        return row["state"] + row["county"] + row["tract"]
     raise ValueError(f"Unknown geo level: {level}")
 
 
