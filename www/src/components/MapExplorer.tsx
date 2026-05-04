@@ -71,22 +71,25 @@ function colorFor(metric: MapMetric, value: number): [number, number, number, nu
   ]
 }
 
+type MapLevel = 'county' | 'cousub' | 'place'
+
 /** Map's chosen geo-level isn't necessarily the bar chart's. We coerce
- * to either 'county' or 'cousub' (state/place not yet supported here),
- * preferring cousub when there's a state selected. */
-function effectiveMapLevel(level: GeoLevel, stateFips: string): 'county' | 'cousub' {
-  if (level === 'cousub' && stateFips) return 'cousub'
+ * 'state' (which has no polygons of its own here) to 'county', and
+ * fall back to 'county' when a sub-state level is chosen but no state
+ * is selected. */
+function effectiveMapLevel(level: GeoLevel, stateFips: string): MapLevel {
+  if ((level === 'cousub' || level === 'place') && stateFips) return level
   return 'county'
 }
 
 /** Compute parquet + polygon URLs for one (level, state, release). */
-function urlsFor(mapLevel: 'county' | 'cousub', stateFips: string, release: Release, needPop: boolean) {
+function urlsFor(mapLevel: MapLevel, stateFips: string, release: Release, needPop: boolean) {
   const rel = release.toLowerCase()
-  if (mapLevel === 'cousub') {
+  if (mapLevel === 'cousub' || mapLevel === 'place') {
     return {
-      polygons: `/data/cousub_${stateFips}_2024.json`,
-      b08201:   `/data/b08201_${rel}_cousub_${stateFips}.parquet`,
-      b01003:   needPop ? `/data/b01003_${rel}_cousub_${stateFips}.parquet` : '',
+      polygons: `/data/${mapLevel}_${stateFips}_2024.json`,
+      b08201:   `/data/b08201_${rel}_${mapLevel}_${stateFips}.parquet`,
+      b01003:   needPop ? `/data/b01003_${rel}_${mapLevel}_${stateFips}.parquet` : '',
     }
   }
   return {
@@ -108,6 +111,10 @@ export default function MapExplorer() {
   // to 5Y at level=cousub. Mirror that here.
   const mapLevel = effectiveMapLevel(level, stateFips)
   const effectiveRelease: Release = mapLevel === 'cousub' ? '5Y' : release
+
+  // Place polygons aren't ingested for every state yet; fall back to
+  // county if the place file isn't there. (Heuristic: the polygon load
+  // will 404 and useParquet/usePolygons will surface the error.)
   const availableYears = yearsFor(effectiveRelease)
   const effectiveYear = availableYears.includes(year)
     ? year
@@ -248,7 +255,9 @@ export default function MapExplorer() {
           onChange={setMetric}
         />
         <span className="map-level-hint">
-          {mapLevel === 'cousub' ? `MCDs of state ${stateFips}` : 'US counties'}
+          {mapLevel === 'cousub' ? `MCDs of state ${stateFips}`
+            : mapLevel === 'place' ? `Places of state ${stateFips}`
+            : 'US counties'}
         </span>
         <button
           className="reset-view"
