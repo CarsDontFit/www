@@ -1,15 +1,17 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import DeckGL from '@deck.gl/react'
 import { GeoJsonLayer } from '@deck.gl/layers'
-import type { PickingInfo } from '@deck.gl/core'
+import { WebMercatorViewport, type PickingInfo } from '@deck.gl/core'
 import { useUrlState } from 'use-prms'
 import Toggle, { type ToggleOption } from './Toggle'
 import { useParquet } from '../lib/useParquet'
-import { useCountyPolygons, type CountyFeature } from '../lib/useCountyPolygons'
+import { usePolygons, type PolygonFeature } from '../lib/usePolygons'
 import { topLevelByGeoYear } from '../lib/transform'
 import {
   releaseParam,
+  levelParam,
   yearParam,
+  stateParam,
   mapMetricParam,
   llzParam,
   DEFAULT_VIEWPORT,
@@ -21,6 +23,7 @@ import {
   type B08201Row,
   type B01003Row,
   type Release,
+  type GeoLevel,
 } from '../lib/types'
 
 const MAP_METRIC_OPTIONS: ToggleOption<MapMetric>[] = [
@@ -68,25 +71,76 @@ function colorFor(metric: MapMetric, value: number): [number, number, number, nu
   ]
 }
 
+/** Map's chosen geo-level isn't necessarily the bar chart's. We coerce
+ * to either 'county' or 'cousub' (state/place not yet supported here),
+ * preferring cousub when there's a state selected. */
+function effectiveMapLevel(level: GeoLevel, stateFips: string): 'county' | 'cousub' {
+  if (level === 'cousub' && stateFips) return 'cousub'
+  return 'county'
+}
+
+/** Compute parquet + polygon URLs for one (level, state, release). */
+function urlsFor(mapLevel: 'county' | 'cousub', stateFips: string, release: Release, needPop: boolean) {
+  const rel = release.toLowerCase()
+  if (mapLevel === 'cousub') {
+    return {
+      polygons: `/data/cousub_${stateFips}_2024.json`,
+      b08201:   `/data/b08201_${rel}_cousub_${stateFips}.parquet`,
+      b01003:   needPop ? `/data/b01003_${rel}_cousub_${stateFips}.parquet` : '',
+    }
+  }
+  return {
+    polygons: '/data/county_2024.json',
+    b08201:   `/data/b08201_${rel}_county.parquet`,
+    b01003:   needPop ? `/data/b01003_${rel}_county.parquet` : '',
+  }
+}
+
 export default function MapExplorer() {
   const [release] = useUrlState('r', releaseParam)
+  const [level] = useUrlState('l', levelParam)
+  const [stateFips] = useUrlState('s', stateParam)
   const [year] = useUrlState('y', yearParam)
   const [metric, setMetric] = useUrlState('mv', mapMetricParam)
   const [viewport, setViewport] = useUrlState('llz', llzParam)
 
-  const effectiveRelease: Release = release  // 1Y/5Y both fine for counties
+  // 1Y has no MCD coverage; the bar chart already silently falls back
+  // to 5Y at level=cousub. Mirror that here.
+  const mapLevel = effectiveMapLevel(level, stateFips)
+  const effectiveRelease: Release = mapLevel === 'cousub' ? '5Y' : release
   const availableYears = yearsFor(effectiveRelease)
   const effectiveYear = availableYears.includes(year)
     ? year
     : availableYears[availableYears.length - 1]
 
-  const b08201Url = `/data/b08201_${effectiveRelease.toLowerCase()}_county.parquet`
-  const b01003Url = metric === 'pcap'
-    ? `/data/b01003_${effectiveRelease.toLowerCase()}_county.parquet`
-    : ''
-  const { data: b08201, loading: dataLoading, error } = useParquet<B08201Row>(b08201Url)
-  const { data: pop } = useParquet<B01003Row>(b01003Url)
-  const { counties, loading: polysLoading } = useCountyPolygons(true)
+  const urls = urlsFor(mapLevel, stateFips, effectiveRelease, metric === 'pcap')
+  const { data: b08201, loading: dataLoading, error } = useParquet<B08201Row>(urls.b08201)
+  const { data: pop } = useParquet<B01003Row>(urls.b01003)
+  const { features: polys, bbox, loading: polysLoading } = usePolygons(urls.polygons)
+
+  // Auto-fit viewport on first polygon load for a given URL — but don't
+  // override if the user has already moved the map (we track which URLs
+  // we've fitted to).
+  const canvasRef = useRef<HTMLDivElement>(null)
+  const fittedUrls = useRef<Set<string>>(new Set())
+  useEffect(() => {
+    if (!polys || !bbox || !canvasRef.current) return
+    if (fittedUrls.current.has(urls.polygons)) return
+    fittedUrls.current.add(urls.polygons)
+    const { offsetWidth, offsetHeight } = canvasRef.current
+    if (offsetWidth <= 0 || offsetHeight <= 0) return
+    try {
+      const fit = new WebMercatorViewport({ width: offsetWidth, height: offsetHeight })
+        .fitBounds([[bbox[0], bbox[1]], [bbox[2], bbox[3]]], { padding: 20 })
+      setViewport({
+        longitude: fit.longitude,
+        latitude: fit.latitude,
+        zoom: fit.zoom,
+      })
+    } catch (e) {
+      console.warn('fitBounds failed', e)
+    }
+  }, [polys, bbox, urls.polygons, setViewport])
 
   /** Map of geoid → metric values for the current (year, release). */
   const metricByGeoid = useMemo(() => {
@@ -111,21 +165,21 @@ export default function MapExplorer() {
     return out
   }, [b08201, pop, effectiveYear])
 
-  const valueOf = useCallback((f: CountyFeature) => {
+  const valueOf = useCallback((f: PolygonFeature) => {
     const m = metricByGeoid?.get(f.id)
     return m ? m[metric] : null
   }, [metricByGeoid, metric])
 
   const layers = useMemo(() => {
-    if (!counties || !metricByGeoid) return []
+    if (!polys || !metricByGeoid) return []
     return [
       new GeoJsonLayer({
-        id: 'counties',
-        data: counties,
+        id: `polygons-${mapLevel}`,
+        data: polys,
         pickable: true,
         stroked: true,
         filled: true,
-        getFillColor: (f: CountyFeature) => {
+        getFillColor: (f: PolygonFeature) => {
           const v = valueOf(f)
           if (v === null) return [0, 0, 0, 0]
           return colorFor(metric, v)
@@ -137,12 +191,12 @@ export default function MapExplorer() {
         },
       }),
     ]
-  }, [counties, metricByGeoid, metric, valueOf])
+  }, [polys, metricByGeoid, metric, valueOf, mapLevel])
 
-  const [hover, setHover] = useState<{ x: number; y: number; f: CountyFeature } | null>(null)
+  const [hover, setHover] = useState<{ x: number; y: number; f: PolygonFeature } | null>(null)
   const onHover = useCallback((info: PickingInfo) => {
     if (info.object && info.x !== undefined && info.y !== undefined) {
-      setHover({ x: info.x, y: info.y, f: info.object as CountyFeature })
+      setHover({ x: info.x, y: info.y, f: info.object as PolygonFeature })
     } else {
       setHover(null)
     }
@@ -154,9 +208,9 @@ export default function MapExplorer() {
 
   return (
     <div className="map-explorer">
-      <div className="map-canvas">
+      <div className="map-canvas" ref={canvasRef}>
         <DeckGL
-          initialViewState={viewport}
+          viewState={viewport}
           controller={true}
           layers={layers}
           onHover={onHover}
@@ -193,11 +247,26 @@ export default function MapExplorer() {
           value={metric}
           onChange={setMetric}
         />
+        <span className="map-level-hint">
+          {mapLevel === 'cousub' ? `MCDs of state ${stateFips}` : 'US counties'}
+        </span>
         <button
           className="reset-view"
           type="button"
-          onClick={() => setViewport(DEFAULT_VIEWPORT)}
-          title="Reset map view"
+          onClick={() => {
+            // Re-fit to current polygon bounds, or fall back to nationwide.
+            if (bbox && canvasRef.current) {
+              const { offsetWidth, offsetHeight } = canvasRef.current
+              try {
+                const fit = new WebMercatorViewport({ width: offsetWidth, height: offsetHeight })
+                  .fitBounds([[bbox[0], bbox[1]], [bbox[2], bbox[3]]], { padding: 20 })
+                setViewport({ longitude: fit.longitude, latitude: fit.latitude, zoom: fit.zoom })
+                return
+              } catch { /* fall through */ }
+            }
+            setViewport(DEFAULT_VIEWPORT)
+          }}
+          title="Fit map to current data"
         >reset view</button>
       </div>
     </div>

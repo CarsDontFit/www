@@ -25,14 +25,6 @@ export const levelParam = codeParam<GeoLevel>('cousub', [
   ['place', 'p'],
 ])
 
-// ?V=m (default 'bar' → omitted from URL).
-// 'V' is intentionally upper-case to leave 'v' for the bar-view mode.
-export type AppView = 'bar' | 'map'
-export const appViewParam = codeParam<AppView>('bar', [
-  ['bar', 'b'],
-  ['map', 'm'],
-])
-
 // ?mv=cf|v4|pc (default cf → omitted)
 // Map-view metric: which value to color the choropleth by.
 export type MapMetric = 'cf' | 'v4' | 'pcap'
