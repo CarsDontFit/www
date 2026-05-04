@@ -13,22 +13,15 @@ import { PlotlyProvider } from 'pltly/react'
 import 'use-kbd/styles.css'
 import Explorer from './components/Explorer'
 import MapExplorer from './components/MapExplorer'
-import Toggle from './components/Toggle'
 import { GitHubIcon, ThemeIcon } from './components/SDIcons'
-import { themeParam, appViewParam } from './lib/params'
-import type { Theme, AppView } from './lib/params'
+import { themeParam } from './lib/params'
+import type { Theme } from './lib/params'
 import './App.scss'
 
 const THEMES: Theme[] = ['dark', 'light', 'system']
 
-const APP_VIEW_OPTIONS = [
-  { value: 'bar' as AppView, label: 'Bar' },
-  { value: 'map' as AppView, label: 'Map' },
-]
-
 function AppShell() {
   const [theme, setTheme] = useUrlState('T', themeParam)
-  const [appView, setAppView] = useUrlState('V', appViewParam)
 
   // Sync theme to <html data-theme> so the SCSS tokens swap.
   useEffect(() => {
@@ -39,22 +32,12 @@ function AppShell() {
     setTheme(THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length])
   }, [theme, setTheme])
 
-  const toggleAppView = useCallback(() => {
-    setAppView(appView === 'bar' ? 'map' : 'bar')
-  }, [appView, setAppView])
-
   useActions({
     'theme:cycle': {
       label: 'Cycle theme',
       group: 'View',
       defaultBindings: ['shift+t'],
       handler: cycleTheme,
-    },
-    'view:toggle-app': {
-      label: 'Toggle bar/map view',
-      group: 'View',
-      defaultBindings: ['m'],
-      handler: toggleAppView,
     },
   })
 
@@ -84,13 +67,13 @@ function AppShell() {
             US Census ACS B08201 — household vehicle ownership across years,
             geographies, and household sizes.
           </p>
-          <div className="app-view-toggle">
-            <Toggle prefix="" options={APP_VIEW_OPTIONS} value={appView} onChange={setAppView} />
-          </div>
         </header>
         <main>
           <section>
-            {appView === 'bar' ? <Explorer /> : <MapExplorer />}
+            <Explorer />
+          </section>
+          <section>
+            <MapExplorer />
           </section>
         </main>
         <footer>
