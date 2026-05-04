@@ -14,7 +14,7 @@ from pandas import DataFrame, concat
 
 import json
 
-from hhvs import b01003, b08201, places
+from hhvs import b01003, b08201, places, polygons
 from hhvs.b08201 import fetch_release
 from hhvs.census import ALL_STATE_FIPS, Geo, FIPS_STATE, state_counties
 from hhvs.paths import PROCESSED, RAW, WWW_DATA
@@ -385,6 +385,36 @@ def places_cmd(state, county, data_dir):
         print(f"{state}: {len(by_county)} counties")
         for cfips, entry in sorted(by_county.items(), key=lambda kv: kv[1]["name"]):
             print(f"  {cfips}  {entry['name']:<24}  {len(entry['places'])} places")
+
+
+@cli.command("polygons")
+@opt("-l", "--level", type=Choice(["county", "cousub", "place", "tract"]),
+     default="county", show_default=True, help="Geo level to ingest")
+@opt("-y", "--year", type=int, default=2024, show_default=True, help="TIGER vintage year")
+@opt("-s", "--state", multiple=True, help="State FIPS (required for sub-state levels). "
+     "Pass multiple to iterate; omit to process all 50+1.")
+@opt("-p", "--pct", type=float, default=0.05, show_default=True,
+     help="Fraction of vertices to keep after simplification (0..1)")
+@opt("-o", "--out-dir", default=WWW_DATA, show_default=True, help="Output directory for TopoJSON")
+@flag("-f", "--force", help="Re-simplify even if output exists")
+def polygons_cmd(level, year, state, pct, out_dir, force):
+    """Download TIGER shapefiles and emit simplified TopoJSON.
+
+    Examples:
+      hhvs polygons -l county                  # nationwide counties → county_2024.json
+      hhvs polygons -l cousub -s 34            # NJ MCDs → cousub_34_2024.json
+      hhvs polygons -l place  -s 06            # CA places → place_06_2024.json
+      hhvs polygons -l tract  -s 34            # NJ tracts → tract_34_2024.json
+    """
+    out = Path(out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    needs_state = level in ("cousub", "place", "tract")
+    if needs_state:
+        states = state or ALL_STATE_FIPS
+    else:
+        states = (None,)
+    for st in states:
+        polygons.build(level=level, year=year, state_fips=st, out_dir=out, pct=pct, force=force)
 
 
 if __name__ == "__main__":

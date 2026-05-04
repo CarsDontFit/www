@@ -42,7 +42,8 @@ export const mapMetricParam = codeParam<MapMetric>('cf', [
   ['pcap', 'pc'],
 ])
 
-// ?vp=lon,lat,z[,p,b] viewport state for the map view.
+// ?llz=<lat> <lon> <zoom>[ <pitch> <bearing>] viewport state for the map view.
+// Spaces are URL-encoded as `+`. Format mirrors `crashes`/JCT for muscle memory.
 export interface Viewport {
   longitude: number
   latitude: number
@@ -51,7 +52,7 @@ export interface Viewport {
   bearing?: number
 }
 export const DEFAULT_VIEWPORT: Viewport = { longitude: -96, latitude: 38, zoom: 3.4 }
-export const viewportParam: Param<Viewport> = {
+export const llzParam: Param<Viewport> = {
   encode: (v) => {
     if (
       v.longitude === DEFAULT_VIEWPORT.longitude &&
@@ -59,20 +60,20 @@ export const viewportParam: Param<Viewport> = {
       v.zoom === DEFAULT_VIEWPORT.zoom &&
       !v.pitch && !v.bearing
     ) return undefined
-    const parts = [v.longitude.toFixed(2), v.latitude.toFixed(2), v.zoom.toFixed(1)]
+    const parts = [v.latitude.toFixed(4), v.longitude.toFixed(4), v.zoom.toFixed(2)]
     if (v.pitch || v.bearing) {
       parts.push((v.pitch ?? 0).toFixed(0))
       parts.push((v.bearing ?? 0).toFixed(0))
     }
-    return parts.join(',')
+    return parts.join(' ')
   },
   decode: (e) => {
     if (!e) return DEFAULT_VIEWPORT
-    const parts = e.split(',').map(Number)
+    const parts = e.split(/\s+/).map(Number)
     if (parts.length < 3 || parts.some(Number.isNaN)) return DEFAULT_VIEWPORT
     return {
-      longitude: parts[0],
-      latitude: parts[1],
+      latitude: parts[0],
+      longitude: parts[1],
       zoom: parts[2],
       pitch: parts[3],
       bearing: parts[4],

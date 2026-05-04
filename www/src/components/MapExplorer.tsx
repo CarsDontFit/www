@@ -11,7 +11,7 @@ import {
   releaseParam,
   yearParam,
   mapMetricParam,
-  viewportParam,
+  llzParam,
   DEFAULT_VIEWPORT,
   type MapMetric,
 } from '../lib/params'
@@ -72,7 +72,7 @@ export default function MapExplorer() {
   const [release] = useUrlState('r', releaseParam)
   const [year] = useUrlState('y', yearParam)
   const [metric, setMetric] = useUrlState('mv', mapMetricParam)
-  const [viewport, setViewport] = useUrlState('vp', viewportParam)
+  const [viewport, setViewport] = useUrlState('llz', llzParam)
 
   const effectiveRelease: Release = release  // 1Y/5Y both fine for counties
   const availableYears = yearsFor(effectiveRelease)

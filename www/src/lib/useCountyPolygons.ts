@@ -2,53 +2,47 @@ import { useEffect, useState } from 'react'
 import { feature } from 'topojson-client'
 import type { FeatureCollection, Feature, Geometry } from 'geojson'
 
-// Topology shape we expect from us-atlas counties-10m.json
-interface UsAtlasTopology {
+// TopoJSON shape produced by `hhvs polygons` (mapshaper output).
+interface TigerTopology {
   type: 'Topology'
-  objects: {
-    counties: { type: 'GeometryCollection'; geometries: unknown[] }
-    states: { type: 'GeometryCollection'; geometries: unknown[] }
-    nation: { type: 'GeometryCollection'; geometries: unknown[] }
-  }
+  objects: Record<string, { type: 'GeometryCollection'; geometries: unknown[] }>
   arcs: number[][][]
   bbox?: number[]
   transform?: { scale: [number, number]; translate: [number, number] }
 }
 
-export interface CountyFeature extends Feature<Geometry, { name: string }> {
+export interface CountyFeature extends Feature<Geometry, { GEOID?: string; NAME?: string; STATEFP?: string }> {
   id: string  // 5-char GEOID = state(2) + county(3)
 }
 
 export interface CountyPolygons {
   counties: CountyFeature[] | null
-  states: Feature<Geometry>[] | null
   loading: boolean
   error: string | null
 }
 
-let cache: { counties: CountyFeature[]; states: Feature<Geometry>[] } | null = null
-let inflight: Promise<{ counties: CountyFeature[]; states: Feature<Geometry>[] }> | null = null
+let cache: { counties: CountyFeature[] } | null = null
+let inflight: Promise<{ counties: CountyFeature[] }> | null = null
 
 async function fetchAndDecode() {
-  const res = await fetch('/data/counties-10m.json')
-  if (!res.ok) throw new Error(`counties-10m.json: ${res.status}`)
-  const topo = (await res.json()) as UsAtlasTopology
-  // topojson-client `feature` returns a FeatureCollection when given a
-  // GeometryCollection.
-  const countiesFc = feature(topo as never, topo.objects.counties as never) as FeatureCollection<Geometry, { name: string }>
-  const statesFc = feature(topo as never, topo.objects.states as never) as FeatureCollection<Geometry>
-  // Pad numeric ids to 5-char GEOIDs (us-atlas uses raw integers).
-  const counties = countiesFc.features.map((f) => ({
+  const res = await fetch('/data/county_2024.json')
+  if (!res.ok) throw new Error(`county_2024.json: ${res.status}`)
+  const topo = (await res.json()) as TigerTopology
+  // mapshaper TopoJSON has one object named after the input file (e.g.
+  // "tl_2024_us_county"). Pick the first/only object.
+  const objName = Object.keys(topo.objects)[0]
+  const obj = topo.objects[objName]
+  const fc = feature(topo as never, obj as never) as FeatureCollection<Geometry, { GEOID?: string; NAME?: string; STATEFP?: string }>
+  const counties = fc.features.map((f) => ({
     ...f,
-    id: String(f.id ?? '').padStart(5, '0'),
+    id: String(f.id ?? f.properties?.GEOID ?? ''),
   })) as CountyFeature[]
-  return { counties, states: statesFc.features }
+  return { counties }
 }
 
-/** Lazily load and cache the us-atlas counties-10m polygons. */
+/** Lazily load and cache the TIGER 2024 county polygons. */
 export function useCountyPolygons(enabled: boolean): CountyPolygons {
   const [counties, setCounties] = useState<CountyFeature[] | null>(cache?.counties ?? null)
-  const [states, setStates] = useState<Feature<Geometry>[] | null>(cache?.states ?? null)
   const [loading, setLoading] = useState(enabled && !cache)
   const [error, setError] = useState<string | null>(null)
 
@@ -62,7 +56,6 @@ export function useCountyPolygons(enabled: boolean): CountyPolygons {
         cache = result
         if (cancelled) return
         setCounties(result.counties)
-        setStates(result.states)
         setLoading(false)
       })
       .catch((e: unknown) => {
@@ -73,5 +66,5 @@ export function useCountyPolygons(enabled: boolean): CountyPolygons {
     return () => { cancelled = true }
   }, [enabled])
 
-  return { counties, states, loading, error }
+  return { counties, loading, error }
 }
