@@ -138,6 +138,23 @@ export default function MapExplorer() {
   // we've fitted to).
   const canvasRef = useRef<HTMLDivElement>(null)
   const fittedUrls = useRef<Set<string>>(new Set())
+
+  // Persist the user's drag-resized canvas height in sessionStorage so
+  // it survives reloads within the same tab.
+  useEffect(() => {
+    const el = canvasRef.current
+    if (!el) return
+    const stored = sessionStorage.getItem('hhvs:mapHeight')
+    const h = stored ? Number(stored) : NaN
+    if (Number.isFinite(h) && h >= 240) el.style.height = `${h}px`
+    const ro = new ResizeObserver(([entry]) => {
+      if (entry?.contentRect?.height) {
+        sessionStorage.setItem('hhvs:mapHeight', String(Math.round(entry.contentRect.height)))
+      }
+    })
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
   useEffect(() => {
     if (!polys || !bbox || !canvasRef.current) return
     if (fittedUrls.current.has(urls.polygons)) return
