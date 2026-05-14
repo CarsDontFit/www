@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import DeckGL from '@deck.gl/react'
-import { GeoJsonLayer } from '@deck.gl/layers'
+import { BitmapLayer, GeoJsonLayer } from '@deck.gl/layers'
+import { TileLayer } from '@deck.gl/geo-layers'
 import { WebMercatorViewport, type PickingInfo } from '@deck.gl/core'
 import { useUrlState } from 'use-prms'
 import Toggle, { type ToggleOption } from './Toggle'
@@ -76,15 +77,16 @@ function colorFor(metric: MapMetric, value: number): [number, number, number, nu
     Math.round(r1 + (r2 - r1) * t),
     Math.round(g1 + (g2 - g1) * t),
     Math.round(b1 + (b2 - b1) * t),
-    220,
+    160,
   ]
 }
 
-/** Default map level when no `?ml=` override: follow the bar chart's
- * `?l=`. State / no-state-selected sub-state levels coerce to 'county'. */
-function defaultMapLevel(level: GeoLevel, stateFips: string): MapLevel {
-  if ((level === 'cousub' || level === 'place') && stateFips) return level
-  return 'county'
+/** Default map level when no `?ml=` override:
+ *  - state selected → 'tract' (finest grain, the natural map default)
+ *  - no state       → 'county' (nationwide view)
+ */
+function defaultMapLevel(_level: GeoLevel, stateFips: string): MapLevel {
+  return stateFips ? 'tract' : 'county'
 }
 
 /** Compute parquet + polygon URLs for one (level, state, release). */
@@ -183,9 +185,37 @@ export default function MapExplorer() {
     return m ? m[metric] : null
   }, [metricByGeoid, metric])
 
+  // Theme detection for the basemap: re-read on render. (Cheap.)
+  const isDark = (() => {
+    const t = document.documentElement.getAttribute('data-theme')
+    if (t === 'light') return false
+    if (t === 'dark') return true
+    return window.matchMedia('(prefers-color-scheme: dark)').matches
+  })()
+  const stadiaKey = (import.meta.env.VITE_STADIA_KEY as string | undefined) ?? ''
+  const tileUrl =
+    `https://tiles.stadiamaps.com/tiles/${isDark ? 'alidade_smooth_dark' : 'alidade_smooth'}` +
+    `/{z}/{x}/{y}.png${stadiaKey ? `?api_key=${stadiaKey}` : ''}`
+
   const layers = useMemo(() => {
-    if (!polys || !metricByGeoid) return []
+    const basemap = new TileLayer<string>({
+      id: `basemap-${isDark ? 'dark' : 'light'}`,
+      data: tileUrl,
+      minZoom: 0,
+      maxZoom: 19,
+      tileSize: 256,
+      renderSubLayers: (props) => {
+        const { boundingBox } = props.tile
+        return new BitmapLayer(props, {
+          data: undefined,
+          image: props.data,
+          bounds: [boundingBox[0][0], boundingBox[0][1], boundingBox[1][0], boundingBox[1][1]],
+        })
+      },
+    })
+    if (!polys || !metricByGeoid) return [basemap]
     return [
+      basemap,
       new GeoJsonLayer({
         id: `polygons-${mapLevel}`,
         data: polys,
@@ -204,7 +234,7 @@ export default function MapExplorer() {
         },
       }),
     ]
-  }, [polys, metricByGeoid, metric, valueOf, mapLevel])
+  }, [polys, metricByGeoid, metric, valueOf, mapLevel, isDark, tileUrl])
 
   const [hover, setHover] = useState<{ x: number; y: number; f: PolygonFeature } | null>(null)
   const onHover = useCallback((info: PickingInfo) => {
