@@ -34,6 +34,22 @@ export const mapMetricParam = codeParam<MapMetric>('cf', [
   ['pcap', 'pc'],
 ])
 
+// ?ml=c|cs|p|t — explicit map polygon level. When unset, the map
+// follows the bar chart's `?l=` (with a state→county fallback for
+// sub-state levels without a state selected). Bar can't render
+// tracts (too many) so tract is a map-only option.
+export type MapLevel = 'county' | 'cousub' | 'place' | 'tract'
+export const mapLevelParam: Param<MapLevel | undefined> = {
+  encode: (v) => {
+    if (!v) return undefined
+    return ({ county: 'c', cousub: 'cs', place: 'p', tract: 't' } as const)[v]
+  },
+  decode: (e) => {
+    if (!e) return undefined
+    return ({ c: 'county', cs: 'cousub', p: 'place', t: 'tract' } as const)[e]
+  },
+}
+
 // ?llz=<lat> <lon> <zoom>[ <pitch> <bearing>] viewport state for the map view.
 // Spaces are URL-encoded as `+`. Format mirrors `crashes`/JCT for muscle memory.
 export interface Viewport {

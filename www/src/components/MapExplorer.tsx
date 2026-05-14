@@ -13,9 +13,11 @@ import {
   yearParam,
   stateParam,
   mapMetricParam,
+  mapLevelParam,
   llzParam,
   DEFAULT_VIEWPORT,
   type MapMetric,
+  type MapLevel,
 } from '../lib/params'
 import { yearsFor } from '../lib/years'
 import {
@@ -30,6 +32,13 @@ const MAP_METRIC_OPTIONS: ToggleOption<MapMetric>[] = [
   { value: 'cf',   label: 'car-free', tooltip: '% of households with 0 vehicles' },
   { value: 'v4',   label: '4+ veh',   tooltip: '% of households with 4+ vehicles' },
   { value: 'pcap', label: '/p',       tooltip: 'Total vehicles per capita' },
+]
+
+const MAP_LEVEL_OPTIONS: ToggleOption<MapLevel>[] = [
+  { value: 'county', label: 'County', tooltip: 'US counties (TIGER 2024)' },
+  { value: 'cousub', label: 'MCD',    tooltip: 'Minor civil divisions for the selected state' },
+  { value: 'place',  label: 'Place',  tooltip: 'Incorporated places + CDPs for the selected state' },
+  { value: 'tract',  label: 'Tract',  tooltip: 'Census tracts for the selected state — finest grain' },
 ]
 
 interface CountyMetric {
@@ -71,13 +80,9 @@ function colorFor(metric: MapMetric, value: number): [number, number, number, nu
   ]
 }
 
-type MapLevel = 'county' | 'cousub' | 'place'
-
-/** Map's chosen geo-level isn't necessarily the bar chart's. We coerce
- * 'state' (which has no polygons of its own here) to 'county', and
- * fall back to 'county' when a sub-state level is chosen but no state
- * is selected. */
-function effectiveMapLevel(level: GeoLevel, stateFips: string): MapLevel {
+/** Default map level when no `?ml=` override: follow the bar chart's
+ * `?l=`. State / no-state-selected sub-state levels coerce to 'county'. */
+function defaultMapLevel(level: GeoLevel, stateFips: string): MapLevel {
   if ((level === 'cousub' || level === 'place') && stateFips) return level
   return 'county'
 }
@@ -85,7 +90,7 @@ function effectiveMapLevel(level: GeoLevel, stateFips: string): MapLevel {
 /** Compute parquet + polygon URLs for one (level, state, release). */
 function urlsFor(mapLevel: MapLevel, stateFips: string, release: Release, needPop: boolean) {
   const rel = release.toLowerCase()
-  if (mapLevel === 'cousub' || mapLevel === 'place') {
+  if (mapLevel === 'cousub' || mapLevel === 'place' || mapLevel === 'tract') {
     return {
       polygons: `/data/${mapLevel}_${stateFips}_2024.json`,
       b08201:   `/data/b08201_${rel}_${mapLevel}_${stateFips}.parquet`,
@@ -105,16 +110,17 @@ export default function MapExplorer() {
   const [stateFips] = useUrlState('s', stateParam)
   const [year] = useUrlState('y', yearParam)
   const [metric, setMetric] = useUrlState('mv', mapMetricParam)
+  const [mapLevelOverride, setMapLevelOverride] = useUrlState('ml', mapLevelParam)
   const [viewport, setViewport] = useUrlState('llz', llzParam)
 
-  // 1Y has no MCD coverage; the bar chart already silently falls back
-  // to 5Y at level=cousub. Mirror that here.
-  const mapLevel = effectiveMapLevel(level, stateFips)
-  const effectiveRelease: Release = mapLevel === 'cousub' ? '5Y' : release
+  // Map level: explicit `?ml=` override, else follow bar's `?l=`.
+  // If a sub-state level is chosen but no state, fall back to county.
+  let mapLevel: MapLevel = mapLevelOverride ?? defaultMapLevel(level, stateFips)
+  if (mapLevel !== 'county' && !stateFips) mapLevel = 'county'
 
-  // Place polygons aren't ingested for every state yet; fall back to
-  // county if the place file isn't there. (Heuristic: the polygon load
-  // will 404 and useParquet/usePolygons will surface the error.)
+  // 1Y has no MCD/tract coverage; force 5Y for sub-county levels.
+  const effectiveRelease: Release =
+    mapLevel === 'cousub' || mapLevel === 'tract' ? '5Y' : release
   const availableYears = yearsFor(effectiveRelease)
   const effectiveYear = availableYears.includes(year)
     ? year
@@ -191,8 +197,8 @@ export default function MapExplorer() {
           if (v === null) return [0, 0, 0, 0]
           return colorFor(metric, v)
         },
-        getLineColor: [255, 255, 255, 30],
-        lineWidthMinPixels: 0.4,
+        getLineColor: [255, 255, 255, 90],
+        lineWidthMinPixels: 0.8,
         updateTriggers: {
           getFillColor: [metric, metricByGeoid],
         },
@@ -249,16 +255,21 @@ export default function MapExplorer() {
       </div>
       <div className="map-toolbar">
         <Toggle
+          prefix="level"
+          options={MAP_LEVEL_OPTIONS}
+          value={mapLevel}
+          onChange={(v) => {
+            // Clear the override when picking the bar's current level, so
+            // future bar-level changes propagate to the map automatically.
+            setMapLevelOverride(v === defaultMapLevel(level, stateFips) ? undefined : v)
+          }}
+        />
+        <Toggle
           prefix="metric"
           options={MAP_METRIC_OPTIONS}
           value={metric}
           onChange={setMetric}
         />
-        <span className="map-level-hint">
-          {mapLevel === 'cousub' ? `MCDs of state ${stateFips}`
-            : mapLevel === 'place' ? `Places of state ${stateFips}`
-            : 'US counties'}
-        </span>
         <button
           className="reset-view"
           type="button"
