@@ -141,20 +141,36 @@ export default function MapExplorer() {
 
   // Persist the user's drag-resized canvas height in sessionStorage so
   // it survives reloads within the same tab.
+  const [hasStoredHeight, setHasStoredHeight] = useState<boolean>(
+    () => sessionStorage.getItem('hhvs:mapHeight') !== null,
+  )
   useEffect(() => {
     const el = canvasRef.current
     if (!el) return
     const stored = sessionStorage.getItem('hhvs:mapHeight')
     const h = stored ? Number(stored) : NaN
     if (Number.isFinite(h) && h >= 240) el.style.height = `${h}px`
+    // ResizeObserver fires once on subscribe (initial mount) and then
+    // for every size change. Skip the initial fire so we only persist
+    // truly user-driven drags.
+    let initial = true
     const ro = new ResizeObserver(([entry]) => {
-      if (entry?.contentRect?.height) {
-        sessionStorage.setItem('hhvs:mapHeight', String(Math.round(entry.contentRect.height)))
-      }
+      if (initial) { initial = false; return }
+      const newH = entry?.contentRect?.height
+      if (!newH) return
+      sessionStorage.setItem('hhvs:mapHeight', String(Math.round(newH)))
+      setHasStoredHeight(true)
     })
     ro.observe(el)
     return () => ro.disconnect()
   }, [])
+  const resetHeight = () => {
+    const el = canvasRef.current
+    if (!el) return
+    el.style.height = ''
+    sessionStorage.removeItem('hhvs:mapHeight')
+    setHasStoredHeight(false)
+  }
   useEffect(() => {
     if (!polys || !bbox || !canvasRef.current) return
     if (fittedUrls.current.has(urls.polygons)) return
@@ -317,6 +333,14 @@ export default function MapExplorer() {
           value={metric}
           onChange={setMetric}
         />
+        {hasStoredHeight && (
+          <button
+            className="reset-view reset-height"
+            type="button"
+            onClick={resetHeight}
+            title="Reset map height (clear stored size)"
+          >↕ reset height</button>
+        )}
         <button
           className="reset-view"
           type="button"
