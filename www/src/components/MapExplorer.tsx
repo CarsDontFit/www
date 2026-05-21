@@ -16,6 +16,7 @@ import {
   mapMetricParam,
   mapLevelParam,
   llzParam,
+  extrudeParam,
   DEFAULT_VIEWPORT,
   type MapMetric,
   type MapLevel,
@@ -41,6 +42,14 @@ const MAP_LEVEL_OPTIONS: ToggleOption<MapLevel>[] = [
   { value: 'place',  label: 'Place',  tooltip: 'Incorporated places + CDPs for the selected state' },
   { value: 'tract',  label: 'Tract',  tooltip: 'Census tracts for the selected state — finest grain' },
 ]
+
+const MAP_DIM_OPTIONS: ToggleOption<boolean>[] = [
+  { value: false, label: '2D', tooltip: 'Flat choropleth' },
+  { value: true,  label: '3D', tooltip: 'Extrude each region by its value' },
+]
+
+/** Metres of extrusion at the top of the color domain (3D mode). */
+const ELEVATION_SCALE = 45000
 
 interface CountyMetric {
   cf: number       // 0..1
@@ -144,6 +153,7 @@ export default function MapExplorer() {
   const [metric, setMetric] = useUrlState('mv', mapMetricParam)
   const [mapLevelOverride, setMapLevelOverride] = useUrlState('ml', mapLevelParam)
   const [viewport, setViewport] = useUrlState('llz', llzParam)
+  const [extruded, setExtruded] = useUrlState('3d', extrudeParam)
 
   // Map level: explicit `?ml=` override, else follow bar's `?l=`.
   // If a sub-state level is chosen but no state, fall back to county.
@@ -268,6 +278,37 @@ export default function MapExplorer() {
     return hi > lo ? [lo, hi] : [lo, lo + 1e-6]
   }, [metricByGeoid, metric])
 
+  // 3D extrusion height: domain-normalized value × ELEVATION_SCALE.
+  // Magnitude reads "more = taller" for every metric (unlike color,
+  // which flips per GREEN_IS_HIGH).
+  const elevationOf = useCallback((f: PolygonFeature): number => {
+    const v = valueOf(f)
+    if (v === null) return 0
+    const [lo, hi] = domain
+    const t = hi > lo ? Math.max(0, Math.min(1, (v - lo) / (hi - lo))) : 0
+    return t * ELEVATION_SCALE
+  }, [valueOf, domain])
+
+  // Toggle 3D and tilt the camera to match — flat view when leaving 3D,
+  // a default pitch when entering (keeping any pitch the user already set).
+  const setDimension = useCallback((on: boolean) => {
+    setExtruded(on)
+    setViewport({
+      ...viewport,
+      pitch: on ? (viewport.pitch && viewport.pitch > 10 ? viewport.pitch : 50) : 0,
+      bearing: on ? viewport.bearing : 0,
+    })
+  }, [setExtruded, setViewport, viewport])
+
+  // A directly-loaded `?3d=1` (no pitch in `llz`) would otherwise render
+  // flat — apply a default pitch once on mount so extrusion is visible.
+  const pitchInit = useRef(false)
+  useEffect(() => {
+    if (pitchInit.current) return
+    pitchInit.current = true
+    if (extruded && !viewport.pitch) setViewport({ ...viewport, pitch: 50 })
+  }, [extruded, viewport, setViewport])
+
   // Theme detection for the basemap: re-read on render. (Cheap.)
   const isDark = (() => {
     const t = document.documentElement.getAttribute('data-theme')
@@ -305,21 +346,25 @@ export default function MapExplorer() {
         pickable: true,
         stroked: true,
         filled: true,
+        extruded,
+        wireframe: extruded,
         getFillColor: (f: PolygonFeature) => {
           const v = valueOf(f)
           if (v === null) return [0, 0, 0, 0]
           return colorFor(v, domain[0], domain[1], GREEN_IS_HIGH[metric])
         },
+        getElevation: extruded ? elevationOf : 0,
         // Dark, recessive borders — at tract grain white outlines drown
         // out the fill, so keep them faint and thin there.
         getLineColor: [12, 14, 22, mapLevel === 'tract' ? 70 : 130],
         lineWidthMinPixels: mapLevel === 'tract' ? 0.4 : 0.8,
         updateTriggers: {
           getFillColor: [metric, metricByGeoid, domain],
+          getElevation: [extruded, metric, metricByGeoid, domain],
         },
       }),
     ]
-  }, [polys, metricByGeoid, metric, valueOf, domain, mapLevel, isDark, tileUrl])
+  }, [polys, metricByGeoid, metric, valueOf, domain, extruded, elevationOf, mapLevel, isDark, tileUrl])
 
   const [hover, setHover] = useState<{ x: number; y: number; f: PolygonFeature } | null>(null)
   const onHover = useCallback((info: PickingInfo) => {
@@ -392,6 +437,12 @@ export default function MapExplorer() {
           options={MAP_METRIC_OPTIONS}
           value={metric}
           onChange={setMetric}
+        />
+        <Toggle
+          prefix="view"
+          options={MAP_DIM_OPTIONS}
+          value={extruded}
+          onChange={setDimension}
         />
         {hasStoredHeight && (
           <button

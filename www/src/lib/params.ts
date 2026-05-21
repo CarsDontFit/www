@@ -89,6 +89,12 @@ export const llzParam: Param<Viewport> = {
   },
 }
 
+// ?3d — extruded 3D choropleth on the map (default off → omitted)
+export const extrudeParam: Param<boolean> = {
+  encode: (v) => (v ? '1' : undefined),
+  decode: (e) => e === '1',
+}
+
 // ?v=p / n / pc (default p → omitted from URL)
 //   pct  = stacked % (each bar is bucket-share-of-households)
 //   count = stacked counts (each bar is # households)
