@@ -1,0 +1,5 @@
+outs:
+- md5: 00bc931028927212600cc4e26725c61c
+  size: 4051053
+  hash: md5
+  path: b08201_5y_tract_39.parquet
