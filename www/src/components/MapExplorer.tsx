@@ -50,19 +50,32 @@ interface CountyMetric {
   name: string
 }
 
-// Wide-hue ramp (low→high), saturated across its whole range so values
-// read at a glance and stay legible over the dark basemap.
+// Red→green ramp (RdYlGn). Green is the project's "good" end — fewer
+// household vehicles — so high car-free maps green, while high 4+veh /
+// vehicles-per-person map red (see GREEN_IS_HIGH).
 const COLOR_RAMP: readonly [number, number, number][] = [
-  [ 58, 102, 213],  // blue
-  [ 48, 178, 212],  // cyan
-  [ 64, 196, 110],  // green
-  [222, 208,  58],  // yellow
-  [240, 142,  44],  // orange
-  [223,  56,  46],  // red
+  [215,  48,  39],  // red
+  [252, 141,  89],  // orange
+  [254, 224, 139],  // pale yellow
+  [217, 239, 139],  // pale yellow-green
+  [145, 207,  96],  // yellow-green
+  [ 26, 152,  80],  // green
 ]
-const RAMP_GRADIENT = `linear-gradient(to right, ${COLOR_RAMP
-  .map(([r, g, b]) => `rgb(${r},${g},${b})`)
-  .join(', ')})`
+
+/** Whether the green end of the ramp is the metric's high value. */
+const GREEN_IS_HIGH: Record<MapMetric, boolean> = {
+  cf:   true,   // more car-free households → green
+  v4:   false,  // more 4+-vehicle households → red
+  pcap: false,  // more vehicles per person → red
+}
+
+/** CSS gradient for the legend bar, oriented lo→hi for the metric. */
+function rampCss(greenHigh: boolean): string {
+  const stops = greenHigh ? COLOR_RAMP : [...COLOR_RAMP].reverse()
+  return `linear-gradient(to right, ${stops
+    .map(([r, g, b]) => `rgb(${r},${g},${b})`)
+    .join(', ')})`
+}
 
 /** Short legend titles per metric. */
 const METRIC_LABEL: Record<MapMetric, string> = {
@@ -77,8 +90,14 @@ function fmtMetric(metric: MapMetric, v: number): string {
 }
 
 /** Map a value within [lo,hi] onto COLOR_RAMP → RGBA. */
-function colorFor(value: number, lo: number, hi: number): [number, number, number, number] {
-  const t = hi > lo ? Math.max(0, Math.min(1, (value - lo) / (hi - lo))) : 0.5
+function colorFor(
+  value: number,
+  lo: number,
+  hi: number,
+  greenHigh: boolean,
+): [number, number, number, number] {
+  let t = hi > lo ? Math.max(0, Math.min(1, (value - lo) / (hi - lo))) : 0.5
+  if (!greenHigh) t = 1 - t
   const seg = t * (COLOR_RAMP.length - 1)
   const i = Math.min(COLOR_RAMP.length - 2, Math.floor(seg))
   const f = seg - i
@@ -289,7 +308,7 @@ export default function MapExplorer() {
         getFillColor: (f: PolygonFeature) => {
           const v = valueOf(f)
           if (v === null) return [0, 0, 0, 0]
-          return colorFor(v, domain[0], domain[1])
+          return colorFor(v, domain[0], domain[1], GREEN_IS_HIGH[metric])
         },
         // Dark, recessive borders — at tract grain white outlines drown
         // out the fill, so keep them faint and thin there.
@@ -352,7 +371,7 @@ export default function MapExplorer() {
           <div className="map-legend">
             <span className="lg-title">{METRIC_LABEL[metric]}</span>
             <span className="lg-lo">{fmtMetric(metric, domain[0])}</span>
-            <span className="lg-bar" style={{ background: RAMP_GRADIENT }} />
+            <span className="lg-bar" style={{ background: rampCss(GREEN_IS_HIGH[metric]) }} />
             <span className="lg-hi">{fmtMetric(metric, domain[1])}</span>
           </div>
         )}
