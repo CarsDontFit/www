@@ -50,34 +50,45 @@ interface CountyMetric {
   name: string
 }
 
-/** Linear ramp value→RGBA based on metric-specific scale. */
-function colorFor(metric: MapMetric, value: number): [number, number, number, number] {
-  const ranges: Record<MapMetric, [number, number]> = {
-    cf:   [0, 0.4],   // car-free: 0–40% (rarely above)
-    v4:   [0, 0.3],   // 4+ veh: 0–30%
-    pcap: [0.5, 2.5], // vehicles/person: 0.5–2.5
-  }
-  const [lo, hi] = ranges[metric]
-  const t = Math.max(0, Math.min(1, (value - lo) / (hi - lo)))
-  // Endpoints (dim → bright). Dim = desaturated near-bg; bright = the
-  // corresponding VEHICLE_COLOR for that bucket.
-  const dim:    Record<MapMetric, [number, number, number]> = {
-    cf:   [40, 50, 70],
-    v4:   [60, 40, 50],
-    pcap: [55, 50, 35],
-  }
-  const bright: Record<MapMetric, [number, number, number]> = {
-    cf:   [110, 192, 255],
-    v4:   [217, 106, 106],
-    pcap: [242, 193,  78],
-  }
-  const [r1, g1, b1] = dim[metric]
-  const [r2, g2, b2] = bright[metric]
+// Wide-hue ramp (low→high), saturated across its whole range so values
+// read at a glance and stay legible over the dark basemap.
+const COLOR_RAMP: readonly [number, number, number][] = [
+  [ 58, 102, 213],  // blue
+  [ 48, 178, 212],  // cyan
+  [ 64, 196, 110],  // green
+  [222, 208,  58],  // yellow
+  [240, 142,  44],  // orange
+  [223,  56,  46],  // red
+]
+const RAMP_GRADIENT = `linear-gradient(to right, ${COLOR_RAMP
+  .map(([r, g, b]) => `rgb(${r},${g},${b})`)
+  .join(', ')})`
+
+/** Short legend titles per metric. */
+const METRIC_LABEL: Record<MapMetric, string> = {
+  cf:   '% car-free',
+  v4:   '% with 4+ vehicles',
+  pcap: 'vehicles / person',
+}
+
+/** Format a metric value for the legend / labels. */
+function fmtMetric(metric: MapMetric, v: number): string {
+  return metric === 'pcap' ? v.toFixed(2) : `${(v * 100).toFixed(0)}%`
+}
+
+/** Map a value within [lo,hi] onto COLOR_RAMP → RGBA. */
+function colorFor(value: number, lo: number, hi: number): [number, number, number, number] {
+  const t = hi > lo ? Math.max(0, Math.min(1, (value - lo) / (hi - lo))) : 0.5
+  const seg = t * (COLOR_RAMP.length - 1)
+  const i = Math.min(COLOR_RAMP.length - 2, Math.floor(seg))
+  const f = seg - i
+  const [r1, g1, b1] = COLOR_RAMP[i]
+  const [r2, g2, b2] = COLOR_RAMP[i + 1]
   return [
-    Math.round(r1 + (r2 - r1) * t),
-    Math.round(g1 + (g2 - g1) * t),
-    Math.round(b1 + (b2 - b1) * t),
-    160,
+    Math.round(r1 + (r2 - r1) * f),
+    Math.round(g1 + (g2 - g1) * f),
+    Math.round(b1 + (b2 - b1) * f),
+    214,
   ]
 }
 
@@ -218,6 +229,26 @@ export default function MapExplorer() {
     return m ? m[metric] : null
   }, [metricByGeoid, metric])
 
+  // Robust color domain (2nd–98th percentile of the visible values) so
+  // the ramp spans the actual data spread, whatever the metric/state.
+  const domain = useMemo<[number, number]>(() => {
+    if (!metricByGeoid) return [0, 1]
+    const vals: number[] = []
+    for (const m of metricByGeoid.values()) {
+      const v = m[metric]
+      if (!Number.isFinite(v)) continue
+      if (metric === 'pcap' && v <= 0) continue  // 0 = missing population
+      vals.push(v)
+    }
+    if (vals.length < 2) return [0, 1]
+    vals.sort((a, b) => a - b)
+    const at = (q: number) =>
+      vals[Math.min(vals.length - 1, Math.max(0, Math.round(q * (vals.length - 1))))]
+    const lo = at(0.02)
+    const hi = at(0.98)
+    return hi > lo ? [lo, hi] : [lo, lo + 1e-6]
+  }, [metricByGeoid, metric])
+
   // Theme detection for the basemap: re-read on render. (Cheap.)
   const isDark = (() => {
     const t = document.documentElement.getAttribute('data-theme')
@@ -258,16 +289,18 @@ export default function MapExplorer() {
         getFillColor: (f: PolygonFeature) => {
           const v = valueOf(f)
           if (v === null) return [0, 0, 0, 0]
-          return colorFor(metric, v)
+          return colorFor(v, domain[0], domain[1])
         },
-        getLineColor: [255, 255, 255, 90],
-        lineWidthMinPixels: 0.8,
+        // Dark, recessive borders — at tract grain white outlines drown
+        // out the fill, so keep them faint and thin there.
+        getLineColor: [12, 14, 22, mapLevel === 'tract' ? 70 : 130],
+        lineWidthMinPixels: mapLevel === 'tract' ? 0.4 : 0.8,
         updateTriggers: {
-          getFillColor: [metric, metricByGeoid],
+          getFillColor: [metric, metricByGeoid, domain],
         },
       }),
     ]
-  }, [polys, metricByGeoid, metric, valueOf, mapLevel, isDark, tileUrl])
+  }, [polys, metricByGeoid, metric, valueOf, domain, mapLevel, isDark, tileUrl])
 
   const [hover, setHover] = useState<{ x: number; y: number; f: PolygonFeature } | null>(null)
   const onHover = useCallback((info: PickingInfo) => {
@@ -313,6 +346,14 @@ export default function MapExplorer() {
               <div className="tt-row"><span>veh/person</span><span>{tooltipMetric.pcap.toFixed(2)}</span></div>
             )}
             <div className="tt-row"><span>total HH</span><span>{tooltipMetric.total.toLocaleString()}</span></div>
+          </div>
+        )}
+        {metricByGeoid && polys && (
+          <div className="map-legend">
+            <span className="lg-title">{METRIC_LABEL[metric]}</span>
+            <span className="lg-lo">{fmtMetric(metric, domain[0])}</span>
+            <span className="lg-bar" style={{ background: RAMP_GRADIENT }} />
+            <span className="lg-hi">{fmtMetric(metric, domain[1])}</span>
           </div>
         )}
       </div>
