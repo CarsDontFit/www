@@ -234,6 +234,12 @@
     height: 9px;
     border-radius: 2px;
   }
+  .lg-height {
+    color: var(--text-muted);
+    border-left: 1px solid var(--border);
+    padding-left: .45rem;
+    margin-left: .1rem;
+  }
 }
 
 .map-toolbar {

@@ -3,6 +3,7 @@ import DeckGL from '@deck.gl/react'
 import { BitmapLayer, GeoJsonLayer } from '@deck.gl/layers'
 import { TileLayer } from '@deck.gl/geo-layers'
 import { WebMercatorViewport, type PickingInfo } from '@deck.gl/core'
+import { stadiaTileUrl, useTouchPitch } from '@rdub/deck-map'
 import { useUrlState } from 'use-prms'
 import Toggle, { type ToggleOption } from './Toggle'
 import { useParquet } from '../lib/useParquet'
@@ -33,7 +34,7 @@ import {
 const MAP_METRIC_OPTIONS: ToggleOption<MapMetric>[] = [
   { value: 'cf',   label: 'car-free', tooltip: '% of households with 0 vehicles' },
   { value: 'v4',   label: '4+ veh',   tooltip: '% of households with 4+ vehicles' },
-  { value: 'pcap', label: '/p',       tooltip: 'Total vehicles per capita' },
+  { value: 'pcap', label: 'cars/cap', tooltip: 'Total vehicles per capita' },
 ]
 
 const MAP_LEVEL_OPTIONS: ToggleOption<MapLevel>[] = [
@@ -48,15 +49,45 @@ const MAP_DIM_OPTIONS: ToggleOption<boolean>[] = [
   { value: true,  label: '3D', tooltip: 'Extrude each region by its value' },
 ]
 
-/** Metres of extrusion at the top of the color domain (3D mode). */
+/** Metres of extrusion at the top of the density scale (3D mode). */
 const ELEVATION_SCALE = 45000
 
+/**
+ * Minimum households for a region to be mapped. Below this the ACS estimate
+ * is dominated by sampling noise — e.g. special-use tracts of a dozen
+ * households reading "100% car-free". In nationwide 2024 5Y tract data,
+ * exact-100% values appear in every household band below 100 (and the
+ * total-HH margin of error exceeds half the estimate); at >=100 they vanish.
+ * Sub-threshold regions render unfilled, like zero-household tracts.
+ */
+const MIN_HOUSEHOLDS = 100
+
 interface CountyMetric {
-  cf: number       // 0..1
-  v4: number       // 0..1
-  pcap: number     // unbounded, ~0..3
+  cf: number       // rate, 0..1
+  v4: number       // rate, 0..1
+  pcap: number     // ratio, ~0..3
+  cfHH: number     // # car-free households
+  v4HH: number     // # households with 4+ vehicles
+  totalVeh: number // total vehicles
   total: number    // # households
   name: string
+}
+
+/**
+ * The count whose total a region's 3D extrusion *volume* should track —
+ * height ∝ count / land-area. Color still shows the rate (see below).
+ */
+const COUNT_OF: Record<MapMetric, (m: CountyMetric) => number> = {
+  cf:   (m) => m.cfHH,
+  v4:   (m) => m.v4HH,
+  pcap: (m) => m.totalVeh,
+}
+
+/** Legend label for the count a metric's 3D height encodes. */
+const COUNT_LABEL: Record<MapMetric, string> = {
+  cf:   'car-free households',
+  v4:   '4+-vehicle households',
+  pcap: 'vehicles',
 }
 
 // Red→green ramp (RdYlGn). Green is the project's "good" end — fewer
@@ -155,6 +186,10 @@ export default function MapExplorer() {
   const [viewport, setViewport] = useUrlState('llz', llzParam)
   const [extruded, setExtruded] = useUrlState('3d', extrudeParam)
 
+  // Two-finger touch-drag → pitch (deck.gl's own gesture loses to pinch on
+  // mobile). Pushes pitch through the same `llz`-synced setter.
+  const isPitchingRef = useTouchPitch({ viewState: viewport, setViewState: setViewport })
+
   // Map level: explicit `?ml=` override, else follow bar's `?l=`.
   // If a sub-state level is chosen but no state, fall back to county.
   let mapLevel: MapLevel = mapLevelOverride ?? defaultMapLevel(level, stateFips)
@@ -178,6 +213,11 @@ export default function MapExplorer() {
   // we've fitted to).
   const canvasRef = useRef<HTMLDivElement>(null)
   const fittedUrls = useRef<Set<string>>(new Set())
+  // Latest viewport, readable from effects/handlers without making them
+  // re-run — lets the fit-bounds logic re-frame lng/lat/zoom while
+  // preserving the user's pitch/bearing.
+  const viewportRef = useRef(viewport)
+  viewportRef.current = viewport
 
   // Persist the user's drag-resized canvas height in sessionStorage so
   // it survives reloads within the same tab.
@@ -221,6 +261,7 @@ export default function MapExplorer() {
       const fit = new WebMercatorViewport({ width: offsetWidth, height: offsetHeight })
         .fitBounds([[bbox[0], bbox[1]], [bbox[2], bbox[3]]], { padding: 20 })
       setViewport({
+        ...viewportRef.current,
         longitude: fit.longitude,
         latitude: fit.latitude,
         zoom: fit.zoom,
@@ -242,13 +283,15 @@ export default function MapExplorer() {
     const out = new Map<string, CountyMetric>()
     const rows = b08201.filter((r) => r.year === effectiveYear)
     for (const p of topLevelByGeoYear(rows)) {
-      if (p.total <= 0) continue
-      const cf = (p.byVehicleCount[0] ?? 0) / p.total
-      const v4 = (p.byVehicleCount[4] ?? 0) / p.total
+      if (p.total < MIN_HOUSEHOLDS) continue
+      const cfHH = p.byVehicleCount[0] ?? 0
+      const v4HH = p.byVehicleCount[4] ?? 0
+      const cf = cfHH / p.total
+      const v4 = v4HH / p.total
       const totalVeh = totalVehiclesFromBuckets(p.byVehicleCount)
       const popN = popByGeoid.get(p.geoid)
       const pcap = popN ? totalVeh / popN : 0
-      out.set(p.geoid, { cf, v4, pcap, total: p.total, name: p.name })
+      out.set(p.geoid, { cf, v4, pcap, cfHH, v4HH, totalVeh, total: p.total, name: p.name })
     }
     return out
   }, [b08201, pop, effectiveYear])
@@ -278,16 +321,39 @@ export default function MapExplorer() {
     return hi > lo ? [lo, hi] : [lo, lo + 1e-6]
   }, [metricByGeoid, metric])
 
-  // 3D extrusion height: domain-normalized value × ELEVATION_SCALE.
-  // Magnitude reads "more = taller" for every metric (unlike color,
-  // which flips per GREEN_IS_HIGH).
+  // 3D extrusion. Height ∝ count / land-area, so a prism's *volume* is
+  // ~proportional to the count itself (car-free households, etc.) — a tiny
+  // 100%-car-free tract no longer towers. Robust scale = 98th percentile
+  // of that density. If polygons lack ALAND (not yet rebuilt), `densityHi`
+  // stays 0 and we fall back to rate-as-height.
+  const densityHi = useMemo<number>(() => {
+    if (!extruded || !metricByGeoid || !polys) return 0
+    const countOf = COUNT_OF[metric]
+    const ds: number[] = []
+    for (const f of polys) {
+      const m = metricByGeoid.get(f.id)
+      const area = f.properties?.ALAND
+      if (m && area && area > 0) ds.push(countOf(m) / area)
+    }
+    if (ds.length < 2) return 0
+    ds.sort((a, b) => a - b)
+    return ds[Math.round(0.98 * (ds.length - 1))]
+  }, [extruded, metricByGeoid, polys, metric])
+
   const elevationOf = useCallback((f: PolygonFeature): number => {
-    const v = valueOf(f)
-    if (v === null) return 0
+    const m = metricByGeoid?.get(f.id)
+    if (!m) return 0
+    if (densityHi > 0) {
+      const area = f.properties?.ALAND ?? 0
+      if (area <= 0) return 0
+      const density = COUNT_OF[metric](m) / area
+      return Math.min(1, density / densityHi) * ELEVATION_SCALE
+    }
+    // Fallback (no land-area data): extrude by the rate.
     const [lo, hi] = domain
-    const t = hi > lo ? Math.max(0, Math.min(1, (v - lo) / (hi - lo))) : 0
+    const t = hi > lo ? Math.max(0, Math.min(1, (m[metric] - lo) / (hi - lo))) : 0
     return t * ELEVATION_SCALE
-  }, [valueOf, domain])
+  }, [metricByGeoid, metric, domain, densityHi])
 
   // Toggle 3D and tilt the camera to match — flat view when leaving 3D,
   // a default pitch when entering (keeping any pitch the user already set).
@@ -317,9 +383,7 @@ export default function MapExplorer() {
     return window.matchMedia('(prefers-color-scheme: dark)').matches
   })()
   const stadiaKey = (import.meta.env.VITE_STADIA_KEY as string | undefined) ?? ''
-  const tileUrl =
-    `https://tiles.stadiamaps.com/tiles/${isDark ? 'alidade_smooth_dark' : 'alidade_smooth'}` +
-    `/{z}/{x}/{y}.png${stadiaKey ? `?api_key=${stadiaKey}` : ''}`
+  const tileUrl = stadiaTileUrl(isDark ? 'dark' : 'light', { apiKey: stadiaKey || undefined })
 
   const layers = useMemo(() => {
     const basemap = new TileLayer<string>({
@@ -360,11 +424,11 @@ export default function MapExplorer() {
         lineWidthMinPixels: mapLevel === 'tract' ? 0.4 : 0.8,
         updateTriggers: {
           getFillColor: [metric, metricByGeoid, domain],
-          getElevation: [extruded, metric, metricByGeoid, domain],
+          getElevation: [extruded, metric, metricByGeoid, domain, densityHi],
         },
       }),
     ]
-  }, [polys, metricByGeoid, metric, valueOf, domain, extruded, elevationOf, mapLevel, isDark, tileUrl])
+  }, [polys, metricByGeoid, metric, valueOf, domain, extruded, elevationOf, densityHi, mapLevel, isDark, tileUrl])
 
   const [hover, setHover] = useState<{ x: number; y: number; f: PolygonFeature } | null>(null)
   const onHover = useCallback((info: PickingInfo) => {
@@ -384,10 +448,11 @@ export default function MapExplorer() {
       <div className="map-canvas" ref={canvasRef}>
         <DeckGL
           viewState={viewport}
-          controller={true}
+          controller={{ touchRotate: true }}
           layers={layers}
           onHover={onHover}
           onViewStateChange={({ viewState }) => {
+            if (isPitchingRef.current) return  // touch-pitch owns the camera mid-gesture
             const vs = viewState as { longitude: number; latitude: number; zoom: number; pitch?: number; bearing?: number }
             setViewport({
               longitude: vs.longitude,
@@ -404,8 +469,9 @@ export default function MapExplorer() {
         {hover && tooltipMetric && (
           <div className="map-tooltip" style={{ left: hover.x + 12, top: hover.y + 12 }}>
             <div className="tt-name">{tooltipMetric.name}</div>
-            <div className="tt-row"><span>car-free</span><span>{(tooltipMetric.cf * 100).toFixed(1)}%</span></div>
-            <div className="tt-row"><span>4+ veh</span><span>{(tooltipMetric.v4 * 100).toFixed(1)}%</span></div>
+            <div className="tt-row"><span>car-free</span><span>{(tooltipMetric.cf * 100).toFixed(1)}% · {tooltipMetric.cfHH.toLocaleString()}</span></div>
+            <div className="tt-row"><span>4+ veh</span><span>{(tooltipMetric.v4 * 100).toFixed(1)}% · {tooltipMetric.v4HH.toLocaleString()}</span></div>
+            <div className="tt-row"><span>vehicles</span><span>{tooltipMetric.totalVeh.toLocaleString()}</span></div>
             {tooltipMetric.pcap > 0 && (
               <div className="tt-row"><span>veh/person</span><span>{tooltipMetric.pcap.toFixed(2)}</span></div>
             )}
@@ -418,6 +484,9 @@ export default function MapExplorer() {
             <span className="lg-lo">{fmtMetric(metric, domain[0])}</span>
             <span className="lg-bar" style={{ background: rampCss(GREEN_IS_HIGH[metric]) }} />
             <span className="lg-hi">{fmtMetric(metric, domain[1])}</span>
+            {extruded && (
+              <span className="lg-height">▲ {COUNT_LABEL[metric]}</span>
+            )}
           </div>
         )}
       </div>
@@ -462,7 +531,12 @@ export default function MapExplorer() {
               try {
                 const fit = new WebMercatorViewport({ width: offsetWidth, height: offsetHeight })
                   .fitBounds([[bbox[0], bbox[1]], [bbox[2], bbox[3]]], { padding: 20 })
-                setViewport({ longitude: fit.longitude, latitude: fit.latitude, zoom: fit.zoom })
+                setViewport({
+                  ...viewportRef.current,
+                  longitude: fit.longitude,
+                  latitude: fit.latitude,
+                  zoom: fit.zoom,
+                })
                 return
               } catch { /* fall through */ }
             }
