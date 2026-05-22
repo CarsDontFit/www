@@ -91,7 +91,7 @@ def simplify_to_topojson(
     zip_path: Path,
     out_path: Path,
     pct: float,
-    keep_fields: tuple[str, ...] = ("GEOID", "NAME", "STATEFP"),
+    keep_fields: tuple[str, ...] = ("GEOID", "NAME", "STATEFP", "ALAND"),
 ) -> None:
     """Run mapshaper to simplify the shapefile inside `zip_path` and write
     a compact TopoJSON to `out_path`.

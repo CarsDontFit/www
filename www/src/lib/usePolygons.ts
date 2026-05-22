@@ -10,7 +10,7 @@ interface TigerTopology {
   transform?: { scale: [number, number]; translate: [number, number] }
 }
 
-export interface PolygonFeature extends Feature<Geometry, { GEOID?: string; NAME?: string; STATEFP?: string }> {
+export interface PolygonFeature extends Feature<Geometry, { GEOID?: string; NAME?: string; STATEFP?: string; ALAND?: number }> {
   id: string
 }
 
@@ -56,7 +56,7 @@ async function fetchAndDecode(url: string): Promise<CachedPolygons> {
   const obj = topo.objects[objName]
   const fc = feature(topo as never, obj as never) as FeatureCollection<
     Geometry,
-    { GEOID?: string; NAME?: string; STATEFP?: string }
+    { GEOID?: string; NAME?: string; STATEFP?: string; ALAND?: number }
   >
   const features = fc.features.map((f) => ({
     ...f,
