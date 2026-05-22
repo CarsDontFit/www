@@ -126,9 +126,11 @@ export const stateParam: Param<string> = {
   decode: (e) => (e === undefined ? '34' : e),
 }
 
-// Optional county FIPS for further filtering at cousub/place level.
-// 3-char FIPS within state. Default '' = no filter.
+// County FIPS (3-char, within state) for cousub/place filtering.
+// Defaults to '017' = Hudson County, NJ — the project's home county.
+// `?c=all` is the explicit "no county filter", so the clean default
+// URL stays bare while still letting you opt out.
 export const countyParam: Param<string> = {
-  encode: (v) => (v ? v : undefined),
-  decode: (e) => e ?? '',
+  encode: (v) => (v === '017' ? undefined : v === '' ? 'all' : v),
+  decode: (e) => (e === undefined ? '017' : e === 'all' ? '' : e),
 }

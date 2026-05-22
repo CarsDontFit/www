@@ -14,6 +14,7 @@ import {
   levelParam,
   yearParam,
   stateParam,
+  countyParam,
   mapMetricParam,
   mapLevelParam,
   llzParam,
@@ -179,7 +180,8 @@ function urlsFor(mapLevel: MapLevel, stateFips: string, release: Release, needPo
 export default function MapExplorer() {
   const [release] = useUrlState('r', releaseParam)
   const [level] = useUrlState('l', levelParam)
-  const [stateFips] = useUrlState('s', stateParam)
+  const [stateFips, setStateFips] = useUrlState('s', stateParam)
+  const [, setCountyFips] = useUrlState('c', countyParam)
   const [year] = useUrlState('y', yearParam)
   const [metric, setMetric] = useUrlState('mv', mapMetricParam)
   const [mapLevelOverride, setMapLevelOverride] = useUrlState('ml', mapLevelParam)
@@ -439,6 +441,16 @@ export default function MapExplorer() {
     }
   }, [])
 
+  // Click a region to drive the detail chart below: set the shared state,
+  // and county where the GEOID carries it (county/tract/cousub embed
+  // SSCCC; place GEOIDs are SS+place, so clear county there).
+  const onClick = useCallback((info: PickingInfo) => {
+    const f = info.object as PolygonFeature | undefined
+    if (!f?.id) return
+    setStateFips(f.id.slice(0, 2))
+    setCountyFips(mapLevel === 'place' ? '' : f.id.slice(2, 5))
+  }, [setStateFips, setCountyFips, mapLevel])
+
   const tooltipMetric = hover ? metricByGeoid?.get(hover.f.id) : undefined
 
   if (error) return <div className="error">Error: {error}</div>
@@ -451,6 +463,7 @@ export default function MapExplorer() {
           controller={{ touchRotate: true }}
           layers={layers}
           onHover={onHover}
+          onClick={onClick}
           onViewStateChange={({ viewState }) => {
             if (isPitchingRef.current) return  // touch-pitch owns the camera mid-gesture
             const vs = viewState as { longitude: number; latitude: number; zoom: number; pitch?: number; bearing?: number }

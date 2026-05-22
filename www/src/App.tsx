@@ -70,10 +70,10 @@ function AppShell() {
         </header>
         <main>
           <section>
-            <Explorer />
+            <MapExplorer />
           </section>
           <section>
-            <MapExplorer />
+            <Explorer />
           </section>
         </main>
         <footer>
