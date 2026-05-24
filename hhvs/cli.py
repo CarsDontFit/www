@@ -388,7 +388,7 @@ def places_cmd(state, county, data_dir):
 
 
 @cli.command("polygons")
-@opt("-l", "--level", type=Choice(["county", "cousub", "place", "tract"]),
+@opt("-l", "--level", type=Choice(["state", "county", "cousub", "place", "tract"]),
      default="county", show_default=True, help="Geo level to ingest")
 @opt("-y", "--year", type=int, default=2024, show_default=True, help="TIGER vintage year")
 @opt("-s", "--state", multiple=True, help="State FIPS (required for sub-state levels). "

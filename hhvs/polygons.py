@@ -35,6 +35,7 @@ TIGER_BASE = "https://www2.census.gov/geo/tiger"
 
 # (level → (TIGER subdir, per-state-required, output basename pattern))
 _LEVEL_SPEC: dict[str, tuple[str, bool, str]] = {
+    "state":  ("STATE",  False, "state_{year}.json"),
     "county": ("COUNTY", False, "county_{year}.json"),
     "cousub": ("COUSUB", True,  "cousub_{state}_{year}.json"),
     "place":  ("PLACE",  True,  "place_{state}_{year}.json"),

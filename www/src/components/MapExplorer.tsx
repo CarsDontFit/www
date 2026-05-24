@@ -39,6 +39,7 @@ const MAP_METRIC_OPTIONS: ToggleOption<MapMetric>[] = [
 ]
 
 const MAP_LEVEL_OPTIONS: ToggleOption<MapLevel>[] = [
+  { value: 'state',  label: 'State',  tooltip: '50 states + DC — a nationwide hook' },
   { value: 'county', label: 'County', tooltip: 'US counties (TIGER 2024)' },
   { value: 'cousub', label: 'MCD',    tooltip: 'Minor civil divisions for the selected state' },
   { value: 'place',  label: 'Place',  tooltip: 'Incorporated places + CDPs for the selected state' },
@@ -154,10 +155,10 @@ function colorFor(
 
 /** Default map level when no `?ml=` override:
  *  - state selected → 'tract' (finest grain, the natural map default)
- *  - no state       → 'county' (nationwide view)
+ *  - no state       → 'state'  (50-state national choropleth — the hook)
  */
 function defaultMapLevel(_level: GeoLevel, stateFips: string): MapLevel {
-  return stateFips ? 'tract' : 'county'
+  return stateFips ? 'tract' : 'state'
 }
 
 /** Compute parquet + polygon URLs for one (level, state, release). */
@@ -170,10 +171,11 @@ function urlsFor(mapLevel: MapLevel, stateFips: string, release: Release, needPo
       b01003:   needPop ? `/data/b01003_${rel}_${mapLevel}_${stateFips}.parquet` : '',
     }
   }
+  // `state` and `county` are nationwide-coverage levels.
   return {
-    polygons: '/data/county_2024.json',
-    b08201:   `/data/b08201_${rel}_county.parquet`,
-    b01003:   needPop ? `/data/b01003_${rel}_county.parquet` : '',
+    polygons: `/data/${mapLevel}_2024.json`,
+    b08201:   `/data/b08201_${rel}_${mapLevel}.parquet`,
+    b01003:   needPop ? `/data/b01003_${rel}_${mapLevel}.parquet` : '',
   }
 }
 
@@ -193,9 +195,11 @@ export default function MapExplorer() {
   const isPitchingRef = useTouchPitch({ viewState: viewport, setViewState: setViewport })
 
   // Map level: explicit `?ml=` override, else follow bar's `?l=`.
-  // If a sub-state level is chosen but no state, fall back to county.
+  // Sub-state levels need a state; fall back to `state` (the national hook).
   let mapLevel: MapLevel = mapLevelOverride ?? defaultMapLevel(level, stateFips)
-  if (mapLevel !== 'county' && !stateFips) mapLevel = 'county'
+  if (!stateFips && (mapLevel === 'cousub' || mapLevel === 'place' || mapLevel === 'tract')) {
+    mapLevel = 'state'
+  }
 
   // 1Y has no MCD/tract coverage; force 5Y for sub-county levels.
   const effectiveRelease: Release =
@@ -443,12 +447,13 @@ export default function MapExplorer() {
 
   // Click a region to drive the detail chart below: set the shared state,
   // and county where the GEOID carries it (county/tract/cousub embed
-  // SSCCC; place GEOIDs are SS+place, so clear county there).
+  // SSCCC; state and place GEOIDs don't, so clear county there).
   const onClick = useCallback((info: PickingInfo) => {
     const f = info.object as PolygonFeature | undefined
     if (!f?.id) return
     setStateFips(f.id.slice(0, 2))
-    setCountyFips(mapLevel === 'place' ? '' : f.id.slice(2, 5))
+    const carriesCounty = mapLevel === 'county' || mapLevel === 'cousub' || mapLevel === 'tract'
+    setCountyFips(carriesCounty ? f.id.slice(2, 5) : '')
   }, [setStateFips, setCountyFips, mapLevel])
 
   const tooltipMetric = hover ? metricByGeoid?.get(hover.f.id) : undefined
