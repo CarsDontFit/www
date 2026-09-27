@@ -16,6 +16,7 @@ export interface CounterSpec {
   prefix?: string
   suffix?: string
   basis: string
+  sources: { label: string; url: string }[]
 }
 
 export const COUNTERS: CounterSpec[] = [
@@ -24,37 +25,51 @@ export const COUNTERS: CounterSpec[] = [
     label: 'Spent on car ownership',
     perVehicle: 12_000,
     prefix: '$',
-    basis: '$12K / vehicle / yr (AAA "Your Driving Costs")',
+    basis: '$12K / vehicle / yr',
+    sources: [{ label: 'AAA', url: 'https://www.aaa.com/autorepair/articles/breaking-down-the-cost-of-car-ownership' }],
   },
   {
     key: 'interest',
     label: 'Interest paid on car loans',
     perVehicle: 3_000_000_000 / NJ_VEHICLES,
     prefix: '$',
-    basis: 'NJ $3B/yr ÷ 6.6M vehicles (NY Fed CCP)',
+    basis: 'NJ ≈$3B/yr (6.5% APR on $46.5B outstanding) ÷ 6.6M vehicles',
+    sources: [{ label: 'NY Fed', url: 'https://www.newyorkfed.org/microeconomics/hhdc' }],
   },
   {
     key: 'gas',
     label: 'Gallons of gasoline burned',
     perVehicle: 3_440_000_000 / NJ_VEHICLES,
     suffix: ' gal',
-    basis: 'NJ 3.44B gal/yr ÷ 6.6M vehicles (EIA)',
+    basis: 'NJ 3.44B gal/yr ÷ 6.6M vehicles',
+    sources: [{ label: 'NJ.com', url: 'https://www.nj.com/business/2026/02/the-real-reason-your-nj-gas-costs-keep-changing-its-not-just-the-price-per-gallon.html?gift=b6bf3872-a3b9-4237-b2c9-c24b308fa9c7' }],
   },
   {
     key: 'totaled',
     label: 'Value of vehicles totaled',
     perVehicle: 1_164_500_000 / NJ_VEHICLES,
     prefix: '$',
-    basis: 'NJ ~85K totaled × ~$13.7K ACV ÷ 6.6M vehicles',
+    basis: 'NJ ≈85K totaled × ≈$13.7K ACV ÷ 6.6M vehicles',
+    sources: [{ label: 'CCC', url: 'https://www.cccis.com/reports/crash-course-2025/q4' }],
   },
 ]
 
-/** Fraction of the current calendar year elapsed at `ms`. */
-export function yearFraction(ms: number): number {
+const MS_PER_YEAR = 365.2425 * 86_400_000
+
+/** Years elapsed between two instants. */
+export function yearsBetween(startMs: number, endMs: number): number {
+  return Math.max(0, endMs - startMs) / MS_PER_YEAR
+}
+
+/** Local-midnight ms for a `YYYY-MM-DD` date. */
+export function dateMs(ymd: string): number {
+  const [y, m, d] = ymd.split('-').map(Number)
+  return new Date(y, m - 1, d).getTime()
+}
+
+export function ymd(ms: number): string {
   const d = new Date(ms)
-  const start = Date.UTC(d.getUTCFullYear(), 0, 1)
-  const end = Date.UTC(d.getUTCFullYear() + 1, 0, 1)
-  return (ms - start) / (end - start)
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 }
 
 export type RegionLevel = 'us' | GeoLevel

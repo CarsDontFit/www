@@ -175,3 +175,13 @@ export const heightParam: Param<number | undefined> = {
     return Number.isFinite(n) && n >= 20 && n <= 100 ? n : undefined
   },
 }
+
+// ?since=YYYY-MM-DD / ?until=YYYY-MM-DD — the counters' date range.
+// `since` defaults to Jan 1 of the current year (YTD); `until` defaults to
+// now (live ticking). '' = default, omitted from the URL.
+const ymdParam: Param<string> = {
+  encode: (v) => v || undefined,
+  decode: (e) => (e && /^\d{4}-\d{2}-\d{2}$/.test(e) ? e : ''),
+}
+export const sinceParam = ymdParam
+export const untilParam = ymdParam

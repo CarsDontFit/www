@@ -6,10 +6,11 @@ import { WebMercatorViewport, type PickingInfo } from '@deck.gl/core'
 import { stadiaTileUrl, useTouchPitch } from '@rdub/deck-map'
 import { useUrlState } from 'use-prms'
 import Toggle, { ToggleSet, type ToggleOption } from './Toggle'
+import { useJson } from '../lib/useJson'
 import { useParquet } from '../lib/useParquet'
 import { usePolygons, type PolygonFeature } from '../lib/usePolygons'
 import { topLevelByGeoYear } from '../lib/transform'
-import { containsPoint, findContaining, inverseMask } from '../lib/geo'
+import { findContaining, inverseMask } from '../lib/geo'
 import MapInfo, { rollupsFor, type DistrictOfficials } from './MapInfo'
 import {
   releaseParam,
@@ -39,6 +40,7 @@ import {
   type GeoLevel,
 } from '../lib/types'
 import { STRONG_MCD_STATES } from '../lib/states'
+import { NARROW, NO_HOVER, useMediaQuery } from '../lib/useMediaQuery'
 
 // States with ward polygons (`hhvs wards`), from 2020 Census voting districts.
 const WARD_STATES: ReadonlySet<string> = new Set(['34'])
@@ -238,6 +240,9 @@ export default function MapExplorer() {
   const [opacity, setOpacity] = useUrlState('op', opacityParam)
   const [borders, setBorders] = useUrlState('b', bordersParam)
   const [heightVh, setHeightVh] = useUrlState('h', heightParam)
+  const narrow = useMediaQuery(NARROW)
+  const noHover = useMediaQuery(NO_HOVER)
+  const [showOpts, setShowOpts] = useState(false)
 
   // Two-finger touch-drag → pitch (deck.gl's own gesture loses to pinch on
   // mobile). Pushes pitch through the same `llz`-synced setter.
@@ -488,6 +493,7 @@ export default function MapExplorer() {
     return ctx
   }, [hover, mapLevel, countyById, countyPolys, muniPolys, wardBorders])
 
+  const zoomStep = Math.round(viewport.zoom * 2) / 2
   const layers = useMemo(() => {
     const basemap = new TileLayer<string>({
       id: `basemap-${isDark ? 'dark' : 'light'}`,
@@ -506,6 +512,11 @@ export default function MapExplorer() {
     })
     // Outline-only overlays, light on the dark basemap and dark on light.
     const ink: [number, number, number] = isDark ? [235, 238, 245] : [20, 24, 36]
+    // Borders fade/thin out as you zoom out: at state scale hundreds of muni
+    // outlines would otherwise swamp the fill. 0 at z≤7, 1 at z≥11.
+    const zf = Math.max(0, Math.min(1, (zoomStep - 7) / 4))
+    const zAlpha = (a: number) => Math.round(a * (0.35 + 0.65 * zf))
+    const zWidth = (w: number) => w * (0.4 + 0.6 * zf)
     const outline = (id: string, data: PolygonFeature[] | null, color: [number, number, number, number], width: number) =>
       data && data.length > 0 && new GeoJsonLayer({
         id,
@@ -527,10 +538,10 @@ export default function MapExplorer() {
       active: PolygonFeature | undefined,
     ) => hover
       ? [
-          outline(id, data, [color[0], color[1], color[2], 70], width * 0.7),
+          outline(id, data, [color[0], color[1], color[2], zAlpha(70)], zWidth(width * 0.7)),
           active && outline(`${id}-active`, [active], [color[0], color[1], color[2], 255], width * 2.2),
         ]
-      : [outline(id, data, color, width)]
+      : [outline(id, data, [color[0], color[1], color[2], zAlpha(color[3])], zWidth(width))]
     const activeMuni = hoverCtx?.muni ?? (hover && (mapLevel === 'cousub' || mapLevel === 'place') ? hover.f : undefined)
     const activeCounty = hoverCtx?.county ?? (hover && mapLevel === 'county' ? hover.f : undefined)
     // One translucent inverse mask per containing region: outside the
@@ -605,7 +616,7 @@ export default function MapExplorer() {
       }),
       ...overlays,
     ]
-  }, [polys, metricByGeoid, metric, valueOf, domain, extruded, elevationOf, densityHi, opacity, mapLevel, isDark, tileUrl, borders, countyBorders, muniBorders, wardBorders, wardLabels, selMuni, viewport.zoom >= 12, hover, hoverCtx])
+  }, [polys, metricByGeoid, metric, valueOf, domain, extruded, elevationOf, densityHi, opacity, mapLevel, isDark, tileUrl, borders, countyBorders, muniBorders, wardBorders, wardLabels, selMuni, viewport.zoom >= 12, zoomStep, hover, hoverCtx])
 
 
   // Click a region to drive the detail chart below: set the shared state,
@@ -632,23 +643,29 @@ export default function MapExplorer() {
     () => (countyRollupRows ? metricsFrom(countyRollupRows, null, rollupYear) : null),
     [countyRollupRows, rollupYear],
   )
-  // Ward ≈ sum of the tracts whose label point falls inside it (tracts
-  // don't nest in wards; ACS has no ward-level tables).
+  // Ward ≈ Σ tract × (share of the tract's housing units inside the ward),
+  // from 2020 blocks (`hhvs wards` → `ward_tracts_<st>.json`). ACS has no
+  // ward-level tables, and tracts don't nest in wards.
+  const wardTracts = useJson<Record<string, [string, number][]>>(
+    mapLevel === 'tract' && hasWards && borders.includes('w') ? `/data/ward_tracts_${stateFips}.json` : '',
+  )
   const wardRollup = useMemo(() => {
     const ward = hoverCtx?.ward
-    if (!ward || mapLevel !== 'tract' || !polys || !metricByGeoid) return null
-    let n = 0
+    const pairs = ward && wardTracts?.[ward.id]
+    if (!pairs || !metricByGeoid) return null
     const acc: RegionMetric = { cf: 0, v4: 0, pcap: 0, cfHH: 0, v4HH: 0, totalVeh: 0, total: 0, name: '' }
-    for (const t of polys) {
-      const m = metricByGeoid.get(t.id)
-      const p = m && labelPoint(t)
-      if (!m || !p || !containsPoint(ward, p[0], p[1])) continue
-      n++
-      acc.cfHH += m.cfHH; acc.v4HH += m.v4HH; acc.totalVeh += m.totalVeh; acc.total += m.total
+    for (const [tract, w] of pairs) {
+      const m = metricByGeoid.get(tract)
+      if (!m) continue
+      acc.cfHH += m.cfHH * w; acc.v4HH += m.v4HH * w; acc.totalVeh += m.totalVeh * w; acc.total += m.total * w
     }
-    if (!acc.total) return { metric: null, n }
-    return { metric: { ...acc, cf: acc.cfHH / acc.total, v4: acc.v4HH / acc.total }, n }
-  }, [hoverCtx, mapLevel, polys, metricByGeoid])
+    if (!acc.total) return { metric: null, n: pairs.length }
+    const r = (v: number) => Math.round(v)
+    return {
+      metric: { ...acc, cfHH: r(acc.cfHH), v4HH: r(acc.v4HH), totalVeh: r(acc.totalVeh), total: r(acc.total), cf: acc.cfHH / acc.total, v4: acc.v4HH / acc.total },
+      n: pairs.length,
+    }
+  }, [hoverCtx, wardTracts, metricByGeoid])
   const district = useMemo(() => {
     if (!hover || !districts) return null
     const d = findContaining(districts, hover.lon, hover.lat)
@@ -691,11 +708,14 @@ export default function MapExplorer() {
         {(dataLoading || polysLoading) && (
           <div className="map-loading">Loading…</div>
         )}
-        <MapInfo
-          title={tooltipMetric?.name.split(/[;,]/)[0]}
-          metric={tooltipMetric}
-          rollups={rollups}
-        />
+        {!narrow && (
+          <MapInfo
+            title={tooltipMetric?.name.split(/[;,]/)[0]}
+            metric={tooltipMetric}
+            rollups={rollups}
+            hint={noHover ? 'Tap a region for details' : 'Hover a region for details'}
+          />
+        )}
         {metricByGeoid && polys && (
           <div className="map-legend">
             <span className="lg-title">{METRIC_LABEL[metric]}</span>
@@ -708,6 +728,15 @@ export default function MapExplorer() {
           </div>
         )}
       </div>
+      {narrow && (
+        <MapInfo
+          docked
+          title={tooltipMetric?.name.split(/[;,]/)[0]}
+          metric={tooltipMetric}
+          rollups={rollups}
+          hint="Tap a region for details"
+        />
+      )}
       <div className="map-toolbar">
         <Toggle
           prefix="level"
@@ -719,6 +748,12 @@ export default function MapExplorer() {
             setMapLevelOverride(v === defaultMapLevel(level, stateFips) ? undefined : v)
           }}
         />
+        {narrow && (
+          <button className="reset-view opts-toggle" type="button" onClick={() => setShowOpts((o) => !o)}>
+            {showOpts ? 'fewer options ▴' : 'more options ▾'}
+          </button>
+        )}
+        {(!narrow || showOpts) && <>
         <Toggle
           prefix="metric"
           options={MAP_METRIC_OPTIONS}
@@ -752,7 +787,7 @@ export default function MapExplorer() {
               value: 'w',
               label: 'ward',
               tooltip: hasWards
-                ? 'Municipal wards (2020 Census voting districts; some towns have redrawn since)'
+                ? 'Municipal wards (Hudson: county 2022 redistricting; elsewhere 2020 Census voting districts)'
                 : 'Ward outlines are only available for NJ',
               disabled: !hasWards,
             },
@@ -760,6 +795,7 @@ export default function MapExplorer() {
           values={borders}
           onChange={setBorders}
         />
+        </>}
         {heightVh !== undefined && (
           <button
             className="reset-view reset-height"

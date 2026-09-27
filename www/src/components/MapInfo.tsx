@@ -75,7 +75,7 @@ export function rollupsFor({
   if (ward) out.push({
     label: ward,
     metric: wardMetric,
-    note: wardTracts ? `≈ ${wardTracts} tract${wardTracts === 1 ? '' : 's'} (by centroid)` : undefined,
+    note: wardTracts ? `≈ from ${wardTracts} tract${wardTracts === 1 ? '' : 's'}, housing-weighted` : undefined,
     officials: [['Council', d?.wardCouncil ?? []]],
   })
   if (muni) out.push({
@@ -111,14 +111,19 @@ export default function MapInfo({
   title,
   metric,
   rollups,
+  hint,
+  docked,
 }: {
   title?: string
   metric?: RegionMetric
   rollups: Rollup[]
+  hint: string
+  /** Render in flow below the map (phones) rather than over it. */
+  docked?: boolean
 }) {
   let body: ReactNode
   if (!title || !metric) {
-    body = <div className="mi-hint">Hover a region for details</div>
+    body = <div className="mi-hint">{hint}</div>
   } else {
     body = (
       <>
@@ -142,5 +147,5 @@ export default function MapInfo({
       </>
     )
   }
-  return <div className={`map-info ${title && metric ? '' : 'resting'}`}>{body}</div>
+  return <div className={`map-info ${docked ? 'docked' : ''} ${title && metric ? '' : 'resting'}`}>{body}</div>
 }

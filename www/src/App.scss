@@ -325,6 +325,22 @@
     }
   }
   .asof { color: var(--text-muted); font-size: .85rem; }
+  .range {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .35rem;
+    font-size: .85rem;
+    select, input {
+      padding: .2rem .3rem;
+      background: var(--bg-surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font: inherit;
+    }
+  }
+  .rate a { color: var(--link); }
 
   .counter-grid {
     display: grid;
@@ -349,4 +365,26 @@
 .map-toolbar .opacity-control {
   input[type=range] { width: 90px; accent-color: var(--link); }
   .opacity-value { min-width: 2.5em; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+}
+
+// Explorer chart title (HTML, so it wraps on narrow screens).
+.chart-title {
+  font-size: .85rem;
+  margin: .25rem 0 -.25rem;
+}
+
+// Phones: the hover drawer docks in flow below the map (a 290px overlay
+// would cover most of a phone-width map), and page chrome tightens up.
+.map-info.docked {
+  position: static;
+  width: auto;
+  max-height: none;
+  box-shadow: none;
+  &.resting { opacity: 1; }
+}
+@media (max-width: 768px) {
+  .app {
+    padding: .5rem;
+    section { padding: .6rem; }
+  }
 }
