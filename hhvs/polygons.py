@@ -18,9 +18,11 @@ mapshaper has to be installed globally (``pnpm add -g mapshaper``).
 from __future__ import annotations
 
 import os
+import re
 import shutil
 import subprocess
 import sys
+from dataclasses import dataclass
 from functools import partial
 from os.path import exists, getsize, join
 from pathlib import Path
@@ -140,4 +142,270 @@ def build(
         return out
     zip_path = download_zip(level, year, state_fips, force=False)
     simplify_to_topojson(zip_path, out, pct=pct)
+    return out
+
+
+# ── Wards ─────────────────────────────────────────────────────────────────────
+#
+# Base layer: 2020 Census voting districts (VTDs), whose names embed the ward
+# (e.g. "Hoboken city ward 4 voting district 1"). No current statewide ward
+# layer exists (NJOGIS's is 2019-20, "mature support"), so counties with a
+# newer authoritative source replace their VTD-derived wards wholesale.
+
+VTD_URL = f"{TIGER_BASE}/TIGER2020PL/LAYER/VTD/2020/tl_2020_{{state}}_vtd20.zip"
+
+
+@dataclass(frozen=True)
+class WardOverride:
+    state: str
+    county: str
+    name: str
+    url: str        # ArcGIS FeatureServer layer
+    field: str      # "<Muni> Ward <W>" attribute
+
+
+WARD_OVERRIDES = [
+    # Hudson County Elections dashboard ("Boundaries redistricted 2022"):
+    # https://hudsoncogis.maps.arcgis.com/apps/dashboards/0c233d4460d14f0e9ccdc2ac29f4aa4e
+    WardOverride(
+        "34", "017", "hudson",
+        "https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/Hudson_County_Municipal_Wards/FeatureServer/21",
+        "MUNI_Ward",
+    ),
+]
+
+
+def _cached_get(url: str, dest: Path, force: bool) -> Path:
+    if dest.exists() and dest.stat().st_size > 0 and not force:
+        return dest
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    err(f"GET {url}")
+    r = httpx.get(url, follow_redirects=True, timeout=120.0)
+    r.raise_for_status()
+    dest.write_bytes(r.content)
+    return dest
+
+
+def _mapshaper(*args: str) -> None:
+    cmd = ["mapshaper", *args]
+    err("RUN " + " ".join(cmd))
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    sys.stderr.write(res.stderr)
+    if res.returncode != 0:
+        raise RuntimeError(f"mapshaper failed (exit {res.returncode})")
+
+
+def build_wards(
+    state_fips: str,
+    munis: list[list[str]],
+    out_dir: Path,
+    pct: float,
+    force: bool,
+) -> Path:
+    """Build `wards_<state>.json`: one polygon per municipal ward.
+
+    Each ward is keyed `<cousubGeoid>-<ward>`, joined to `munis`
+    (`munis.json` rows) by name within its county.
+    """
+    import json
+
+    out = Path(out_dir) / f"wards_{state_fips}.json"
+    if out.exists() and not force:
+        err(f"exists: {out} (use --force to rebuild)")
+        return out
+    raw_dir = Path(RAW) / "wards"
+    tmp_dir = Path(RAW) / "wards" / "tmp"
+    tmp_dir.mkdir(parents=True, exist_ok=True)
+
+    # (county, [name words], ward, geometry) from every source.
+    rows: list[tuple[str, list[str], str, dict]] = []
+
+    zip_path = _cached_get(
+        VTD_URL.format(state=state_fips),
+        Path(RAW) / "tiger" / "TIGER2020PL" / "vtd" / f"tl_2020_{state_fips}_vtd20.zip",
+        force=False,
+    )
+    vtd_json = tmp_dir / f"vtd_wards_{state_fips}.geojson"
+    _mapshaper(
+        "-i", str(zip_path),
+        "-each", r"m = NAME20.match(/^(.*?) ward (\S+)\b/i); MUNI = m ? m[1] : null; WARD = m ? m[2] : null",
+        "-filter", "WARD !== null",
+        "-dissolve", "MUNI,WARD,COUNTYFP20",
+        "-proj", "wgs84",
+        "-o", "format=geojson", str(vtd_json),
+    )
+    overrides = [o for o in WARD_OVERRIDES if o.state == state_fips]
+    overridden = {o.county for o in overrides}
+    for f in json.loads(vtd_json.read_text())["features"]:
+        p = f["properties"]
+        if p["COUNTYFP20"] in overridden:
+            continue
+        rows.append((p["COUNTYFP20"], p["MUNI"].split(), p["WARD"], f["geometry"]))
+    for o in overrides:
+        src = _cached_get(
+            f"{o.url}/query?where=1%3D1&outFields=*&outSR=4326&f=geojson",
+            raw_dir / f"{o.name}.geojson",
+            force=force,
+        )
+        for f in json.loads(src.read_text())["features"]:
+            m = re.match(r"^(.*?) Ward (\S+)$", f["properties"][o.field])
+            if not m:
+                raise ValueError(f"{o.name}: unparseable {o.field}={f['properties'][o.field]!r}")
+            rows.append((o.county, m[1].split(), m[2], f["geometry"]))
+
+    # Match on "<short> <type>" (VTD names) or "<short>" (override names),
+    # case-insensitively.
+    by_name: dict[tuple[str, str], tuple[str, str]] = {}
+    for geoid, lvl, short, typ in (r[:4] for r in munis):
+        if lvl != "c" or geoid[:2] != state_fips:
+            continue
+        by_name[(geoid[2:5], f"{short} {typ}".strip().lower())] = (geoid, short)
+        by_name.setdefault((geoid[2:5], short.lower()), (geoid, short))
+
+    features, unmatched = [], []
+    for county, words, ward, geom in rows:
+        # Some VTD names carry a sub-municipal qualifier before "ward" (e.g.
+        # "Salem city East ward 1"); peel trailing words into the ward label.
+        hit = None
+        for i in range(len(words), 0, -1):
+            hit = by_name.get((county, " ".join(words[:i]).lower()))
+            if hit:
+                ward = " ".join(words[i:] + [ward])
+                break
+        if hit is None:
+            unmatched.append(f"{county}:{' '.join(words)}")
+            continue
+        muni_geoid, short = hit
+        gid = f"{muni_geoid}-{ward.replace(' ', '')}"
+        features.append({
+            "type": "Feature",
+            "properties": {"GEOID": gid, "NAME": f"{short} Ward {ward}", "MUNI": muni_geoid},
+            "geometry": geom,
+        })
+    if unmatched:
+        err(f"unmatched munis ({len(set(unmatched))}): {sorted(set(unmatched))}")
+    # County-wide sources include ward-less munis as a lone "Ward 1".
+    per_muni: dict[str, int] = {}
+    for f in features:
+        per_muni[f["properties"]["MUNI"]] = per_muni.get(f["properties"]["MUNI"], 0) + 1
+    features = [f for f in features if per_muni[f["properties"]["MUNI"]] > 1]
+    merged = tmp_dir / f"wards_{state_fips}.geojson"
+    merged.write_text(json.dumps({"type": "FeatureCollection", "features": features}))
+    _mapshaper(
+        "-i", str(merged),
+        "-simplify", "weighted", f"{pct}", "keep-shapes",
+        "-o", "format=topojson", "id-field=GEOID", "precision=0.00001", str(out),
+    )
+    n_munis = len({f["properties"]["MUNI"] for f in features})
+    err(f"wrote {out}: {len(features)} wards in {n_munis} munis, {out.stat().st_size:,} bytes")
+    return out
+
+
+# ── Election districts + officials (Hudson County) ───────────────────────────
+#
+# Hudson County's elections layer: one polygon per voting district, each
+# carrying every official representing it (mayor → US senators). Offices
+# like county commissioner / LD / CD vary *within* a muni, so the map looks
+# officials up by the district under the cursor.
+# TODO: officials belong in the shared `electeds` DB (`$c/hccs/electeds`);
+#  this is a snapshot until that ingests local offices.
+
+HUDSON_DISTRICTS_URL = "https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/HC_Wards_and_Committee_Person_Districts/FeatureServer/17"
+
+
+def _clean(v) -> str | None:
+    v = (str(v).strip() if v is not None else "")
+    return v or None
+
+
+_NAME_SUFFIXES = {"Jr.", "Jr", "Sr.", "Sr", "II", "III", "IV"}
+
+
+def _muni_officials(entries: list[str]) -> list[tuple[str, list[str]]]:
+    """Group a district's `AL_CON*` entries ("Name, Role") by role.
+
+    The slots mix at-large members, the district's ward member(s), clerks,
+    and role-less council members (e.g. borough councils). Ward members are
+    covered by `WARD_CON`, and clerks aren't elected, so both are dropped.
+    """
+    groups: dict[str, list[str]] = {}
+    for e in entries:
+        parts = [x.strip() for x in e.split(",")]
+        name = parts.pop(0)
+        if parts and parts[0] in _NAME_SUFFIXES:
+            name = f"{name} {parts.pop(0)}"
+        role = ", ".join(parts)
+        if re.search(r"clerk", role, re.I) or re.search(r"\bward\b", role, re.I):
+            continue
+        if re.search(r"at[- ]large", role, re.I):
+            key = "At-large"
+        elif re.search(r"commissioner", role, re.I):
+            key = "Commissioners"
+        elif role:
+            key = role
+        else:
+            key = "Council"
+        groups.setdefault(key, []).append(name)
+    return list(groups.items())
+
+
+def _ward_council(entries: list[str]) -> list[str]:
+    """`WARD_CON*` names, minus muni-wide members some towns list there
+    ("…, At-Large", "…, Commissioner" in towns without council wards)."""
+    out = []
+    for e in entries:
+        parts = [x.strip() for x in e.split(",")]
+        name = parts.pop(0)
+        if parts and parts[0] in _NAME_SUFFIXES:
+            name = f"{name} {parts.pop(0)}"
+        role = ", ".join(parts)
+        if not role or re.search(r"\bward\b|president", role, re.I):
+            out.append(name)
+    return out
+
+
+def build_hudson_districts(out_dir: Path, pct: float, force: bool) -> Path:
+    """Write `districts_34017.json`: Hudson voting districts + officials."""
+    import json
+
+    out = Path(out_dir) / "districts_34017.json"
+    if out.exists() and not force:
+        err(f"exists: {out} (use --force to rebuild)")
+        return out
+    src = _cached_get(
+        f"{HUDSON_DISTRICTS_URL}/query?where=1%3D1&outFields=*&outSR=4326&f=geojson",
+        Path(RAW) / "wards" / "hudson-districts.geojson",
+        force=force,
+    )
+    features = []
+    for f in json.loads(src.read_text())["features"]:
+        a = f["properties"]
+        council = _muni_officials([x for x in (_clean(a.get(f"AL_CON{i}")) for i in range(1, 10)) if x])
+        props = {
+            "muni": _clean(a["Muni"]),
+            "ward": _clean(a["Ward"]),
+            "district": _clean(a["District"]),
+            "ld": a["LD"], "cd": a["CD"], "hccd": a["HCCD"],
+            "mayor": _clean(a["MAYOR"]),
+            "council": council,
+            "wardCouncil": _ward_council([x for x in (_clean(a["WARD_CON"]), _clean(a["WARD_CON2"])) if x]),
+            "commissioner": _clean(a["CountyCommissioner"]),
+            "countyExec": _clean(a["CountyExecutive"]),
+            "sheriff": _clean(a["CountySheriff"]),
+            "stateSenator": _clean(a["StateSenator"]),
+            "assembly": [x for x in (_clean(a["Assemblyperson1"]), _clean(a["Assemblyperson2"])) if x],
+            "usRep": _clean(a["USRep"]),
+            "usSenators": [x for x in (_clean(a["USSenator"]), _clean(a["USSenator2"])) if x],
+            "governor": _clean(a["Governor"]),
+        }
+        features.append({"type": "Feature", "properties": props, "geometry": f["geometry"]})
+    tmp = Path(RAW) / "wards" / "tmp" / "hudson-districts.geojson"
+    tmp.parent.mkdir(parents=True, exist_ok=True)
+    tmp.write_text(json.dumps({"type": "FeatureCollection", "features": features}))
+    _mapshaper(
+        "-i", str(tmp),
+        "-simplify", "weighted", f"{pct}", "keep-shapes",
+        "-o", "format=topojson", "precision=0.00001", str(out),
+    )
+    err(f"wrote {out}: {len(features)} districts, {out.stat().st_size:,} bytes")
     return out

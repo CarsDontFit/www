@@ -9,7 +9,7 @@ from pathlib import Path
 import click
 import pandas as pd
 from click import Choice, group, option
-from utz.cli import flag, opt
+from utz.cli import arg, flag, opt
 from pandas import DataFrame, concat
 
 import json
@@ -263,6 +263,61 @@ def counties_json_cmd(in_path, out_path):
     err(f"wrote {out_path}: {len(out):,} counties, {Path(out_path).stat().st_size:,} bytes")
 
 
+# States where MCDs (county subdivisions) are functioning local governments —
+# mirrors `STRONG_MCD_STATES` in `www/src/lib/states.ts`.
+STRONG_MCD_STATES = {"09", "23", "25", "26", "27", "33", "34", "36", "42", "44", "50", "55"}
+MUNI_TYPE_WORDS = ("city", "town", "township", "borough", "village", "CDP", "charter township", "plantation")
+
+
+def _split_muni_name(head: str) -> tuple[str, str]:
+    """`"Absecon city"` → `("Absecon", "city")`; `"Jersey City city"` → `("Jersey City", "city")`."""
+    for word in sorted(MUNI_TYPE_WORDS, key=len, reverse=True):
+        if head.endswith(" " + word):
+            return head[: -len(word) - 1], word
+    return head, ""
+
+
+@cli.command("munis-json")
+@opt("-o", "--out-path", default=str(Path(WWW_DATA) / "munis.json"), show_default=True)
+def munis_json_cmd(out_path):
+    """Derive a compact `munis.json` omnibar index of municipalities.
+
+    One unit per state, matching the chart's auto-picked level: MCDs
+    (county subdivisions) in `STRONG_MCD_STATES`, places elsewhere.
+    Output rows: `[geoid, level ("c"|"p"), shortName, typeWord]`, sorted by
+    geoid. MCD geoids embed the county (`SSCCCNNNNN`); place geoids don't, so
+    place rows append their county FIPS list (from `places_by_county_<st>.json`;
+    multi-county places list every county they overlap).
+    """
+    place_counties: dict[str, list[str]] = {}
+    for path in sorted(Path(WWW_DATA).glob("places_by_county_*.json")):
+        st = path.stem.rsplit("_", 1)[1]
+        for cf, c in json.loads(path.read_text()).items():
+            for pl in c["places"]:
+                place_counties.setdefault(st + pl["p"], []).append(cf)
+    out = []
+    for level, code in (("cousub", "c"), ("place", "p")):
+        df = pd.read_parquet(Path(PROCESSED) / f"b08201_5y_{level}.parquet", columns=["geoid", "name", "year"])
+        df = df[df.year == df.year.max()].drop_duplicates("geoid")
+        for geoid, name in zip(df.geoid.astype(str), df.name.astype(str)):
+            strong = geoid[:2] in STRONG_MCD_STATES
+            if strong != (level == "cousub"):
+                continue
+            head = name.split(",")[0].strip()
+            if head.startswith("County subdivisions not defined"):
+                continue
+            short, typ = _split_muni_name(head)
+            row = [geoid, code, short, typ]
+            if code == "p" and geoid in place_counties:
+                row.append(sorted(place_counties[geoid]))
+            out.append(row)
+    out.sort(key=lambda r: r[0])
+    Path(out_path).parent.mkdir(parents=True, exist_ok=True)
+    with open(out_path, "w") as f:
+        json.dump(out, f, separators=(",", ":"))
+    err(f"wrote {out_path}: {len(out):,} munis, {Path(out_path).stat().st_size:,} bytes")
+
+
 # ── place-county relationship ────────────────────────────────────────────────
 
 
@@ -416,6 +471,30 @@ def polygons_cmd(level, year, state, pct, out_dir, force):
     for st in states:
         polygons.build(level=level, year=year, state_fips=st, out_dir=out, pct=pct, force=force)
 
+
+
+@cli.command("wards")
+@opt("-p", "--pct", type=float, default=0.15, show_default=True, help="Fraction of vertices to keep after simplification (0..1)")
+@opt("-o", "--out-dir", default=WWW_DATA, show_default=True, help="Output directory for TopoJSON")
+@flag("-f", "--force", help="Rebuild even if output exists")
+@arg("states", nargs=-1)
+def wards_cmd(pct, out_dir, force, states):
+    """Build municipal-ward TopoJSON from 2020 Census voting districts.
+
+    Example: `hhvs wards 34` → `wards_34.json` (requires `munis.json`).
+    """
+    munis = json.loads((Path(WWW_DATA) / "munis.json").read_text())
+    for st in states or ("34",):
+        polygons.build_wards(st, munis, Path(out_dir), pct=pct, force=force)
+
+
+@cli.command("districts")
+@opt("-p", "--pct", type=float, default=0.15, show_default=True, help="Fraction of vertices to keep after simplification (0..1)")
+@opt("-o", "--out-dir", default=WWW_DATA, show_default=True, help="Output directory for TopoJSON")
+@flag("-f", "--force", help="Re-fetch + rebuild even if output exists")
+def districts_cmd(pct, out_dir, force):
+    """Build Hudson County voting districts + their officials (`districts_34017.json`)."""
+    polygons.build_hudson_districts(Path(out_dir), pct=pct, force=force)
 
 if __name__ == "__main__":
     cli()
