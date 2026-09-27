@@ -14,6 +14,7 @@ import {
   yearParam,
   stateParam,
   countyParam,
+  muniParam,
   viewParam,
   sortParam,
   type SortMode,
@@ -95,6 +96,7 @@ export default function Explorer() {
   const [year, setYear] = useUrlState('y', yearParam)
   const [stateFips, setStateFips] = useUrlState('s', stateParam)
   const [countyFips, setCountyFips] = useUrlState('c', countyParam)
+  const [, setMuni] = useUrlState('m', muniParam)
   const [view, setView] = useUrlState('v', viewParam)
   const [sort, setSort] = useUrlState('o', sortParam)
 
@@ -272,6 +274,7 @@ export default function Explorer() {
             const next = e.target.value
             setStateFips(next)
             setCountyFips('')
+            setMuni('')
             // Auto-pick the meaningful sub-county level for this state.
             if (next && (level === 'place' || level === 'cousub')) {
               setLevel(STRONG_MCD_STATES.has(next) ? 'cousub' : 'place')
@@ -287,7 +290,7 @@ export default function Explorer() {
       {level === 'cousub' && stateFips === '34' && (
         <label className="select-row">
           <span className="toggle-prefix">county</span>
-          <select value={countyFips} onChange={(e) => setCountyFips(e.target.value)}>
+          <select value={countyFips} onChange={(e) => { setCountyFips(e.target.value); setMuni('') }}>
             <option value="">— all NJ —</option>
             {NJ_COUNTIES.map(([fips, name]) => (
               <option key={fips} value={fips}>{name}</option>
@@ -298,7 +301,7 @@ export default function Explorer() {
       {level === 'place' && stateFips && placeCounties.length > 0 && (
         <label className="select-row">
           <span className="toggle-prefix">county</span>
-          <select value={countyFips} onChange={(e) => setCountyFips(e.target.value)}>
+          <select value={countyFips} onChange={(e) => { setCountyFips(e.target.value); setMuni('') }}>
             <option value="">— all {STATES.find((s) => s[0] === stateFips)?.[1]} —</option>
             {placeCounties.map((c) => (
               <option key={c.fips} value={c.fips}>{c.name}</option>

@@ -152,10 +152,9 @@
 .map-canvas {
   position: relative;
   width: 100%;
-  // Default: fill most of the viewport on desktop, leaving room for
-  // the bar chart's controls. JS may override via inline height
-  // (restored from sessionStorage on mount).
-  height: min(85vh, 1200px);
+  // Default: most of the viewport on desktop, leaving the toolbar below
+  // visible. `?h=<vh>` (drag-resize) overrides via inline height.
+  height: min(72vh, 1100px);
   min-height: 320px;
   max-height: 95vh;
   border: 1px solid var(--border);
@@ -179,31 +178,67 @@
   pointer-events: none;
 }
 
-.map-tooltip {
+// Fixed-position hover info, docked top-right of the canvas: updates in
+// place rather than chasing the cursor and covering what you're pointing at.
+.map-info {
   position: absolute;
+  top: .6rem;
+  right: .6rem;
+  z-index: 10;
+  width: 290px;
+  max-height: calc(100% - 1.2rem);
+  overflow-y: auto;
   background: var(--bg-surface);
   border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: .4rem .6rem;
+  border-radius: 6px;
+  padding: .45rem .65rem;
   font-size: .8rem;
   color: var(--text);
   pointer-events: none;
-  z-index: 10;
-  min-width: 160px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .35);
 
-  .tt-name {
-    font-weight: 600;
-    margin-bottom: .25rem;
-    border-bottom: 1px solid var(--border);
-    padding-bottom: .2rem;
+  &.resting {
+    width: auto;
+    opacity: .75;
+    box-shadow: none;
   }
-  .tt-row {
+  .mi-hint { color: var(--text-muted); font-style: italic; }
+  .mi-name { font-weight: 600; }
+  .mi-ctx {
+    color: var(--text-muted);
+    font-size: .75rem;
+    margin-bottom: .3rem;
+    padding-bottom: .25rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .mi-row {
     display: flex;
     justify-content: space-between;
     gap: 1rem;
-    span:first-child {
-      color: var(--text-muted);
-    }
+    font-variant-numeric: tabular-nums;
+    span:first-child { color: var(--text-muted); }
+  }
+  // Containing-region rollups (ward → muni → county → districts).
+  .mi-section {
+    margin-top: .4rem;
+    padding-top: .35rem;
+    border-top: 1px solid var(--border);
+  }
+  .mi-section-head {
+    display: flex;
+    justify-content: space-between;
+    gap: .75rem;
+    .mi-section-name { font-weight: 600; }
+    .mi-section-cf { font-variant-numeric: tabular-nums; }
+  }
+  .mi-section-sub { color: var(--text-muted); font-size: .72rem; font-variant-numeric: tabular-nums; }
+  .mi-official {
+    display: flex;
+    justify-content: space-between;
+    gap: .75rem;
+    font-size: .75rem;
+    span:first-child { color: var(--text-muted); white-space: nowrap; }
+    span:last-child { text-align: right; }
   }
 }
 
@@ -261,4 +296,57 @@
       background: var(--bg-hover);
     }
   }
+}
+
+// ── Counters ──────────────────────────────────────────────────────────────
+.counters {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+
+  .counters-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: .5rem;
+  }
+  .crumbs {
+    font-size: 1rem;
+    .sep { margin: 0 .35rem; color: var(--text-muted); }
+    button {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--link);
+      font: inherit;
+      cursor: pointer;
+      &:hover { text-decoration: underline; }
+    }
+  }
+  .asof { color: var(--text-muted); font-size: .85rem; }
+
+  .counter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .counter {
+    .value {
+      font-size: 1.7rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .label { font-size: .9rem; }
+    .rate { font-size: .75rem; color: var(--text-muted); margin-top: .15rem; }
+  }
+  .counter-basis { font-size: .8rem; color: var(--text-muted); }
+}
+
+.map-toolbar .opacity-control {
+  input[type=range] { width: 90px; accent-color: var(--link); }
+  .opacity-value { min-width: 2.5em; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 }

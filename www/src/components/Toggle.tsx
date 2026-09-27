@@ -90,3 +90,38 @@ export default function Toggle<V extends string>({
     </div>
   )
 }
+
+interface ToggleSetProps<V extends string = string> {
+  options: ToggleOption<V>[]
+  values: V[]
+  onChange: (values: V[]) => void
+  prefix?: ReactNode
+}
+
+/** Multi-select variant: each button toggles its value in/out of `values`. */
+export function ToggleSet<V extends string>({
+  options,
+  values,
+  onChange,
+  prefix,
+}: ToggleSetProps<V>) {
+  return (
+    <div className="toggle">
+      {prefix && <span className="toggle-prefix">{prefix}</span>}
+      {options.map((opt) => {
+        const active = values.includes(opt.value)
+        return (
+          <TooltipButton
+            key={opt.value}
+            opt={opt}
+            active={active}
+            onClick={() => {
+              if (opt.disabled) return
+              onChange(active ? values.filter((v) => v !== opt.value) : [...values, opt.value])
+            }}
+          />
+        )
+      })}
+    </div>
+  )
+}

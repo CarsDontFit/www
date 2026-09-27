@@ -134,3 +134,44 @@ export const countyParam: Param<string> = {
   encode: (v) => (v === '017' ? undefined : v === '' ? 'all' : v),
   decode: (e) => (e === undefined ? '017' : e === 'all' ? '' : e),
 }
+
+// ?m=<geoid> — selected municipality (MCD `SSCCCNNNNN` or place `SSNNNNN`).
+// Most specific selection; drives the counters. Default '' = none.
+export const muniParam: Param<string> = {
+  encode: (v) => v || undefined,
+  decode: (e) => e ?? '',
+}
+
+// ?op=<0..100> — map region-layer opacity, in percent (default 65 → omitted).
+export const DEFAULT_OPACITY = 65
+export const opacityParam: Param<number> = {
+  encode: (v) => (v === DEFAULT_OPACITY ? undefined : String(v)),
+  decode: (e) => {
+    const n = e === undefined ? NaN : Number(e)
+    return Number.isFinite(n) ? Math.max(0, Math.min(100, n)) : DEFAULT_OPACITY
+  },
+}
+
+// ?b=<letters> — boundary overlays drawn over the choropleth:
+// c = county, m = municipality, w = ward (NJ only). Default `cm` → omitted;
+// `-` = none.
+export type Border = 'c' | 'm' | 'w'
+export const BORDERS: Border[] = ['c', 'm', 'w']
+const DEFAULT_BORDERS: Border[] = ['c', 'm']
+export const bordersParam: Param<Border[]> = {
+  encode: (v) => {
+    const s = BORDERS.filter((b) => v.includes(b)).join('')
+    return s === DEFAULT_BORDERS.join('') ? undefined : s || '-'
+  },
+  decode: (e) => (e === undefined ? DEFAULT_BORDERS : BORDERS.filter((b) => e.includes(b))),
+}
+
+// ?h=<vh> — map canvas height in viewport-height units, set by dragging the
+// canvas's resize handle. Absent = the CSS default (`.map-canvas`).
+export const heightParam: Param<number | undefined> = {
+  encode: (v) => (v === undefined ? undefined : String(v)),
+  decode: (e) => {
+    const n = e === undefined ? NaN : Number(e)
+    return Number.isFinite(n) && n >= 20 && n <= 100 ? n : undefined
+  },
+}

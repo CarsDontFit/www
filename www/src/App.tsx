@@ -11,6 +11,7 @@ import {
 import { useUrlState } from 'use-prms'
 import { PlotlyProvider } from 'pltly/react'
 import 'use-kbd/styles.css'
+import Counters from './components/Counters'
 import Explorer from './components/Explorer'
 import MapExplorer from './components/MapExplorer'
 import { GitHubIcon, ThemeIcon } from './components/SDIcons'
@@ -71,6 +72,9 @@ function AppShell() {
         <main>
           <section>
             <MapExplorer />
+          </section>
+          <section>
+            <Counters />
           </section>
           <section>
             <Explorer />

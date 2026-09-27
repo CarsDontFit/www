@@ -10,7 +10,7 @@ interface TigerTopology {
   transform?: { scale: [number, number]; translate: [number, number] }
 }
 
-export interface PolygonFeature extends Feature<Geometry, { GEOID?: string; NAME?: string; STATEFP?: string; ALAND?: number }> {
+export interface PolygonFeature extends Feature<Geometry, { GEOID?: string; NAME?: string; STATEFP?: string; ALAND?: number; MUNI?: string }> {
   id: string
 }
 
