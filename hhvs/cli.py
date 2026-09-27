@@ -14,7 +14,7 @@ from pandas import DataFrame, concat
 
 import json
 
-from hhvs import b01003, b08201, places, polygons
+from hhvs import apportion, b01003, b08201, places, polygons
 from hhvs.b08201 import fetch_release
 from hhvs.census import ALL_STATE_FIPS, Geo, FIPS_STATE, state_counties
 from hhvs.paths import PROCESSED, RAW, WWW_DATA
@@ -479,13 +479,16 @@ def polygons_cmd(level, year, state, pct, out_dir, force):
 @flag("-f", "--force", help="Rebuild even if output exists")
 @arg("states", nargs=-1)
 def wards_cmd(pct, out_dir, force, states):
-    """Build municipal-ward TopoJSON from 2020 Census voting districts.
+    """Build municipal-ward TopoJSON + tract→ward crosswalk weights.
 
-    Example: `hhvs wards 34` → `wards_34.json` (requires `munis.json`).
+    Example: `hhvs wards 34` → `wards_34.json`, `ward_tracts_34.json`
+    (requires `munis.json`).
     """
     munis = json.loads((Path(WWW_DATA) / "munis.json").read_text())
     for st in states or ("34",):
         polygons.build_wards(st, munis, Path(out_dir), pct=pct, force=force)
+        # Unsimplified wards (written by `build_wards`) → tract weights.
+        apportion.build_ward_crosswalk(st, Path(RAW) / "wards" / "tmp" / f"wards_{st}.geojson", Path(out_dir))
 
 
 @cli.command("districts")
