@@ -1,4 +1,4 @@
-"""Tract → ward crosswalk weights, from 2020 Census blocks.
+"""Tract → region crosswalk weights (wards, districts), from 2020 Census blocks.
 
 ACS publishes B08201 down to tracts, but tracts don't nest in wards. Each
 2020 block carries its housing-unit count (`HOUSING20`) and an internal
@@ -49,29 +49,50 @@ def blocks_csv(state_fips: str) -> Path:
     return out
 
 
+def block_join(state_fips: str, polys_geojson: Path, name: str) -> Path:
+    """CSV of housed 2020 blocks (`GEOID20`, `HOUSING20`, …) with the `GEOID`
+    of the `polys_geojson` region containing each block's internal point
+    (empty if none). Cached under `data/raw/apportion/`, keyed by `name`."""
+    blocks = blocks_csv(state_fips)
+    joined = Path(RAW) / "apportion" / f"blocks_{name}_{state_fips}.csv"
+    joined.parent.mkdir(parents=True, exist_ok=True)
+    if not joined.exists() or joined.stat().st_mtime < polys_geojson.stat().st_mtime:
+        _mapshaper(
+            "-i", str(blocks), "string-fields=GEOID20",
+            "-points", "x=INTPTLON20", "y=INTPTLAT20",
+            "-join", str(polys_geojson), "fields=GEOID",
+            "-o", str(joined),
+        )
+    return joined
+
+
+def block_regions(state_fips: str, polys_geojson: Path, name: str) -> dict[str, tuple[int, str]]:
+    """Block GEOID → (housing units, containing region GEOID or "")."""
+    with block_join(state_fips, polys_geojson, name).open() as f:
+        return {r["GEOID20"]: (int(float(r["HOUSING20"])), r.get("GEOID") or "") for r in csv.DictReader(f)}
+
+
+def tract_weights(state_fips: str, polys_geojson: Path, name: str) -> dict[str, list[tuple[str, float]]]:
+    """Per region of `polys_geojson` (unsimplified, with a `GEOID` property):
+    `[(tract, w), …]`, `w` = share of the tract's housing units inside the
+    region (blocks assigned by internal point). `name` keys the cached join."""
+    tract_hu: dict[str, int] = defaultdict(int)
+    tract_region_hu: dict[tuple[str, str], int] = defaultdict(int)
+    for block, (hu, region) in block_regions(state_fips, polys_geojson, name).items():
+        tract = block[:11]
+        tract_hu[tract] += hu
+        if region:
+            tract_region_hu[(tract, region)] += hu
+    by_region: dict[str, list[tuple[str, float]]] = defaultdict(list)
+    for (tract, region), hu in sorted(tract_region_hu.items()):
+        by_region[region].append((tract, round(hu / tract_hu[tract], 4)))
+    return dict(by_region)
+
+
 def build_ward_crosswalk(state_fips: str, wards_geojson: Path, out_dir: Path) -> Path:
     """Write `ward_tracts_<state>.json` from blocks joined to `wards_geojson`
     (unsimplified ward polygons with a `GEOID` property)."""
-    blocks = blocks_csv(state_fips)
-    joined = Path(RAW) / "wards" / "tmp" / f"blocks_wards_{state_fips}.csv"
-    _mapshaper(
-        "-i", str(blocks), "string-fields=GEOID20",
-        "-points", "x=INTPTLON20", "y=INTPTLAT20",
-        "-join", str(wards_geojson), "fields=GEOID",
-        "-o", str(joined),
-    )
-    tract_hu: dict[str, int] = defaultdict(int)
-    tract_ward_hu: dict[tuple[str, str], int] = defaultdict(int)
-    with joined.open() as f:
-        for r in csv.DictReader(f):
-            hu = int(float(r["HOUSING20"]))
-            tract = r["GEOID20"][:11]
-            tract_hu[tract] += hu
-            if r.get("GEOID"):
-                tract_ward_hu[(tract, r["GEOID"])] += hu
-    by_ward: dict[str, list[tuple[str, float]]] = defaultdict(list)
-    for (tract, ward), hu in sorted(tract_ward_hu.items()):
-        by_ward[ward].append((tract, round(hu / tract_hu[tract], 4)))
+    by_ward = tract_weights(state_fips, wards_geojson, "wards")
     out = Path(out_dir) / f"ward_tracts_{state_fips}.json"
     out.write_text(json.dumps(by_ward, separators=(",", ":")))
     n_pairs = sum(len(v) for v in by_ward.values())

@@ -1,0 +1,210 @@
+# Every source this project uses (or considered and set aside): what it is,
+# a link a person can check by hand, its terms of use, and whether automated
+# fetches work. `hhvs sources` merges it with the per-county officials
+# sources (`officials/nj_county_officials.json`) into
+# `www/public/data/sources.json`, rendered at `/sources`.
+#
+# `automated`:
+#   ok        — fetched by the pipeline (`hhvs …`), with its default client
+#   refused   — the site refuses automated fetches (HTTP 403); verify by hand
+#   link-only — not fetched automatically, by our choice; link for humans
+#   manual    — transcribed by hand / by research agents from the linked page
+#
+# Policy (2026-12-17): one honest fetch per URL; a refusal is recorded here,
+# never worked around (no browser User-Agents, no retries, no URL/ID probing).
+
+categories:
+  - id: vehicles
+    label: Households and vehicles
+  - id: boundaries
+    label: Boundaries
+  - id: officials
+    label: Elected officials
+  - id: rates
+    label: Counter rates
+  - id: basemap
+    label: Basemap
+
+sources:
+  acs-b08201:
+    category: vehicles
+    label: "ACS 5-year estimates, table B08201: household size by vehicles available"
+    publisher: US Census Bureau
+    url: https://data.census.gov/table/ACSDT5Y2024.B08201
+    data: https://api.census.gov/data/2024/acs/acs5
+    terms: US federal government data, not subject to copyright (17 U.S.C. § 105); Census Data API terms of service
+    terms_url: https://www.census.gov/data/developers/about/terms-of-service.html
+    used_for: Households, car-free households and vehicles for every state, county, municipality and tract (5-year releases through 2024; 1-year where published). Vehicles count "4 or more" as 4.
+    automated: ok
+  acs-b01003:
+    category: vehicles
+    label: "ACS 5-year estimates, table B01003: total population"
+    publisher: US Census Bureau
+    url: https://data.census.gov/table/ACSDT5Y2024.B01003
+    data: https://api.census.gov/data/2024/acs/acs5
+    terms: US federal government data, not subject to copyright (17 U.S.C. § 105)
+    terms_url: https://www.census.gov/data/developers/about/terms-of-service.html
+    used_for: Per-capita vehicle rates.
+    automated: ok
+
+  tiger-2024:
+    category: boundaries
+    label: TIGER/Line 2024 shapefiles (states, counties, county subdivisions, places, tracts, 119th Congress districts, state legislative districts, water)
+    publisher: US Census Bureau
+    url: https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2024.html
+    data: https://www2.census.gov/geo/tiger/TIGER2024/
+    terms: US federal government data, not subject to copyright (17 U.S.C. § 105)
+    used_for: Every map polygon except wards and county commissioner districts. NJ polygons are clipped to the shoreline by erasing AREAWATER bodies of 1 km² or more.
+    automated: ok
+  tiger-2020-blocks:
+    category: boundaries
+    label: 2020 Census tabulation blocks (TABBLOCK20), with housing-unit counts
+    publisher: US Census Bureau
+    url: https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2020.html
+    data: https://www2.census.gov/geo/tiger/TIGER2020/TABBLOCK20/
+    terms: US federal government data, not subject to copyright (17 U.S.C. § 105)
+    used_for: Apportioning tract estimates to wards and districts. Each block is assigned to the ward/district containing its internal point; a tract's share is the fraction of its housing units in those blocks.
+    automated: ok
+  tiger-2020-vtd:
+    category: boundaries
+    label: 2020 Census voting districts (VTDs)
+    publisher: US Census Bureau
+    url: https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2020.html
+    data: https://www2.census.gov/geo/tiger/TIGER2020PL/LAYER/VTD/2020/
+    terms: US federal government data, not subject to copyright (17 U.S.C. § 105)
+    used_for: NJ ward polygons outside Hudson County (VTD names embed the ward). These are 2020 lines; wards redrawn since are not reflected.
+    automated: ok
+  hudson-wards:
+    category: boundaries
+    label: Hudson County municipal wards (2022 redistricting)
+    publisher: Hudson County (ArcGIS Online)
+    url: https://hudsoncogis.maps.arcgis.com/apps/dashboards/0c233d4460d14f0e9ccdc2ac29f4aa4e
+    data: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/Hudson_County_Municipal_Wards/FeatureServer/21
+    terms: Public web service; no license or copyright text stated
+    as_of: "2023-05-12 (layer data last edited)"
+    used_for: Ward polygons for Hudson County's 12 municipalities.
+    automated: ok
+  hudson-cocom:
+    category: boundaries
+    label: Hudson County commissioner districts
+    publisher: Hudson County (ArcGIS Online)
+    url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/Hudson_County_Commissioner_Districts/FeatureServer/4
+    terms: Public web service; no license or copyright text stated
+    as_of: "2026-02-06 (layer data last edited)"
+    used_for: Commissioner-district polygons (9 districts, 2022 lines) and each district's commissioner.
+    automated: ok
+  njogis-election-districts:
+    category: boundaries
+    label: NJOGIS election districts (statewide; includes commissioner-district numbers)
+    publisher: NJ Office of GIS
+    url: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Election_Districts_for_New_Jersey/FeatureServer/0
+    as_of: "2021-11-24 (layer data last edited; flagged 'mature support')"
+    used_for: Not used yet. Atlantic's commissioner districts here predate its 2022 redistricting; Essex's are probably current but unconfirmed (details in the repo's data/officials/README.md).
+    automated: ok
+
+  hudson-precincts:
+    category: officials
+    label: Hudson County voting districts with every representing official (mayor through US senators)
+    publisher: Hudson County (ArcGIS Online)
+    url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/HC_Wards_and_Committee_Person_Districts/FeatureServer/17
+    terms: Public web service; no license or copyright text stated
+    as_of: "2026-11-09 (layer data last edited; fetched 2026-12-17)"
+    used_for: Hudson mayors, councils, ward council members, state legislators, governor; which precincts each represents.
+    automated: ok
+  county-rosters:
+    category: officials
+    label: NJ county commissioners, executives and sheriffs (all 21 counties)
+    publisher: Compiled here from county, election-results and news sources (per county, below)
+    url: https://github.com/hudcostreets/household-vehicles/tree/main/data/officials
+    used_for: County officials statewide, incl. people elected 2026-11-03 who take office 2027-01-01.
+    as_of: "2026-12-16"
+    automated: manual
+  congress-legislators:
+    category: officials
+    label: "@unitedstates/congress-legislators: current members of Congress"
+    publisher: The @unitedstates project (GovTrack and contributors)
+    url: https://github.com/unitedstates/congress-legislators
+    data: https://unitedstates.github.io/congress-legislators/legislators-current.json
+    terms: CC0 1.0 (public domain dedication; see the repo README)
+    as_of: "fetched 2026-12-17"
+    used_for: NJ's US senators and representatives, their parties and term dates.
+    automated: ok
+  clarity-enr:
+    category: officials
+    label: Clarity Elections (Scytl) results pages used by several NJ county clerks
+    publisher: County clerks, via Clarity ENR
+    url: https://results.enr.clarityelections.com/NJ/Hudson/127495/
+    used_for: Nov 3, 2026 results for counties that publish there (links from each county's sources below).
+    automated: link-only
+    note: Clarity refuses generic automated clients; we only link to it. On 2026-12-16 research agents wrongly probed ~1,350 election IDs there; that won't recur.
+  ballotpedia:
+    category: officials
+    label: Ballotpedia
+    publisher: Lucy Burns Institute
+    url: https://ballotpedia.org/
+    terms: Officeholder data API is a paid, licensed product; licensed data can't be redistributed
+    terms_url: https://developer.ballotpedia.org/
+    used_for: Not used (cited in a few county source lists for cross-checks only).
+    automated: link-only
+
+  aaa-ownership:
+    category: rates
+    label: AAA, cost of car ownership
+    publisher: AAA
+    url: https://www.aaa.com/autorepair/articles/breaking-down-the-cost-of-car-ownership
+    used_for: "Spent on car ownership: $12,000 per vehicle per year."
+    automated: link-only
+  nyfed-hhdc:
+    category: rates
+    label: NY Fed Household Debt and Credit report
+    publisher: Federal Reserve Bank of New York
+    url: https://www.newyorkfed.org/microeconomics/hhdc
+    used_for: "Car-loan interest: NJ ≈$46.5B outstanding × 6.5% APR ≈ $3B/yr, ÷ 6.6M NJ vehicles."
+    automated: link-only
+  nj-gasoline:
+    category: rates
+    label: NJ.com on NJ gasoline consumption
+    publisher: NJ Advance Media
+    url: https://www.nj.com/business/2026/02/the-real-reason-your-nj-gas-costs-keep-changing-its-not-just-the-price-per-gallon.html
+    used_for: "Gasoline: NJ 3.44B gallons/yr ÷ 6.6M vehicles."
+    automated: link-only
+  ccc-crash-course:
+    category: rates
+    label: CCC Crash Course (Q4 2025)
+    publisher: CCC Intelligent Solutions
+    url: https://www.cccis.com/reports/crash-course-2025/q4
+    used_for: "Vehicles totaled: NJ ≈85K × ≈$13.7K actual cash value ÷ 6.6M vehicles."
+    automated: link-only
+  hccs-deck:
+    category: rates
+    label: HCCS Q1-2026 offsite deck (not public)
+    publisher: Hudson County Complete Streets
+    used_for: The per-vehicle derivations above (state totals ÷ ~6.6M registered NJ vehicles). Not publicly linkable yet; the arithmetic is shown with each counter.
+    automated: manual
+
+  stadia:
+    category: basemap
+    label: Stadia Maps tiles (OpenStreetMap data)
+    publisher: Stadia Maps, OpenMapTiles, OpenStreetMap contributors
+    url: https://stadiamaps.com/
+    terms: "Attribution required: © Stadia Maps © OpenMapTiles © OpenStreetMap contributors (ODbL)"
+    terms_url: https://www.openstreetmap.org/copyright
+    used_for: The map's background tiles.
+    automated: ok
+
+# Hosts that refused automated fetches on 2026-12-16 and again on 2026-12-17
+# (WebFetch, one attempt each). Their pages are listed on /sources for
+# checking by hand.
+refused_hosts:
+  - www.atlanticcountynj.gov
+  - middlesexcountynj.gov
+  - www.middlesexcountynj.gov
+  - www.mercercounty.org
+  - www.passaiccountynj.org
+  - www.somersetcountynj.gov
+  - www.warrencountyvotes.com
+  - ccclerknj.com
+  - hudsoncountyview.com
+  - centraljersey.com
+  - communitynews.org
+  - www.tapinto.net

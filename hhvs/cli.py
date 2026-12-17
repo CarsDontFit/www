@@ -14,7 +14,7 @@ from pandas import DataFrame, concat
 
 import json
 
-from hhvs import apportion, b01003, b08201, places, polygons
+from hhvs import apportion, b01003, b08201, electeds, juris, places, polygons, sources
 from hhvs.b08201 import fetch_release
 from hhvs.census import ALL_STATE_FIPS, Geo, FIPS_STATE, state_counties
 from hhvs.paths import PROCESSED, RAW, WWW_DATA
@@ -443,7 +443,7 @@ def places_cmd(state, county, data_dir):
 
 
 @cli.command("polygons")
-@opt("-l", "--level", type=Choice(["state", "county", "cousub", "place", "tract"]),
+@opt("-l", "--level", type=Choice(["state", "county", "cousub", "place", "tract", "cd", "sldu"]),
      default="county", show_default=True, help="Geo level to ingest")
 @opt("-y", "--year", type=int, default=2024, show_default=True, help="TIGER vintage year")
 @opt("-s", "--state", multiple=True, help="State FIPS (required for sub-state levels). "
@@ -463,10 +463,12 @@ def polygons_cmd(level, year, state, pct, out_dir, force, water_state):
       hhvs polygons -l cousub -s 34            # NJ MCDs → cousub_34_2024.json
       hhvs polygons -l place  -s 06            # CA places → place_06_2024.json
       hhvs polygons -l tract  -s 34            # NJ tracts → tract_34_2024.json
+      hhvs polygons -l cd     -s 34            # NJ congressional districts → cd_34_2024.json
+      hhvs polygons -l sldu   -s 34            # NJ legislative districts → sldu_34_2024.json
     """
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    needs_state = level in ("cousub", "place", "tract")
+    needs_state = level in ("cousub", "place", "tract", "cd", "sldu")
     if needs_state:
         states = state or ALL_STATE_FIPS
     else:
@@ -512,6 +514,45 @@ def wards_cmd(pct, out_dir, force, states):
 def districts_cmd(pct, out_dir, force):
     """Build Hudson County voting districts + their officials (`districts_34017.json`)."""
     polygons.build_hudson_districts(Path(out_dir), pct=pct, force=force)
+
+
+@cli.command("juris")
+@opt("-p", "--pct", type=float, default=0.15, show_default=True, help="Commissioner-district polygons: fraction of vertices to keep")
+@opt("-o", "--out-dir", default=WWW_DATA, show_default=True, help="Output directory")
+@opt("-y", "--year", type=int, default=2024, show_default=True, help="ACS 5Y vintage")
+@flag("-f", "--force", help="Re-fetch commissioner-district layers")
+@arg("states", nargs=-1)
+def juris_cmd(pct, out_dir, year, force, states):
+    """Jurisdictions (state → ward, congressional / legislative / commissioner
+    districts) with ACS totals and page paths: `juris_<state>.json`, plus
+    `cocom_<state>.json` polygons.
+
+    Needs `hhvs wards` (ward polygons) and `hhvs polygons -l cd|sldu` inputs.
+    """
+    for st in states or ("34",):
+        juris.build_cocom_topojson(st, Path(out_dir), pct=pct, force=force)
+        juris.build(st, year, Path(out_dir), force=False)
+
+
+@cli.command("electeds")
+@opt("-o", "--out-dir", default=WWW_DATA, show_default=True, help="Output directory")
+@arg("states", nargs=-1)
+def electeds_cmd(out_dir, states):
+    """Elected officials index (`electeds_<state>.json`), from the county
+    rosters, Hudson's precinct layer and @unitedstates/congress-legislators.
+
+    Needs `hhvs juris` and `hhvs districts` outputs.
+    """
+    for st in states or ("34",):
+        electeds.build(st, Path(out_dir))
+
+
+@cli.command("sources")
+@opt("-o", "--out-dir", default=WWW_DATA, show_default=True, help="Output directory")
+def sources_cmd(out_dir):
+    """Sources registry (`data/sources.yml` + county roster sources) → `sources.json`."""
+    sources.build(Path(out_dir))
+
 
 if __name__ == "__main__":
     cli()

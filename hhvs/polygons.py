@@ -7,6 +7,8 @@ Layout:
 - <YEAR>/COUSUB/tl_<YEAR>_<state>_cousub.zip            (per state)
 - <YEAR>/PLACE/tl_<YEAR>_<state>_place.zip              (per state)
 - <YEAR>/TRACT/tl_<YEAR>_<state>_tract.zip              (per state)
+- <YEAR>/CD/tl_<YEAR>_<state>_cd119.zip                 (per state)
+- <YEAR>/SLDU/tl_<YEAR>_<state>_sldu.zip                (per state)
 
 We cache raw zips under ``data/raw/tiger/`` and shell out to mapshaper for
 topology-preserving simplification, emitting compact TopoJSON to
@@ -42,17 +44,28 @@ _LEVEL_SPEC: dict[str, tuple[str, bool, str]] = {
     "cousub": ("COUSUB", True,  "cousub_{state}_{year}.json"),
     "place":  ("PLACE",  True,  "place_{state}_{year}.json"),
     "tract":  ("TRACT",  True,  "tract_{state}_{year}.json"),
+    # 119th Congress districts; state legislative districts (upper chamber —
+    # NJ's Senate and Assembly share one set of 40 districts).
+    "cd":     ("CD",     True,  "cd_{state}_{year}.json"),
+    "sldu":   ("SLDU",   True,  "sldu_{state}_{year}.json"),
 }
+
+# TIGER file-name tokens that differ from the level name.
+_FILE_TOKEN = {"cd": "cd119"}
+
+# Levels whose TIGER files lack `NAME`; mapshaper copies it from this field.
+_NAME_FIELD = {"cd": "NAMELSAD", "sldu": "NAMELSAD"}
 
 
 def tiger_zip_url(level: str, year: int, state_fips: str | None) -> str:
     subdir, per_state, _ = _LEVEL_SPEC[level]
+    token = _FILE_TOKEN.get(level, level)
     if per_state:
         if not state_fips:
             raise ValueError(f"level={level!r} requires a state FIPS")
-        name = f"tl_{year}_{state_fips}_{level}.zip"
+        name = f"tl_{year}_{state_fips}_{token}.zip"
     else:
-        name = f"tl_{year}_us_{level}.zip"
+        name = f"tl_{year}_us_{token}.zip"
     return f"{TIGER_BASE}/TIGER{year}/{subdir}/{name}"
 
 
@@ -60,7 +73,8 @@ def tiger_zip_cache_path(level: str, year: int, state_fips: str | None) -> Path:
     cache_dir = Path(RAW) / "tiger" / f"TIGER{year}" / level
     cache_dir.mkdir(parents=True, exist_ok=True)
     suffix = state_fips if state_fips else "us"
-    return cache_dir / f"tl_{year}_{suffix}_{level}.zip"
+    # Named as on the server: mapshaper names the layer after the zip's stem.
+    return cache_dir / f"tl_{year}_{suffix}_{_FILE_TOKEN.get(level, level)}.zip"
 
 
 def output_path(level: str, year: int, state_fips: str | None, out_dir: Path) -> Path:
@@ -140,6 +154,7 @@ def simplify_to_topojson(
     pct: float,
     keep_fields: tuple[str, ...] = ("GEOID", "NAME", "STATEFP", "ALAND"),
     water: list[Path] | None = None,
+    name_field: str | None = None,
 ) -> None:
     """Run mapshaper to simplify the shapefile inside `zip_path` and write
     a compact TopoJSON to `out_path`, first erasing `water` (AREAWATER zips).
@@ -154,9 +169,11 @@ def simplify_to_topojson(
     fields_arg = ",".join(keep_fields)
     water = water or []
     layer = zip_path.stem
+    name_args = ["-each", f"NAME = {name_field}", f"target={layer}"] if name_field else []
     cmd = [
         "mapshaper",
         "-i", str(zip_path), *map(str, water), *(["combine-files"] if water else []),
+        *name_args,
         *_erase_water_args(layer, water),
         "-simplify", "weighted", f"{pct}", "keep-shapes", f"target={layer}",
         "-filter-fields", fields_arg, f"target={layer}",
@@ -192,7 +209,7 @@ def build(
         return out
     zip_path = download_zip(level, year, state_fips, force=False)
     water = [z for st in water_states for z in areawater_zips(st, year)]
-    simplify_to_topojson(zip_path, out, pct=pct, water=water)
+    simplify_to_topojson(zip_path, out, pct=pct, water=water, name_field=_NAME_FIELD.get(level))
     return out
 
 
