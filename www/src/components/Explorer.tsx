@@ -4,7 +4,6 @@ import type { Layout, PlotData } from 'plotly.js'
 import { useUrlState } from 'use-prms'
 import { useActions } from 'use-kbd'
 import Toggle, { type ToggleOption } from './Toggle'
-import { GeoOmnibar } from './GeoOmnibar'
 import { useParquet } from '../lib/useParquet'
 import { usePlacesByCounty } from '../lib/usePlacesByCounty'
 import { topLevelByGeoYear } from '../lib/transform'
@@ -324,7 +323,6 @@ export default function Explorer() {
 
   return (
     <div>
-      <GeoOmnibar setStateFips={setStateFips} setCountyFips={setCountyFips} setLevel={setLevel} />
       {needsStatePick && <div className="loading">Select a state to view {level === 'place' ? 'places' : 'municipalities'}.</div>}
       {!needsStatePick && loading && <div className="loading">Loading {b08201Url}…</div>}
       {!needsStatePick && error && <div className="error">Error: {error}</div>}

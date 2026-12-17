@@ -2,8 +2,9 @@ import { useEffect, useMemo, useState } from 'react'
 import { useUrlState } from 'use-prms'
 import { useParquet } from '../lib/useParquet'
 import { topLevelByGeoYear } from '../lib/transform'
-import { countyParam, muniParam, sinceParam, stateParam, untilParam } from '../lib/params'
-import { COUNTERS, dateMs, selectedRegion, stateAbbr, yearsBetween } from '../lib/counters'
+import { countyParam, muniParam, stateParam } from '../lib/params'
+import { selectedRegion, stateAbbr } from '../lib/counters'
+import { CounterGrid, CounterRange, jan1, standardPresets, useCounterRange } from './CounterGrid'
 import { STATES } from '../lib/states'
 import { totalVehiclesFromBuckets, type B08201Row } from '../lib/types'
 
@@ -21,17 +22,6 @@ function loadCountyNames(): Promise<Map<string, string>> {
 function shortName(name: string): string {
   const head = name.split(',')[0].trim()
   return head.replace(/\s+(city|town|township|borough|village|CDP)$/i, '')
-}
-
-function fmt(v: number, digits = 0): string {
-  return v.toLocaleString('en-US', { maximumFractionDigits: digits, minimumFractionDigits: digits })
-}
-
-function fmtBig(v: number): string {
-  if (v >= 1e9) return `${fmt(v / 1e9, 2)}B`
-  if (v >= 1e6) return `${fmt(v / 1e6, 1)}M`
-  if (v >= 1e3) return `${fmt(v / 1e3, 0)}K`
-  return fmt(v)
 }
 
 export default function Counters() {
@@ -60,30 +50,7 @@ export default function Counters() {
     return { year, households, vehicles, carFree, name }
   }, [data, region.level, region.geoid])
 
-  const [now, setNow] = useState(() => Date.now())
-  useEffect(() => {
-    const t = window.setInterval(() => setNow(Date.now()), 100)
-    return () => window.clearInterval(t)
-  }, [])
-  // Date range: `?since` (default Jan 1, i.e. YTD) → `?until` (default now,
-  // ticking live).
-  const [since, setSince] = useUrlState('since', sinceParam)
-  const [until, setUntil] = useUrlState('until', untilParam)
-  const thisYear = new Date(now).getFullYear()
-  const jan1 = `${thisYear}-01-01`
-  const startMs = dateMs(since || jan1)
-  const endMs = until ? dateMs(until) : now
-  const years = yearsBetween(startMs, endMs)
-  const preset = !since && !until ? 'ytd'
-    : since === '2020-01-01' && !until ? '2020'
-    : 'custom'
-  const [custom, setCustom] = useState(preset === 'custom')
-  const onPreset = (v: string) => {
-    setCustom(v === 'custom')
-    if (v === 'ytd') { setSince(''); setUntil('') }
-    else if (v === '2020') { setSince('2020-01-01'); setUntil('') }
-    else if (!since) setSince(jan1)
-  }
+  const range = useCounterRange(jan1())
 
   // Breadcrumb: US › state › county › muni, each clickable to zoom out.
   const crumbs: { label: string; onClick?: () => void }[] = [
@@ -122,49 +89,14 @@ export default function Counters() {
             </span>
           ))}
         </nav>
-        <span className="range">
-          <select value={custom ? 'custom' : preset} onChange={(e) => onPreset(e.target.value)}>
-            <option value="ytd">{thisYear} year to date</option>
-            <option value="2020">Since 2020</option>
-            <option value="custom">Custom range…</option>
-          </select>
-          {(custom || preset === 'custom') && (
-            <>
-              <input type="date" value={since || jan1} max={until || undefined} onChange={(e) => setSince(e.target.value === jan1 ? '' : e.target.value)} />
-              <span>→</span>
-              <input type="date" value={until} min={since || jan1} onChange={(e) => setUntil(e.target.value)} />
-              {!until && <span className="asof">now</span>}
-            </>
-          )}
-        </span>
+        <CounterRange range={range} presets={standardPresets()} />
       </div>
       {loading && !stats && <div className="loading">Loading…</div>}
       {stats && (
-        <>
-          <div className="counter-grid">
-            {COUNTERS.map((c) => {
-              const perYear = stats.vehicles * c.perVehicle
-              return (
-                <div key={c.key} className="counter">
-                  <div className="value">{c.prefix}{fmt(perYear * years)}{c.suffix}</div>
-                  <div className="label">{c.label}</div>
-                  <div className="rate">
-                    ≈ {c.prefix}{fmtBig(perYear)}{c.suffix}/yr · {c.basis}
-                    {c.sources.map((src) => (
-                      <span key={src.url}> · <a href={src.url} target="_blank" rel="noreferrer">{src.label}</a></span>
-                    ))}
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-          <div className="counter-basis">
-            {fmt(stats.vehicles)} household vehicles across {fmt(stats.households)} households
-            ({fmt(100 * stats.carFree / stats.households, 1)}% car-free) — ACS 5-year {stats.year}.
-            Counters = vehicles × per-vehicle rate × {fmt(years, 2)} years elapsed (vehicle count held at
-            the {stats.year} estimate across the whole range).
-          </div>
-        </>
+        <CounterGrid
+          stats={{ households: stats.households, vehicles: stats.vehicles, carFree: stats.carFree, year: stats.year }}
+          years={range.years}
+        />
       )}
     </div>
   )

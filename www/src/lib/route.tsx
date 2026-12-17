@@ -1,0 +1,42 @@
+import { useEffect, useState, type AnchorHTMLAttributes, type MouseEvent } from 'react'
+import { notifyLocationChange } from 'use-prms'
+
+const PATH_EVENT = 'hhvs:path'
+
+/** Client-side navigation: push `href`, tell `use-prms` hooks the query
+ *  changed, and re-render `usePath` subscribers. */
+export function navigate(href: string) {
+  if (href === location.pathname + location.search) return
+  history.pushState(null, '', href)
+  notifyLocationChange()
+  window.dispatchEvent(new Event(PATH_EVENT))
+  window.scrollTo(0, 0)
+}
+
+/** The current `location.pathname`, updated on `navigate` and back/forward. */
+export function usePath(): string {
+  const [path, setPath] = useState(location.pathname)
+  useEffect(() => {
+    const sync = () => setPath(location.pathname)
+    window.addEventListener('popstate', sync)
+    window.addEventListener(PATH_EVENT, sync)
+    return () => {
+      window.removeEventListener('popstate', sync)
+      window.removeEventListener(PATH_EVENT, sync)
+    }
+  }, [])
+  return path
+}
+
+/** An `<a>` that navigates in-app (plain clicks) or normally (modified
+ *  clicks, new tabs, other origins). */
+export function Link({ href, onClick, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) {
+  const handle = (e: MouseEvent<HTMLAnchorElement>) => {
+    onClick?.(e)
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    if (!href.startsWith('/')) return
+    e.preventDefault()
+    navigate(href)
+  }
+  return <a href={href} onClick={handle} {...rest} />
+}

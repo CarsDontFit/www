@@ -388,3 +388,114 @@
     section { padding: .6rem; }
   }
 }
+
+// ── Pages (region / elected / sources) ────────────────────────────────────
+.app header {
+  h1 a { color: inherit; text-decoration: none; }
+  .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .35rem 1rem;
+    margin-top: .5rem;
+    font-size: .9rem;
+    a { color: var(--link); text-decoration: none; &:hover { text-decoration: underline; } }
+    .muted { font-size: .8rem; }
+  }
+}
+.muted { color: var(--text-muted); }
+.small { font-size: .8rem; }
+.nowrap { white-space: nowrap; }
+
+.page-head {
+  h2 { margin: .15rem 0 .35rem !important; font-size: 1.5rem !important; }
+  .page-sub { color: var(--text-muted); font-size: .9rem; }
+}
+.page-crumbs {
+  font-size: .9rem;
+  .sep { margin: 0 .35rem; color: var(--text-muted); }
+  a { color: var(--link); text-decoration: none; &:hover { text-decoration: underline; } }
+}
+.person-head {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  .photo {
+    margin: 0;
+    flex: none;
+    img { display: block; width: 112px; height: auto; border-radius: 6px; }
+    figcaption { font-size: .65rem; color: var(--text-muted); max-width: 112px; margin-top: .2rem; }
+  }
+  .roles {
+    list-style: none;
+    padding: 0;
+    margin: .25rem 0 0;
+    li { margin: .35rem 0; }
+    .role-past { opacity: .65; }
+    a { color: var(--link); }
+  }
+  .src-links { font-size: .75rem; color: var(--text-muted); a { color: var(--text-muted); } }
+}
+.party {
+  display: inline-block;
+  font-size: .7rem;
+  font-weight: 600;
+  padding: 0 .35rem;
+  margin: 0 .35rem;
+  border-radius: 3px;
+  vertical-align: middle;
+  background: var(--border);
+  &.party-d { background: #2f5fa8; color: #fff; }
+  &.party-r { background: #b23a3a; color: #fff; }
+}
+.term { color: var(--text-muted); font-size: .8rem; margin-left: .35rem; &.upcoming { color: #d9a441; } }
+
+.officials {
+  h3 { font-size: .95rem; margin: 1rem 0 .25rem; }
+  .also { margin: .35rem 0 .5rem; .also-head { font-size: .9rem; } a { color: var(--link); } }
+  .coverage { margin-top: 1rem; }
+}
+.seats {
+  list-style: none;
+  padding: 0;
+  margin: .25rem 0;
+  li { padding: .2rem 0; border-bottom: 1px solid var(--border); &:last-child { border-bottom: none; } }
+  .seat-name { color: var(--link); font-weight: 600; text-decoration: none; &:hover { text-decoration: underline; } }
+  .seat-role { margin-left: .15rem; }
+  .seat-juris { margin-left: .5rem; font-size: .85rem; color: var(--link); }
+}
+.coverage { font-size: .8rem; a { color: var(--link); } }
+
+.subregions {
+  h3 { font-size: .95rem; margin: .5rem 0 .25rem; }
+  .sub-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 .5rem;
+    columns: 14em auto;
+    column-gap: 1.5rem;
+    font-size: .9rem;
+    li { break-inside: avoid; padding: .1rem 0; }
+    a { color: var(--link); text-decoration: none; &:hover { text-decoration: underline; } }
+  }
+}
+
+.sources {
+  a { color: var(--link); }
+  dl { margin: 0; }
+  .source { padding: .4rem 0; border-bottom: 1px solid var(--border); &:last-child { border-bottom: none; } }
+  dt { font-weight: 600; }
+  dd { margin: .15rem 0 0; font-size: .9rem; }
+  .auto-refused { color: #d9a441; }
+  .auto-ok { color: #5fae6e; }
+  ul { padding-left: 1.2rem; li { margin: .35rem 0; } }
+  .county-sources {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .85rem;
+    th, td { text-align: left; padding: .25rem .5rem .25rem 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+    a.auto-refused { color: #d9a441; }
+  }
+}
+.not-found code { font-size: .85rem; }
+.person-head .src-links a.auto-refused { color: #d9a441; }

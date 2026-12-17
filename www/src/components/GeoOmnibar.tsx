@@ -1,16 +1,14 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useOmnibarEndpoint } from 'use-kbd'
 import type { EndpointPagination, EndpointResponse, OmnibarEntry } from 'use-kbd'
 import { useUrlState } from 'use-prms'
-import { muniParam, stateParam } from '../lib/params'
+import { countyParam, levelParam, muniParam, stateParam } from '../lib/params'
 import { STATES, STRONG_MCD_STATES } from '../lib/states'
 import type { GeoLevel } from '../lib/types'
-
-interface GeoOmnibarProps {
-  setStateFips: (v: string) => void
-  setCountyFips: (v: string) => void
-  setLevel: (v: GeoLevel) => void
-}
+import {
+  KIND_LABEL, jurisTitle, kindOf, officeRank, roleLabel, roleStatus, useElecteds, useJuris,
+} from '../lib/electeds'
+import { navigate } from '../lib/route'
 
 type CountyRow = [stateFips: string, countyFips: string, name: string]
 /** `munis.json` rows: MCDs (`"c"`) in strong-MCD states, places (`"p"`) elsewhere.
@@ -18,19 +16,30 @@ type CountyRow = [stateFips: string, countyFips: string, name: string]
 type MuniRow = [geoid: string, level: 'c' | 'p', name: string, typeWord: string, counties?: string[]]
 
 /**
- * Registers three Omnibar endpoints:
- *  - "states": all 50 states + DC + PR territories. Selecting one navigates
- *    to that state's place/MCD view (auto-picked by `STRONG_MCD_STATES`).
- *  - "counties": all ~3,200 US counties. Selecting one drills to its
- *    place/MCD view filtered to that county.
- *  - "munis": ~37K municipalities (MCDs or places, per state). Selecting one
- *    also sets `?m`, which scopes the counters to it.
- *
- * No router — entries are action entries that mutate URL params via
- * the setters from the Explorer's `useUrlState` hooks.
+ * Registers the Omnibar's geo + people endpoints:
+ *  - "states": all 50 states + DC + PR territories → that state on the map.
+ *  - "counties": all ~3,200 US counties; "munis": ~37K municipalities (MCDs
+ *    or places, per state). NJ ones open their page (`/nj/…`); elsewhere they
+ *    select the region on the map (`?s` / `?c` / `?m`).
+ *  - "districts": NJ wards, congressional / legislative / commissioner
+ *    districts → their pages.
+ *  - "people": NJ elected officials → `/e/<slug>`.
  */
-export function GeoOmnibar({ setStateFips, setCountyFips, setLevel }: GeoOmnibarProps) {
-  const [, setMuni] = useUrlState('m', muniParam)
+export function GeoOmnibar() {
+  const [, setStateFipsRaw] = useUrlState('s', stateParam)
+  const [, setCountyFipsRaw] = useUrlState('c', countyParam)
+  const [, setMuniRaw] = useUrlState('m', muniParam)
+  const [, setLevelRaw] = useUrlState('l', levelParam)
+  // Map selections live on the home page: go there first.
+  const home = useCallback(() => { if (location.pathname !== '/') navigate('/') }, [])
+  const setStateFips = useCallback((v: string) => { home(); setStateFipsRaw(v) }, [home, setStateFipsRaw])
+  const setCountyFips = useCallback((v: string) => { home(); setCountyFipsRaw(v) }, [home, setCountyFipsRaw])
+  const setMuni = useCallback((v: string) => { home(); setMuniRaw(v) }, [home, setMuniRaw])
+  const setLevel = useCallback((v: GeoLevel) => { home(); setLevelRaw(v) }, [home, setLevelRaw])
+  const jf = useJuris()
+  const el = useElecteds()
+  /** The `/nj/…` page for a county / muni GEOID, if there is one. */
+  const pageOf = useCallback((kind: 'county' | 'muni', geoid: string) => jf?.juris[`${kind}:${geoid}`]?.path, [jf])
   // Rank the currently selected state's matches first (NJ by default).
   const [curState] = useUrlState('s', stateParam)
   // Static state list
@@ -73,13 +82,15 @@ export function GeoOmnibar({ setStateFips, setCountyFips, setLevel }: GeoOmnibar
       group: 'Counties',
       keywords: [stateNameByFips[sf] ?? '', sf, cf],
       handler: () => {
+        const page = pageOf('county', sf + cf)
+        if (page) return navigate(page)
         setStateFips(sf)
         setCountyFips(cf)
         setMuni('')
         setLevel(STRONG_MCD_STATES.has(sf) ? 'cousub' : 'place')
       },
     }))
-  ), [counties, stateNameByFips, setStateFips, setCountyFips, setMuni, setLevel])
+  ), [counties, stateNameByFips, setStateFips, setCountyFips, setMuni, setLevel, pageOf])
 
   // Lazily load the municipality index (~1.3MB, ~340KB gzipped)
   const [munis, setMunis] = useState<MuniRow[]>([])
@@ -118,6 +129,8 @@ export function GeoOmnibar({ setStateFips, setCountyFips, setLevel }: GeoOmnibar
         group: 'Municipalities',
         keywords: [typeWord, ...countyNames, abbr, stateNameByFips[sf] ?? ''],
         handler: () => {
+          const page = isMcd ? pageOf('muni', geoid) : undefined
+          if (page) return navigate(page)
           setStateFips(sf)
           setCountyFips(cf)
           setMuni(geoid)
@@ -125,7 +138,42 @@ export function GeoOmnibar({ setStateFips, setCountyFips, setLevel }: GeoOmnibar
         },
       }
     })
-  ), [munis, countyNameByGeoid, stateAbbrByFips, stateNameByFips, setStateFips, setCountyFips, setMuni, setLevel])
+  ), [munis, countyNameByGeoid, stateAbbrByFips, stateNameByFips, setStateFips, setCountyFips, setMuni, setLevel, pageOf])
+
+  const districtEntries = useMemo<OmnibarEntry[]>(() => (
+    Object.entries(jf?.juris ?? {})
+      .filter(([k]) => ['ward', 'cd', 'ld', 'cocom'].includes(kindOf(k)))
+      .map(([k, j]) => {
+        const kind = kindOf(k)
+        const short = kind === 'cd' ? `CD-${j.name.replace(/\D+/g, '')}` : kind === 'ld' ? `LD-${j.name.replace(/\D+/g, '')}` : ''
+        return {
+          id: k,
+          label: jurisTitle(jf!.juris, k),
+          description: `${KIND_LABEL[kind]} · NJ`,
+          group: 'Districts & wards',
+          keywords: [short, j.name, 'NJ', 'New Jersey'],
+          handler: () => navigate(j.path),
+        }
+      })
+  ), [jf])
+
+  const peopleEntries = useMemo<OmnibarEntry[]>(() => (
+    Object.entries(el?.people ?? {}).map(([slug, p]) => {
+      const roles = [...p.roles]
+        .filter((r) => roleStatus(r) !== 'past')
+        .sort((a, b) => officeRank(a.office) - officeRank(b.office))
+      const r = roles[0] ?? p.roles[0]
+      const where = jf?.juris[r.juris] ? jurisTitle(jf.juris, r.juris) : ''
+      return {
+        id: `person:${slug}`,
+        label: p.name,
+        description: [roleLabel(r), where, p.party].filter(Boolean).join(' · '),
+        group: 'People',
+        keywords: [...roles.map((x) => x.office), ...roles.map((x) => jf?.juris[x.juris]?.name ?? ''), 'NJ'],
+        handler: () => navigate(`/e/${slug}`),
+      }
+    })
+  ), [el, jf])
 
   const stateFilter = useMemo(() => filterFn(stateEntries, curState), [stateEntries, curState])
   const countyFilter = useMemo(() => filterFn(countyEntries, curState), [countyEntries, curState])
@@ -148,6 +196,21 @@ export function GeoOmnibar({ setStateFips, setCountyFips, setLevel }: GeoOmnibar
     group: 'Municipalities',
     minQueryLength: 2,
     pageSize: 20,
+  })
+  // NJ-only: rank NJ first regardless of the map's state.
+  const districtFilter = useMemo(() => filterFn(districtEntries, ''), [districtEntries])
+  const peopleFilter = useMemo(() => filterFn(peopleEntries, ''), [peopleEntries])
+  useOmnibarEndpoint('people', {
+    filter: peopleFilter,
+    group: 'People',
+    minQueryLength: 2,
+    pageSize: 10,
+  })
+  useOmnibarEndpoint('districts', {
+    filter: districtFilter,
+    group: 'Districts & wards',
+    minQueryLength: 2,
+    pageSize: 10,
   })
 
   return null

@@ -226,7 +226,29 @@ function urlsFor(mapLevel: MapLevel, stateFips: string, release: Release, needPo
   }
 }
 
-export default function MapExplorer() {
+/** Regions containing a point, coarse → fine. */
+export interface RegionCtx {
+  county?: PolygonFeature
+  muni?: PolygonFeature
+  ward?: PolygonFeature
+}
+
+export interface MapFocus {
+  /** The region to highlight and frame (`undefined` while loading). */
+  feature: PolygonFeature | undefined
+  /** Its polygon set is still loading: hold the first fit until it lands. */
+  pending: boolean
+}
+
+export interface MapExplorerProps {
+  /** Highlight/frame this region instead of the `?c` / `?m` selection. */
+  focus?: MapFocus
+  /** Replace the default click behavior (selecting via `?s`/`?c`/`?m`).
+   *  `ctx`: the county / muni / ward containing the click, when known. */
+  onRegionClick?: (f: PolygonFeature, level: MapLevel, ctx: RegionCtx | null) => void
+}
+
+export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps = {}) {
   const [release] = useUrlState('r', releaseParam)
   const [level] = useUrlState('l', levelParam)
   const [stateFips, setStateFips] = useUrlState('s', stateParam)
@@ -301,9 +323,9 @@ export default function MapExplorer() {
   // counters and chart): highlighted (outside faded), and framed by the first
   // load and "reset view", so the map agrees with the counters. None = the
   // whole state. `selPending` = selected, but its polygon isn't loaded yet.
-  const selFeature = muni ? selMuni?.[0] : countyFips && stateFips ? countyById.get(stateFips + countyFips) : undefined
+  const selFeature = focus ? focus.feature : muni ? selMuni?.[0] : countyFips && stateFips ? countyById.get(stateFips + countyFips) : undefined
   const selBBox = useMemo(() => (selFeature ? bboxOf(selFeature) : null), [selFeature])
-  const selPending = muni ? !selMuni : !!(countyFips && stateFips && !countyPolys)
+  const selPending = focus ? focus.pending : muni ? !selMuni : !!(countyFips && stateFips && !countyPolys)
   const wardLabels = useMemo(
     () => (wardBorders ?? []).flatMap((f) => {
       const p = labelPoint(f)
@@ -517,7 +539,7 @@ export default function MapExplorer() {
   const hoverCtx = useMemo(() => {
     if (!hover) return null
     const { f, lon, lat } = hover
-    const ctx: { county?: PolygonFeature; muni?: PolygonFeature; ward?: PolygonFeature } = {}
+    const ctx: RegionCtx = {}
     if (mapLevel === 'state') return ctx
     if (mapLevel !== 'county') {
       ctx.county = f.id.length >= 5 && mapLevel !== 'place'
@@ -680,12 +702,16 @@ export default function MapExplorer() {
   const onClick = useCallback((info: PickingInfo) => {
     const f = info.object as PolygonFeature | undefined
     if (!f?.id) return
+    if (onRegionClick) {
+      onRegionClick(f, mapLevel, hover?.f.id === f.id ? hoverCtx : null)
+      return
+    }
     setStateFips(f.id.slice(0, 2))
     const carriesCounty = mapLevel === 'county' || mapLevel === 'cousub' || mapLevel === 'tract'
     setCountyFips(carriesCounty ? f.id.slice(2, 5) : '')
     // MCD/place clicks select that municipality (scopes the counters).
     setMuni(mapLevel === 'cousub' || mapLevel === 'place' ? f.id : '')
-  }, [setStateFips, setCountyFips, setMuni, mapLevel])
+  }, [setStateFips, setCountyFips, setMuni, mapLevel, onRegionClick, hover, hoverCtx])
 
   const tooltipMetric = hover ? metricByGeoid?.get(hover.f.id) : undefined
 
