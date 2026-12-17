@@ -114,6 +114,29 @@ def build_cocom_topojson(state: str, out_dir: Path, pct: float, force: bool = Fa
     return out
 
 
+def build_outlines_topojson(state: str, out_dir: Path, year: int = 2024, pct: float = 0.05) -> Path:
+    """`outlines_<state>.json`: the state's counties (`county` layer) and
+    their union (`state` layer), shoreline-clipped and heavily simplified:
+    context for OG cards, which can't afford the national county file."""
+    zip_path = download_zip("county", year, None)
+    layer = zip_path.stem
+    water = areawater_zips(state)
+    out = Path(out_dir) / f"outlines_{state}.json"
+    _mapshaper(
+        "-i", str(zip_path), *map(str, water), "combine-files",
+        "-filter", f"STATEFP == '{state}'", f"target={layer}",
+        *_erase_water_args(layer, water),
+        "-simplify", "weighted", f"{pct}", "keep-shapes", f"target={layer}",
+        "-filter-fields", "GEOID,NAME", f"target={layer}",
+        "-rename-layers", "county", f"target={layer}",
+        "-dissolve", "target=county", "+", "name=state",
+        "-each", f"GEOID = '{state}'", "target=state",
+        "-o", "format=topojson", "id-field=GEOID", "precision=0.0001", "target=county,state", str(out),
+    )
+    err(f"wrote {out} ({out.stat().st_size:,} bytes)")
+    return out
+
+
 def tiger_geojson(level: str, state: str, year: int = 2024) -> Path:
     """Unsimplified TIGER polygons (GeoJSON, `GEOID` + `NAMELSAD`)."""
     zip_path = download_zip(level, year, state)

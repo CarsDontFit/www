@@ -525,12 +525,14 @@ def districts_cmd(pct, out_dir, force):
 def juris_cmd(pct, out_dir, year, force, states):
     """Jurisdictions (state → ward, congressional / legislative / commissioner
     districts) with ACS totals and page paths: `juris_<state>.json`, plus
-    `cocom_<state>.json` polygons.
+    `cocom_<state>.json` polygons and `outlines_<state>.json` (county / state
+    outlines for OG cards).
 
     Needs `hhvs wards` (ward polygons) and `hhvs polygons -l cd|sldu` inputs.
     """
     for st in states or ("34",):
         juris.build_cocom_topojson(st, Path(out_dir), pct=pct, force=force)
+        juris.build_outlines_topojson(st, Path(out_dir), year=year)
         juris.build(st, year, Path(out_dir), force=False)
 
 
