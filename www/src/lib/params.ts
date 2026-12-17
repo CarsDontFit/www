@@ -179,9 +179,15 @@ export const heightParam: Param<number | undefined> = {
 // ?since=YYYY-MM-DD / ?until=YYYY-MM-DD — the counters' date range.
 // `since` defaults to Jan 1 of the current year (YTD); `until` defaults to
 // now (live ticking). '' = default, omitted from the URL.
-const ymdParam: Param<string> = {
+// `since` may instead be a relative duration (`1y`, `6mo`, `2w`, `30d`): a
+// rolling window ending at `until` (or now), so its total doesn't tick.
+const YMD_RE = /^\d{4}-\d{2}-\d{2}$/
+export const REL_RE = /^(\d+)(y|mo|w|d)$/
+export const sinceParam: Param<string> = {
   encode: (v) => v || undefined,
-  decode: (e) => (e && /^\d{4}-\d{2}-\d{2}$/.test(e) ? e : ''),
+  decode: (e) => (e && (YMD_RE.test(e) || REL_RE.test(e)) ? e : ''),
 }
-export const sinceParam = ymdParam
-export const untilParam = ymdParam
+export const untilParam: Param<string> = {
+  encode: (v) => v || undefined,
+  decode: (e) => (e && YMD_RE.test(e) ? e : ''),
+}

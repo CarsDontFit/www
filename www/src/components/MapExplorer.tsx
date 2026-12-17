@@ -273,15 +273,16 @@ export default function MapExplorer() {
   // follows its GEOID length.
   const muniLevel = STRONG_MCD_STATES.has(stateFips) ? 'cousub' : 'place'
   const hasWards = WARD_STATES.has(stateFips)
-  // Loaded regardless of `?b=`: they also drive the hover cascade. Wards
-  // only when toggled on (their cascade tier is opt-in too).
+  // Loaded regardless of `?b=`: they also drive the hover cascade and the
+  // drawer's rollups. Wards whenever tracts are shown (or their borders are).
   const { features: countyPolys } = usePolygons('/data/county_2024.json')
   const { features: muniPolys } = usePolygons(stateFips ? `/data/${muniLevel}_${stateFips}_2024.json` : '')
-  const { features: wardBorders } = usePolygons(
-    borders.includes('w') && hasWards ? `/data/wards_${stateFips}.json` : '',
+  const { features: wardPolys } = usePolygons(
+    hasWards && (mapLevel === 'tract' || borders.includes('w')) ? `/data/wards_${stateFips}.json` : '',
   )
   const countyBorders = borders.includes('c') ? countyPolys : null
   const muniBorders = borders.includes('m') ? muniPolys : null
+  const wardBorders = borders.includes('w') ? wardPolys : null
   // Hover-drawer rollups: muni- and county-level ACS for the containing
   // regions (5Y — the only release with MCD coverage), and Hudson's voting
   // districts, which carry every official representing them.
@@ -469,6 +470,26 @@ export default function MapExplorer() {
     }
   }, [])
 
+  // Ward ≈ Σ tract × (share of the tract's housing units inside the ward),
+  // from 2020 blocks (`hhvs wards` → `ward_tracts_<st>.json`). ACS has no
+  // ward-level tables, and tracts don't nest in wards.
+  const wardTracts = useJson<Record<string, [string, number][]>>(
+    mapLevel === 'tract' && hasWards ? `/data/ward_tracts_${stateFips}.json` : '',
+  )
+  // Tract → the ward holding most of its housing. Fallback for cursors over
+  // a tract's water (waterfront tracts run out to the state line; wards are
+  // land-only).
+  const tractWard = useMemo(() => {
+    const best = new Map<string, [string, number]>()
+    for (const [ward, pairs] of Object.entries(wardTracts ?? {})) {
+      for (const [tract, w] of pairs) {
+        const b = best.get(tract)
+        if (!b || w > b[1]) best.set(tract, [ward, w])
+      }
+    }
+    return best
+  }, [wardTracts])
+
   // Hover cascade: the regions containing the hovered feature, coarse →
   // fine, down to (not including) the map's own level. County comes from
   // the GEOID where it's embedded; muni/ward by point-in-polygon at the
@@ -485,13 +506,17 @@ export default function MapExplorer() {
     }
     if (mapLevel === 'tract') {
       ctx.muni = findContaining(muniPolys, lon, lat) ?? undefined
-      if (ctx.muni && wardBorders) {
+      if (ctx.muni && wardPolys) {
         const mid = ctx.muni.id
-        ctx.ward = wardBorders.find((w) => w.properties?.MUNI === mid && findContaining([w], lon, lat)) ?? undefined
+        const inMuni = wardPolys.filter((w) => w.properties?.MUNI === mid)
+        const fallback = tractWard.get(f.id)?.[0]
+        ctx.ward = findContaining(inMuni, lon, lat)
+          ?? (inMuni.length && fallback ? inMuni.find((w) => w.id === fallback) : undefined)
+          ?? undefined
       }
     }
     return ctx
-  }, [hover, mapLevel, countyById, countyPolys, muniPolys, wardBorders])
+  }, [hover, mapLevel, countyById, countyPolys, muniPolys, wardPolys, tractWard])
 
   const zoomStep = Math.round(viewport.zoom * 2) / 2
   const layers = useMemo(() => {
@@ -643,12 +668,6 @@ export default function MapExplorer() {
     () => (countyRollupRows ? metricsFrom(countyRollupRows, null, rollupYear) : null),
     [countyRollupRows, rollupYear],
   )
-  // Ward ≈ Σ tract × (share of the tract's housing units inside the ward),
-  // from 2020 blocks (`hhvs wards` → `ward_tracts_<st>.json`). ACS has no
-  // ward-level tables, and tracts don't nest in wards.
-  const wardTracts = useJson<Record<string, [string, number][]>>(
-    mapLevel === 'tract' && hasWards && borders.includes('w') ? `/data/ward_tracts_${stateFips}.json` : '',
-  )
   const wardRollup = useMemo(() => {
     const ward = hoverCtx?.ward
     const pairs = ward && wardTracts?.[ward.id]
@@ -668,9 +687,11 @@ export default function MapExplorer() {
   }, [hoverCtx, wardTracts, metricByGeoid])
   const district = useMemo(() => {
     if (!hover || !districts) return null
-    const d = findContaining(districts, hover.lon, hover.lat)
+    // Over water (see `tractWard`), look up from inside the hovered ward.
+    const wp = hoverCtx?.ward && labelPoint(hoverCtx.ward)
+    const d = findContaining(districts, hover.lon, hover.lat) ?? (wp ? findContaining(districts, wp[0], wp[1]) : null)
     return (d?.properties as unknown as DistrictOfficials | undefined) ?? null
-  }, [hover, districts])
+  }, [hover, hoverCtx, districts])
   const rollups = hover ? rollupsFor({
     ward: hoverCtx?.ward && String(hoverCtx.ward.properties?.NAME ?? ''),
     wardMetric: wardRollup?.metric ?? null,

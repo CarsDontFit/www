@@ -1,3 +1,4 @@
+import { REL_RE } from './params'
 import { STATES } from './states'
 import type { GeoLevel } from './types'
 
@@ -65,6 +66,24 @@ export function yearsBetween(startMs: number, endMs: number): number {
 export function dateMs(ymd: string): number {
   const [y, m, d] = ymd.split('-').map(Number)
   return new Date(y, m - 1, d).getTime()
+}
+
+/**
+ * A relative `since` (`1y`, `6mo`, `2w`, `30d`) ending at `endMs`: its
+ * calendar start instant, and its length in years (exact for `y`/`mo`, so
+ * "last 12 months" is exactly one year's worth).
+ */
+export function relWindow(rel: string, endMs: number): { startMs: number; years: number } | null {
+  const m = rel.match(REL_RE)
+  if (!m) return null
+  const n = Number(m[1])
+  const d = new Date(endMs)
+  switch (m[2]) {
+    case 'y': d.setFullYear(d.getFullYear() - n); return { startMs: d.getTime(), years: n }
+    case 'mo': d.setMonth(d.getMonth() - n); return { startMs: d.getTime(), years: n / 12 }
+    case 'w': return { startMs: endMs - n * 7 * 86_400_000, years: n * 7 * 86_400_000 / MS_PER_YEAR }
+    default: return { startMs: endMs - n * 86_400_000, years: n * 86_400_000 / MS_PER_YEAR }
+  }
 }
 
 export function ymd(ms: number): string {

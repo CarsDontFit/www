@@ -3,7 +3,7 @@ import { useUrlState } from 'use-prms'
 import { useParquet } from '../lib/useParquet'
 import { topLevelByGeoYear } from '../lib/transform'
 import { countyParam, muniParam, sinceParam, stateParam, untilParam } from '../lib/params'
-import { COUNTERS, dateMs, selectedRegion, stateAbbr, yearsBetween, ymd } from '../lib/counters'
+import { COUNTERS, dateMs, relWindow, selectedRegion, stateAbbr, yearsBetween, ymd } from '../lib/counters'
 import { STATES } from '../lib/states'
 import { totalVehiclesFromBuckets, type B08201Row } from '../lib/types'
 
@@ -65,25 +65,25 @@ export default function Counters() {
     const t = window.setInterval(() => setNow(Date.now()), 100)
     return () => window.clearInterval(t)
   }, [])
-  // Date range: `?since` (default Jan 1, i.e. YTD) → `?until` (default now,
-  // ticking live).
+  // Date range: `?since` (default Jan 1, i.e. YTD; or a relative `1y`-style
+  // rolling window) → `?until` (default now, ticking live).
   const [since, setSince] = useUrlState('since', sinceParam)
   const [until, setUntil] = useUrlState('until', untilParam)
   const thisYear = new Date(now).getFullYear()
   const jan1 = `${thisYear}-01-01`
-  const startMs = dateMs(since || jan1)
   const endMs = until ? dateMs(until) : now
-  const years = yearsBetween(startMs, endMs)
-  const yearAgo = ymd(new Date(now).setFullYear(thisYear - 1))
+  const rel = relWindow(since, endMs)
+  const startMs = rel ? rel.startMs : dateMs(since || jan1)
+  const years = rel ? rel.years : yearsBetween(startMs, endMs)
   const preset = !since && !until ? 'ytd'
-    : since === yearAgo && !until ? '12m'
+    : since === '1y' && !until ? '12m'
     : since === '2020-01-01' && !until ? '2020'
     : 'custom'
   const [custom, setCustom] = useState(preset === 'custom')
   const onPreset = (v: string) => {
     setCustom(v === 'custom')
     if (v === 'ytd') { setSince(''); setUntil('') }
-    else if (v === '12m') { setSince(yearAgo); setUntil('') }
+    else if (v === '12m') { setSince('1y'); setUntil('') }
     else if (v === '2020') { setSince('2020-01-01'); setUntil('') }
     else if (!since) setSince(jan1)
   }
@@ -134,7 +134,7 @@ export default function Counters() {
           </select>
           {(custom || preset === 'custom') && (
             <>
-              <input type="date" value={since || jan1} max={until || undefined} onChange={(e) => setSince(e.target.value === jan1 ? '' : e.target.value)} />
+              <input type="date" value={ymd(startMs)} max={until || undefined} onChange={(e) => setSince(e.target.value === jan1 ? '' : e.target.value)} />
               <span>→</span>
               <input type="date" value={until} min={since || jan1} onChange={(e) => setUntil(e.target.value)} />
               {!until && <span className="asof">now</span>}
@@ -165,8 +165,9 @@ export default function Counters() {
           <div className="counter-basis">
             {fmt(stats.vehicles)} household vehicles across {fmt(stats.households)} households
             ({fmt(100 * stats.carFree / stats.households, 1)}% car-free) — ACS 5-year {stats.year}.
-            Counters = vehicles × per-vehicle rate × {fmt(years, 2)} years elapsed (vehicle count held at
-            the {stats.year} estimate across the whole range).
+            Counters = vehicles × per-vehicle rate × {fmt(years, 2)} years
+            {rel ? ` (a rolling window ending ${until || 'now'}, so it holds steady)` : ' elapsed'}. The vehicle
+            count is held at the {stats.year} estimate across the whole range.
           </div>
         </>
       )}
