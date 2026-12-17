@@ -298,8 +298,8 @@ export default function MapExplorer() {
   const { features: selMuniPolys } = usePolygons(muni ? `/data/${selMuniLevel}_${muni.slice(0, 2)}_2024.json` : '')
   const selMuni = useMemo(() => selMuniPolys?.filter((f) => f.id === muni) ?? null, [selMuniPolys, muni])
   // The selected region (muni, else county; `?m` / `?c`, shared with the
-  // counters and chart): the first load and "reset view" frame it, so the map
-  // agrees with the counters (e.g. Hudson by default) rather than showing the
+  // counters and chart): highlighted (outside faded), and framed by the first
+  // load and "reset view", so the map agrees with the counters. None = the
   // whole state. `selPending` = selected, but its polygon isn't loaded yet.
   const selFeature = muni ? selMuni?.[0] : countyFips && stateFips ? countyById.get(stateFips + countyFips) : undefined
   const selBBox = useMemo(() => (selFeature ? bboxOf(selFeature) : null), [selFeature])
@@ -592,6 +592,15 @@ export default function MapExplorer() {
     // One translucent inverse mask per containing region: outside the
     // county gets every mask, inside county/outside muni one fewer, etc.
     const shade: [number, number, number] = isDark ? [14, 16, 26] : [255, 255, 255]
+    // The selection stays lit: everything outside it is shaded.
+    const selMask = fitSel && selFeature && new GeoJsonLayer({
+      id: 'selected-mask',
+      data: [inverseMask(selFeature)],
+      filled: true,
+      stroked: false,
+      pickable: false,
+      getFillColor: [...shade, 110],
+    })
     const masks = hover ? [hoverCtx?.county, hoverCtx?.muni, hoverCtx?.ward, hover.f]
       .filter((f): f is PolygonFeature => !!f)
       .map((f, i) => new GeoJsonLayer({
@@ -613,6 +622,7 @@ export default function MapExplorer() {
       getLineWidth: 2.5,
     })
     const overlays = [
+      selMask,
       ...masks,
       ...(borders.includes('w') ? borderSet('borders-ward', wardBorders, [255, 170, 60, 230], 1.5, hoverCtx?.ward) : []),
       borders.includes('w') && wardBorders && viewport.zoom >= 12 && new TextLayer({
@@ -629,7 +639,7 @@ export default function MapExplorer() {
       }),
       ...(borders.includes('m') ? borderSet('borders-muni', muniBorders, [...ink, 200], 1.6, activeMuni) : []),
       ...(borders.includes('c') ? borderSet('borders-county', countyBorders, [...ink, 230], 2.5, activeCounty) : []),
-      outline('selected-muni', selMuni, [255, 225, 60, 255], 3.5),
+      fitSel && selFeature && outline('selected', [selFeature], [255, 225, 60, 255], 3),
       hoverOutline,
     ].filter(Boolean)
     if (!polys || !metricByGeoid) return [basemap, ...overlays]
@@ -661,7 +671,7 @@ export default function MapExplorer() {
       }),
       ...overlays,
     ]
-  }, [polys, metricByGeoid, metric, valueOf, domain, extruded, elevationOf, densityHi, opacity, mapLevel, isDark, tileUrl, borders, countyBorders, muniBorders, wardBorders, wardLabels, selMuni, viewport.zoom >= 12, zoomStep, hover, hoverCtx])
+  }, [polys, metricByGeoid, metric, valueOf, domain, extruded, elevationOf, densityHi, opacity, mapLevel, isDark, tileUrl, borders, countyBorders, muniBorders, wardBorders, wardLabels, fitSel, selFeature, viewport.zoom >= 12, zoomStep, hover, hoverCtx])
 
 
   // Click a region to drive the detail chart below: set the shared state,

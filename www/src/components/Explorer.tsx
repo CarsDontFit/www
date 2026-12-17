@@ -163,7 +163,9 @@ export default function Explorer() {
     if (level === 'place' && placeGeoidsInCounty) {
       rows = rows.filter((r) => placeGeoidsInCounty.has(r.geoid))
     }
+    // Subsets with more than TOP_N members are cut to the TOP_N by the sort.
     const subset = describeSubset(level, stateFips, countyFips, placeCounties)
+      + (stateFips && rows.length > TOP_N ? ` (top ${TOP_N})` : '')
 
     if (view === 'pcap') {
       // Per-capita: join B01003 population on (geoid), sort by vehicles/person.
