@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import DeckGL from '@deck.gl/react'
-import { BitmapLayer, GeoJsonLayer, TextLayer } from '@deck.gl/layers'
+import { type BitmapLayerProps, BitmapLayer, GeoJsonLayer, TextLayer } from '@deck.gl/layers'
 import { TileLayer } from '@deck.gl/geo-layers'
 import { WebMercatorViewport, type PickingInfo } from '@deck.gl/core'
 import { stadiaTileUrl, useTouchPitch } from '@rdub/deck-map'
@@ -570,7 +570,8 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
       tileSize: 256,
       renderSubLayers: (props) => {
         const { boundingBox } = props.tile
-        return new BitmapLayer(props, {
+        // The sub-layer props carry the tile's URL as `data`; `image` takes it.
+        return new BitmapLayer(props as unknown as Partial<BitmapLayerProps>, {
           data: undefined,
           image: props.data,
           bounds: [boundingBox[0][0], boundingBox[0][1], boundingBox[1][0], boundingBox[1][1]],
@@ -676,12 +677,12 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
         opacity: opacity / 100,
         extruded,
         wireframe: extruded,
-        getFillColor: (f: PolygonFeature) => {
-          const v = valueOf(f)
+        getFillColor: (f) => {
+          const v = valueOf(f as PolygonFeature)
           if (v === null) return [0, 0, 0, 0]
           return colorFor(v, domain[0], domain[1], GREEN_IS_HIGH[metric])
         },
-        getElevation: extruded ? elevationOf : 0,
+        getElevation: (f) => extruded ? elevationOf(f as PolygonFeature) : 0,
         // Dark, recessive borders — at tract grain white outlines drown
         // out the fill, so keep them faint and thin there.
         getLineColor: [12, 14, 22, mapLevel === 'tract' ? 70 : 130],
@@ -793,6 +794,11 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
             hint={noHover ? 'Tap a region for details' : 'Hover a region for details'}
           />
         )}
+        <div className="map-attribution">
+          © <a href="https://stadiamaps.com/" target="_blank" rel="noreferrer">Stadia Maps</a>
+          {' '}© <a href="https://openmaptiles.org/" target="_blank" rel="noreferrer">OpenMapTiles</a>
+          {' '}© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a>
+        </div>
         {metricByGeoid && polys && (
           <div className="map-legend">
             <span className="lg-title">{METRIC_LABEL[metric]}</span>

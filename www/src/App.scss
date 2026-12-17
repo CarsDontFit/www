@@ -499,3 +499,17 @@
 }
 .not-found code { font-size: .85rem; }
 .person-head .src-links a.auto-refused { color: #d9a441; }
+
+// Basemap credit (required by Stadia / OpenMapTiles / OSM terms).
+.map-attribution {
+  position: absolute;
+  right: 14px;  // clear of the resize grip
+  bottom: 0;
+  z-index: 2;
+  padding: 1px 6px;
+  font-size: .65rem;
+  color: var(--text-muted);
+  background: color-mix(in srgb, var(--bg) 75%, transparent);
+  border-radius: 4px 4px 0 0;
+  a { color: inherit; text-decoration: none; &:hover { text-decoration: underline; } }
+}

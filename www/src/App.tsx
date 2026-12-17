@@ -23,11 +23,13 @@ import ElectedPage from './pages/ElectedPage'
 import ElectedsIndex from './pages/ElectedsIndex'
 import RegionPage from './pages/RegionPage'
 import SourcesPage from './pages/SourcesPage'
+import { useDocTitle } from './pages/shared'
 import './App.scss'
 
 const THEMES: Theme[] = ['dark', 'light', 'system']
 
 function Home() {
+  useDocTitle(null)
   return (
     <>
       <section>

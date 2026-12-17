@@ -1,17 +1,10 @@
 import { CounterGrid, CounterRange, jan1, standardPresets, useCounterRange, type RangePreset } from '../components/CounterGrid'
 import {
-  jurisTitle, officeRank, roleLabel, roleStatus, useElecteds, useJuris,
-  type ElectedsFile, type JurisFile, type Person, type Role,
+  jurisTitle, roleLabel, roleStatus, sortRoles, useElecteds, useJuris,
+  type ElectedsFile, type JurisFile, type Person,
 } from '../lib/electeds'
 import { Link } from '../lib/route'
-import { FocusMap, Loading, NotFound, PartyTag, TermNote, fmtDate, useSources, type SourcesFile } from './shared'
-
-const STATUS_ORDER = { current: 0, upcoming: 1, past: 2 } as const
-
-function sortRoles(roles: Role[]): Role[] {
-  return [...roles].sort((a, b) =>
-    STATUS_ORDER[roleStatus(a)] - STATUS_ORDER[roleStatus(b)] || officeRank(a.office) - officeRank(b.office))
-}
+import { FocusMap, Loading, NotFound, PartyTag, TermNote, fmtDate, useDocTitle, useSources, type SourcesFile } from './shared'
 
 /** `/e/<slug>`: one elected official. */
 export default function ElectedPage({ slug }: { slug: string }) {
@@ -74,6 +67,7 @@ function ElectedView({ person, jf, el }: { person: Person; jf: JurisFile; el: El
   ]
   const approx = j.tracts ? `apportioned from ${j.tracts} tracts by 2020 housing units` : undefined
   const status = roleStatus(primary)
+  useDocTitle(`${person.name}: ${roleLabel(primary)} · ${jurisTitle(juris, primary.juris)}`)
   return (
     <>
       <section className="page-head person-head">

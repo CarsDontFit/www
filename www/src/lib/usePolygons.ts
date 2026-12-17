@@ -54,7 +54,7 @@ async function fetchAndDecode(url: string): Promise<CachedPolygons> {
   const topo = (await res.json()) as TigerTopology
   const objName = Object.keys(topo.objects)[0]
   const obj = topo.objects[objName]
-  const fc = feature(topo as never, obj as never) as FeatureCollection<
+  const fc = feature(topo as never, obj as never) as unknown as FeatureCollection<
     Geometry,
     { GEOID?: string; NAME?: string; STATEFP?: string; ALAND?: number }
   >

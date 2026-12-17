@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from 'react'
+import { useCallback, useEffect, useMemo } from 'react'
 import MapExplorer, { type MapFocus, type RegionCtx } from '../components/MapExplorer'
 import type { MapLevel } from '../lib/params'
 import { usePolygons, type PolygonFeature } from '../lib/usePolygons'
@@ -8,6 +8,15 @@ import {
   type Juris, type JurisFile, type Seat,
 } from '../lib/electeds'
 import { Link, navigate } from '../lib/route'
+
+export const SITE_NAME: string = import.meta.env.VITE_SITE_NAME ?? 'Household Vehicles'
+
+/** `document.title` for in-app navigation (the Worker sets it on first load). */
+export function useDocTitle(title: string | null) {
+  useEffect(() => {
+    document.title = title ? `${title} · ${SITE_NAME}` : SITE_NAME
+  }, [title])
+}
 
 /** `sources.json` (`hhvs sources`). */
 export interface SourceEntry {

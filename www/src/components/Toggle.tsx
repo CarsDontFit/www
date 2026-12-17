@@ -10,21 +10,24 @@ import {
 } from '@floating-ui/react'
 import './Toggle.scss'
 
-export interface ToggleOption<V extends string = string> {
+/** Option values: strings, or booleans for on/off pairs (e.g. 2D / 3D). */
+export type ToggleValue = string | boolean
+
+export interface ToggleOption<V extends ToggleValue = string> {
   value: V
   label: ReactNode
   tooltip?: string
   disabled?: boolean
 }
 
-interface ToggleProps<V extends string = string> {
+interface ToggleProps<V extends ToggleValue = string> {
   options: ToggleOption<V>[]
   value: V
   onChange: (value: V) => void
   prefix?: ReactNode
 }
 
-function TooltipButton<V extends string>({
+function TooltipButton<V extends ToggleValue>({
   opt,
   active,
   onClick,
@@ -70,7 +73,7 @@ function TooltipButton<V extends string>({
   )
 }
 
-export default function Toggle<V extends string>({
+export default function Toggle<V extends ToggleValue>({
   options,
   value,
   onChange,
@@ -81,7 +84,7 @@ export default function Toggle<V extends string>({
       {prefix && <span className="toggle-prefix">{prefix}</span>}
       {options.map((opt) => (
         <TooltipButton
-          key={opt.value}
+          key={String(opt.value)}
           opt={opt}
           active={opt.value === value}
           onClick={() => { if (!opt.disabled) onChange(opt.value) }}
@@ -112,7 +115,7 @@ export function ToggleSet<V extends string>({
         const active = values.includes(opt.value)
         return (
           <TooltipButton
-            key={opt.value}
+            key={String(opt.value)}
             opt={opt}
             active={active}
             onClick={() => {

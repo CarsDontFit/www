@@ -4,7 +4,7 @@ import {
   type Juris, type Seat,
 } from '../lib/electeds'
 import { Link } from '../lib/route'
-import { Loading, SeatList, fmtDate } from './shared'
+import { Loading, SeatList, fmtDate, useDocTitle } from './shared'
 
 /** The county a jurisdiction belongs to (`null` for statewide / federal districts). */
 function countyOf(juris: Record<string, Juris>, key: string): string | null {
@@ -45,6 +45,7 @@ export default function ElectedsIndex() {
     const counties = [...out.keys()].filter((g) => !head.includes(g)).sort()
     return [...head, ...counties].map((g) => [g, out.get(g)!] as const)
   }, [el, jf])
+  useDocTitle('New Jersey elected officials')
   if (!el || !jf || !groups) return <Loading />
   const countyKey = (name: string) => Object.keys(jf.juris).find((k) => kindOf(k) === 'county' && jf.juris[k].name === name)
   return (

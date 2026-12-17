@@ -5,7 +5,7 @@ import {
   type ElectedsFile, type JurisFile,
 } from '../lib/electeds'
 import { Link } from '../lib/route'
-import { Crumbs, FocusMap, Loading, NotFound, SeatList } from './shared'
+import { Crumbs, FocusMap, Loading, NotFound, SeatList, useDocTitle } from './shared'
 
 /** `/nj/…`: one jurisdiction (state, county, muni, ward, district). */
 export default function RegionPage({ path }: { path: string }) {
@@ -57,6 +57,7 @@ function RegionView({ jkey, jf, el }: { jkey: string; jf: JurisFile; el: Elected
     return groups
   }, [juris, jkey])
 
+  useDocTitle(`What cars cost ${jurisTitle(juris, jkey)}`)
   const approx = j.tracts ? `apportioned from ${j.tracts} tracts by 2020 housing units` : undefined
   return (
     <>

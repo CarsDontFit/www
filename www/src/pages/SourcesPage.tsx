@@ -1,5 +1,5 @@
 import { Link } from '../lib/route'
-import { Loading, fmtDate, useSources, type SourceEntry } from './shared'
+import { Loading, fmtDate, useDocTitle, useSources, type SourceEntry } from './shared'
 
 const AUTOMATED: Record<SourceEntry['automated'], string> = {
   ok: 'automated fetch OK',
@@ -11,6 +11,7 @@ const AUTOMATED: Record<SourceEntry['automated'], string> = {
 /** `/sources`: every source, its terms, and how it's used. */
 export default function SourcesPage() {
   const src = useSources()
+  useDocTitle('Sources and methods')
   if (!src) return <Loading />
   return (
     <>
