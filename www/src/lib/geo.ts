@@ -1,6 +1,6 @@
 import type { Feature, Geometry, Polygon, Position } from 'geojson'
 
-type BBox = [number, number, number, number]
+export type BBox = [number, number, number, number]
 const bboxes = new WeakMap<Feature, BBox>()
 
 function outerRings(g: Geometry): Position[][] {
@@ -9,7 +9,8 @@ function outerRings(g: Geometry): Position[][] {
   return []
 }
 
-function bboxOf(f: Feature): BBox {
+/** [minLon, minLat, maxLon, maxLat] of `f`'s outer rings (cached per feature). */
+export function bboxOf(f: Feature): BBox {
   let b = bboxes.get(f)
   if (b) return b
   b = [Infinity, Infinity, -Infinity, -Infinity]

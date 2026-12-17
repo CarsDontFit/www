@@ -10,7 +10,7 @@ import { useJson } from '../lib/useJson'
 import { useParquet } from '../lib/useParquet'
 import { usePolygons, type PolygonFeature } from '../lib/usePolygons'
 import { topLevelByGeoYear } from '../lib/transform'
-import { findContaining, inverseMask } from '../lib/geo'
+import { bboxOf, findContaining, inverseMask } from '../lib/geo'
 import MapInfo, { rollupsFor, type DistrictOfficials } from './MapInfo'
 import {
   releaseParam,
@@ -230,7 +230,7 @@ export default function MapExplorer() {
   const [release] = useUrlState('r', releaseParam)
   const [level] = useUrlState('l', levelParam)
   const [stateFips, setStateFips] = useUrlState('s', stateParam)
-  const [, setCountyFips] = useUrlState('c', countyParam)
+  const [countyFips, setCountyFips] = useUrlState('c', countyParam)
   const [muni, setMuni] = useUrlState('m', muniParam)
   const [year] = useUrlState('y', yearParam)
   const [metric, setMetric] = useUrlState('mv', mapMetricParam)
@@ -297,6 +297,13 @@ export default function MapExplorer() {
   const selMuniLevel = muni.length === 10 ? 'cousub' : 'place'
   const { features: selMuniPolys } = usePolygons(muni ? `/data/${selMuniLevel}_${muni.slice(0, 2)}_2024.json` : '')
   const selMuni = useMemo(() => selMuniPolys?.filter((f) => f.id === muni) ?? null, [selMuniPolys, muni])
+  // The selected region (muni, else county; `?m` / `?c`, shared with the
+  // counters and chart): the first load and "reset view" frame it, so the map
+  // agrees with the counters (e.g. Hudson by default) rather than showing the
+  // whole state. `selPending` = selected, but its polygon isn't loaded yet.
+  const selFeature = muni ? selMuni?.[0] : countyFips && stateFips ? countyById.get(stateFips + countyFips) : undefined
+  const selBBox = useMemo(() => (selFeature ? bboxOf(selFeature) : null), [selFeature])
+  const selPending = muni ? !selMuni : !!(countyFips && stateFips && !countyPolys)
   const wardLabels = useMemo(
     () => (wardBorders ?? []).flatMap((f) => {
       const p = labelPoint(f)
@@ -341,29 +348,42 @@ export default function MapExplorer() {
     ro.observe(el)
     return () => ro.disconnect()
   }, [setHeightVh])
-  useEffect(() => {
-    if (!polys || !bbox || !canvasRef.current) return
-    if (fittedUrls.current.has(urls.polygons)) return
-    fittedUrls.current.add(urls.polygons)
-    if (skipFirstFit.current) {
-      skipFirstFit.current = false
-      return
-    }
-    const { offsetWidth, offsetHeight } = canvasRef.current
-    if (offsetWidth <= 0 || offsetHeight <= 0) return
+  /** Frame `b` in the canvas, keeping pitch/bearing. False if it can't. */
+  const fitTo = useCallback((b: readonly number[]) => {
+    const el = canvasRef.current
+    if (!el || el.offsetWidth <= 0 || el.offsetHeight <= 0) return false
     try {
-      const fit = new WebMercatorViewport({ width: offsetWidth, height: offsetHeight })
-        .fitBounds([[bbox[0], bbox[1]], [bbox[2], bbox[3]]], { padding: 20 })
+      const fit = new WebMercatorViewport({ width: el.offsetWidth, height: el.offsetHeight })
+        .fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 20 })
       setViewport({
         ...viewportRef.current,
         longitude: fit.longitude,
         latitude: fit.latitude,
         zoom: fit.zoom,
       })
+      return true
     } catch (e) {
       console.warn('fitBounds failed', e)
+      return false
     }
-  }, [polys, bbox, urls.polygons, setViewport])
+  }, [setViewport])
+  // Fit each newly loaded polygon set; the first fit frames the selection.
+  const firstFit = useRef(true)
+  // Sub-state maps only: framing a county on the nationwide states map is odd.
+  const fitSel = mapLevel !== 'state'
+  useEffect(() => {
+    if (!polys || !bbox || !canvasRef.current) return
+    if (fittedUrls.current.has(urls.polygons)) return
+    if (firstFit.current && fitSel && selPending) return
+    fittedUrls.current.add(urls.polygons)
+    const first = firstFit.current
+    firstFit.current = false
+    if (skipFirstFit.current) {
+      skipFirstFit.current = false
+      return
+    }
+    fitTo(first && fitSel && selBBox ? selBBox : bbox)
+  }, [polys, bbox, urls.polygons, fitTo, fitSel, selPending, selBBox])
 
   /** Map of geoid → metric values for the current (year, release). */
   const metricByGeoid = useMemo(
@@ -829,24 +849,11 @@ export default function MapExplorer() {
           className="reset-view"
           type="button"
           onClick={() => {
-            // Re-fit to current polygon bounds, or fall back to nationwide.
-            if (bbox && canvasRef.current) {
-              const { offsetWidth, offsetHeight } = canvasRef.current
-              try {
-                const fit = new WebMercatorViewport({ width: offsetWidth, height: offsetHeight })
-                  .fitBounds([[bbox[0], bbox[1]], [bbox[2], bbox[3]]], { padding: 20 })
-                setViewport({
-                  ...viewportRef.current,
-                  longitude: fit.longitude,
-                  latitude: fit.latitude,
-                  zoom: fit.zoom,
-                })
-                return
-              } catch { /* fall through */ }
-            }
-            setViewport(DEFAULT_VIEWPORT)
+            // Re-frame the selection, else the polygon set, else nationwide.
+            const b = (fitSel && selBBox) || bbox
+            if (!(b && fitTo(b))) setViewport(DEFAULT_VIEWPORT)
           }}
-          title="Fit map to current data"
+          title="Fit map to the selected region (or all of the current data)"
         >reset view</button>
       </div>
     </div>
