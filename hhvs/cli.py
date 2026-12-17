@@ -452,7 +452,10 @@ def places_cmd(state, county, data_dir):
      help="Fraction of vertices to keep after simplification (0..1)")
 @opt("-o", "--out-dir", default=WWW_DATA, show_default=True, help="Output directory for TopoJSON")
 @flag("-f", "--force", help="Re-simplify even if output exists")
-def polygons_cmd(level, year, state, pct, out_dir, force):
+@opt("-w", "--water-state", multiple=True, help="Erase this state's TIGER AREAWATER (rivers, bays) "
+     "from the polygons, clipping them to the shoreline. Default: `polygons.WATER_STATES` (per-state "
+     "levels: just the state being built, if listed; none for `-l state`)")
+def polygons_cmd(level, year, state, pct, out_dir, force, water_state):
     """Download TIGER shapefiles and emit simplified TopoJSON.
 
     Examples:
@@ -469,7 +472,18 @@ def polygons_cmd(level, year, state, pct, out_dir, force):
     else:
         states = (None,)
     for st in states:
-        polygons.build(level=level, year=year, state_fips=st, out_dir=out, pct=pct, force=force)
+        # Nationwide state outlines: no water erase by default (no visible
+        # gain at that scale, and it bloats the file).
+        water = water_state or (
+            [] if level == "state"
+            else sorted(polygons.WATER_STATES) if st is None
+            else [st] if st in polygons.WATER_STATES
+            else []
+        )
+        polygons.build(
+            level=level, year=year, state_fips=st, out_dir=out, pct=pct, force=force,
+            water_states=tuple(water),
+        )
 
 
 

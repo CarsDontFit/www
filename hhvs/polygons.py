@@ -90,14 +90,59 @@ def download_zip(level: str, year: int, state_fips: str | None, force: bool = Fa
     return dest
 
 
+# ── Water ─────────────────────────────────────────────────────────────────────
+#
+# TIGER/Line legal boundaries run out into water: Hudson County tracts, munis
+# and the county itself reach the NY state line mid-river. (The "cartographic
+# boundary" cb_*_500k files don't help: they're clipped to a simplified US
+# coastline that treats the Hudson, Newark Bay, etc. as inland.) Erasing each
+# county's TIGER AREAWATER bodies ≥ WATER_MIN_M2 clips polygons to the
+# shoreline; the threshold skips ponds, which would only add holes and bytes.
+WATER_MIN_M2 = 1_000_000
+# States whose builds erase water by default (per-state levels: that state's
+# water; nationwide county/state files: all of these states' water). Each
+# state costs one AREAWATER download per county.
+WATER_STATES: frozenset[str] = frozenset({"34"})
+
+
+def areawater_zips(state_fips: str, year: int = 2024, force: bool = False) -> list[Path]:
+    """Every county's (cached) TIGER AREAWATER zip, for one state."""
+    import json
+
+    counties = json.loads((Path(WWW_DATA) / "counties.json").read_text())
+    return [
+        _cached_get(
+            f"{TIGER_BASE}/TIGER{year}/AREAWATER/tl_{year}_{sf}{cf}_areawater.zip",
+            Path(RAW) / "tiger" / f"TIGER{year}" / "areawater" / f"tl_{year}_{sf}{cf}_areawater.zip",
+            force,
+        )
+        for sf, cf, _ in counties
+        if sf == state_fips
+    ]
+
+
+def _erase_water_args(target: str, water: list[Path]) -> list[str]:
+    """mapshaper args erasing `water` (loaded via `combine-files` alongside
+    `target`, so each is a layer named by its file stem) from `target`."""
+    if not water:
+        return []
+    return [
+        "-merge-layers", f"target={','.join(p.stem for p in water)}", "name=water", "force",
+        "-filter", f"AWATER >= {WATER_MIN_M2}", "target=water",
+        "-erase", "water", f"target={target}",
+        "-filter", "remove-empty", f"target={target}",
+    ]
+
+
 def simplify_to_topojson(
     zip_path: Path,
     out_path: Path,
     pct: float,
     keep_fields: tuple[str, ...] = ("GEOID", "NAME", "STATEFP", "ALAND"),
+    water: list[Path] | None = None,
 ) -> None:
     """Run mapshaper to simplify the shapefile inside `zip_path` and write
-    a compact TopoJSON to `out_path`.
+    a compact TopoJSON to `out_path`, first erasing `water` (AREAWATER zips).
 
     `pct` is the fraction of vertices to keep (0..1). 0.05 ≈ 95% reduction.
     """
@@ -107,12 +152,15 @@ def simplify_to_topojson(
         )
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fields_arg = ",".join(keep_fields)
+    water = water or []
+    layer = zip_path.stem
     cmd = [
         "mapshaper",
-        "-i", str(zip_path),
-        "-simplify", f"weighted", f"{pct}", "keep-shapes",
-        "-filter-fields", fields_arg,
-        "-o", "format=topojson", "id-field=GEOID", str(out_path),
+        "-i", str(zip_path), *map(str, water), *(["combine-files"] if water else []),
+        *_erase_water_args(layer, water),
+        "-simplify", "weighted", f"{pct}", "keep-shapes", f"target={layer}",
+        "-filter-fields", fields_arg, f"target={layer}",
+        "-o", "format=topojson", "id-field=GEOID", f"target={layer}", str(out_path),
     ]
     err("RUN " + " ".join(cmd))
     res = subprocess.run(cmd, capture_output=True, text=True)
@@ -132,8 +180,10 @@ def build(
     out_dir: Path,
     pct: float,
     force: bool,
+    water_states: tuple[str, ...] = (),
 ) -> Path:
-    """Download + simplify one (level, year, state) into `out_dir`."""
+    """Download + simplify one (level, year, state) into `out_dir`, erasing
+    the water of `water_states` (see `areawater_zips`)."""
     if level not in _LEVEL_SPEC:
         raise ValueError(f"unknown level {level!r}")
     out = output_path(level, year, state_fips, out_dir)
@@ -141,7 +191,8 @@ def build(
         err(f"exists: {out} (use --force to rebuild)")
         return out
     zip_path = download_zip(level, year, state_fips, force=False)
-    simplify_to_topojson(zip_path, out, pct=pct)
+    water = [z for st in water_states for z in areawater_zips(st, year)]
+    simplify_to_topojson(zip_path, out, pct=pct, water=water)
     return out
 
 
@@ -291,10 +342,14 @@ def build_wards(
     features = [f for f in features if per_muni[f["properties"]["MUNI"]] > 1]
     merged = tmp_dir / f"wards_{state_fips}.geojson"
     merged.write_text(json.dumps({"type": "FeatureCollection", "features": features}))
+    # The unclipped `merged` feeds the block crosswalk (`apportion`); the map
+    # layer is clipped to the shoreline.
+    water = areawater_zips(state_fips)
     _mapshaper(
-        "-i", str(merged),
-        "-simplify", "weighted", f"{pct}", "keep-shapes",
-        "-o", "format=topojson", "id-field=GEOID", "precision=0.00001", str(out),
+        "-i", str(merged), *map(str, water), "combine-files",
+        *_erase_water_args(merged.stem, water),
+        "-simplify", "weighted", f"{pct}", "keep-shapes", f"target={merged.stem}",
+        "-o", "format=topojson", "id-field=GEOID", "precision=0.00001", f"target={merged.stem}", str(out),
     )
     n_munis = len({f["properties"]["MUNI"] for f in features})
     err(f"wrote {out}: {len(features)} wards in {n_munis} munis, {out.stat().st_size:,} bytes")
