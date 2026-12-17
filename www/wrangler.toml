@@ -1,11 +1,14 @@
 # FE on Workers + static Assets: the SPA, per-page OG meta, and dynamic OG
 # cards (`worker/`). Build first (`pnpm build`); `wrangler deploy` ships
-# whatever `dist/` holds. Not deployed yet: the account / domain (hccs.dev vs.
-# cars.dont.fit) is still open, so the site name is a var and hosts come from
-# the request.
+# whatever `dist/` holds. The site name is a var and hosts come from the
+# request, so no hostname is baked in.
 name = "household-vehicles"
 main = "worker/index.ts"
 compatibility_date = "2025-04-01"
+# RAC (personal) account, which also holds `rbw.sh`. No `routes` yet: a
+# cars.dont.fit hostname needs the `dont.fit` zone moved onto this account
+# first (its DNS is at Namecheap), so deploys land on workers.dev until then.
+account_id = "0dcad5654e9744de6616f74b8df4af63"
 
 [dev]
 port = 7367
