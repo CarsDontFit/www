@@ -1,0 +1,32 @@
+# FE on Workers + static Assets: the SPA, per-page OG meta, and dynamic OG
+# cards (`worker/`). Build first (`pnpm build`); `wrangler deploy` ships
+# whatever `dist/` holds. Not deployed yet: the account / domain (hccs.dev vs.
+# cars.dont.fit) is still open, so the site name is a var and hosts come from
+# the request.
+name = "household-vehicles"
+main = "worker/index.ts"
+compatibility_date = "2025-04-01"
+
+[dev]
+port = 7367
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+# Pages (for OG-meta rewriting) and `/og/*` cards run the Worker; static files
+# go to the asset server directly.
+run_worker_first = [
+    "/*",
+    "!/assets/*",
+    "!/_fonts/*",
+    "!/data/*",
+    "!/favicon.svg",
+]
+
+[vars]
+SITE_NAME = "Household Vehicles"
+
+# Keys the card cache: a deploy ships new data, so cards are redrawn.
+[version_metadata]
+binding = "CF_VERSION_METADATA"
