@@ -107,7 +107,7 @@ function AppShell() {
       key: 'github',
       label: 'GitHub',
       icon: <GitHubIcon />,
-      href: 'https://github.com/hudcostreets/household-vehicles',
+      href: 'https://github.com/CarsDontFit/www',
     },
     {
       key: 'theme',
@@ -123,7 +123,7 @@ function AppShell() {
     <>
       <div className="app">
         <header>
-          <h1><Link href="/">Household Vehicles</Link></h1>
+          <h1><Link href="/">Cars Don’t Fit</Link></h1>
           <p>
             US Census ACS B08201 — household vehicle ownership across years,
             geographies, and household sizes.
@@ -164,7 +164,7 @@ export default function App() {
     <PlotlyProvider
       loader={() => import('plotly.js/lib/index-basic.js').then((m) => ((m as { default?: unknown }).default ?? m) as typeof import('plotly.js'))}
     >
-      <HotkeysProvider config={{ storageKey: 'household-vehicles' }}>
+      <HotkeysProvider config={{ storageKey: 'cdf-www' }}>
         <AppShell />
       </HotkeysProvider>
     </PlotlyProvider>

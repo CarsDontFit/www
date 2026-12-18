@@ -17,7 +17,7 @@ export interface OgEnv {
     CF_VERSION_METADATA?: { id: string }
 }
 
-export const DEFAULT_SITE = 'Household Vehicles'
+export const DEFAULT_SITE = 'Cars Don’t Fit'
 
 export function source(env: OgEnv, origin: string): Source {
     return {

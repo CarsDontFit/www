@@ -2,17 +2,12 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { pdsPlugin } from 'pnpm-dep-source/vite'
 
-const allowedHosts = [
-  'host.docker.internal',
-  ...process.env.VITE_ALLOWED_HOSTS?.split(',') ?? [],
-]
-
 export default defineConfig({
   plugins: [react(), pdsPlugin()],
 
   server: {
-    port: 7366,
+    port: 5592,  // md5('cdf-www') into 3000–8999; the Worker (`wrangler dev`) is +1
     host: true,
-    allowedHosts,
+    allowedHosts: true,  // trusted-tailnet dev server, reached by MagicDNS name
   },
 })

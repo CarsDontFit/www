@@ -2,16 +2,17 @@
 # cards (`worker/`). Build first (`pnpm build`); `wrangler deploy` ships
 # whatever `dist/` holds. The site name is a var and hosts come from the
 # request, so no hostname is baked in.
-name = "household-vehicles"
+#
+# `wrangler deploy --env dev` → dev.cars.dont.fit (the staging tier). The
+# top-level (prod) Worker gets its `cars.dont.fit` route once it's ready.
+name = "cdf-www"
 main = "worker/index.ts"
 compatibility_date = "2025-04-01"
-# RAC (personal) account, which also holds `rbw.sh`. No `routes` yet: a
-# cars.dont.fit hostname needs the `dont.fit` zone moved onto this account
-# first (its DNS is at Namecheap), so deploys land on workers.dev until then.
+# RAC (personal) account, which also holds `rbw.sh` and `dont.fit`.
 account_id = "0dcad5654e9744de6616f74b8df4af63"
 
 [dev]
-port = 7367
+port = 5593
 
 [assets]
 directory = "./dist"
@@ -28,8 +29,20 @@ run_worker_first = [
 ]
 
 [vars]
-SITE_NAME = "Household Vehicles"
+SITE_NAME = "Cars Don’t Fit"
 
 # Keys the card cache: a deploy ships new data, so cards are redrawn.
 [version_metadata]
+binding = "CF_VERSION_METADATA"
+
+# Staging. Wrangler doesn't inherit `vars` / bindings into envs, hence the
+# repetition; `assets`, `main` and `account_id` carry over.
+[env.dev]
+name = "cdf-www-dev"
+routes = [{ pattern = "dev.cars.dont.fit", custom_domain = true }]
+
+[env.dev.vars]
+SITE_NAME = "Cars Don’t Fit"
+
+[env.dev.version_metadata]
 binding = "CF_VERSION_METADATA"

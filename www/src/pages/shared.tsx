@@ -9,7 +9,7 @@ import {
 } from '../lib/electeds'
 import { Link, navigate } from '../lib/route'
 
-export const SITE_NAME: string = import.meta.env.VITE_SITE_NAME ?? 'Household Vehicles'
+export const SITE_NAME: string = import.meta.env.VITE_SITE_NAME ?? 'Cars Don’t Fit'
 
 /** `document.title` for in-app navigation (the Worker sets it on first load). */
 export function useDocTitle(title: string | null) {
