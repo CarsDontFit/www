@@ -49,7 +49,7 @@ export function useFocus(key: string): MapFocus {
   const { features } = usePolygons(polygonsUrl(kindOf(key)))
   const id = idOf(key)
   const feature = useMemo(() => features?.find((f) => f.id === id), [features, id])
-  return { feature, pending: !features }
+  return { feature, pending: !features, kind: kindOf(key) }
 }
 
 /** Map clicks on a page: open the clicked region one level below the

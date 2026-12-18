@@ -202,8 +202,18 @@
     opacity: .75;
     box-shadow: none;
   }
+  // Nothing hovered: the pinned region, a notch quieter than a live hover.
+  &.pinned { opacity: .9; }
   .mi-hint { color: var(--text-muted); font-style: italic; }
   .mi-name { font-weight: 600; }
+  .mi-pinned {
+    margin-top: .4rem;
+    padding-top: .3rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: .72rem;
+    font-style: italic;
+  }
   .mi-ctx {
     color: var(--text-muted);
     font-size: .75rem;

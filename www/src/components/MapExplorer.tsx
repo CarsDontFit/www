@@ -40,6 +40,7 @@ import {
   type GeoLevel,
 } from '../lib/types'
 import { STRONG_MCD_STATES } from '../lib/states'
+import type { JurisKind } from '../lib/juris'
 import { NARROW, NO_HOVER, useMediaQuery } from '../lib/useMediaQuery'
 
 // States with ward polygons (`hhvs wards`), from 2020 Census voting districts.
@@ -238,6 +239,9 @@ export interface MapFocus {
   feature: PolygonFeature | undefined
   /** Its polygon set is still loading: hold the first fit until it lands. */
   pending: boolean
+  /** What the feature is (GEOIDs collide across kinds: SLDU `34033` is also
+   *  Salem County). */
+  kind: JurisKind
 }
 
 export interface MapExplorerProps {
@@ -307,9 +311,12 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
   const wardBorders = borders.includes('w') ? wardPolys : null
   // Hover-drawer rollups: muni- and county-level ACS for the containing
   // regions (5Y — the only release with MCD coverage), and Hudson's voting
-  // districts, which carry every official representing them.
+  // districts, which carry every official representing them. Munis also
+  // when one is pinned on a coarser map, for the pinned panel.
   const { data: muniRollupRows } = useParquet<B08201Row>(
-    mapLevel === 'tract' && stateFips ? `/data/b08201_5y_${muniLevel}_${stateFips}.parquet` : '',
+    stateFips && (mapLevel === 'tract' || (muni && mapLevel === 'county'))
+      ? `/data/b08201_5y_${muniLevel}_${stateFips}.parquet`
+      : '',
   )
   const { data: countyRollupRows } = useParquet<B08201Row>(
     mapLevel === 'tract' || mapLevel === 'cousub' || mapLevel === 'place' ? '/data/b08201_5y_county.parquet' : '',
@@ -702,7 +709,14 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
   // SSCCC; state and place GEOIDs don't, so clear county there).
   const onClick = useCallback((info: PickingInfo) => {
     const f = info.object as PolygonFeature | undefined
-    if (!f?.id) return
+    if (!f?.id) {
+      // Empty map (off-state, water): unpin. Region pages own their focus.
+      if (!onRegionClick && (countyFips || muni)) {
+        setCountyFips('')
+        setMuni('')
+      }
+      return
+    }
     if (onRegionClick) {
       onRegionClick(f, mapLevel, hover?.f.id === f.id ? hoverCtx : null)
       return
@@ -712,7 +726,7 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
     setCountyFips(carriesCounty ? f.id.slice(2, 5) : '')
     // MCD/place clicks select that municipality (scopes the counters).
     setMuni(mapLevel === 'cousub' || mapLevel === 'place' ? f.id : '')
-  }, [setStateFips, setCountyFips, setMuni, mapLevel, onRegionClick, hover, hoverCtx])
+  }, [setStateFips, setCountyFips, setMuni, countyFips, muni, mapLevel, onRegionClick, hover, hoverCtx])
 
   const tooltipMetric = hover ? metricByGeoid?.get(hover.f.id) : undefined
 
@@ -725,9 +739,8 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
     () => (countyRollupRows ? metricsFrom(countyRollupRows, null, rollupYear) : null),
     [countyRollupRows, rollupYear],
   )
-  const wardRollup = useMemo(() => {
-    const ward = hoverCtx?.ward
-    const pairs = ward && wardTracts?.[ward.id]
+  const wardMetricFor = useCallback((wardId: string | undefined) => {
+    const pairs = wardId && wardTracts?.[wardId]
     if (!pairs || !metricByGeoid) return null
     const acc: RegionMetric = { cf: 0, v4: 0, pcap: 0, cfHH: 0, v4HH: 0, totalVeh: 0, total: 0, name: '' }
     for (const [tract, w] of pairs) {
@@ -741,7 +754,8 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
       metric: { ...acc, cfHH: r(acc.cfHH), v4HH: r(acc.v4HH), totalVeh: r(acc.totalVeh), total: r(acc.total), cf: acc.cfHH / acc.total, v4: acc.v4HH / acc.total },
       n: pairs.length,
     }
-  }, [hoverCtx, wardTracts, metricByGeoid])
+  }, [wardTracts, metricByGeoid])
+  const wardRollup = useMemo(() => wardMetricFor(hoverCtx?.ward?.id), [wardMetricFor, hoverCtx])
   const district = useMemo(() => {
     if (!hover || !districts) return null
     // Over water (see `tractWard`), look up from inside the hovered ward.
@@ -759,6 +773,49 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
     countyMetric: (hoverCtx?.county && countyRollup?.get(hoverCtx.county.id)) || null,
     district,
   }) : []
+
+  // Nothing hovered: the drawer shows the pinned region (stats from the map's
+  // own level, else the ward / muni / county rollups) and the regions
+  // containing it. Districts (CD / LD / commissioner) get just their name.
+  const pinnedInfo = useMemo(() => {
+    if (!fitSel || !selFeature || selPending) return null
+    const { id } = selFeature
+    // Home-page pins are a muni (`?m`) or county (`?c`); pages say what they focus.
+    const kind: JurisKind = focus ? focus.kind : muni ? 'muni' : 'county'
+    const isWard = kind === 'ward'
+    const muniId = isWard ? selFeature.properties?.MUNI as string | undefined : undefined
+    const ward = isWard ? wardMetricFor(id) : null
+    const levelMatches = (kind === 'county' && mapLevel === 'county') || (kind === 'muni' && mapLevel === muniLevel)
+    const metric = (
+      isWard ? ward?.metric && { ...ward.metric, name: String(selFeature.properties?.NAME ?? '') }
+      : levelMatches ? metricByGeoid?.get(id)
+      : kind === 'county' ? countyRollup?.get(id)
+      : kind === 'muni' ? muniRollup?.get(id)
+      : undefined
+    ) ?? undefined
+    const title = metric?.name.split(/[;,]/)[0] || String(selFeature.properties?.NAME ?? '')
+    const muniF = isWard ? muniPolys?.find((m) => m.id === muniId) : undefined
+    const cousubId = muniId ?? (kind === 'muni' && id.length === 10 ? id : undefined)
+    const p = !cousubId && kind === 'muni' ? labelPoint(selFeature) : null
+    const county = cousubId
+      ? countyById.get(cousubId.slice(0, 5))
+      : p ? findContaining(countyPolys, p[0], p[1]) ?? undefined : undefined
+    const rollups = rollupsFor({
+      wardMetric: null, wardTracts: 0,
+      muni: muniF?.properties?.NAME,
+      muniMetric: (muniF && muniRollup?.get(muniF.id)) || null,
+      county: county && `${county.properties?.NAME} County`,
+      countyMetric: (county && countyRollup?.get(county.id)) || null,
+      district: null,
+    })
+    return { title, metric, rollups }
+  }, [fitSel, selFeature, selPending, focus, muni, mapLevel, muniLevel, wardMetricFor, metricByGeoid, countyRollup, muniRollup, muniPolys, countyById, countyPolys])
+  const pinnedHint = onRegionClick ? undefined : `Pinned · ${noHover ? 'tap' : 'click'} an empty spot on the map to clear`
+  const info = hover
+    ? { title: tooltipMetric?.name.split(/[;,]/)[0], metric: tooltipMetric, rollups, pinned: undefined }
+    : pinnedInfo
+      ? { ...pinnedInfo, pinned: pinnedHint }
+      : { title: undefined, metric: undefined, rollups: [], pinned: undefined }
 
   if (error) return <div className="error">Error: {error}</div>
 
@@ -788,9 +845,7 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
         )}
         {!narrow && (
           <MapInfo
-            title={tooltipMetric?.name.split(/[;,]/)[0]}
-            metric={tooltipMetric}
-            rollups={rollups}
+            {...info}
             hint={noHover ? 'Tap a region for details' : 'Hover a region for details'}
           />
         )}
@@ -814,9 +869,7 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
       {narrow && (
         <MapInfo
           docked
-          title={tooltipMetric?.name.split(/[;,]/)[0]}
-          metric={tooltipMetric}
-          rollups={rollups}
+          {...info}
           hint="Tap a region for details"
         />
       )}

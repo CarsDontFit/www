@@ -113,6 +113,7 @@ export default function MapInfo({
   rollups,
   hint,
   docked,
+  pinned,
 }: {
   title?: string
   metric?: RegionMetric
@@ -120,15 +121,17 @@ export default function MapInfo({
   hint: string
   /** Render in flow below the map (phones) rather than over it. */
   docked?: boolean
+  /** Showing the pinned region (nothing hovered); the text says how to unpin. */
+  pinned?: string
 }) {
   let body: ReactNode
-  if (!title || !metric) {
+  if (!title) {
     body = <div className="mi-hint">{hint}</div>
   } else {
     body = (
       <>
         <div className="mi-name">{title}</div>
-        <Stats m={metric} />
+        {metric && <Stats m={metric} />}
         {rollups.map((r) => (
           <div key={r.label} className="mi-section">
             <div className="mi-section-head">
@@ -144,8 +147,9 @@ export default function MapInfo({
             <Officials rows={r.officials} />
           </div>
         ))}
+        {pinned && <div className="mi-pinned">{pinned}</div>}
       </>
     )
   }
-  return <div className={`map-info ${docked ? 'docked' : ''} ${title && metric ? '' : 'resting'}`}>{body}</div>
+  return <div className={`map-info ${docked ? 'docked' : ''} ${title ? '' : 'resting'} ${pinned ? 'pinned' : ''}`}>{body}</div>
 }
