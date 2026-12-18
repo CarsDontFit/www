@@ -1,0 +1,2 @@
+# DVC pointers live next to the parquets in `public/data/`; not site content.
+*.dvc
