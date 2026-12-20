@@ -14,6 +14,8 @@ export interface OgEnv {
     ASSETS: Fetcher
     /** Site name drawn on cards and appended to titles. */
     SITE_NAME?: string
+    /** Set on staging: pages ask search engines not to list them. */
+    NOINDEX?: string
     CF_VERSION_METADATA?: { id: string }
 }
 

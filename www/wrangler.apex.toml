@@ -1,0 +1,10 @@
+# `dont.fit` and `www.dont.fit` redirect to cars.dont.fit (`worker/apex.ts`).
+# Deploy: `wrangler deploy -c wrangler.apex.toml`.
+name = "dont-fit-apex"
+main = "worker/apex.ts"
+compatibility_date = "2025-04-01"
+account_id = "0dcad5654e9744de6616f74b8df4af63"
+routes = [
+    { pattern = "dont.fit", custom_domain = true },
+    { pattern = "www.dont.fit", custom_domain = true },
+]

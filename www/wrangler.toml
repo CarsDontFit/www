@@ -3,13 +3,15 @@
 # whatever `dist/` holds. The site name is a var and hosts come from the
 # request, so no hostname is baked in.
 #
-# `wrangler deploy --env dev` → dev.cars.dont.fit (the staging tier). The
-# top-level (prod) Worker gets its `cars.dont.fit` route once it's ready.
+# - `wrangler deploy --env=""` → cars.dont.fit
+# - `wrangler deploy --env dev` → dev.cars.dont.fit (staging)
+# - `wrangler deploy -c wrangler.apex.toml` → the `dont.fit` redirect
 name = "cdf-www"
 main = "worker/index.ts"
 compatibility_date = "2025-04-01"
 # RAC (personal) account, which also holds `rbw.sh` and `dont.fit`.
 account_id = "0dcad5654e9744de6616f74b8df4af63"
+routes = [{ pattern = "cars.dont.fit", custom_domain = true }]
 
 [dev]
 port = 5593
@@ -43,6 +45,7 @@ routes = [{ pattern = "dev.cars.dont.fit", custom_domain = true }]
 
 [env.dev.vars]
 SITE_NAME = "Cars Don’t Fit"
+NOINDEX = "1"
 
 [env.dev.version_metadata]
 binding = "CF_VERSION_METADATA"

@@ -12,7 +12,9 @@
     "tc": "tsc -b && tsc -p worker",
     "test:e2e": "playwright test",
     "worker": "wrangler dev",
-    "deploy": "pnpm build && wrangler deploy"
+    "deploy": "pnpm build && wrangler deploy --env=\"\"",
+    "deploy:dev": "pnpm build && wrangler deploy --env dev",
+    "deploy:apex": "wrangler deploy -c wrangler.apex.toml"
   },
   "dependencies": {
     "@deck.gl/core": "^9.3.2",

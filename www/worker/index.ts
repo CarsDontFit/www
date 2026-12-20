@@ -31,9 +31,11 @@ export default {
         if (url.pathname.startsWith('/og/') && url.pathname.endsWith('.png')) {
             return serveCard(request, env, ctx)
         }
-        const response = await env.ASSETS.fetch(request)
-        if (!(response.headers.get('content-type') ?? '').includes('text/html')) return response
+        const asset = await env.ASSETS.fetch(request)
+        if (!(asset.headers.get('content-type') ?? '').includes('text/html')) return asset
 
+        const response = new Response(asset.body, asset)
+        if (env.NOINDEX) response.headers.set('X-Robots-Tag', 'noindex')
         const og = await resolveMeta(url, env)
         const set = (attr: string) => ({ element(el: Element) { el.setAttribute('content', attr) } })
         return new HTMLRewriter()
