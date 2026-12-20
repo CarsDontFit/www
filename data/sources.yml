@@ -20,6 +20,8 @@ categories:
     label: Boundaries
   - id: officials
     label: Elected officials
+  - id: transit
+    label: Transit
   - id: rates
     label: Counter rates
   - id: basemap
@@ -136,6 +138,49 @@ sources:
     terms_url: https://developer.ballotpedia.org/
     used_for: Not used (cited in a few county source lists for cross-checks only).
     automated: link-only
+
+  njt-bus-schedule:
+    category: transit
+    label: Bus schedule (GTFS, December 18, 2026 release)
+    publisher: NJ TRANSIT
+    url: https://developer.njtransit.com/
+    terms: NJ TRANSIT developer terms; data from NJ TRANSIT, which doesn't endorse this site
+    terms_url: https://developer.njtransit.com/terms/
+    used_for: Bus stops, routes and how often buses come, on an ordinary weekday (January 12, 2027). Includes routes that private companies run for NJ TRANSIT; other private buses, jitneys and ferries aren't in it.
+    automated: manual
+  njt-rail-schedule:
+    category: transit
+    label: Rail and light rail schedule (GTFS, December 2026)
+    publisher: NJ TRANSIT
+    url: https://developer.njtransit.com/
+    data: https://www.njtransit.com/rail_data.zip
+    terms: NJ TRANSIT developer terms; data from NJ TRANSIT, which doesn't endorse this site
+    terms_url: https://developer.njtransit.com/terms/
+    used_for: Stations, train counts and line shapes, on the same weekday.
+    automated: manual
+  njt-bus-riders:
+    category: transit
+    label: NJT Bus Ridership 2018-2023
+    publisher: NJ TRANSIT, released under New Jersey's Open Public Records Act
+    terms: Public record
+    used_for: Average weekday riders on each whole bus route (2023, the latest year). Riders by stop aren't available statewide.
+    automated: manual
+  path-stations:
+    category: transit
+    label: PATH station locations
+    publisher: Port Authority of New York and New Jersey
+    url: https://www.panynj.gov/path/en/stations.html
+    used_for: Distances to the nearest station. Lines between PATH stations are drawn straight.
+    automated: manual
+  patco-stations:
+    category: transit
+    label: PATCO Speedline station locations
+    publisher: Wikipedia and Wikidata contributors
+    url: https://en.wikipedia.org/wiki/PATCO_Speedline
+    terms: CC BY-SA 4.0 (Wikipedia), CC0 (Wikidata)
+    terms_url: https://creativecommons.org/licenses/by-sa/4.0/
+    used_for: Distances to the nearest station. Lines between PATCO stations are drawn straight.
+    automated: ok
 
   aaa-ownership:
     category: rates

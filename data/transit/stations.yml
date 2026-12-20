@@ -1,0 +1,36 @@
+# Rail stations that aren't in NJ TRANSIT's schedule. `hhvs transit` adds them
+# to its stations; `lines` list stations in order, drawn as straight lines.
+path:
+  operator: PATH
+  source: path-stations
+  stations:
+    Newark Penn: [40.7344, -74.1641]
+    Harrison: [40.7367, -74.1556]
+    Journal Square: [40.7330, -74.0625]
+    Grove Street: [40.7196, -74.0426]
+    Exchange Place: [40.7165, -74.0328]
+    Newport: [40.7264, -74.0339]
+    Hoboken: [40.7362, -74.0288]
+    World Trade Center: [40.7121, -74.0116]
+    Christopher Street: [40.7337, -74.0069]
+  lines:
+    - [Newark Penn, Harrison, Journal Square, Grove Street, Exchange Place, World Trade Center]
+    - [Grove Street, Newport, Hoboken, Christopher Street]
+    - [Exchange Place, Newport]
+patco:
+  operator: PATCO
+  source: patco-stations
+  stations:
+    8th & Market: [39.952076, -75.156612]
+    Franklin Square: [39.95529, -75.15109]
+    City Hall (Camden): [39.9459, -75.1211]
+    Broadway (Camden): [39.94305556, -75.11972222]
+    Ferry Avenue: [39.92277778, -75.09166667]
+    Collingswood: [39.9136, -75.0647]
+    Westmont: [39.9071, -75.0468]
+    Haddonfield: [39.89673, -75.03632]
+    Woodcrest: [39.87045, -75.01117]
+    Ashland: [39.85856, -75.0092]
+    Lindenwold: [39.83388889, -75.00055556]
+  lines:
+    - [8th & Market, Franklin Square, City Hall (Camden), Broadway (Camden), Ferry Avenue, Collingswood, Westmont, Haddonfield, Woodcrest, Ashland, Lindenwold]

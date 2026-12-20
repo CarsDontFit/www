@@ -14,10 +14,10 @@ from pandas import DataFrame, concat
 
 import json
 
-from hhvs import apportion, b01003, b08201, electeds, juris, places, polygons, sources
+from hhvs import apportion, b01003, b08201, electeds, juris, places, polygons, sources, transit
 from hhvs.b08201 import fetch_release
 from hhvs.census import ALL_STATE_FIPS, Geo, FIPS_STATE, state_counties
-from hhvs.paths import PROCESSED, RAW, WWW_DATA
+from hhvs.paths import DATA, PROCESSED, RAW, WWW_DATA
 
 err = partial(print, file=sys.stderr)
 
@@ -525,6 +525,19 @@ def juris_cmd(pct, out_dir, year, force, states):
         juris.build_cocom_topojson(st, Path(out_dir), pct=pct, force=force)
         juris.build_outlines_topojson(st, Path(out_dir), year=year)
         juris.build(st, year, Path(out_dir), force=False)
+
+
+@cli.command("transit")
+@opt("-b", "--bus", default=Path(RAW) / "gtfs" / "njt-bus-g2-20261218.zip", show_default=True, type=click.Path(exists=True, path_type=Path), help="NJ TRANSIT bus schedule (developer \"G2\" GTFS zip)")
+@opt("-d", "--day", type=click.DateTime(["%Y-%m-%d"]), default="2027-01-12", show_default=True, help="Service day to describe: an ordinary Tuesday-Thursday")
+@opt("-o", "--out-dir", default=WWW_DATA, show_default=True, help="Output directory")
+@opt("-r", "--rail", default=Path(RAW) / "gtfs" / "njt-rail-20261218.zip", show_default=True, type=click.Path(exists=True, path_type=Path), help="NJ TRANSIT rail schedule (public GTFS zip)")
+@opt("-R", "--riders", default=Path(DATA) / "transit" / "bus_riders.json", show_default=True, type=click.Path(exists=True, path_type=Path), help="Average riders by bus route and year")
+@arg("state", default="34")
+def transit_cmd(bus, day, out_dir, rail, riders, state):
+    """Homes near rail and (frequent) buses, by region: `transit_<state>.json`,
+    with `transit_routes_<state>.json` and `rail_<state>.json`."""
+    transit.build(state, bus, rail, riders, day.date(), Path(out_dir))
 
 
 @cli.command("electeds-snapshot")

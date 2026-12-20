@@ -33,6 +33,11 @@ hhvs build
 # narrow int dtypes — hyparquet on the front-end loads them column-by-column)
 hhvs export
 
+# Homes near rail and frequent buses, by NJ region, and the map's rail lines.
+# Needs NJ TRANSIT's bus ("G2") and rail GTFS zips in data/raw/gtfs/; for a new
+# schedule, pass an ordinary Tuesday-Thursday it covers with -d
+hhvs transit
+
 # Run the dev server
 cd www && pnpm dev              # http://localhost:7366
 ```
