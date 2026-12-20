@@ -1,19 +1,15 @@
 # Cars Don’t Fit (cars.dont.fit)
 
-Forked from [hudcostreets/household-vehicles](https://github.com/hudcostreets/household-vehicles); the two diverge and cherry-pick from each other. Plans: [`specs/`](specs/).
-
-What follows is the inherited household-vehicles README.
-
 Interactive visualization + data pipeline for **US Census ACS B08201**
 (Household Size by Vehicles Available), 2009–2024, all 50 states + DC, at
 state / county / place / county-subdivision granularity.
 
 > ## TL;DR
-> - Live (when deployed): [vehs.hccs.dev](https://vehs.hccs.dev)
-> - Pieces of this site will also be remixed into [cars.dont.fit] (CDF), a
->   broader blog/portal about US car-ownership patterns and costs.
+> - In progress at [dev.cars.dont.fit]; [cars.dont.fit] isn't up yet.
+> - Plans: [`specs/`](specs/).
 
 [cars.dont.fit]: https://cars.dont.fit
+[dev.cars.dont.fit]: https://dev.cars.dont.fit
 
 ## Pipeline
 
