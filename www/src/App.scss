@@ -210,7 +210,6 @@
   background: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: 6px;
-  padding: .45rem .65rem;
   font-size: .8rem;
   color: var(--text);
   pointer-events: none;
@@ -218,28 +217,39 @@
 
   &.resting {
     width: auto;
+    padding: .45rem .65rem;
     opacity: .75;
     box-shadow: none;
   }
-  // Nothing hovered: the pinned region, a notch quieter than a live hover.
-  &.pinned { opacity: .9; }
   .mi-hint { color: var(--text-muted); font-style: italic; }
-  .mi-name { font-weight: 600; }
-  .mi-pinned {
-    margin-top: .4rem;
-    padding-top: .3rem;
-    border-top: 1px solid var(--border);
+  .mi-unpin {
+    padding: .3rem .65rem;
     color: var(--text-muted);
     font-size: .72rem;
     font-style: italic;
   }
-  .mi-ctx {
-    color: var(--text-muted);
-    font-size: .75rem;
-    margin-bottom: .3rem;
-    padding-bottom: .25rem;
-    border-bottom: 1px solid var(--border);
+  // One region per band, tinted by kind so a level is easy to find again as
+  // the cursor moves. Selected and ward match their outlines on the map.
+  .mi-band {
+    --mi: var(--text-muted);
+    padding: .35rem .65rem .4rem .5rem;
+    border-left: 3px solid var(--mi);
+    background: color-mix(in srgb, var(--mi) 9%, transparent);
+    & + .mi-band { margin-top: 2px; }
   }
+  .mi-ward { --mi: rgb(255, 170, 60); }
+  .mi-muni { --mi: rgb(90, 160, 235); }
+  .mi-county, .mi-cocom { --mi: rgb(165, 135, 245); }
+  .mi-ld { --mi: rgb(70, 190, 175); }
+  .mi-cd { --mi: rgb(235, 120, 160); }
+  .mi-selected {
+    --mi: rgb(255, 225, 60);
+    margin-bottom: 4px;
+    pointer-events: auto;
+    a { color: var(--link); }
+  }
+  .mi-outside { opacity: .7; }
+  .mi-tag { color: var(--text-muted); font-size: .72rem; font-style: italic; }
   .mi-row {
     display: flex;
     justify-content: space-between;
@@ -247,27 +257,21 @@
     font-variant-numeric: tabular-nums;
     span:first-child { color: var(--text-muted); }
   }
-  // Containing-region rollups (ward → muni → county → districts).
-  .mi-section {
-    margin-top: .4rem;
-    padding-top: .35rem;
-    border-top: 1px solid var(--border);
-  }
-  .mi-section-head {
+  .mi-head {
     display: flex;
     justify-content: space-between;
     gap: .75rem;
-    .mi-section-name { font-weight: 600; }
-    .mi-section-cf { font-variant-numeric: tabular-nums; }
+    .mi-name { font-weight: 600; }
+    .mi-cf { font-variant-numeric: tabular-nums; white-space: nowrap; }
   }
-  .mi-section-sub { color: var(--text-muted); font-size: .72rem; font-variant-numeric: tabular-nums; }
+  .mi-sub { color: var(--text-muted); font-size: .72rem; font-variant-numeric: tabular-nums; }
   .mi-official {
     display: flex;
     justify-content: space-between;
     gap: .75rem;
     font-size: .75rem;
-    span:first-child { color: var(--text-muted); white-space: nowrap; }
-    span:last-child { text-align: right; }
+    > span:first-child { color: var(--text-muted); white-space: nowrap; }
+    > span:last-child { text-align: right; }
   }
 }
 
@@ -495,6 +499,86 @@
   .seat-juris { margin-left: .5rem; font-size: .85rem; color: var(--link); }
 }
 .coverage { font-size: .8rem; a { color: var(--link); } }
+
+// Every district with its members' faces (`DistrictBank`).
+.bank {
+  list-style: none;
+  padding: 0;
+  margin: .5rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(184px, 1fr));
+  gap: .4rem;
+  // One or two faces each, so room for longer names.
+  &.bank-cd .face { width: 62px; }
+  li {
+    display: flex;
+    align-items: center;
+    gap: .15rem;
+    padding: .3rem .25rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    &.current { border-color: rgb(255, 225, 60); background: color-mix(in srgb, rgb(255, 225, 60) 9%, transparent); }
+  }
+  .bank-n {
+    flex: none;
+    width: 1.7rem;
+    text-align: center;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--link);
+    text-decoration: none;
+    &:hover { text-decoration: underline; }
+  }
+}
+.face {
+  --ring: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 48px;
+  color: var(--text);
+  text-decoration: none;
+  .face-img {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 38px;
+    height: 38px;
+    overflow: hidden;
+    border: 2px solid var(--ring);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--ring) 22%, transparent);
+    font-size: .75rem;
+    font-weight: 600;
+    img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  }
+  .face-name {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: .62rem;
+    color: var(--text-muted);
+  }
+  &.face-d { --ring: #4f83d1; }
+  &.face-r { --ring: #cf5252; }
+  &.upcoming .face-img { border-style: dashed; }
+  &:hover .face-name { color: var(--link); }
+  &.current {
+    .face-img { box-shadow: 0 0 0 2px rgb(255, 225, 60); }
+    .face-name { color: var(--text); font-weight: 600; }
+  }
+}
+// Phones: two districts per row.
+@media (max-width: 768px) {
+  .bank {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: .25rem;
+    li { gap: 0; padding: .25rem 0; }
+    .bank-n { width: 1.5rem; font-size: .9rem; }
+  }
+  .face { width: 41px; .face-img { width: 34px; height: 34px; } }
+}
 
 .subregions {
   h3 { font-size: .95rem; margin: .5rem 0 .25rem; }

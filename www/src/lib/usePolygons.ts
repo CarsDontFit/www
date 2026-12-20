@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { feature } from 'topojson-client'
+import { feature, neighbors } from 'topojson-client'
 import type { FeatureCollection, Feature, Geometry } from 'geojson'
 
 interface TigerTopology {
@@ -17,11 +17,16 @@ export interface PolygonFeature extends Feature<Geometry, { GEOID?: string; NAME
 export interface PolygonResult {
   features: PolygonFeature[] | null
   bbox: [number, number, number, number] | null  // minLon, minLat, maxLon, maxLat
+  /** Features sharing a border with each, by index (small sets only). */
+  adjacent: number[][] | null
   loading: boolean
   error: string | null
 }
 
-interface CachedPolygons { features: PolygonFeature[]; bbox: [number, number, number, number] | null }
+type CachedPolygons = Omit<PolygonResult, 'loading' | 'error' | 'features'> & { features: PolygonFeature[] }
+
+/** Sets up to this size get `adjacent`: districts, not tracts. */
+const ADJACENT_MAX = 100
 
 const cache = new Map<string, CachedPolygons>()
 const inflight = new Map<string, Promise<CachedPolygons>>()
@@ -63,7 +68,8 @@ async function fetchAndDecode(url: string): Promise<CachedPolygons> {
     id: String(f.id ?? f.properties?.GEOID ?? ''),
   })) as PolygonFeature[]
   const bbox = (topo.bbox && topo.bbox.length === 4 ? topo.bbox : null) ?? computeBounds(features)
-  return { features, bbox }
+  const adjacent = features.length <= ADJACENT_MAX ? neighbors(obj.geometries as never) : null
+  return { features, bbox, adjacent }
 }
 
 /** Lazily fetch and cache simplified TIGER TopoJSON. Pass `''` to skip. */
@@ -71,17 +77,18 @@ export function usePolygons(url: string): PolygonResult {
   const initial = url ? cache.get(url) : undefined
   const [features, setFeatures] = useState<PolygonFeature[] | null>(initial?.features ?? null)
   const [bbox, setBbox] = useState<[number, number, number, number] | null>(initial?.bbox ?? null)
+  const [adjacent, setAdjacent] = useState<number[][] | null>(initial?.adjacent ?? null)
   const [loading, setLoading] = useState(Boolean(url) && !cache.has(url))
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     if (!url) {
-      setFeatures(null); setBbox(null); setLoading(false); setError(null)
+      setFeatures(null); setBbox(null); setAdjacent(null); setLoading(false); setError(null)
       return
     }
     const cached = cache.get(url)
     if (cached) {
-      setFeatures(cached.features); setBbox(cached.bbox); setLoading(false)
+      setFeatures(cached.features); setBbox(cached.bbox); setAdjacent(cached.adjacent); setLoading(false)
       return
     }
     let cancelled = false
@@ -96,7 +103,7 @@ export function usePolygons(url: string): PolygonResult {
       cache.set(url, result)
       inflight.delete(url)
       if (cancelled) return
-      setFeatures(result.features); setBbox(result.bbox); setLoading(false)
+      setFeatures(result.features); setBbox(result.bbox); setAdjacent(result.adjacent); setLoading(false)
     }).catch((e: unknown) => {
       inflight.delete(url)
       if (cancelled) return
@@ -106,5 +113,5 @@ export function usePolygons(url: string): PolygonResult {
     return () => { cancelled = true }
   }, [url])
 
-  return { features, bbox, loading, error }
+  return { features, bbox, adjacent, loading, error }
 }

@@ -1,46 +1,86 @@
 import type { ReactNode } from 'react'
-import { STATE_FIPS, roleStatus, type Seat } from '../lib/juris'
+import { STATE_FIPS, idOf, kindOf, roleStatus, type JurisKind, type Seat } from '../lib/juris'
+import { Link } from '../lib/route'
 import type { RegionMetric } from './MapExplorer'
 
-/** The districts one voting district falls in (`hhvs districts` → `districts_34017.json`). */
-export interface DistrictIds {
-  ld: number | null
-  cd: number | null
-  /** County commissioner district. */
-  hccd: number | null
-}
+/** Rows of officials: ["Council", [{ name, slug }, …]]. */
+export type OfficialRows = [role: string, people: { name: string; slug: string }[]][]
 
-export type OfficialRows = [role: string, names: string[]][]
+/** What a band says about its region. */
+export type BandStats = Pick<RegionMetric, 'cf' | 'v4' | 'total' | 'totalVeh'>
 
-export interface Rollup {
+/** One region in the panel, tinted by kind. */
+export interface Band {
+  kind: JurisKind
   label: string
-  metric: RegionMetric | null
-  /** e.g. "≈ 7 tracts" when the rollup is approximated from finer units. */
+  stats?: BandStats | null
+  /** e.g. "≈ 7 tracts" when the stats are approximated from finer units. */
   note?: string
   officials: OfficialRows
 }
 
+/** The region under the cursor, at the map's own level. */
+export interface Hovered {
+  /** Its band's tint: a jurisdiction kind, or `unit` for Census tracts and places. */
+  kind: JurisKind | 'unit'
+  title: string
+  metric?: RegionMetric
+  officials: OfficialRows
+  /** Finer than the selected region, and outside it. */
+  outside: boolean
+}
+
 const pct = (v: number) => `${(v * 100).toFixed(1)}%`
 
-function Stats({ m }: { m: RegionMetric }) {
+/** Always the same rows, so they stay put from one region to the next. */
+function Stats({ m }: { m?: RegionMetric }) {
+  const row = (label: string, value: string | undefined) => (
+    <div className="mi-row"><span>{label}</span><span>{value ?? '–'}</span></div>
+  )
   return (
     <>
-      <div className="mi-row"><span>car-free</span><span>{pct(m.cf)} · {m.cfHH.toLocaleString()}</span></div>
-      <div className="mi-row"><span>4+ veh</span><span>{pct(m.v4)} · {m.v4HH.toLocaleString()}</span></div>
-      <div className="mi-row"><span>vehicles</span><span>{m.totalVeh.toLocaleString()}</span></div>
-      {m.pcap > 0 && <div className="mi-row"><span>veh/person</span><span>{m.pcap.toFixed(2)}</span></div>}
-      <div className="mi-row"><span>total HH</span><span>{m.total.toLocaleString()}</span></div>
+      {row('car-free', m && `${pct(m.cf)} · ${m.cfHH.toLocaleString()}`)}
+      {row('4+ veh', m && `${pct(m.v4)} · ${m.v4HH.toLocaleString()}`)}
+      {row('vehicles', m && m.totalVeh.toLocaleString())}
+      {m && m.pcap > 0 && row('veh/person', m.pcap.toFixed(2))}
+      {row('total HH', m && m.total.toLocaleString())}
     </>
   )
 }
 
-function Officials({ rows }: { rows: OfficialRows }) {
+function Officials({ rows, linked }: { rows: OfficialRows; linked?: boolean }) {
   if (!rows.length) return null
   return (
     <div className="mi-officials">
-      {rows.map(([role, names]) => (
-        <div key={role} className="mi-official"><span>{role}</span><span>{names.join(', ')}</span></div>
+      {rows.map(([role, people]) => (
+        <div key={role} className="mi-official">
+          <span>{role}</span>
+          <span>
+            {people.map(({ name, slug }, i) => (
+              <span key={slug}>{i > 0 && ', '}{linked ? <Link href={`/e/${slug}`}>{name}</Link> : name}</span>
+            ))}
+          </span>
+        </div>
       ))}
+    </div>
+  )
+}
+
+function BandView({ band: { kind, label, stats, note, officials }, selected }: { band: Band; selected?: boolean }) {
+  return (
+    <div className={`mi-band mi-${selected ? 'selected' : kind}`}>
+      <div className="mi-head">
+        <span className="mi-name">{label}</span>
+        {stats && <span className="mi-cf">{pct(stats.cf)} car-free</span>}
+      </div>
+      {stats && (kind !== 'ld' && kind !== 'cd' || selected) && (
+        <div className="mi-sub">
+          {stats.total.toLocaleString()} HH · {stats.totalVeh.toLocaleString()} vehicles
+          {selected && <> · {pct(stats.v4)} with 4+</>}
+          {note && <> · {note}</>}
+        </div>
+      )}
+      <Officials rows={officials} linked={selected} />
     </div>
   )
 }
@@ -57,115 +97,127 @@ const OFFICE_SHORT: Record<string, string> = {
   'Council Member': 'Council',
 }
 
-/** Current officials by office, in `seatsFor` order: [["Mayor", […]], ["Council", […]]]. */
+/** Current officials by office, in `seatsFor` order. */
 export function officialRows(seats: Seat[]): OfficialRows {
-  const rows = new Map<string, string[]>()
-  for (const { person, role } of seats) {
+  const rows = new Map<string, OfficialRows[number][1]>()
+  for (const { slug, person, role } of seats) {
     if (roleStatus(role) !== 'current') continue
     const label = role.title === 'Mayor' ? 'Mayor' : OFFICE_SHORT[role.office] ?? role.office
-    rows.set(label, [...rows.get(label) ?? [], person.name])
+    rows.set(label, [...rows.get(label) ?? [], { name: person.name, slug }])
   }
   return [...rows]
 }
 
-/** Build the containing-region rollups (ward → muni → county → districts)
- *  for the hovered feature. `district` is the one under the cursor, when
- *  known (Hudson County only, for now). */
-export function rollupsFor({
-  ward, wardMetric, wardTracts,
-  muni, muniMetric,
-  county, countyMetric,
-  district, officials,
+/** Bands for the regions containing a spot, finest first: ward, muni, county,
+ *  legislative and congressional district. The selected region has its own
+ *  band, so it's left out. */
+export function containingBands({
+  ward, wardStats, wardTracts,
+  muni, muniStats,
+  county, countyStats,
+  districts = {}, districtStats,
+  officials, selected,
 }: {
-  ward?: { id: string; name: string }; wardMetric: RegionMetric | null; wardTracts: number
-  muni?: { id: string; name: string }; muniMetric: RegionMetric | null
-  county?: { id: string; name: string }; countyMetric: RegionMetric | null
-  district: DistrictIds | null
+  ward?: { id: string; name: string }; wardStats?: BandStats | null; wardTracts?: number
+  muni?: { id: string; name: string }; muniStats?: BandStats | null
+  county?: { id: string; name: string }; countyStats?: BandStats | null
+  /** Ids of the districts the spot is in. */
+  districts?: { cocom?: string; ld?: string; cd?: string }
+  districtStats?: (key: string) => BandStats | null
   /** Officials elected from a jurisdiction (`juris_<st>.json` key). */
   officials: (key: string) => OfficialRows
-}): Rollup[] {
-  const d = district
-  const out: Rollup[] = []
-  if (ward) out.push({
+  /** The selected region's key. */
+  selected?: string
+}): Band[] {
+  const out: Band[] = []
+  const add = (key: string, band: Omit<Band, 'kind' | 'officials'> & { officials?: OfficialRows }) => {
+    if (key !== selected) out.push({ kind: kindOf(key), officials: officials(key), ...band })
+  }
+  const { cocom, ld, cd } = districts
+  const cocomNum = cocom?.split('-')[1]
+  const cocomKey = cocom && `cocom:${cocom}` !== selected ? `cocom:${cocom}` : undefined
+  if (ward) add(`ward:${ward.id}`, {
     label: ward.name,
-    metric: wardMetric,
-    note: wardTracts ? `≈ from ${wardTracts} tract${wardTracts === 1 ? '' : 's'}, housing-weighted` : undefined,
-    officials: officials(`ward:${ward.id}`),
+    stats: wardStats,
+    note: wardTracts ? `≈ from ${wardTracts} tract${wardTracts === 1 ? '' : 's'}` : undefined,
   })
-  if (muni) out.push({ label: muni.name, metric: muniMetric, officials: officials(`muni:${muni.id}`) })
-  if (county) out.push({
-    label: county.name,
-    metric: countyMetric,
+  if (muni) add(`muni:${muni.id}`, { label: muni.name, stats: muniStats })
+  if (county) {
+    const key = `county:${county.id}`
+    if (key === selected) {
+      if (cocomKey) add(cocomKey, {
+        label: `Commissioner District ${cocomNum}`,
+        officials: officials(cocomKey).map(([, people]): OfficialRows[number] => ['Commissioner', people]),
+      })
+    } else {
+      add(key, {
+        label: county.name,
+        stats: countyStats,
+        officials: [
+          ...officials(key),
+          ...(cocomKey ? officials(cocomKey).map(([, people]): OfficialRows[number] => [`Commissioner (D${cocomNum})`, people]) : []),
+        ],
+      })
+    }
+  }
+  if (ld) add(`ld:${ld}`, { label: `Legislative District ${Number(ld.slice(2))}`, stats: districtStats?.(`ld:${ld}`) })
+  if (cd) add(`cd:${cd}`, {
+    label: `Congressional District ${Number(cd.slice(2))}`,
+    stats: districtStats?.(`cd:${cd}`),
     officials: [
-      ...officials(`county:${county.id}`),
-      ...(d?.hccd ? officials(`cocom:${county.id}-${d.hccd}`).map(([, names]): OfficialRows[number] => [`Commissioner (D${d.hccd})`, names]) : []),
+      ...officials(`cd:${cd}`),
+      // The whole state's, unless its own band is up.
+      ...(selected && kindOf(selected) === 'state' && idOf(selected) === STATE_FIPS
+        ? []
+        : officials(`state:${STATE_FIPS}`).filter(([label]) => label === 'Senate')),
     ],
   })
-  if (d) {
-    if (d.ld) out.push({
-      label: `Legislative District ${d.ld}`,
-      metric: null,
-      officials: officials(`ld:${STATE_FIPS}${String(d.ld).padStart(3, '0')}`),
-    })
-    out.push({
-      label: d.cd ? `NJ-${d.cd}` : 'Federal',
-      metric: null,
-      officials: [
-        ...(d.cd ? officials(`cd:${STATE_FIPS}${String(d.cd).padStart(2, '0')}`) : []),
-        ...officials(`state:${STATE_FIPS}`).filter(([label]) => label === 'Senate'),
-      ],
-    })
-  }
   return out
 }
 
+/** The map's info panel: the selected region on top, where it stays while the
+ *  cursor moves; then the region under the cursor; then the ones containing it. */
 export default function MapInfo({
-  title,
-  metric,
-  officials = [],
-  rollups,
+  selected,
+  hovered,
+  bands,
   hint,
   docked,
-  pinned,
+  unpinHint,
 }: {
-  title?: string
-  metric?: RegionMetric
-  /** The titled region's own officials. */
-  officials?: OfficialRows
-  rollups: Rollup[]
+  selected?: Band
+  hovered?: Hovered
+  bands: Band[]
   hint: string
   /** Render in flow below the map (phones) rather than over it. */
   docked?: boolean
-  /** Showing the pinned region (nothing hovered); the text says how to unpin. */
-  pinned?: string
+  /** How to clear the selection, where that's possible. */
+  unpinHint?: string
 }) {
+  const resting = !selected && !hovered
   let body: ReactNode
-  if (!title) {
+  if (resting) {
     body = <div className="mi-hint">{hint}</div>
   } else {
     body = (
       <>
-        <div className="mi-name">{title}</div>
-        {metric && <Stats m={metric} />}
-        <Officials rows={officials} />
-        {rollups.map((r) => (
-          <div key={r.label} className="mi-section">
-            <div className="mi-section-head">
-              <span className="mi-section-name">{r.label}</span>
-              {r.metric && <span className="mi-section-cf">{pct(r.metric.cf)} car-free</span>}
-            </div>
-            {r.metric && (
-              <div className="mi-section-sub">
-                {r.metric.total.toLocaleString()} HH · {r.metric.totalVeh.toLocaleString()} vehicles
-                {r.note && <> · {r.note}</>}
+        {selected && <BandView band={selected} selected />}
+        <div className={hovered?.outside ? 'mi-outside' : undefined}>
+          {hovered && (
+            <div className={`mi-band mi-${hovered.kind}`}>
+              <div className="mi-head">
+                <span className="mi-name">{hovered.title}</span>
+                {hovered.outside && <span className="mi-tag">outside</span>}
               </div>
-            )}
-            <Officials rows={r.officials} />
-          </div>
-        ))}
-        {pinned && <div className="mi-pinned">{pinned}</div>}
+              <Stats m={hovered.metric} />
+              <Officials rows={hovered.officials} />
+            </div>
+          )}
+          {bands.map((b) => <BandView key={b.kind} band={b} />)}
+        </div>
+        {!hovered && unpinHint && <div className="mi-unpin">{unpinHint}</div>}
       </>
     )
   }
-  return <div className={`map-info ${docked ? 'docked' : ''} ${title ? '' : 'resting'} ${pinned ? 'pinned' : ''}`}>{body}</div>
+  return <div className={`map-info ${docked ? 'docked' : ''} ${resting ? 'resting' : ''}`}>{body}</div>
 }

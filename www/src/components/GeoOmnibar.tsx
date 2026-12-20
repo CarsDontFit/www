@@ -6,7 +6,7 @@ import { countyParam, levelParam, muniParam, stateParam } from '../lib/params'
 import { STATES, STRONG_MCD_STATES } from '../lib/states'
 import type { GeoLevel } from '../lib/types'
 import {
-  KIND_LABEL, jurisTitle, kindOf, roleLabel, roleStatus, sortRoles, useElecteds, useJuris,
+  KIND_LABEL, idOf, jurisTitle, kindOf, roleLabel, roleStatus, sortRoles, useElecteds, useJuris,
 } from '../lib/electeds'
 import { navigate } from '../lib/route'
 
@@ -145,13 +145,12 @@ export function GeoOmnibar() {
       .filter(([k]) => ['ward', 'cd', 'ld', 'cocom'].includes(kindOf(k)))
       .map(([k, j]) => {
         const kind = kindOf(k)
-        const short = kind === 'cd' ? `CD-${j.name.replace(/\D+/g, '')}` : kind === 'ld' ? `LD-${j.name.replace(/\D+/g, '')}` : ''
         return {
           id: k,
           label: jurisTitle(jf!.juris, k),
           description: `${KIND_LABEL[kind]} · NJ`,
           group: 'Districts & wards',
-          keywords: [short, j.name, 'NJ', 'New Jersey'],
+          keywords: [...districtNicknames(k), j.name, 'NJ', 'New Jersey'],
           handler: () => navigate(j.path),
         }
       })
@@ -168,7 +167,7 @@ export function GeoOmnibar() {
         label: p.name,
         description: [former + roleLabel(r), where, p.party].filter(Boolean).join(' · '),
         group: 'People',
-        keywords: [...roles.map((x) => x.office), ...roles.map((x) => jf?.juris[x.juris]?.name ?? ''), 'NJ'],
+        keywords: [...roles.flatMap((x) => [x.office, jf?.juris[x.juris]?.name ?? '', ...districtNicknames(x.juris)]), 'NJ'],
         handler: () => navigate(`/e/${slug}`),
       }
     })
@@ -199,15 +198,16 @@ export function GeoOmnibar() {
   // NJ-only: rank NJ first regardless of the map's state.
   const districtFilter = useMemo(() => filterFn(districtEntries, ''), [districtEntries])
   const peopleFilter = useMemo(() => filterFn(peopleEntries, ''), [peopleEntries])
-  useOmnibarEndpoint('people', {
-    filter: peopleFilter,
-    group: 'People',
-    minQueryLength: 2,
-    pageSize: 10,
-  })
+  // Before people: "LD31" scores the same for the district and its members, and ties keep this order.
   useOmnibarEndpoint('districts', {
     filter: districtFilter,
     group: 'Districts & wards',
+    minQueryLength: 2,
+    pageSize: 10,
+  })
+  useOmnibarEndpoint('people', {
+    filter: peopleFilter,
+    group: 'People',
     minQueryLength: 2,
     pageSize: 10,
   })
@@ -215,9 +215,17 @@ export function GeoOmnibar() {
   return null
 }
 
+/** What people call a district: "LD31", "LD-31"; "CD8", "CD-8", "NJ8", "NJ-8". */
+function districtNicknames(key: string): string[] {
+  const kind = kindOf(key)
+  if (kind !== 'ld' && kind !== 'cd') return []
+  const n = Number(idOf(key).slice(2))
+  return (kind === 'ld' ? ['LD'] : ['CD', 'NJ']).flatMap((p) => [`${p}${n}`, `${p}-${n}`])
+}
+
 /**
- * Token-AND match over label/description/keywords, ranked: exact label,
- * then label-prefix, then anywhere. So "jersey city" puts Jersey City
+ * Token-AND match over label/description/keywords, ranked: exact label or
+ * keyword, then label-prefix, then anywhere. So "jersey city" puts Jersey City
  * first, and "franklin somerset" narrows to Somerset County's Franklin.
  * Within a rank, entries in `preferState` (by the GEOID in their `id`) win.
  */
@@ -231,7 +239,7 @@ function filterFn(entries: OmnibarEntry[], preferState: string) {
       const label = e.label.toLowerCase()
       const hay = [label, e.description?.toLowerCase() ?? '', ...(e.keywords ?? []).map((k) => k.toLowerCase())].join(' ')
       if (!tokens.every((t) => hay.includes(t))) continue
-      const rank = label === q ? 0 : label.startsWith(q) ? 1 : label.startsWith(tokens[0]) ? 2 : 3
+      const rank = label === q || e.keywords?.some((k) => k.toLowerCase() === q) ? 0 : label.startsWith(q) ? 1 : label.startsWith(tokens[0]) ? 2 : 3
       const geoid = e.id.slice(e.id.indexOf(':') + 1)
       const preferred = !!preferState && geoid.startsWith(preferState)
       scored.push([rank * 2 + (preferred ? 0 : 1), e])

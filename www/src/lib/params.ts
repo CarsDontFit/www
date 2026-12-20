@@ -25,28 +25,33 @@ export const levelParam = codeParam<GeoLevel>('cousub', [
   ['place', 'p'],
 ])
 
-// ?mv=cf|v4|pc (default cf → omitted)
-// Map-view metric: which value to color the choropleth by.
+// ?mv=cf|v4|pc|id (default cf → omitted)
+// Map-view metric: which value to color the choropleth by. `distinct` (district
+// levels only) shows no value: each district just differs from its neighbors.
 export type MapMetric = 'cf' | 'v4' | 'pcap'
-export const mapMetricParam = codeParam<MapMetric>('cf', [
+export type MapColor = MapMetric | 'distinct'
+export const mapColorParam = codeParam<MapColor>('cf', [
   ['cf', 'cf'],
   ['v4', 'v4'],
   ['pcap', 'pc'],
+  ['distinct', 'id'],
 ])
 
-// ?ml=c|cs|p|t — explicit map polygon level. When unset, the map
+// ?ml=c|cs|p|t|ld|cd — explicit map polygon level. When unset, the map
 // follows the bar chart's `?l=` (with a state→county fallback for
 // sub-state levels without a state selected). Bar can't render
-// tracts (too many) so tract is a map-only option.
-export type MapLevel = 'state' | 'county' | 'cousub' | 'place' | 'tract'
+// tracts (too many) so tract is a map-only option, as are NJ's legislative and
+// congressional districts (the default on those districts' own pages).
+export type DistrictLevel = 'ld' | 'cd'
+export type MapLevel = 'state' | 'county' | 'cousub' | 'place' | 'tract' | DistrictLevel
 export const mapLevelParam: Param<MapLevel | undefined> = {
   encode: (v) => {
     if (!v) return undefined
-    return ({ state: 's', county: 'c', cousub: 'cs', place: 'p', tract: 't' } as const)[v]
+    return ({ state: 's', county: 'c', cousub: 'cs', place: 'p', tract: 't', ld: 'ld', cd: 'cd' } as const)[v]
   },
   decode: (e) => {
     if (!e) return undefined
-    return ({ s: 'state', c: 'county', cs: 'cousub', p: 'place', t: 'tract' } as const)[e]
+    return ({ s: 'state', c: 'county', cs: 'cousub', p: 'place', t: 'tract', ld: 'ld', cd: 'cd' } as const)[e]
   },
 }
 
@@ -151,17 +156,13 @@ export const opacityParam: Param<number> = {
 }
 
 // ?b=<letters> — boundary overlays drawn over the choropleth:
-// c = county, m = municipality, w = ward (NJ only). Default `cm` → omitted;
-// `-` = none.
-export type Border = 'c' | 'm' | 'w'
-export const BORDERS: Border[] = ['c', 'm', 'w']
-const DEFAULT_BORDERS: Border[] = ['c', 'm']
-export const bordersParam: Param<Border[]> = {
-  encode: (v) => {
-    const s = BORDERS.filter((b) => v.includes(b)).join('')
-    return s === DEFAULT_BORDERS.join('') ? undefined : s || '-'
-  },
-  decode: (e) => (e === undefined ? DEFAULT_BORDERS : BORDERS.filter((b) => e.includes(b))),
+// c = county, m = municipality; NJ only: w = ward, l / d = legislative /
+// congressional district. `-` = none. Omitted = the page's default.
+export type Border = 'c' | 'm' | 'w' | 'l' | 'd'
+export const BORDERS: Border[] = ['c', 'm', 'w', 'l', 'd']
+export const bordersParam: Param<Border[] | undefined> = {
+  encode: (v) => v && (BORDERS.filter((b) => v.includes(b)).join('') || '-'),
+  decode: (e) => (e === undefined ? undefined : BORDERS.filter((b) => e.includes(b))),
 }
 
 // ?h=<vh> — map canvas height in viewport-height units, set by dragging the

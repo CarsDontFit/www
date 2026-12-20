@@ -13,6 +13,17 @@ export function navigate(href: string) {
   window.scrollTo(0, 0)
 }
 
+/** Map settings that carry over from one region's page to another's (not the
+ *  camera, which reframes). */
+const MAP_PARAMS = ['mv', 'ml', 'b', 'op', 'h', '3d']
+
+/** `path`, with the current page's map settings. */
+export function withMapSettings(path: string): string {
+  const here = new URLSearchParams(location.search)
+  const kept = new URLSearchParams(MAP_PARAMS.flatMap((k) => here.has(k) ? [[k, here.get(k)!]] : []))
+  return kept.size ? `${path}?${kept}` : path
+}
+
 /** The current `location.pathname`, updated on `navigate` and back/forward. */
 export function usePath(): string {
   const [path, setPath] = useState(location.pathname)
@@ -29,14 +40,14 @@ export function usePath(): string {
 }
 
 /** An `<a>` that navigates in-app (plain clicks) or normally (modified
- *  clicks, new tabs, other origins). */
-export function Link({ href, onClick, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) {
+ *  clicks, new tabs, other origins). `keepMap`: with `withMapSettings`. */
+export function Link({ href, keepMap, onClick, ...rest }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string; keepMap?: boolean }) {
   const handle = (e: MouseEvent<HTMLAnchorElement>) => {
     onClick?.(e)
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
     if (!href.startsWith('/')) return
     e.preventDefault()
-    navigate(href)
+    navigate(keepMap ? withMapSettings(href) : href)
   }
   return <a href={href} onClick={handle} {...rest} />
 }

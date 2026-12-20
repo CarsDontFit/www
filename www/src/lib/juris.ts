@@ -11,8 +11,10 @@ export interface Juris {
   parent?: string
   /** Muni type word ("city", "township", …). */
   type?: string
+  /** Households: all, car-free, with 4+ vehicles. */
   hh: number
   cf: number
+  v4: number
   veh: number
   pop: number
   /** Apportioned from this many tracts (wards, districts); absent = ACS direct. */

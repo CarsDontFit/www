@@ -10,8 +10,9 @@ import { useJson } from '../lib/useJson'
 import { useParquet } from '../lib/useParquet'
 import { usePolygons, type PolygonFeature } from '../lib/usePolygons'
 import { topLevelByGeoYear } from '../lib/transform'
-import { bboxOf, findContaining, inverseMask } from '../lib/geo'
-import MapInfo, { officialRows, rollupsFor, type DistrictIds, type OfficialRows } from './MapInfo'
+import { bboxOf, containsPoint, findContaining, interiorPoint, inverseMask } from '../lib/geo'
+import { navigate, withMapSettings } from '../lib/route'
+import MapInfo, { containingBands, officialRows, type Band, type BandStats, type Hovered, type OfficialRows } from './MapInfo'
 import {
   releaseParam,
   levelParam,
@@ -19,7 +20,7 @@ import {
   stateParam,
   countyParam,
   muniParam,
-  mapMetricParam,
+  mapColorParam,
   mapLevelParam,
   llzParam,
   extrudeParam,
@@ -28,6 +29,8 @@ import {
   heightParam,
   DEFAULT_VIEWPORT,
   type Border,
+  type DistrictLevel,
+  type MapColor,
   type MapMetric,
   type MapLevel,
 } from '../lib/params'
@@ -40,9 +43,26 @@ import {
   type GeoLevel,
 } from '../lib/types'
 import { STRONG_MCD_STATES } from '../lib/states'
-import { seatsFor, useElecteds, type JurisKind } from '../lib/electeds'
+import { polygonsUrl, seatsFor, useElecteds, useJuris, type JurisKind } from '../lib/electeds'
 import { NARROW, NO_HOVER, useMediaQuery } from '../lib/useMediaQuery'
 import { useWheelZoomGate, ZOOM_KEY } from '../lib/useWheelZoomGate'
+
+/** Kinds of region, coarse → fine. Hovering lights up only what's finer than
+ *  the selection: a district's counties and a town's county extend past it. */
+const FINENESS: Record<JurisKind | MapLevel, number> = {
+  state: 0, county: 1, cd: 1, ld: 1, cocom: 1, muni: 2, cousub: 2, place: 2, ward: 3, tract: 4,
+}
+
+/** Panel band for the region under the cursor, by map level. */
+const HOVER_KIND: Record<MapLevel, Hovered['kind']> = {
+  state: 'state', county: 'county', cousub: 'muni', place: 'unit', tract: 'unit', ld: 'ld', cd: 'cd',
+}
+
+const isDistrict = (k: string): k is DistrictLevel => k === 'ld' || k === 'cd'
+
+/** Boundary overlays shown until the user picks: a district page adds its kind's. */
+const defaultBorders = (focus?: JurisKind): Border[] =>
+  focus === 'ld' ? ['c', 'm', 'l'] : focus === 'cd' ? ['c', 'm', 'd'] : ['c', 'm']
 
 // States with ward polygons (`hhvs wards`), from 2020 Census voting districts.
 const WARD_STATES: ReadonlySet<string> = new Set(['34'])
@@ -58,10 +78,11 @@ function labelPoint(f: PolygonFeature): [number, number] | null {
   return [x / ring.length, y / ring.length]
 }
 
-const MAP_METRIC_OPTIONS: ToggleOption<MapMetric>[] = [
+const MAP_COLOR_OPTIONS: ToggleOption<MapColor>[] = [
   { value: 'cf',   label: 'car-free', tooltip: '% of households with 0 vehicles' },
   { value: 'v4',   label: '4+ veh',   tooltip: '% of households with 4+ vehicles' },
   { value: 'pcap', label: 'cars/cap', tooltip: 'Total vehicles per capita' },
+  { value: 'distinct', label: 'distinct', tooltip: 'No data: a different color for each district (LD and CD levels)' },
 ]
 
 const MAP_LEVEL_OPTIONS: ToggleOption<MapLevel>[] = [
@@ -70,12 +91,18 @@ const MAP_LEVEL_OPTIONS: ToggleOption<MapLevel>[] = [
   { value: 'cousub', label: 'MCD',    tooltip: 'Minor civil divisions for the selected state' },
   { value: 'place',  label: 'Place',  tooltip: 'Incorporated places + CDPs for the selected state' },
   { value: 'tract',  label: 'Tract',  tooltip: 'Census tracts for the selected state — finest grain' },
+  { value: 'ld',     label: 'LD',     tooltip: "New Jersey's 40 legislative districts: one senator and two Assembly members each" },
+  { value: 'cd',     label: 'CD',     tooltip: "New Jersey's 12 congressional districts" },
 ]
 
 const MAP_DIM_OPTIONS: ToggleOption<boolean>[] = [
   { value: false, label: '2D', tooltip: 'Flat choropleth' },
   { value: true,  label: '3D', tooltip: 'Extrude each region by its value' },
 ]
+
+/** District outlines, as in their panel bands. */
+const LD_INK = [70, 190, 175] as const
+const CD_INK = [235, 120, 160] as const
 
 /** Metres of extrusion at the top of the density scale (3D mode). */
 const ELEVATION_SCALE = 45000
@@ -153,6 +180,23 @@ const COLOR_RAMP: readonly [number, number, number][] = [
   [ 26, 152,  80],  // green
 ]
 
+/** Fills for `distinct`: told apart at map opacity, and none reads as good or bad. */
+const DISTINCT: readonly [number, number, number][] = [
+  [92, 124, 196], [196, 138, 74], [78, 160, 150], [168, 104, 176], [150, 150, 92], [190, 104, 122],
+]
+
+/** A palette index per feature, unlike any neighbor's (greedy; districts need ≤ 6). */
+function distinctColors(adjacent: number[][]): number[] {
+  const out: number[] = []
+  adjacent.forEach((ns, i) => {
+    const taken = new Set(ns.map((n) => out[n]))
+    const free = DISTINCT.map((_, c) => c).filter((c) => !taken.has(c))
+    // Spread the palette rather than always reusing the first free color.
+    out[i] = free.length ? free[i % free.length] : i % DISTINCT.length
+  })
+  return out
+}
+
 /** Whether the green end of the ramp is the metric's high value. */
 const GREEN_IS_HIGH: Record<MapMetric, boolean> = {
   cf:   true,   // more car-free households → green
@@ -205,14 +249,18 @@ function colorFor(
 /** Default map level when no `?ml=` override:
  *  - state selected → 'tract' (finest grain, the natural map default)
  *  - no state       → 'state'  (50-state national choropleth — the hook)
+ *  - a legislative / congressional district's page → all of those districts
  */
-function defaultMapLevel(_level: GeoLevel, stateFips: string): MapLevel {
+function defaultMapLevel(_level: GeoLevel, stateFips: string, focus?: JurisKind): MapLevel {
+  if (focus && isDistrict(focus)) return focus
   return stateFips ? 'tract' : 'state'
 }
 
 /** Compute parquet + polygon URLs for one (level, state, release). */
 function urlsFor(mapLevel: MapLevel, stateFips: string, release: Release, needPop: boolean) {
   const rel = release.toLowerCase()
+  // District totals come from `juris_34.json`: ACS doesn't publish them by LD.
+  if (isDistrict(mapLevel)) return { polygons: polygonsUrl(mapLevel), b08201: '', b01003: '' }
   if (mapLevel === 'cousub' || mapLevel === 'place' || mapLevel === 'tract') {
     return {
       polygons: `/data/${mapLevel}_${stateFips}_2024.json`,
@@ -260,12 +308,13 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
   const [countyFips, setCountyFips] = useUrlState('c', countyParam)
   const [muni, setMuni] = useUrlState('m', muniParam)
   const [year] = useUrlState('y', yearParam)
-  const [metric, setMetric] = useUrlState('mv', mapMetricParam)
+  const [colorBy, setColorBy] = useUrlState('mv', mapColorParam)
   const [mapLevelOverride, setMapLevelOverride] = useUrlState('ml', mapLevelParam)
   const [viewport, setViewport] = useUrlState('llz', llzParam)
   const [extruded, setExtruded] = useUrlState('3d', extrudeParam)
   const [opacity, setOpacity] = useUrlState('op', opacityParam)
-  const [borders, setBorders] = useUrlState('b', bordersParam)
+  const [bordersOverride, setBorders] = useUrlState('b', bordersParam)
+  const borders = useMemo(() => bordersOverride ?? defaultBorders(focus?.kind), [bordersOverride, focus?.kind])
   const [heightVh, setHeightVh] = useUrlState('h', heightParam)
   const narrow = useMediaQuery(NARROW)
   const noHover = useMediaQuery(NO_HOVER)
@@ -277,10 +326,13 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
 
   // Map level: explicit `?ml=` override, else follow bar's `?l=`.
   // Sub-state levels need a state; fall back to `state` (the national hook).
-  let mapLevel: MapLevel = mapLevelOverride ?? defaultMapLevel(level, stateFips)
+  let mapLevel: MapLevel = mapLevelOverride ?? defaultMapLevel(level, stateFips, focus?.kind)
   if (!stateFips && (mapLevel === 'cousub' || mapLevel === 'place' || mapLevel === 'tract')) {
     mapLevel = 'state'
   }
+  if (isDistrict(mapLevel) && stateFips !== '34') mapLevel = defaultMapLevel(level, stateFips)
+  const distinct = colorBy === 'distinct' && isDistrict(mapLevel)
+  const metric: MapMetric = colorBy === 'distinct' ? 'cf' : colorBy
 
   // 1Y has no MCD/tract coverage; force 5Y for sub-county levels.
   const effectiveRelease: Release =
@@ -293,7 +345,7 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
   const urls = urlsFor(mapLevel, stateFips, effectiveRelease, metric === 'pcap')
   const { data: b08201, loading: dataLoading, error } = useParquet<B08201Row>(urls.b08201)
   const { data: pop } = useParquet<B01003Row>(urls.b01003)
-  const { features: polys, bbox, loading: polysLoading } = usePolygons(urls.polygons)
+  const { features: polys, bbox, adjacent, loading: polysLoading } = usePolygons(urls.polygons)
 
   // Boundary overlays. Muni = MCD in strong-MCD states, place elsewhere
   // (same unit the omnibar/counters use); the selected `?m` muni's level
@@ -310,11 +362,9 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
   const countyBorders = borders.includes('c') ? countyPolys : null
   const muniBorders = borders.includes('m') ? muniPolys : null
   const wardBorders = borders.includes('w') ? wardPolys : null
-  // Hover-drawer rollups: muni- and county-level ACS for the containing
-  // regions (5Y — the only release with MCD coverage), NJ's officials, and
-  // Hudson's voting districts, which say whose legislative, congressional and
-  // commissioner districts a spot is in. Munis also when one is pinned on a
-  // coarser map, for the pinned panel.
+  // Info panel: muni- and county-level ACS for the containing regions (5Y —
+  // the only release with MCD coverage), and NJ's officials and districts.
+  // Munis also when one is pinned on a coarser map, for its own band.
   const { data: muniRollupRows } = useParquet<B08201Row>(
     stateFips && (mapLevel === 'tract' || (muni && mapLevel === 'county'))
       ? `/data/b08201_5y_${muniLevel}_${stateFips}.parquet`
@@ -323,8 +373,12 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
   const { data: countyRollupRows } = useParquet<B08201Row>(
     mapLevel === 'tract' || mapLevel === 'cousub' || mapLevel === 'place' ? '/data/b08201_5y_county.parquet' : '',
   )
-  const { features: districts } = usePolygons(stateFips === '34' ? '/data/districts_34017.json' : '')
+  const inNJ = stateFips === '34' && mapLevel !== 'state'
+  const { features: ldPolys } = usePolygons(inNJ ? '/data/sldu_34_2024.json' : '')
+  const { features: cdPolys } = usePolygons(inNJ ? '/data/cd_34_2024.json' : '')
+  const { features: cocomPolys } = usePolygons(inNJ ? '/data/cocom_34.json' : '')
   const electeds = useElecteds()
+  const juris = useJuris()?.juris
   const officialsOf = useCallback((key: string): OfficialRows => officialRows(seatsFor(electeds, key)), [electeds])
   const countyById = useMemo(() => new Map((countyPolys ?? []).map((f) => [f.id, f])), [countyPolys])
   const selMuniLevel = muni.length === 10 ? 'cousub' : 'place'
@@ -335,6 +389,8 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
   // load and "reset view", so the map agrees with the counters. None = the
   // whole state. `selPending` = selected, but its polygon isn't loaded yet.
   const selFeature = focus ? focus.feature : muni ? selMuni?.[0] : countyFips && stateFips ? countyById.get(stateFips + countyFips) : undefined
+  // Home-page pins are a muni (`?m`) or county (`?c`); pages say what they focus.
+  const selKind: JurisKind = focus ? focus.kind : muni ? 'muni' : 'county'
   const selBBox = useMemo(() => (selFeature ? bboxOf(selFeature) : null), [selFeature])
   const selPending = focus ? focus.pending : muni ? !selMuni : !!(countyFips && stateFips && !countyPolys)
   const wardLabels = useMemo(
@@ -420,10 +476,25 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
   }, [polys, bbox, urls.polygons, fitTo, fitSel, selPending, selBBox])
 
   /** Map of geoid → metric values for the current (year, release). */
-  const metricByGeoid = useMemo(
-    () => (b08201 ? metricsFrom(b08201, pop, effectiveYear) : null),
-    [b08201, pop, effectiveYear],
-  )
+  const metricByGeoid = useMemo(() => {
+    if (!isDistrict(mapLevel)) return b08201 ? metricsFrom(b08201, pop, effectiveYear) : null
+    if (!juris) return null
+    const prefix = `${mapLevel}:`
+    return new Map(Object.entries(juris).filter(([k]) => k.startsWith(prefix)).map(([k, j]): [string, RegionMetric] => [
+      k.slice(prefix.length),
+      {
+        cf: j.cf / j.hh, v4: j.v4 / j.hh, pcap: j.veh / j.pop,
+        cfHH: j.cf, v4HH: j.v4, totalVeh: j.veh, total: j.hh, name: j.name,
+      },
+    ]))
+  }, [mapLevel, juris, b08201, pop, effectiveYear])
+
+  /** Feature id → fill, when coloring districts apart. */
+  const distinctById = useMemo(() => {
+    if (!distinct || !polys || !adjacent) return null
+    const colors = distinctColors(adjacent)
+    return new Map(polys.map((f, i) => [f.id, DISTINCT[colors[i]]]))
+  }, [distinct, polys, adjacent])
 
   const valueOf = useCallback((f: PolygonFeature) => {
     const m = metricByGeoid?.get(f.id)
@@ -514,15 +585,23 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
   const stadiaKey = (import.meta.env.VITE_STADIA_KEY as string | undefined) ?? ''
   const tileUrl = stadiaTileUrl(isDark ? 'dark' : 'light', { apiKey: stadiaKey || undefined })
 
-  const [hover, setHover] = useState<{ f: PolygonFeature; lon: number; lat: number } | null>(null)
+  /** The selection, where the map frames it (not on the nationwide map). */
+  const sel = fitSel ? selFeature : undefined
+  /** The map's own regions are no finer than the selection (all the districts,
+   *  on one's page): ones outside it are its peers, shown in full. */
+  const peers = !!sel && FINENESS[mapLevel] <= FINENESS[selKind]
+  const overSel = (f: PolygonFeature) => !!sel && f.id === sel.id && HOVER_KIND[mapLevel] === selKind
+  const [hover, setHover] = useState<{ f: PolygonFeature; lon: number; lat: number; outside: boolean } | null>(null)
   const onHover = useCallback((info: PickingInfo) => {
     const f = info.object as PolygonFeature | undefined
     if (f && info.coordinate) {
-      setHover((h) => (h?.f.id === f.id ? h : { f, lon: info.coordinate![0], lat: info.coordinate![1] }))
+      const [lon, lat] = info.coordinate
+      const outside = !!sel && !containsPoint(sel, lon, lat)
+      setHover((h) => (h?.f.id === f.id && h.outside === outside ? h : { f, lon, lat, outside }))
     } else {
       setHover(null)
     }
-  }, [])
+  }, [sel])
 
   // Ward ≈ Σ tract × (share of the tract's housing units inside the ward),
   // from 2020 blocks (`hhvs wards` → `ward_tracts_<st>.json`). ACS has no
@@ -552,7 +631,7 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
     if (!hover) return null
     const { f, lon, lat } = hover
     const ctx: RegionCtx = {}
-    if (mapLevel === 'state') return ctx
+    if (mapLevel === 'state' || isDistrict(mapLevel)) return ctx
     if (mapLevel !== 'county') {
       ctx.county = f.id.length >= 5 && mapLevel !== 'place'
         ? countyById.get(f.id.slice(0, 5))
@@ -608,6 +687,9 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
         lineWidthUnits: 'pixels',
         getLineWidth: width,
       })
+    // With a selection, hovering lights up only finer regions inside it.
+    const lights = (kind: JurisKind | MapLevel) =>
+      !!hover && (!sel || (!hover.outside && FINENESS[kind] > FINENESS[selKind]))
     // While hovering, a border set recedes (faint, thin) and the region
     // containing the cursor is redrawn on top, bright and thick.
     const borderSet = (
@@ -615,8 +697,9 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
       data: PolygonFeature[] | null,
       color: [number, number, number, number],
       width: number,
+      kind: JurisKind,
       active: PolygonFeature | undefined,
-    ) => hover
+    ) => lights(kind)
       ? [
           outline(id, data, [color[0], color[1], color[2], zAlpha(70)], zWidth(width * 0.7)),
           active && outline(`${id}-active`, [active], [color[0], color[1], color[2], 255], width * 2.2),
@@ -626,17 +709,23 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
     const activeCounty = hoverCtx?.county ?? (hover && mapLevel === 'county' ? hover.f : undefined)
     // One translucent inverse mask per containing region: outside the
     // county gets every mask, inside county/outside muni one fewer, etc.
+    // Fainter inside a selection, which should stay readable as a whole.
     const shade: [number, number, number] = isDark ? [14, 16, 26] : [255, 255, 255]
     // The selection stays lit: everything outside it is shaded.
-    const selMask = fitSel && selFeature && new GeoJsonLayer({
+    const selMask = sel && new GeoJsonLayer({
       id: 'selected-mask',
-      data: [inverseMask(selFeature)],
+      data: [inverseMask(sel)],
       filled: true,
       stroked: false,
       pickable: false,
-      getFillColor: [...shade, 110],
+      getFillColor: [...shade, peers ? 45 : 110],
     })
-    const masks = hover ? [hoverCtx?.county, hoverCtx?.muni, hoverCtx?.ward, hover.f]
+    const masks = [
+      lights('county') && hoverCtx?.county,
+      lights('muni') && hoverCtx?.muni,
+      lights('ward') && hoverCtx?.ward,
+      lights(mapLevel) && hover?.f,
+    ]
       .filter((f): f is PolygonFeature => !!f)
       .map((f, i) => new GeoJsonLayer({
         id: `hover-mask-${i}`,
@@ -644,22 +733,23 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
         filled: true,
         stroked: false,
         pickable: false,
-        getFillColor: [...shade, i === 0 ? 70 : 55],
-      })) : []
+        getFillColor: [...shade, (i === 0 ? 70 : 55) * (sel ? 0.6 : 1)],
+      }))
+    const faint = !!hover?.outside && !peers
     const hoverOutline = hover && new GeoJsonLayer({
       id: 'hover-outline',
       data: [hover.f],
       filled: false,
       stroked: true,
       pickable: false,
-      getLineColor: isDark ? [255, 255, 255, 255] : [0, 0, 0, 255],
+      getLineColor: [...(isDark ? [255, 255, 255] : [0, 0, 0]), faint ? 150 : 255] as [number, number, number, number],
       lineWidthUnits: 'pixels',
-      getLineWidth: 2.5,
+      getLineWidth: faint ? 1.2 : peers ? 4 : 2.5,
     })
     const overlays = [
       selMask,
       ...masks,
-      ...(borders.includes('w') ? borderSet('borders-ward', wardBorders, [255, 170, 60, 230], 1.5, hoverCtx?.ward) : []),
+      ...(borders.includes('w') ? borderSet('borders-ward', wardBorders, [255, 170, 60, 230], 1.5, 'ward', hoverCtx?.ward) : []),
       borders.includes('w') && wardBorders && viewport.zoom >= 12 && new TextLayer({
         id: 'ward-labels',
         data: wardLabels,
@@ -672,10 +762,34 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
         outlineColor: [0, 0, 0, 200],
         fontSettings: { sdf: true },
       }),
-      ...(borders.includes('m') ? borderSet('borders-muni', muniBorders, [...ink, 200], 1.6, activeMuni) : []),
-      ...(borders.includes('c') ? borderSet('borders-county', countyBorders, [...ink, 230], 2.5, activeCounty) : []),
-      fitSel && selFeature && outline('selected', [selFeature], [255, 225, 60, 255], 3),
+      ...(borders.includes('m') ? borderSet('borders-muni', muniBorders, [...ink, 200], 1.6, 'muni', activeMuni) : []),
+      ...(borders.includes('c') ? borderSet('borders-county', countyBorders, [...ink, 230], 2.5, 'county', activeCounty) : []),
+      // District lines over the county / muni ones they mostly follow.
+      ...([['l', 'ld', ldPolys, LD_INK], ['d', 'cd', cdPolys, CD_INK]] as const).flatMap(([b, kind, polys, color]) => {
+        if (!borders.includes(b) || !polys) return []
+        return [
+          outline(`borders-${kind}`, polys, [...color, 255], zWidth(2.6)),
+          new TextLayer({
+            id: `${kind}-labels`,
+            data: polys.flatMap((f) => {
+              const p = interiorPoint(f)
+              return p ? [{ p, n: String(Number(f.id.slice(2))) }] : []
+            }),
+            getPosition: (d: { p: [number, number] }) => d.p,
+            getText: (d: { n: string }) => d.n,
+            getSize: 11 + 7 * zf,
+            getColor: [255, 255, 255, 255],
+            fontWeight: 700,
+            outlineWidth: 4,
+            outlineColor: [...color.map((c) => Math.round(c * 0.35)), 255] as [number, number, number, number],
+            fontSettings: { sdf: true },
+          }),
+        ]
+      }),
       hoverOutline,
+      // Yellow needs a dark edge to show on the light map.
+      sel && !isDark && outline('selected-casing', [sel], [40, 40, 40, 200], 6),
+      sel && outline('selected', [sel], [255, 225, 60, 255], 3),
     ].filter(Boolean)
     if (!polys || !metricByGeoid) return [basemap, ...overlays]
     return [
@@ -690,6 +804,7 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
         extruded,
         wireframe: extruded,
         getFillColor: (f) => {
+          if (distinctById) return [...distinctById.get((f as PolygonFeature).id)!, 255]
           const v = valueOf(f as PolygonFeature)
           if (v === null) return [0, 0, 0, 0]
           return colorFor(v, domain[0], domain[1], GREEN_IS_HIGH[metric])
@@ -700,13 +815,13 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
         getLineColor: [12, 14, 22, mapLevel === 'tract' ? 70 : 130],
         lineWidthMinPixels: mapLevel === 'tract' ? 0.4 : 0.8,
         updateTriggers: {
-          getFillColor: [metric, metricByGeoid, domain],
+          getFillColor: [metric, metricByGeoid, domain, distinctById],
           getElevation: [extruded, metric, metricByGeoid, domain, densityHi],
         },
       }),
       ...overlays,
     ]
-  }, [polys, metricByGeoid, metric, valueOf, domain, extruded, elevationOf, densityHi, opacity, mapLevel, isDark, tileUrl, borders, countyBorders, muniBorders, wardBorders, wardLabels, fitSel, selFeature, viewport.zoom >= 12, zoomStep, hover, hoverCtx])
+  }, [polys, metricByGeoid, metric, valueOf, domain, extruded, elevationOf, densityHi, opacity, mapLevel, isDark, tileUrl, borders, countyBorders, muniBorders, wardBorders, wardLabels, ldPolys, cdPolys, distinctById, sel, selKind, peers, viewport.zoom >= 12, zoomStep, hover, hoverCtx])
 
 
   // Click a region to drive the detail chart below: set the shared state,
@@ -722,6 +837,9 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
       }
       return
     }
+    // A district's page, from any map.
+    const page = isDistrict(mapLevel) && juris?.[`${mapLevel}:${f.id}`]?.path
+    if (page) return navigate(withMapSettings(page))
     if (onRegionClick) {
       onRegionClick(f, mapLevel, hover?.f.id === f.id ? hoverCtx : null)
       return
@@ -731,7 +849,7 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
     setCountyFips(carriesCounty ? f.id.slice(2, 5) : '')
     // MCD/place clicks select that municipality (scopes the counters).
     setMuni(mapLevel === 'cousub' || mapLevel === 'place' ? f.id : '')
-  }, [setStateFips, setCountyFips, setMuni, countyFips, muni, mapLevel, onRegionClick, hover, hoverCtx])
+  }, [setStateFips, setCountyFips, setMuni, countyFips, muni, mapLevel, onRegionClick, hover, hoverCtx, juris])
 
   const tooltipMetric = hover ? metricByGeoid?.get(hover.f.id) : undefined
 
@@ -760,73 +878,89 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
       n: pairs.length,
     }
   }, [wardTracts, metricByGeoid])
-  const wardRollup = useMemo(() => wardMetricFor(hoverCtx?.ward?.id), [wardMetricFor, hoverCtx])
-  const district = useMemo(() => {
-    if (!hover || !districts) return null
-    // Over water (see `tractWard`), look up from inside the hovered ward.
-    const wp = hoverCtx?.ward && labelPoint(hoverCtx.ward)
-    const d = findContaining(districts, hover.lon, hover.lat) ?? (wp ? findContaining(districts, wp[0], wp[1]) : null)
-    return (d?.properties as unknown as DistrictIds | undefined) ?? null
-  }, [hover, hoverCtx, districts])
-  const rollups = hover ? rollupsFor({
-    ward: hoverCtx?.ward && { id: hoverCtx.ward.id, name: String(hoverCtx.ward.properties?.NAME ?? '') },
-    wardMetric: wardRollup?.metric ?? null,
-    wardTracts: wardRollup?.n ?? 0,
-    muni: hoverCtx?.muni && { id: hoverCtx.muni.id, name: String(hoverCtx.muni.properties?.NAME ?? '') },
-    muniMetric: (hoverCtx?.muni && muniRollup?.get(hoverCtx.muni.id)) || null,
-    county: hoverCtx?.county && { id: hoverCtx.county.id, name: `${hoverCtx.county.properties?.NAME} County` },
-    countyMetric: (hoverCtx?.county && countyRollup?.get(hoverCtx.county.id)) || null,
-    district,
-    officials: officialsOf,
-  }) : []
+  /** Stats for any NJ jurisdiction, ward and district estimates included. */
+  const jurisStats = useCallback((key: string): BandStats | null => {
+    const j = juris?.[key]
+    return j?.hh ? { cf: j.cf / j.hh, v4: j.v4 / j.hh, total: j.hh, totalVeh: j.veh } : null
+  }, [juris])
 
-  const hoverOfficials = hover && mapLevel === 'county' ? officialsOf(`county:${hover.f.id}`)
-    : hover && mapLevel === 'cousub' ? officialsOf(`muni:${hover.f.id}`)
-    : []
+  const hoverKind = HOVER_KIND[mapLevel]
+  const hovered: Hovered | undefined = hover && !overSel(hover.f) ? {
+    kind: hoverKind,
+    title: tooltipMetric?.name.split(/[;,]/)[0]
+      ?? `${mapLevel === 'tract' ? 'Census Tract ' : ''}${hover.f.properties?.NAME ?? hover.f.id}`,
+    metric: tooltipMetric,
+    officials: hoverKind === 'unit' ? [] : officialsOf(`${hoverKind}:${hover.f.id}`),
+    outside: hover.outside && !peers,
+  } : undefined
 
-  // Nothing hovered: the drawer shows the pinned region (stats from the map's
-  // own level, else the ward / muni / county rollups) and the regions
-  // containing it. Districts (CD / LD / commissioner) get just their name.
-  const pinnedInfo = useMemo(() => {
-    if (!fitSel || !selFeature || selPending) return null
-    const { id } = selFeature
-    // Home-page pins are a muni (`?m`) or county (`?c`); pages say what they focus.
-    const kind: JurisKind = focus ? focus.kind : muni ? 'muni' : 'county'
-    const isWard = kind === 'ward'
-    const muniId = isWard ? selFeature.properties?.MUNI as string | undefined : undefined
+  const selKey = sel && `${selKind}:${sel.id}`
+  const hoverBands = useMemo(() => {
+    if (!hover || !hoverCtx) return []
+    const { county, muni, ward } = hoverCtx
+    const wardRollup = wardMetricFor(ward?.id)
+    // Over a tract's water (see `tractWard`), look districts up from inside its ward or itself.
+    const inland = labelPoint(ward ?? hover.f)
+    const districtId = (polys: PolygonFeature[] | null) => mapLevel !== 'tract' ? undefined
+      : (findContaining(polys, hover.lon, hover.lat) ?? (inland ? findContaining(polys, ...inland) : null))?.id
+    return containingBands({
+      ward: ward && { id: ward.id, name: String(ward.properties?.NAME ?? '') },
+      wardStats: wardRollup?.metric,
+      wardTracts: wardRollup?.n,
+      muni: muni && { id: muni.id, name: String(muni.properties?.NAME ?? '') },
+      muniStats: muni && muniRollup?.get(muni.id),
+      county: county && { id: county.id, name: `${county.properties?.NAME} County` },
+      countyStats: county && countyRollup?.get(county.id),
+      districts: { cocom: districtId(cocomPolys), ld: districtId(ldPolys), cd: districtId(cdPolys) },
+      districtStats: jurisStats,
+      officials: officialsOf,
+      selected: selKey,
+    })
+  }, [hover, hoverCtx, mapLevel, wardMetricFor, muniRollup, countyRollup, cocomPolys, ldPolys, cdPolys, jurisStats, officialsOf, selKey])
+
+  // The selection's band, and the regions containing it (shown when nothing's hovered).
+  const selected = useMemo(() => {
+    if (!sel || selPending) return null
+    const { id } = sel
+    const isWard = selKind === 'ward'
     const ward = isWard ? wardMetricFor(id) : null
-    const levelMatches = (kind === 'county' && mapLevel === 'county') || (kind === 'muni' && mapLevel === muniLevel)
-    const metric = (
-      isWard ? ward?.metric && { ...ward.metric, name: String(selFeature.properties?.NAME ?? '') }
+    const levelMatches = (selKind === 'county' && mapLevel === 'county') || (selKind === 'muni' && mapLevel === muniLevel)
+    const metric = isWard ? ward?.metric
       : levelMatches ? metricByGeoid?.get(id)
-      : kind === 'county' ? countyRollup?.get(id)
-      : kind === 'muni' ? muniRollup?.get(id)
+      : selKind === 'county' ? countyRollup?.get(id)
+      : selKind === 'muni' ? muniRollup?.get(id)
       : undefined
-    ) ?? undefined
-    const title = metric?.name.split(/[;,]/)[0] || String(selFeature.properties?.NAME ?? '')
+    const key = `${selKind}:${id}`
+    const band: Band = {
+      kind: selKind,
+      label: juris?.[key]?.name ?? (metric?.name.split(/[;,]/)[0] || String(sel.properties?.NAME ?? '')),
+      stats: metric ?? jurisStats(key),
+      note: ward ? `≈ from ${ward.n} tract${ward.n === 1 ? '' : 's'}` : undefined,
+      officials: officialsOf(key),
+    }
+    const muniId = isWard ? sel.properties?.MUNI : undefined
     const muniF = isWard ? muniPolys?.find((m) => m.id === muniId) : undefined
-    const cousubId = muniId ?? (kind === 'muni' && id.length === 10 ? id : undefined)
-    const p = !cousubId && kind === 'muni' ? labelPoint(selFeature) : null
+    const cousubId = muniId ?? (selKind === 'muni' && id.length === 10 ? id : undefined)
+    const p = !cousubId && selKind === 'muni' ? labelPoint(sel) : null
     const county = cousubId
       ? countyById.get(cousubId.slice(0, 5))
       : p ? findContaining(countyPolys, p[0], p[1]) ?? undefined : undefined
-    const rollups = rollupsFor({
-      wardMetric: null, wardTracts: 0,
+    const bands = containingBands({
       muni: muniF && { id: muniF.id, name: String(muniF.properties?.NAME ?? '') },
-      muniMetric: (muniF && muniRollup?.get(muniF.id)) || null,
+      muniStats: muniF && muniRollup?.get(muniF.id),
       county: county && { id: county.id, name: `${county.properties?.NAME} County` },
-      countyMetric: (county && countyRollup?.get(county.id)) || null,
-      district: null,
+      countyStats: county && countyRollup?.get(county.id),
       officials: officialsOf,
+      selected: key,
     })
-    return { title, metric, officials: officialsOf(`${kind}:${id}`), rollups }
-  }, [fitSel, selFeature, selPending, focus, muni, mapLevel, muniLevel, wardMetricFor, metricByGeoid, countyRollup, muniRollup, muniPolys, countyById, countyPolys, officialsOf])
-  const pinnedHint = onRegionClick ? undefined : `Pinned · ${noHover ? 'tap' : 'click'} an empty spot on the map to clear`
-  const info = hover
-    ? { title: tooltipMetric?.name.split(/[;,]/)[0], metric: tooltipMetric, officials: hoverOfficials, rollups, pinned: undefined }
-    : pinnedInfo
-      ? { ...pinnedInfo, pinned: pinnedHint }
-      : { title: undefined, metric: undefined, officials: [], rollups: [], pinned: undefined }
+    return { band, bands }
+  }, [sel, selPending, selKind, mapLevel, muniLevel, wardMetricFor, metricByGeoid, countyRollup, muniRollup, muniPolys, countyById, countyPolys, officialsOf, juris, jurisStats])
+  const info = {
+    selected: selected?.band,
+    hovered,
+    bands: hovered ? hoverBands : selected?.bands ?? [],
+    unpinHint: onRegionClick ? undefined : `Pinned · ${noHover ? 'tap' : 'click'} an empty spot on the map to clear`,
+  }
 
   if (error) return <div className="error">Error: {error}</div>
 
@@ -868,7 +1002,7 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
           {' '}© <a href="https://openmaptiles.org/" target="_blank" rel="noreferrer">OpenMapTiles</a>
           {' '}© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a>
         </div>
-        {metricByGeoid && polys && (
+        {metricByGeoid && polys && !distinct && (
           <div className="map-legend">
             <span className="lg-title">{METRIC_LABEL[metric]}</span>
             <span className="lg-lo">{fmtMetric(metric, domain[0])}</span>
@@ -890,12 +1024,12 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
       <div className="map-toolbar">
         <Toggle
           prefix="level"
-          options={MAP_LEVEL_OPTIONS}
+          options={MAP_LEVEL_OPTIONS.map((o) => (isDistrict(o.value) ? { ...o, disabled: stateFips !== '34' } : o))}
           value={mapLevel}
           onChange={(v) => {
             // Clear the override when picking the bar's current level, so
             // future bar-level changes propagate to the map automatically.
-            setMapLevelOverride(v === defaultMapLevel(level, stateFips) ? undefined : v)
+            setMapLevelOverride(v === defaultMapLevel(level, stateFips, focus?.kind) ? undefined : v)
           }}
         />
         {narrow && (
@@ -905,10 +1039,10 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
         )}
         {(!narrow || showOpts) && <>
         <Toggle
-          prefix="metric"
-          options={MAP_METRIC_OPTIONS}
-          value={metric}
-          onChange={setMetric}
+          prefix="color"
+          options={MAP_COLOR_OPTIONS.map((o) => (o.value === 'distinct' ? { ...o, disabled: !isDistrict(mapLevel) } : o))}
+          value={distinct ? 'distinct' : metric}
+          onChange={setColorBy}
         />
         <Toggle
           prefix="view"
@@ -941,9 +1075,11 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
                 : 'Ward outlines are only available for NJ',
               disabled: !hasWards,
             },
+            { value: 'l', label: 'LD', tooltip: 'NJ legislative districts', disabled: stateFips !== '34' },
+            { value: 'd', label: 'CD', tooltip: 'NJ congressional districts', disabled: stateFips !== '34' },
           ]}
           values={borders}
-          onChange={setBorders}
+          onChange={(v) => setBorders(v.length === defaultBorders(focus?.kind).length && defaultBorders(focus?.kind).every((b) => v.includes(b)) ? undefined : v)}
         />
         </>}
         {heightVh !== undefined && (

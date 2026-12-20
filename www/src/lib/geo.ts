@@ -49,6 +49,34 @@ export function findContaining<F extends Feature>(features: F[] | null | undefin
   return features?.find((f) => containsPoint(f, x, y)) ?? null
 }
 
+const interiors = new WeakMap<Feature, [number, number]>()
+
+/** A point well inside `f`'s largest part, for a label (cached per feature):
+ *  of a grid over it, the one farthest from any vertex. */
+export function interiorPoint(f: Feature): [number, number] | null {
+  const hit = interiors.get(f)
+  if (hit) return hit
+  const ring = outerRings(f.geometry).reduce<Position[]>((a, b) => (b.length > a.length ? b : a), [])
+  if (ring.length < 4) return null
+  const xs = ring.map(([x]) => x)
+  const ys = ring.map(([, y]) => y)
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]
+  const N = 14
+  let best: [number, number] | null = null
+  let bestD = 0
+  for (let i = 1; i < N; i++) {
+    for (let j = 1; j < N; j++) {
+      const x = x0 + ((x1 - x0) * i) / N
+      const y = y0 + ((y1 - y0) * j) / N
+      if (!inRing(x, y, ring)) continue
+      const d = ring.reduce((m, [a, b]) => Math.min(m, (a - x) ** 2 + (b - y) ** 2), Infinity)
+      if (d > bestD) [best, bestD] = [[x, y], d]
+    }
+  }
+  if (best) interiors.set(f, best)
+  return best
+}
+
 /** A world-covering polygon with `f`'s outer rings as holes: filling it
  *  dims everything *outside* `f`. */
 export function inverseMask(f: Feature): Feature<Polygon> {

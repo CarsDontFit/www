@@ -150,9 +150,12 @@ def tiger_geojson(level: str, state: str, year: int = 2024) -> Path:
 # ── ACS totals ───────────────────────────────────────────────────────────────
 
 
+STATS = ("hh", "cf", "v4", "veh", "pop")
+
+
 def acs_totals(level: str, state: str, year: int) -> pd.DataFrame:
-    """Per-geoid households, car-free households, vehicles (4+ counted as 4),
-    population, for one ACS 5Y level/year within `state`."""
+    """Per-geoid households, car-free and 4+-vehicle households, vehicles (4+
+    counted as 4), population, for one ACS 5Y level/year within `state`."""
     b = pd.read_parquet(
         Path(PROCESSED) / f"b08201_5y_{level}.parquet",
         columns=["year", "geoid", "name", "hh_size", "n_vehicles", "estimate"],
@@ -163,6 +166,7 @@ def acs_totals(level: str, state: str, year: int) -> pd.DataFrame:
     out = pd.DataFrame({
         "hh": piv[-1],
         "cf": piv[0],
+        "v4": piv[4],
         "veh": piv[1] + 2 * piv[2] + 3 * piv[3] + 4 * piv[4],
     }).reset_index().set_index("geoid")
     p = pd.read_parquet(
@@ -176,14 +180,14 @@ def acs_totals(level: str, state: str, year: int) -> pd.DataFrame:
 
 
 def _stats(row) -> dict:
-    return {k: int(round(row[k])) for k in ("hh", "cf", "veh", "pop")}
+    return {k: int(round(row[k])) for k in STATS}
 
 
 def apportioned(tracts: pd.DataFrame, weights: dict[str, list[tuple[str, float]]]) -> dict[str, dict]:
     """Σ tract totals × housing-unit weight, per region."""
     out = {}
     for region, pairs in weights.items():
-        acc = {"hh": 0.0, "cf": 0.0, "veh": 0.0, "pop": 0.0}
+        acc = dict.fromkeys(STATS, 0.0)
         for tract, w in pairs:
             if tract in tracts.index:
                 r = tracts.loc[tract]

@@ -5,6 +5,7 @@ import {
   type ElectedsFile, type JurisFile,
 } from '../lib/electeds'
 import { Link } from '../lib/route'
+import DistrictBank from '../components/DistrictBank'
 import { Crumbs, FocusMap, Loading, NotFound, SeatList, useDocTitle } from './shared'
 
 /** `/nj/…`: one jurisdiction (state, county, muni, ward, district). */
@@ -82,6 +83,7 @@ function RegionView({ jkey, jf, el }: { jkey: string; jf: JurisFile; el: Elected
           <CounterGrid stats={{ households: j.hh, vehicles: j.veh, carFree: j.cf, year: jf.year, approx }} range={range} />
         </div>
       </section>
+      {(kind === 'ld' || kind === 'cd') && <DistrictBank kind={kind} jf={jf} el={el} district={jkey} />}
       <section className="officials">
         <h2>Elected officials</h2>
         {seats.length

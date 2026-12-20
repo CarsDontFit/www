@@ -1,9 +1,10 @@
 import { CounterGrid, CounterRange, jan1, standardPresets, useCounterRange, type RangePreset } from '../components/CounterGrid'
 import {
-  jurisTitle, roleLabel, roleStatus, sortRoles, useElecteds, useJuris,
+  jurisTitle, kindOf, roleLabel, roleStatus, sortRoles, useElecteds, useJuris,
   type ElectedsFile, type JurisFile, type Person,
 } from '../lib/electeds'
 import { Link } from '../lib/route'
+import DistrictBank from '../components/DistrictBank'
 import {
   FocusMap, LinkGroups, Loading, NotFound, PartyTag, TermNote, fmtDate, useDocTitle, useSources,
   type SourceLink, type SourcesFile,
@@ -45,6 +46,7 @@ function ElectedView({ slug, person, jf, el }: { slug: string; person: Person; j
   const roles = sortRoles(person.roles)
   const primary = roles[0]
   const j = juris[primary.juris]
+  const kind = kindOf(primary.juris)
   const today = new Date().toISOString().slice(0, 10)
   const started = primary.since && primary.since <= today ? primary.since : undefined
   const range = useCounterRange(started ?? jan1())
@@ -107,6 +109,7 @@ function ElectedView({ slug, person, jf, el }: { slug: string; person: Person; j
           <CounterGrid stats={{ households: j.hh, vehicles: j.veh, carFree: j.cf, year: jf.year, approx }} range={range} />
         </div>
       </section>
+      {(kind === 'ld' || kind === 'cd') && <DistrictBank kind={kind} jf={jf} el={el} district={primary.juris} person={slug} />}
       <p className="muted coverage">
         Officials data as of {fmtDate(el.asOf)}. <Link href="/sources">Sources and methods</Link>.
         {' '}<a href={`https://electeds.hccs.dev/people/${slug}`} target="_blank" rel="noreferrer">This record on electeds.hccs.dev</a>.

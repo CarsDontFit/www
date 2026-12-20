@@ -57,3 +57,12 @@
   pointer-events: none;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
+
+// Phones: the map's seven levels on one line (or two, on the narrowest).
+@media (max-width: 768px) {
+  .toggle {
+    flex-wrap: wrap;
+    row-gap: .25rem;
+    button { min-width: 0; padding: .35rem .4rem; font-size: .8rem; }
+  }
+}
