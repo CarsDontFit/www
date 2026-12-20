@@ -5,7 +5,7 @@ Interactive visualization + data pipeline for **US Census ACS B08201**
 state / county / place / county-subdivision granularity.
 
 > ## TL;DR
-> - In progress at [dev.cars.dont.fit]; [cars.dont.fit] isn't up yet.
+> - Live at [cars.dont.fit]; staging is [dev.cars.dont.fit].
 > - Plans: [`specs/`](specs/).
 
 [cars.dont.fit]: https://cars.dont.fit
@@ -43,6 +43,22 @@ removes the 500-requests/day rate limit. Without one, you can still cover
 state-level for both releases on a single day's budget.
 
 [api.census.gov/data/key_signup.html]: https://api.census.gov/data/key_signup.html
+
+## Repos and deploys
+
+- [`CarsDontFit/www`] (public) holds what's live. It only gets `main`, as the same commits, once they're ready.
+- `CarsDontFit/www-dev` (private) is where work in progress happens.
+
+```bash
+cd www
+pnpm deploy:dev     # dev.cars.dont.fit (not indexed by search engines)
+pnpm run deploy     # cars.dont.fit
+pnpm deploy:apex    # dont.fit and www.dont.fit, which redirect to cars.dont.fit
+```
+
+Deploys run from a checkout that has the exported parquet files in `www/public/data/`, which aren't in Git.
+
+[`CarsDontFit/www`]: https://github.com/CarsDontFit/www
 
 ## Data
 
