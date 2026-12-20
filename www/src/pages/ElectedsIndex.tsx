@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import {
-  kindOf, officeRank, roleStatus, useElecteds, useJuris,
+  kindOf, roleRank, roleStatus, useElecteds, useJuris,
   type Juris, type Seat,
 } from '../lib/electeds'
 import { Link } from '../lib/route'
@@ -36,7 +36,7 @@ export default function ElectedsIndex() {
       }
     }
     for (const seats of out.values()) {
-      seats.sort((a, b) => officeRank(a.role.office) - officeRank(b.role.office)
+      seats.sort((a, b) => roleRank(a.role) - roleRank(b.role)
         || jf.juris[a.role.juris].name.localeCompare(jf.juris[b.role.juris].name, 'en', { numeric: true })
         || (a.role.seat ?? '').localeCompare(b.role.seat ?? '', 'en', { numeric: true })
         || a.person.name.localeCompare(b.person.name))
@@ -54,8 +54,8 @@ export default function ElectedsIndex() {
         <h2>New Jersey elected officials</h2>
         <div className="page-sub">
           {Object.keys(el.people).length} people, as of {fmtDate(el.asOf)}. Congress and the governor; county
-          commissioners, executives and sheriffs in all 21 counties (incl. those taking office Jan 1, 2027); mayors,
-          councils and state legislators in Hudson County so far. <Link href="/sources">Sources</Link>.
+          commissioners, executives and sheriffs in all 21 counties; mayors, councils and state legislators in Hudson
+          County so far. Includes people elected Nov 3, 2026 who haven't taken office yet. <Link href="/sources">Sources</Link>.
         </div>
       </section>
       {groups.map(([g, seats]) => {

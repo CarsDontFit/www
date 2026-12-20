@@ -6,7 +6,7 @@ import { countyParam, levelParam, muniParam, stateParam } from '../lib/params'
 import { STATES, STRONG_MCD_STATES } from '../lib/states'
 import type { GeoLevel } from '../lib/types'
 import {
-  KIND_LABEL, jurisTitle, kindOf, officeRank, roleLabel, roleStatus, useElecteds, useJuris,
+  KIND_LABEL, jurisTitle, kindOf, roleLabel, roleStatus, sortRoles, useElecteds, useJuris,
 } from '../lib/electeds'
 import { navigate } from '../lib/route'
 
@@ -159,15 +159,14 @@ export function GeoOmnibar() {
 
   const peopleEntries = useMemo<OmnibarEntry[]>(() => (
     Object.entries(el?.people ?? {}).map(([slug, p]) => {
-      const roles = [...p.roles]
-        .filter((r) => roleStatus(r) !== 'past')
-        .sort((a, b) => officeRank(a.office) - officeRank(b.office))
-      const r = roles[0] ?? p.roles[0]
+      const roles = sortRoles(p.roles)
+      const r = roles[0]
+      const former = roleStatus(r) === 'past' ? 'former ' : ''
       const where = jf?.juris[r.juris] ? jurisTitle(jf.juris, r.juris) : ''
       return {
         id: `person:${slug}`,
         label: p.name,
-        description: [roleLabel(r), where, p.party].filter(Boolean).join(' · '),
+        description: [former + roleLabel(r), where, p.party].filter(Boolean).join(' · '),
         group: 'People',
         keywords: [...roles.map((x) => x.office), ...roles.map((x) => jf?.juris[x.juris]?.name ?? ''), 'NJ'],
         handler: () => navigate(`/e/${slug}`),

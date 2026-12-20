@@ -1,7 +1,7 @@
 # Every source this project uses (or considered and set aside): what it is,
 # a link a person can check by hand, its terms of use, and whether automated
-# fetches work. `hhvs sources` merges it with the per-county officials
-# sources (`officials/nj_county_officials.json`) into
+# fetches work. `hhvs sources` merges it with each county's and
+# town's officials sources (`officials/electeds_34.json`) into
 # `www/public/data/sources.json`, rendered at `/sources`.
 #
 # `automated`:
@@ -104,20 +104,20 @@ sources:
 
   hudson-precincts:
     category: officials
-    label: Hudson County voting districts with every representing official (mayor through US senators)
+    label: Hudson County voting districts and their representatives
     publisher: Hudson County (ArcGIS Online)
     url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/HC_Wards_and_Committee_Person_Districts/FeatureServer/17
     terms: Public web service; no license or copyright text stated
     as_of: "2026-11-09 (layer data last edited; fetched 2026-12-17)"
-    used_for: Hudson mayors, councils, ward council members, state legislators, governor; which precincts each represents.
+    used_for: State legislators for Hudson's legislative districts, and the governor; which legislative, congressional and commissioner district each precinct is in. Its municipal and county names are out of date in places, so those come from the electeds project instead.
     automated: ok
-  county-rosters:
+  electeds:
     category: officials
-    label: NJ county commissioners, executives and sheriffs (all 21 counties)
-    publisher: Compiled here from county, election-results and news sources (per county, below)
-    url: https://github.com/hudcostreets/household-vehicles/tree/main/data/officials
-    used_for: County officials statewide, incl. people elected 2026-11-03 who take office 2027-01-01.
-    as_of: "2026-12-16"
+    label: "Hudson County Complete Streets, electeds: NJ county and municipal officials"
+    publisher: Compiled by Hudson County Complete Streets from county, town, election-results and news pages (listed by place, below)
+    url: https://electeds.hccs.dev
+    data: https://github.com/hudcostreets/electeds/tree/main/data
+    used_for: County commissioners, executives and sheriffs in all 21 counties, and mayors and councils in Hudson County's 12 towns, incl. people elected 2026-11-03 who take office 2027-01-01.
     automated: manual
   congress-legislators:
     category: officials

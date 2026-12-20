@@ -33,15 +33,49 @@ export interface SourceEntry {
   note?: string
 }
 
+export interface SourceLink {
+  url: string
+  host?: string
+  /** Shown instead of the host. */
+  label?: string
+  /** The host refuses automated fetches (see `/sources`): checked by hand. */
+  refused?: boolean
+}
+
 export interface SourcesFile {
   categories: { id: string; label: string }[]
   sources: Record<string, SourceEntry>
   refusedHosts: string[]
-  counties: { fips: string; name: string; asOf?: string; sources: { url: string; host: string; refused: boolean }[] }[]
+  /** Officials' sources by county / town (jurisdiction key). */
+  places: Record<string, { name: string; asOf: string; file: string; sources: SourceLink[] }>
 }
 
 export function useSources() {
   return useJson<SourcesFile>('/data/sources.json')
+}
+
+/** Links grouped by site: "hobokennj.gov (1) (2), en.wikipedia.org". */
+export function LinkGroups({ links }: { links: SourceLink[] }) {
+  const groups = new Map<string, SourceLink[]>()
+  for (const l of links) {
+    const label = l.label ?? l.host?.replace(/^(www|results\.enr)\./, '') ?? l.url
+    groups.set(label, [...groups.get(label) ?? [], l])
+  }
+  const a = (l: SourceLink, text: string) => (
+    <a href={l.url} target="_blank" rel="noreferrer" className={l.refused ? 'auto-refused' : undefined}>{text}</a>
+  )
+  return (
+    <>
+      {[...groups].map(([label, ls], i) => (
+        <span key={label}>
+          {i > 0 && ', '}
+          {ls.length === 1
+            ? a(ls[0], label)
+            : <>{label}{ls.map((l, j) => <span key={l.url}> {a(l, `(${j + 1})`)}</span>)}</>}
+        </span>
+      ))}
+    </>
+  )
 }
 
 /** The polygon for a jurisdiction key, for `MapExplorer`'s `focus`. */
@@ -101,12 +135,12 @@ export function fmtDate(ymd: string): string {
   return new Date(y, m - 1, d).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
 }
 
-export function TermNote({ since, until }: { since?: string; until?: string }) {
+export function TermNote({ since, until, observed }: { since?: string; until?: string; observed?: string }) {
   const status = roleStatus({ office: '', juris: '', src: [], since, until })
   if (status === 'upcoming' && since) return <span className="term upcoming">takes office {fmtDate(since)}</span>
   const parts = [
-    since && `since ${fmtDate(since)}`,
-    until && (status === 'past' ? `left ${fmtDate(until)}` : `term ends ${fmtDate(until)}`),
+    since ? `since ${fmtDate(since)}` : observed && status === 'current' && `in office as of ${fmtDate(observed)}`,
+    until && (status === 'past' ? `until ${fmtDate(until)}` : `term ends ${fmtDate(until)}`),
   ].filter(Boolean)
   return parts.length ? <span className="term">{parts.join(' · ')}</span> : null
 }
@@ -117,7 +151,7 @@ export function SeatList({ seats, showJuris, juris }: { seats: Seat[]; showJuris
   return (
     <ul className="seats">
       {seats.map(({ slug, person, role }) => (
-        <li key={`${slug}:${role.office}:${role.juris}`}>
+        <li key={`${slug}:${role.office}:${role.juris}:${role.since ?? ''}`}>
           <Link href={`/e/${slug}`} className="seat-name">{person.name}</Link>
           <PartyTag party={person.party} />
           <span className="seat-role">{roleLabel(role)}</span>

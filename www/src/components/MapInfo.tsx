@@ -1,33 +1,23 @@
 import type { ReactNode } from 'react'
+import { STATE_FIPS, roleStatus, type Seat } from '../lib/juris'
 import type { RegionMetric } from './MapExplorer'
 
-/** Officials for one voting district (`hhvs districts` → `districts_34017.json`). */
-export interface DistrictOfficials {
-  muni: string | null
-  ward: string | null
+/** The districts one voting district falls in (`hhvs districts` → `districts_34017.json`). */
+export interface DistrictIds {
   ld: number | null
   cd: number | null
+  /** County commissioner district. */
   hccd: number | null
-  mayor: string | null
-  /** Muni-wide officials by role ("At-large", "Council", "Commissioners", …). */
-  council: [role: string, names: string[]][]
-  wardCouncil: string[]
-  commissioner: string | null
-  countyExec: string | null
-  sheriff: string | null
-  stateSenator: string | null
-  assembly: string[]
-  usRep: string | null
-  usSenators: string[]
-  governor: string | null
 }
+
+export type OfficialRows = [role: string, names: string[]][]
 
 export interface Rollup {
   label: string
   metric: RegionMetric | null
   /** e.g. "≈ 7 tracts" when the rollup is approximated from finer units. */
   note?: string
-  officials: [role: string, names: string[]][]
+  officials: OfficialRows
 }
 
 const pct = (v: number) => `${(v * 100).toFixed(1)}%`
@@ -44,64 +34,85 @@ function Stats({ m }: { m: RegionMetric }) {
   )
 }
 
-function Officials({ rows }: { rows: Rollup['officials'] }) {
-  const shown = rows.filter(([, names]) => names.length > 0)
-  if (!shown.length) return null
+function Officials({ rows }: { rows: OfficialRows }) {
+  if (!rows.length) return null
   return (
     <div className="mi-officials">
-      {shown.map(([role, names]) => (
+      {rows.map(([role, names]) => (
         <div key={role} className="mi-official"><span>{role}</span><span>{names.join(', ')}</span></div>
       ))}
     </div>
   )
 }
 
+const OFFICE_SHORT: Record<string, string> = {
+  'U.S. Senator': 'Senate',
+  'U.S. Representative': 'House',
+  'State Senator': 'Senate',
+  'Assembly Member': 'Assembly',
+  'County Executive': 'Executive',
+  'County Commissioner': 'Commissioners',
+  'Municipal Commissioner': 'Commissioners',
+  'Council Member': 'Council',
+}
+
+/** Current officials by office, in `seatsFor` order: [["Mayor", […]], ["Council", […]]]. */
+export function officialRows(seats: Seat[]): OfficialRows {
+  const rows = new Map<string, string[]>()
+  for (const { person, role } of seats) {
+    if (roleStatus(role) !== 'current') continue
+    const label = role.title === 'Mayor' ? 'Mayor' : OFFICE_SHORT[role.office] ?? role.office
+    rows.set(label, [...rows.get(label) ?? [], person.name])
+  }
+  return [...rows]
+}
+
 /** Build the containing-region rollups (ward → muni → county → districts)
- *  for the hovered feature. Officials come from the district under the
- *  cursor, when one is known (Hudson County only, for now). */
+ *  for the hovered feature. `district` is the one under the cursor, when
+ *  known (Hudson County only, for now). */
 export function rollupsFor({
   ward, wardMetric, wardTracts,
   muni, muniMetric,
   county, countyMetric,
-  district,
+  district, officials,
 }: {
-  ward?: string; wardMetric: RegionMetric | null; wardTracts: number
-  muni?: string; muniMetric: RegionMetric | null
-  county?: string; countyMetric: RegionMetric | null
-  district: DistrictOfficials | null
+  ward?: { id: string; name: string }; wardMetric: RegionMetric | null; wardTracts: number
+  muni?: { id: string; name: string }; muniMetric: RegionMetric | null
+  county?: { id: string; name: string }; countyMetric: RegionMetric | null
+  district: DistrictIds | null
+  /** Officials elected from a jurisdiction (`juris_<st>.json` key). */
+  officials: (key: string) => OfficialRows
 }): Rollup[] {
   const d = district
   const out: Rollup[] = []
   if (ward) out.push({
-    label: ward,
+    label: ward.name,
     metric: wardMetric,
     note: wardTracts ? `≈ from ${wardTracts} tract${wardTracts === 1 ? '' : 's'}, housing-weighted` : undefined,
-    officials: [['Council', d?.wardCouncil ?? []]],
+    officials: officials(`ward:${ward.id}`),
   })
-  if (muni) out.push({
-    label: muni,
-    metric: muniMetric,
-    officials: [['Mayor', d?.mayor ? [d.mayor] : []], ...(d?.council ?? [])],
-  })
+  if (muni) out.push({ label: muni.name, metric: muniMetric, officials: officials(`muni:${muni.id}`) })
   if (county) out.push({
-    label: county,
+    label: county.name,
     metric: countyMetric,
     officials: [
-      ['Executive', d?.countyExec ? [d.countyExec] : []],
-      [d?.hccd ? `Commissioner (D${d.hccd})` : 'Commissioner', d?.commissioner ? [d.commissioner] : []],
-      ['Sheriff', d?.sheriff ? [d.sheriff] : []],
+      ...officials(`county:${county.id}`),
+      ...(d?.hccd ? officials(`cocom:${county.id}-${d.hccd}`).map(([, names]): OfficialRows[number] => [`Commissioner (D${d.hccd})`, names]) : []),
     ],
   })
   if (d) {
     if (d.ld) out.push({
       label: `Legislative District ${d.ld}`,
       metric: null,
-      officials: [['Senate', d.stateSenator ? [d.stateSenator] : []], ['Assembly', d.assembly]],
+      officials: officials(`ld:${STATE_FIPS}${String(d.ld).padStart(3, '0')}`),
     })
     out.push({
       label: d.cd ? `NJ-${d.cd}` : 'Federal',
       metric: null,
-      officials: [['House', d.usRep ? [d.usRep] : []], ['Senate', d.usSenators]],
+      officials: [
+        ...(d.cd ? officials(`cd:${STATE_FIPS}${String(d.cd).padStart(2, '0')}`) : []),
+        ...officials(`state:${STATE_FIPS}`).filter(([label]) => label === 'Senate'),
+      ],
     })
   }
   return out
@@ -110,6 +121,7 @@ export function rollupsFor({
 export default function MapInfo({
   title,
   metric,
+  officials = [],
   rollups,
   hint,
   docked,
@@ -117,6 +129,8 @@ export default function MapInfo({
 }: {
   title?: string
   metric?: RegionMetric
+  /** The titled region's own officials. */
+  officials?: OfficialRows
   rollups: Rollup[]
   hint: string
   /** Render in flow below the map (phones) rather than over it. */
@@ -132,6 +146,7 @@ export default function MapInfo({
       <>
         <div className="mi-name">{title}</div>
         {metric && <Stats m={metric} />}
+        <Officials rows={officials} />
         {rollups.map((r) => (
           <div key={r.label} className="mi-section">
             <div className="mi-section-head">

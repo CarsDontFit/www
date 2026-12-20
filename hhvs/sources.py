@@ -1,8 +1,8 @@
 """Sources registry → ``www/public/data/sources.json`` (rendered at ``/sources``).
 
-``data/sources.yml`` (hand-maintained) plus each county's officials sources
-from ``data/officials/nj_county_officials.json``, with every URL whose host
-refuses automated fetches flagged for checking by hand.
+``data/sources.yml`` (hand-maintained) plus each county's and town's officials
+sources from the electeds snapshot (``hhvs electeds-snapshot``), with every URL
+whose host refuses automated fetches flagged for checking by hand.
 """
 
 from __future__ import annotations
@@ -15,19 +15,26 @@ from urllib.parse import urlparse
 
 import yaml
 
+from hhvs import electeds
 from hhvs.paths import DATA, WWW_DATA
 
 err = partial(print, file=sys.stderr)
 
 
-def build(out_dir: Path = Path(WWW_DATA)) -> Path:
+def build(out_dir: Path = Path(WWW_DATA), state: str = "34") -> Path:
     reg = yaml.safe_load((Path(DATA) / "sources.yml").read_text())
     refused = set(reg.get("refused_hosts", []))
-    roster = json.loads((Path(DATA) / "officials" / "nj_county_officials.json").read_text())
-    counties = []
-    for cf, c in roster.items():
-        links = [{"url": u, "host": urlparse(u).hostname, "refused": urlparse(u).hostname in refused} for u in c.get("sources", [])]
-        counties.append({"fips": cf, "name": c["name"], "asOf": c.get("as_of"), "sources": links})
+    snap = json.loads(electeds.snapshot_path(state).read_text())
+    places = {}
+    for area, f in snap["files"].items():
+        places[electeds.place_key(area)] = {
+            "name": f["name"],
+            "asOf": f["as_of"],
+            "file": f"{snap['repo']}/blob/{snap['sha']}/{f['path']}",
+            "sources": [{"url": u, "host": urlparse(u).hostname, "refused": urlparse(u).hostname in refused} for u in f["sources"]],
+        }
+    # Dates that come from the snapshot rather than by hand.
+    reg["sources"]["electeds"]["as_of"] = f"{snap['committed']} (commit {snap['sha'][:7]})"
     for sid, s in reg["sources"].items():
         if s["category"] not in {c["id"] for c in reg["categories"]}:
             raise ValueError(f"{sid}: unknown category {s['category']!r}")
@@ -36,8 +43,8 @@ def build(out_dir: Path = Path(WWW_DATA)) -> Path:
         "categories": reg["categories"],
         "sources": reg["sources"],
         "refusedHosts": sorted(refused),
-        "counties": counties,
+        "places": places,
     }, ensure_ascii=False, separators=(",", ":")) + "\n")
-    n_ref = sum(l["refused"] for c in counties for l in c["sources"])
-    err(f"wrote {out}: {len(reg['sources'])} sources, {len(counties)} counties, {n_ref} county links on refusing hosts")
+    n_ref = sum(l["refused"] for p in places.values() for l in p["sources"])
+    err(f"wrote {out}: {len(reg['sources'])} sources, {len(places)} places, {n_ref} of their links on refusing hosts")
     return out

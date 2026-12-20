@@ -404,54 +404,11 @@ def _clean(v) -> str | None:
     return v or None
 
 
-_NAME_SUFFIXES = {"Jr.", "Jr", "Sr.", "Sr", "II", "III", "IV"}
-
-
-def _muni_officials(entries: list[str]) -> list[tuple[str, list[str]]]:
-    """Group a district's `AL_CON*` entries ("Name, Role") by role.
-
-    The slots mix at-large members, the district's ward member(s), clerks,
-    and role-less council members (e.g. borough councils). Ward members are
-    covered by `WARD_CON`, and clerks aren't elected, so both are dropped.
-    """
-    groups: dict[str, list[str]] = {}
-    for e in entries:
-        parts = [x.strip() for x in e.split(",")]
-        name = parts.pop(0)
-        if parts and parts[0] in _NAME_SUFFIXES:
-            name = f"{name} {parts.pop(0)}"
-        role = ", ".join(parts)
-        if re.search(r"clerk", role, re.I) or re.search(r"\bward\b", role, re.I):
-            continue
-        if re.search(r"at[- ]large", role, re.I):
-            key = "At-large"
-        elif re.search(r"commissioner", role, re.I):
-            key = "Commissioners"
-        elif role:
-            key = role
-        else:
-            key = "Council"
-        groups.setdefault(key, []).append(name)
-    return list(groups.items())
-
-
-def _ward_council(entries: list[str]) -> list[str]:
-    """`WARD_CON*` names, minus muni-wide members some towns list there
-    ("…, At-Large", "…, Commissioner" in towns without council wards)."""
-    out = []
-    for e in entries:
-        parts = [x.strip() for x in e.split(",")]
-        name = parts.pop(0)
-        if parts and parts[0] in _NAME_SUFFIXES:
-            name = f"{name} {parts.pop(0)}"
-        role = ", ".join(parts)
-        if not role or re.search(r"\bward\b|president", role, re.I):
-            out.append(name)
-    return out
-
-
 def build_hudson_districts(out_dir: Path, pct: float, force: bool) -> Path:
-    """Write `districts_34017.json`: Hudson voting districts + officials."""
+    """Write `districts_34017.json`: Hudson voting districts, the legislative /
+    congressional / commissioner district each is in, and its state legislators
+    (the rest of the layer's officials are out of date in places; see
+    `hhvs electeds`)."""
     import json
 
     out = Path(out_dir) / "districts_34017.json"
@@ -466,22 +423,13 @@ def build_hudson_districts(out_dir: Path, pct: float, force: bool) -> Path:
     features = []
     for f in json.loads(src.read_text())["features"]:
         a = f["properties"]
-        council = _muni_officials([x for x in (_clean(a.get(f"AL_CON{i}")) for i in range(1, 10)) if x])
         props = {
             "muni": _clean(a["Muni"]),
             "ward": _clean(a["Ward"]),
             "district": _clean(a["District"]),
             "ld": a["LD"], "cd": a["CD"], "hccd": a["HCCD"],
-            "mayor": _clean(a["MAYOR"]),
-            "council": council,
-            "wardCouncil": _ward_council([x for x in (_clean(a["WARD_CON"]), _clean(a["WARD_CON2"])) if x]),
-            "commissioner": _clean(a["CountyCommissioner"]),
-            "countyExec": _clean(a["CountyExecutive"]),
-            "sheriff": _clean(a["CountySheriff"]),
             "stateSenator": _clean(a["StateSenator"]),
             "assembly": [x for x in (_clean(a["Assemblyperson1"]), _clean(a["Assemblyperson2"])) if x],
-            "usRep": _clean(a["USRep"]),
-            "usSenators": [x for x in (_clean(a["USSenator"]), _clean(a["USSenator2"])) if x],
             "governor": _clean(a["Governor"]),
         }
         features.append({"type": "Feature", "properties": props, "geometry": f["geometry"]})

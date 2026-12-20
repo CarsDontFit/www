@@ -1,0 +1,4443 @@
+{
+ "repo": "https://github.com/hudcostreets/electeds",
+ "sha": "3073d91bc905774ade8c1455e670b52764813c7d",
+ "committed": "2026-12-19",
+ "files": {
+  "34001": {
+   "path": "data/34/counties/001-atlantic.yml",
+   "name": "Atlantic County",
+   "as_of": "2026-12-16",
+   "sources": [
+    "https://results.enr.clarityelections.com/NJ/Atlantic/127487/",
+    "https://results.enr.clarityelections.com/NJ/Atlantic/125304/",
+    "https://newjerseyglobe.com/local/risley-to-seek-re-election-to-atlantic-commissionership/",
+    "https://newjerseyglobe.com/local/a-look-at-federal-county-and-municipal-races-in-atlantic-county-in-2026/",
+    "https://www.mccarter.com/insights/2026-election-results-bring-change-to-new-jersey/",
+    "https://en.wikipedia.org/wiki/Atlantic_County,_New_Jersey",
+    "https://en.wikipedia.org/wiki/Atlantic_County_Board_of_County_Commissioners",
+    "https://www.atlanticcountynj.gov/government/county-government/board-of-county-commissioners/atlantic-county-district-map"
+   ]
+  },
+  "34003": {
+   "path": "data/34/counties/003-bergen.yml",
+   "name": "Bergen County",
+   "as_of": "2026-12-16",
+   "sources": [
+    "https://bergencountynj.gov/?p=396",
+    "https://bergencountynj.gov/?p=451",
+    "https://media.newjerseyglobe.com/wp-content/uploads/2026/11/17151831/Bergen-2026-Results-All-Contests-17Nov26.pdf",
+    "https://newjerseyglobe.com/local/a-look-at-federal-county-and-municipal-races-in-bergen-county-in-2026/",
+    "https://newjerseyglobe.com/local/bergen-democrats-sweep-commissioner-races/",
+    "https://bergencountynj.gov/wp-content/uploads/2025/05/BCSO_Newsletter_Jan_Mar_2025.pdf"
+   ]
+  },
+  "34005": {
+   "path": "data/34/counties/005-burlington.yml",
+   "name": "Burlington County",
+   "as_of": "2026-12-16",
+   "sources": [
+    "https://southjersey.media/cinnaminson-news/commissioner-felicia-hopson-selected-to-lead-burlington-county-commissioners/",
+    "https://results.enr.clarityelections.com/NJ/Burlington/127582/",
+    "https://www.burlingtoncountynj.gov/598/Election-Results",
+    "https://newjerseyglobe.com/campaigns/democrats-complete-another-burlington-county-sweep-extending-control-of-county-government/",
+    "https://newjerseyglobe.com/local/burlington-county-commissioner-won-seek-re-election-to-fourth-term/",
+    "https://newjerseyglobe.com/local/burlington-democrats-keep-sheriffs-office-commission-seats/",
+    "https://en.wikipedia.org/wiki/Burlington_County,_New_Jersey"
+   ]
+  },
+  "34007": {
+   "path": "data/34/counties/007-camden.yml",
+   "name": "Camden County",
+   "as_of": "2026-12-16",
+   "sources": [
+    "https://www.camdencounty.com/about-the-commissioners",
+    "https://camdencounty.com/wp-content/elections/general2026/2026_General_Election_Canvasser.pdf",
+    "https://newjerseyglobe.com/local/democrats-retain-camden-county-offices/",
+    "https://www.njpen.com/?p=43953",
+    "https://www.inquirer.com/politics/new-jersey/county-commissioner-races-burlington-gloucester-camden-election-20261102.html",
+    "https://en.wikipedia.org/wiki/Camden_County,_New_Jersey",
+    "https://newjerseyglobe.com/local/wardlow-hurley-is-new-camden-county-commissioner/"
+   ]
+  },
+  "34009": {
+   "path": "data/34/counties/009-cape-may.yml",
+   "name": "Cape May County",
+   "as_of": "2026-12-16",
+   "sources": [
+    "https://nj.gov/state/elections/assets/pdf/periodic-report/2026/2026-1118-capemay-periodic-report.pdf",
+    "https://newjerseyglobe.com/campaigns/democratic-wave-reshapes-south-jersey-but-cape-may-remains-a-republican-fortress/",
+    "http://capemaynjdaily.com/news/2026/jan/09/barr-bulakowski-sworn-in-for-new-terms-in-cape-may-county/",
+    "http://capemaynjdaily.com/news/2026/apr/14/rosenello-becomes-county-commissioner/",
+    "https://newjerseyglobe.com/local/bashaw-will-run-for-cape-may-county-commissioner/",
+    "https://en.wikipedia.org/wiki/Cape_May_County,_New_Jersey"
+   ]
+  },
+  "34011": {
+   "path": "data/34/counties/011-cumberland.yml",
+   "name": "Cumberland County",
+   "as_of": "2026-12-16",
+   "sources": [
+    "https://media.newjerseyglobe.com/wp-content/uploads/2026/11/17172120/Cumberland-2026-Results-All-Contests-17Nov26-2.pdf",
+    "https://newjerseyglobe.com/local/how-a-76-year-old-former-cumberland-sheriff-rode-a-blue-wave-back-into-office/",
+    "https://newjerseyglobe.com/campaigns/cumberland-democrats-pick-al-jones-to-replace-austino-as-county-commissioner/",
+    "https://www.cumberlandcountynj.gov/filestorage/22641/24559/2026_Cumberland_County_Directory.pdf",
+    "https://newjerseyglobe.com/local/democrats-flip-two-cumberland-county-commissioner-seats/",
+    "https://newjerseyglobe.com/local/a-look-at-federal-county-and-municipal-races-in-cumberland-county-in-2026/",
+    "https://www.nj.gov/state/elections/assets/pdf/election-results/2026/audits/2026-post-election-audit-report-cumberland.pdf"
+   ]
+  },
+  "34013": {
+   "path": "data/34/counties/013-essex.yml",
+   "name": "Essex County",
+   "as_of": "2026-12-16",
+   "sources": [
+    "https://results.enr.clarityelections.com/NJ/Essex/127486/",
+    "https://results.enr.clarityelections.com/NJ/Essex/126379/",
+    "https://jerseybee.org/?p=70003",
+    "https://newjerseyglobe.com/campaigns/engel-wins-at-large-essex-commissioner-nomination-in-win-for-progressives-mcgrath-richardson-and-yasin-win-rest-of-nominations/",
+    "https://newjerseyglobe.com/local/three-more-essex-county-commissioners-will-retire-bringing-total-to-five-so-far/",
+    "https://newjerseyglobe.com/local/pat-sebold-wont-seek-re-election-as-essex-county-commissioner/",
+    "https://ecfnj.com/cms/23/index.php",
+    "https://en.wikipedia.org/wiki/Essex_County,_New_Jersey"
+   ]
+  },
+  "34015": {
+   "path": "data/34/counties/015-gloucester.yml",
+   "name": "Gloucester County",
+   "as_of": "2026-12-16",
+   "sources": [
+    "https://www.gloucestercountynj.gov/AgendaCenter/ViewFile/Minutes/_01022026-612",
+    "https://results.enr.clarityelections.com/NJ/Gloucester/127298/web.345435/#/summary",
+    "https://results.enr.clarityelections.com/NJ/Gloucester/124692/web.345435/#/summary",
+    "https://newjerseyglobe.com/local/gloucester-county-commissioner-unexpectedly-resigns/",
+    "https://www.inquirer.com/south-jersey/james-hogan-gloucester-county-clerk-20261204.html",
+    "https://newjerseyglobe.com/tag/frank-dimarco/"
+   ]
+  },
+  "34017": {
+   "path": "data/34/counties/017-hudson.yml",
+   "name": "Hudson County",
+   "as_of": "2026-12-16",
+   "sources": [
+    "https://results.enr.clarityelections.com/NJ/Hudson/127495/",
+    "https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/Hudson_County_Commissioner_Districts/FeatureServer/4",
+    "https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/HC_Wards_and_Committee_Person_Districts/FeatureServer/17",
+    "https://hudsoncountyview.com/romano-named-to-2nd-full-term-as-chair-for-hudson-county-commissioners/",
+    "https://www.insidernj.com/press-release/assemblyman-jerry-walker-congratulates-celeste-williams-on-her-appointment-to-the-hudson-county-commissioner-board",
+    "https://newjerseyglobe.com/local/davis-elected-hudson-sheriff/",
+    "https://en.wikipedia.org/wiki/2025_Hudson_County_Sheriff_election",
+    "https://newjerseyglobe.com/local/craig-guy-will-seek-re-election-as-hudson-county-executive/"
+   ]
+  },
+  "3401703580": {
+   "path": "data/34/munis/3401703580-bayonne.yml",
+   "name": "Bayonne",
+   "as_of": "2026-12-19",
+   "sources": [
+    "https://www.bayonnenj.org/Directory",
+    "https://www.bayonnenj.org/_Content/pdf/minutes/2026-07-01-Council-ReOrg-Minutes.pdf",
+    "https://www.bayonnenj.org/_Content/pdf/minutes/2026-10-07-Council-Minutes.pdf",
+    "https://riverviewobserver.net/?p=16998",
+    "https://hudsontv.com/?p=81212",
+    "https://newjerseyglobe.com/campaigns/ashe-nadrowski-wins-bayonne-mayorship/"
+   ]
+  },
+  "3401719360": {
+   "path": "data/34/munis/3401719360-east-newark.yml",
+   "name": "East Newark",
+   "as_of": "2026-12-19",
+   "sources": [
+    "https://www.boroughofeastnewark.com/directory",
+    "https://www.boroughofeastnewark.com/_Content/pdf/minutes/2026-10-26-Council-Minutes.pdf",
+    "https://www.boroughofeastnewark.com/_Content/pdf/minutes/2026-01-07-Council-Minutes.pdf",
+    "https://www.boroughofeastnewark.com/_Content/pdf/minutes/2025-01-08-Council-Minutes.pdf",
+    "https://www.boroughofeastnewark.com/_Content/pdf/minutes/2025-01-30-Council-Special-Meeting-Minutes.pdf",
+    "https://www.boroughofeastnewark.com/_Content/pdf/minutes/2024-01-03-Council-ReOrg-Minutes.pdf",
+    "https://www.boroughofeastnewark.com/_Content/pdf/minutes/2020-01-01-Council-Minutes.pdf",
+    "https://www.boroughofeastnewark.com/_Content/pdf/minutes/2018-06-06-Council-Minutes.pdf",
+    "https://www.boroughofeastnewark.com/_Content/pdf/minutes/2018-02-14-Council-Minutes.pdf",
+    "https://www.boroughofeastnewark.com/_Content/pdf/budgets/2026-Introduced-Budget.pdf",
+    "https://newjerseyglobe.com/local/a-look-at-federal-county-and-municipal-races-in-hudson-county-in-2026/",
+    "https://en.wikipedia.org/wiki/East_Newark,_New_Jersey"
+   ]
+  },
+  "3401728650": {
+   "path": "data/34/munis/3401728650-guttenberg.yml",
+   "name": "Guttenberg",
+   "as_of": "2026-12-19",
+   "sources": [
+    "https://www.guttenbergnj.org/Directory",
+    "https://www.guttenbergnj.org/Page/the-mayors-corner",
+    "https://www.guttenbergnj.org/_Content/pdf/minutes/2026-01-05-Council-ReOrg-Minutes.pdf",
+    "https://www.guttenbergnj.org/_Content/pdf/guttenberg-brief/Newsletter-December-2026.pdf",
+    "https://www.guttenbergnj.org/_Content/pdf/budgets/2025-Introduced-Budget.pdf",
+    "https://www.guttenbergnj.org/_Content/pdf/minutes/2018-01-02-Council-Reorganization-Minutes.pdf",
+    "https://www.guttenbergnj.org/_Content/pdf/minutes/2019-01-02-Council-Caucus-ReOrg-SineDie-Minutes.pdf",
+    "https://newjerseyglobe.com/local/a-look-at-federal-county-and-municipal-races-in-hudson-county-in-2026/",
+    "https://en.wikipedia.org/wiki/Guttenberg,_New_Jersey"
+   ]
+  },
+  "3401730210": {
+   "path": "data/34/munis/3401730210-harrison.yml",
+   "name": "Harrison",
+   "as_of": "2026-12-19",
+   "sources": [
+    "https://www.townofharrison.com/184/Mayor-City-Council",
+    "https://www.townofharrison.com/AgendaCenter/ViewFile/Minutes/_11052026-679",
+    "https://www.townofharrison.com/AgendaCenter/ViewFile/Minutes/_01202026-647",
+    "https://townofharrison.com/ArchiveCenter/ViewFile/Item/203",
+    "https://www.yourharrison.com/blog/write-in-challengers-confront-steep-odds-mayor-fife-incumbents-win",
+    "https://newjerseyglobe.com/local/a-look-at-federal-county-and-municipal-races-in-hudson-county-in-2026/",
+    "https://en.wikipedia.org/wiki/Harrison,_New_Jersey"
+   ]
+  },
+  "3401732250": {
+   "path": "data/34/munis/3401732250-hoboken.yml",
+   "name": "Hoboken",
+   "as_of": "2026-12-19",
+   "sources": [
+    "https://hobokennj.gov/departments/city-council",
+    "http://hobokennj.iqm2.com/Citizens/FileOpen.aspx?Type=12&ID=2390&Inline=True",
+    "http://hobokennj.iqm2.com/Citizens/FileOpen.aspx?Type=12&ID=2269&Inline=True",
+    "https://hobokennj.gov/news/city-of-hoboken-inaugurates-emily-b-jabbour-as-40th-mayor",
+    "https://en.wikipedia.org/wiki/Hoboken,_New_Jersey"
+   ]
+  },
+  "3401736000": {
+   "path": "data/34/munis/3401736000-jersey-city.yml",
+   "name": "Jersey City",
+   "as_of": "2026-12-19",
+   "sources": [
+    "https://www.jerseycitynj.gov/cityhall/CityCouncil",
+    "https://www.jerseycitynj.gov/mayorsolomon",
+    "https://en.wikipedia.org/wiki/Jersey_City,_New_Jersey",
+    "https://en.wikipedia.org/wiki/Jersey_City_Council"
+   ]
+  },
+  "3401736510": {
+   "path": "data/34/munis/3401736510-kearny.yml",
+   "name": "Kearny",
+   "as_of": "2026-12-19",
+   "sources": [
+    "https://www.kearnynj.org/town-council/",
+    "https://www.kearnynj.org/mayors-office/",
+    "https://www.kearnynj.org/wp-content/uploads/2026/01/1.January-07-2026-Reorganization-Meeting.pdf",
+    "https://www.kearnynj.org/wp-content/uploads/2026/06/0907_certifiedintrobudget_2026.pdf",
+    "https://www.theobserver.com/2026/11/11/kearny-dems-sweep-to-victory-last-week/",
+    "https://newjerseyglobe.com/local/bonilla-wins-kearnys-3rd-ward-council-seat/",
+    "https://newjerseyglobe.com/campaigns/kearny-mayor-rival-slate-split-each-win-two-council-seats/",
+    "https://www.theobserver.com/2025/11/04/doyle-kearny-dems-cruise-to-lopsided-victory-over-ferreira-gop-slate/",
+    "https://en.wikipedia.org/wiki/Kearny,_New_Jersey"
+   ]
+  },
+  "3401752470": {
+   "path": "data/34/munis/3401752470-north-bergen.yml",
+   "name": "North Bergen",
+   "as_of": "2026-12-19",
+   "sources": [
+    "https://www.northbergen.org/",
+    "https://www.northbergen.org/Officials/Bio/mayor-hugo-cabrera",
+    "https://www.northbergen.org/Officials/Bio/commissioner-allen-pascual",
+    "https://www.northbergen.org/Officials/Bio/commissioner-claudia-rodriguez",
+    "https://www.northbergen.org/Officials/Bio/commissioner-anthony-p-vainieri-jr",
+    "https://www.northbergen.org/Officials/Bio/commissioner-nick-sacco-jr",
+    "https://www.northbergen.org/_Content/pdf/minutes/2026-10-28-BOC-Minutes.pdf",
+    "https://www.northbergen.org/_Content/pdf/minutes/2023-05-16-Commissioners-ReOrg-Minutes.pdf",
+    "https://hudpost.com/hugo-cabrera-sworn-in-as-north-bergens-first-latino-mayor/",
+    "https://newjerseyglobe.com/local/larry-wainstein-will-run-for-north-bergen-mayor-in-bid-to-topple-old-sacco-regime/",
+    "https://newjerseyglobe.com/local/read-north-bergen-mayor-hugo-cabreras-inaugural-address/",
+    "https://en.wikipedia.org/wiki/North_Bergen,_New_Jersey"
+   ]
+  },
+  "3401766570": {
+   "path": "data/34/munis/3401766570-secaucus.yml",
+   "name": "Secaucus",
+   "as_of": "2026-12-19",
+   "sources": [
+    "https://secaucusnj.gov/government/mayor",
+    "https://secaucusnj.gov/agenda-library/mayor-council-meeting/2026-mayor-council-meeting-documents/2026-minutes-mayor-council/1680-01-06-2026-council-meeting-minutes/file",
+    "https://secaucusnj.gov/agenda-library/mayor-council-meeting/2026-mayor-council-meeting-documents/2026-minutes-mayor-council/1975-11-24-2026-mayor-council-meeting-minutes/file",
+    "https://secaucusnj.gov/government/documents/forms-documents/financial-documents/2024/1423-2024-adopted-budget/file",
+    "https://secaucusnj.gov/forms-documents/forms/newsletters-calendars/secaucus-monthly/2026-3/1891-08-2026-secaucus-newsletter/file",
+    "https://secaucusscoop.com/2025/11/gonnelli-and-incumbent-slate-sweep-secaucus-election/",
+    "https://patch.com/new-jersey/secaucus/secaucus-mayor-gonnelli-3-councilmen-take-oath-office-plus-new-firefighters",
+    "https://secaucus.swapniltamse.com/town/",
+    "https://newjerseyglobe.com/local/a-look-at-federal-county-and-municipal-races-in-hudson-county-in-2026/",
+    "https://en.wikipedia.org/wiki/Secaucus,_New_Jersey"
+   ]
+  },
+  "3401774630": {
+   "path": "data/34/munis/3401774630-union-city.yml",
+   "name": "Union City",
+   "as_of": "2026-12-19",
+   "sources": [
+    "https://www.ucnj.com/Directory",
+    "https://www.ucnj.com/_Content/pdf/minutes/2026-05-21-Commissioner-Minutes.pdf",
+    "https://www.ucnj.com/_Content/pdf/minutes/2026-11-17-Commissioners-Minutes.pdf",
+    "https://newjerseyglobe.com/campaigns/stack-wins-re-election-as-union-city-mayor/",
+    "https://en.wikipedia.org/wiki/Union_City,_New_Jersey"
+   ]
+  },
+  "3401777930": {
+   "path": "data/34/munis/3401777930-weehawken.yml",
+   "name": "Weehawken",
+   "as_of": "2026-12-19",
+   "sources": [
+    "https://hudsontv.com/weehawken-holds-inauguration-ceremony/",
+    "https://hudsontv.com/only-one-contested-race-in-may-12th-weehawken-municipal-election/",
+    "https://newjerseyglobe.com/campaigns/turner-wins-again-in-weehawken-morales-jennings-snags-2nd-ward-seat/",
+    "https://en.wikipedia.org/wiki/Weehawken,_New_Jersey"
+   ]
+  },
+  "3401779610": {
+   "path": "data/34/munis/3401779610-west-new-york.yml",
+   "name": "West New York",
+   "as_of": "2026-12-19",
+   "sources": [
+    "https://www.westnewyorknj.org/officials/",
+    "https://www.westnewyorknj.org/wp-content/uploads/2026/12/1-Approval-of-Minutes-December-2-2026.pdf",
+    "https://www.westnewyorknj.org/wp-content/uploads/2023/11/2023-05-16-Commissioners-ReOrg-Agenda.pdf",
+    "https://hudsontv.com/?p=66577",
+    "https://en.wikipedia.org/wiki/West_New_York,_New_Jersey"
+   ]
+  },
+  "34019": {
+   "path": "data/34/counties/019-hunterdon.yml",
+   "name": "Hunterdon County",
+   "as_of": "2026-12-16",
+   "sources": [
+    "https://wrnjradio.com/hunterdon-county-commissioner-calls-for-2026-tax-rate-freeze-proposes-new-fire-and-ems-grant-program/",
+    "https://newjerseyglobe.com/campaigns/is-western-new-jersey-turning-purple/",
+    "https://newjerseyglobe.com/local/how-mary-melfi-defied-democratic-wave-in-hunterdon-county/",
+    "https://wrnjradio.com/hunterdon-county-sheriff-honors-two-officers-as-2025-officers-of-the-year/",
+    "https://en.wikipedia.org/wiki/Hunterdon_County,_New_Jersey"
+   ]
+  },
+  "34021": {
+   "path": "data/34/counties/021-mercer.yml",
+   "name": "Mercer County",
+   "as_of": "2026-12-16",
+   "sources": [
+    "https://patch.com/new-jersey/eastwindsor/mercer-county-executive-dan-benson-state-mercer-county-strong",
+    "https://newjerseyglobe.com/local/democrats-sweep-every-partisan-race-in-mercer-county-keeps-gop-without-a-single-local-elected-official/",
+    "https://media.newjerseyglobe.com/wp-content/uploads/2026/11/19190406/Mercer-2026-Results-All-Contests-2.pdf",
+    "https://newjerseyglobe.com/campaigns/white-barr-ousts-cimino-for-mercer-commissioner-nomination-walter-secures-renomination/",
+    "https://newjerseyglobe.com/section-2/trio-of-mercer-commissioners-win-reelection/",
+    "https://newjerseyglobe.com/local/melker-will-run-for-mayor-of-hamilton/",
+    "https://en.wikipedia.org/wiki/Mercer_County,_New_Jersey"
+   ]
+  },
+  "34023": {
+   "path": "data/34/counties/023-middlesex.yml",
+   "name": "Middlesex County",
+   "as_of": "2026-12-16",
+   "sources": [
+    "https://results.enr.clarityelections.com/NJ/Middlesex/127580/",
+    "https://newjerseyglobe.com/local/middlesex-democrats-sweep-county-elections-extending-35-year-winning-streak/",
+    "https://newjerseyglobe.com/local/middlesex-democrats-sweep-county-races/",
+    "https://online.flippingbook.com/view/343508587/6-7",
+    "https://en.wikipedia.org/wiki/Middlesex_County,_New_Jersey"
+   ]
+  },
+  "34025": {
+   "path": "data/34/counties/025-monmouth.yml",
+   "name": "Monmouth County",
+   "as_of": "2026-12-16",
+   "sources": [
+    "https://www.visitmonmouth.com/PressDetail.aspx?ID=4010",
+    "https://results.enr.clarityelections.com/NJ/Monmouth/127586/",
+    "https://newjerseyglobe.com/local/how-democrats-turned-monmouth-county-blue-for-the-first-time-in-18-years/",
+    "https://newjerseyglobe.com/local/a-tale-of-two-republican-strongholds-monmouth-falls-ocean-holds/",
+    "https://newjerseyglobe.com/local/monmouth-commissioner-wont-run-again-tony-perry-is-leading-candidate-to-replace-him/",
+    "https://en.wikipedia.org/wiki/Monmouth_County,_New_Jersey"
+   ]
+  },
+  "34027": {
+   "path": "data/34/counties/027-morris.yml",
+   "name": "Morris County",
+   "as_of": "2026-12-16",
+   "sources": [
+    "https://www.morriscountynj.gov/Morris-County-News/Morris-County-Reorganizes-in-Nations-Semiquincentennial-Year",
+    "https://newjerseyglobe.com/local/morris-county-republicans-sweep-commissioner-seats-gannon-to-remain-sheriff/",
+    "https://www.yahoo.com/news/politics/articles/see-morris-county-election-results-000314841.html",
+    "https://www.mccarter.com/insights/2026-election-results-bring-change-to-new-jersey/",
+    "https://newjerseyglobe.com/tag/tayfun-selen/",
+    "https://en.wikipedia.org/wiki/Morris_County,_New_Jersey"
+   ]
+  },
+  "34029": {
+   "path": "data/34/counties/029-ocean.yml",
+   "name": "Ocean County",
+   "as_of": "2026-12-16",
+   "sources": [
+    "https://co.ocean.nj.us/oc/ch/frmCommissionersListing.aspx",
+    "https://co.ocean.nj.us/GalleryWP/ocean-county-kicks-off-2026/",
+    "https://www.co.ocean.nj.us//WebContentFiles//c596766c-ad8d-4a1b-a1a6-178c540291ba.pdf",
+    "https://newjerseyglobe.com/local/a-tale-of-two-republican-strongholds-monmouth-falls-ocean-holds/",
+    "https://newjerseyglobe.com/local/after-gop-primaries-big-changes-coming-to-ocean-county-government/",
+    "https://co.ocean.nj.us/frmGovDirPage.aspx?ID=180",
+    "https://en.wikipedia.org/wiki/Ocean_County,_New_Jersey"
+   ]
+  },
+  "34031": {
+   "path": "data/34/counties/031-passaic.yml",
+   "name": "Passaic County",
+   "as_of": "2026-12-16",
+   "sources": [
+    "https://www.insidernj.com/press-release/passaic-county-swears-in-commissioners-michael-ramaglia-and-christina-schratz",
+    "https://newjerseyglobe.com/local/democrats-retain-unanimity-on-passaic-county-commission/",
+    "https://newjerseyglobe.com/local/passaic-dems-hold-on-despite-trump-win/amp/",
+    "https://newjerseyglobe.com/local/passaic-dems-pick-veliky-to-replace-bartlett-as-county-commissioner/",
+    "https://newjerseyglobe.com/local/a-look-at-federal-county-and-municipal-races-in-passaic-county-in-2026/",
+    "https://newjerseyglobe.com/tag/bruce-james/",
+    "https://newjerseyglobe.com/local/tasic-will-wait-until-january-to-join-passaic-county-commissioners/",
+    "https://www.tapinto.net/towns/wayne/sections/elections/articles/how-wayne-township-and-passaic-county-voted-in-this-year-s-general-election",
+    "https://en.wikipedia.org/wiki/Passaic_County,_New_Jersey"
+   ]
+  },
+  "34033": {
+   "path": "data/34/counties/033-salem.yml",
+   "name": "Salem County",
+   "as_of": "2026-12-16",
+   "sources": [
+    "https://salemcountyclerk.org/wp-content/uploads/2026/11/2026GeneralElectionSummaryReport-without-Write-Ins.pdf",
+    "https://www.salemcountynj.gov/wp-content/uploads/2026/01/Minutes-1-7-26-Reorg-mtg-Approved_Optimized.pdf",
+    "https://www.salemcountynj.gov/about-salem-county/media-2/",
+    "https://newjerseyglobe.com/campaigns/ramsay-beats-challenger-for-renomination-to-salem-commissioner-seat/",
+    "https://salemcountyclerk.org/wp-content/uploads/2025/11/Official-Election-Summary-Report-min.pdf",
+    "https://newjerseyglobe.com/local/salem-gop-sweeps-again/",
+    "https://en.wikipedia.org/wiki/Salem_County,_New_Jersey"
+   ]
+  },
+  "34035": {
+   "path": "data/34/counties/035-somerset.yml",
+   "name": "Somerset County",
+   "as_of": "2026-12-16",
+   "sources": [
+    "https://www.somersetcountynj.gov/home/showpublisheddocument/65430/639119504705200000",
+    "https://en.wikipedia.org/wiki/Somerset_County,_New_Jersey",
+    "https://www.insidernj.com/newly-appointed-somerset-county-commissioner-elizabeth-graner-sworn-in",
+    "https://newjerseyglobe.com/campaigns/is-western-new-jersey-turning-purple/",
+    "https://www.nj.com/somerset/2026/11/nj-election-day-2026-somerset-county-live-results.html",
+    "https://patch.com/new-jersey/bridgewater/2025-election-results-certified-see-how-bridgewater-voted"
+   ]
+  },
+  "34037": {
+   "path": "data/34/counties/037-sussex.yml",
+   "name": "Sussex County",
+   "as_of": "2026-12-16",
+   "sources": [
+    "https://www.sussex.nj.us/DocumentCenter/View/4874/2026-NOV-3-GE---OFFICIAL-results---countywide-SUPP",
+    "https://newjerseyglobe.com/local/sussex-republicans-sweep-county-races-but-democrats-narrow-margins-in-gop-stronghold/",
+    "https://newjerseyglobe.com/campaigns/sussex-democrats-already-have-two-commissioner-candidates-for-2027/",
+    "https://www.townshipjournal.com/news/local-news/marks-appointed-county-administrator-BX5462245",
+    "https://www.townshipjournal.com/news/local-news/degroot-to-seek-re-election-as-sussex-county-commissioner-FB5571135",
+    "https://www.aol.com/articles/sussex-county-election-results-councils-053438855.html",
+    "https://en.wikipedia.org/wiki/Sussex_County,_New_Jersey"
+   ]
+  },
+  "34039": {
+   "path": "data/34/counties/039-union.yml",
+   "name": "Union County",
+   "as_of": "2026-12-16",
+   "sources": [
+    "https://ucnj.org/commissioners/",
+    "https://ucnj.org/press-releases/public-info/2026/01/01/union-county-commissioner-joseph-c-bodek-sworn-in-as-chairman-at-the-169th-annual-re-organization-meeting/",
+    "https://newjerseyglobe.com/local/a-look-at-federal-county-and-municipal-races-in-union-county-in-2026/",
+    "https://results.enr.clarityelections.com/NJ/Union/127567/",
+    "https://newjerseyglobe.com/local/veteran-union-county-commissioner-will-retire/",
+    "https://en.wikipedia.org/wiki/Union_County,_New_Jersey"
+   ]
+  },
+  "34041": {
+   "path": "data/34/counties/041-warren.yml",
+   "name": "Warren County",
+   "as_of": "2026-12-16",
+   "sources": [
+    "https://wrnjradio.com/warren-county-commissioners-reorganize-board-name-lori-ciesla-director-for-2026/",
+    "https://newjerseyglobe.com/campaigns/warren-gop-incumbents-launch-re-election-bids/",
+    "https://www.nj.com/warren/2026/11/nj-election-day-2026-warren-county-live-results.html",
+    "https://www.warrencountynj.gov/Home/Components/StaffDirectory/StaffDirectory/36/131",
+    "https://en.wikipedia.org/wiki/Warren_County,_New_Jersey"
+   ]
+  }
+ },
+ "people": {
+  "abdur-r-yasin": {
+   "name": "Abdur R. Yasin"
+  },
+  "acacio-deoliveira": {
+   "name": "Acacio DeOliveira"
+  },
+  "adam-w-parkinson": {
+   "name": "Adam W. Parkinson"
+  },
+  "adorian-murray-thomas": {
+   "name": "A'Dorian Murray-Thomas"
+  },
+  "alan-henderson": {
+   "name": "Alan Henderson"
+  },
+  "albert-j-cifelli": {
+   "name": "Albert J. Cifelli"
+  },
+  "albert-jones": {
+   "name": "Albert \"Al\" Jones"
+  },
+  "albio-sires": {
+   "name": "Albio Sires"
+  },
+  "aleksandra-tasic": {
+   "name": "Aleksandra Tasić"
+  },
+  "alex-valdez": {
+   "name": "Alex Valdez"
+  },
+  "alexander-mirabella": {
+   "name": "Alexander Mirabella"
+  },
+  "allen-pascual": {
+   "name": "Allen Pascual"
+  },
+  "allison-eckel": {
+   "name": "Allison Eckel"
+  },
+  "almar-dyer": {
+   "name": "Almar \"Al\" Dyer"
+  },
+  "amir-jones": {
+   "name": "Amir Jones"
+  },
+  "andrew-bulakowski": {
+   "name": "Andrew Bulakowski"
+  },
+  "andrew-w-parker-iii": {
+   "name": "Andrew W. Parker III"
+  },
+  "anthony-cureton": {
+   "name": "Anthony Cureton"
+  },
+  "anthony-l-romano": {
+   "name": "Anthony L. Romano"
+  },
+  "anthony-p-vainieri-jr": {
+   "name": "Anthony P. Vainieri Jr."
+  },
+  "antonio-romero": {
+   "name": "Antonio \"Tony\" Romero"
+  },
+  "art-schenker": {
+   "name": "Art Schenker"
+  },
+  "arthur-l-marchand-ii": {
+   "name": "Arthur L. \"Art\" Marchand II"
+  },
+  "benjamin-h-laury": {
+   "name": "Benjamin H. \"Ben\" Laury"
+  },
+  "brendan-w-gill": {
+   "name": "Brendan W. Gill"
+  },
+  "brian-p-stack": {
+   "name": "Brian P. Stack"
+  },
+  "bruce-james": {
+   "name": "Bruce James"
+  },
+  "caitlin-layson": {
+   "name": "Caitlin Layson"
+  },
+  "caridad-rodriguez": {
+   "name": "Caridad Rodriguez"
+  },
+  "carlos-m-pomares": {
+   "name": "Carlos M. Pomares"
+  },
+  "carmel-morina": {
+   "name": "Carmel Morina"
+  },
+  "carmela-silvestri-ehret": {
+   "name": "Carmela Silvestri-Ehret"
+  },
+  "carol-jean-doyle": {
+   "name": "Carol Jean Doyle"
+  },
+  "cassandra-lazzara": {
+   "name": "Cassandra \"Sandi\" Lazzara"
+  },
+  "cathleen-m-lewis": {
+   "name": "Cathleen M. Lewis"
+  },
+  "celeste-williams": {
+   "name": "Celeste Williams"
+  },
+  "celin-j-valdivia": {
+   "name": "Celin J. Valdivia"
+  },
+  "chanelle-scott-mccullum": {
+   "name": "Chanelle Scott McCullum"
+  },
+  "charles-billingham": {
+   "name": "Charles \"Chuck\" Billingham"
+  },
+  "charles-e-tomaro": {
+   "name": "Charles E. Tomaro"
+  },
+  "charles-hassler": {
+   "name": "Charles Hassler"
+  },
+  "charles-kenny": {
+   "name": "Charles Kenny"
+  },
+  "charles-m-miller-iii": {
+   "name": "Charles M. \"Chuck\" Miller III"
+  },
+  "chelsey-tanner": {
+   "name": "Chelsey Tanner"
+  },
+  "chris-carney": {
+   "name": "Chris Carney"
+  },
+  "christina-schratz": {
+   "name": "Christina Schratz"
+  },
+  "christine-mcgrath": {
+   "name": "Christine McGrath"
+  },
+  "christine-myers": {
+   "name": "Christine Myers"
+  },
+  "christopher-konawel-jr": {
+   "name": "Christopher Konawel Jr."
+  },
+  "christopher-russo": {
+   "name": "Christopher \"Chris\" Russo"
+  },
+  "claribel-a-azcona-barber": {
+   "name": "Claribel A. \"Clary\" Azcona-Barber"
+  },
+  "claudia-rodriguez": {
+   "name": "Claudia Rodriguez"
+  },
+  "colleen-bianco-bezich": {
+   "name": "Colleen Bianco Bezich"
+  },
+  "collins-a-days-sr": {
+   "name": "Collins A. Days Sr."
+  },
+  "craig-guy": {
+   "name": "Craig Guy"
+  },
+  "curtis-bashaw": {
+   "name": "Curtis Bashaw"
+  },
+  "daniel-r-benson": {
+   "name": "Daniel R. Benson"
+  },
+  "daniel-s-timmerman": {
+   "name": "Daniel S. Timmerman"
+  },
+  "darrin-russo": {
+   "name": "Darrin Russo"
+  },
+  "david-j-curtis": {
+   "name": "David J. Curtis"
+  },
+  "david-silverthorne": {
+   "name": "David Silverthorne"
+  },
+  "deborah-engel": {
+   "name": "Deborah Engel"
+  },
+  "deborah-smith": {
+   "name": "Deborah Smith"
+  },
+  "delfim-sarabando": {
+   "name": "Delfim Sarabando"
+  },
+  "denise-ridley": {
+   "name": "Denise Ridley"
+  },
+  "dennis-levinson": {
+   "name": "Dennis Levinson"
+  },
+  "dennis-solano": {
+   "name": "Dennis Solano"
+  },
+  "diane-imus": {
+   "name": "Diane Imus"
+  },
+  "dina-m-grilo": {
+   "name": "Dina M. Grilo"
+  },
+  "dominick-dirocco": {
+   "name": "Dominick \"Nick\" DiRocco"
+  },
+  "douglas-r-cabana": {
+   "name": "Douglas R. Cabana"
+  },
+  "edward-a-ramsay": {
+   "name": "Edward A. \"Ed\" Ramsay"
+  },
+  "edward-t-mcdonnell": {
+   "name": "Edward T. McDonnell"
+  },
+  "eileen-eckel": {
+   "name": "Eileen Eckel"
+  },
+  "eleana-little": {
+   "name": "Eleana Little"
+  },
+  "eleanor-villalta": {
+   "name": "Eleanor Villalta"
+  },
+  "elizabeth-graner": {
+   "name": "Elizabeth Graner"
+  },
+  "emily-b-jabbour": {
+   "name": "Emily B. Jabbour"
+  },
+  "erik-anderson": {
+   "name": "Erik Anderson"
+  },
+  "fanny-cedeno": {
+   "name": "Fanny Cedeño"
+  },
+  "felicia-hopson": {
+   "name": "Felicia Hopson"
+  },
+  "frank-e-gilmore": {
+   "name": "Frank E. Gilmore"
+  },
+  "frank-j-dimarco": {
+   "name": "Frank J. DiMarco"
+  },
+  "frank-sadeghi": {
+   "name": "Frank Sadeghi"
+  },
+  "fred-esteves": {
+   "name": "Fred Esteves"
+  },
+  "fredrick-w-brown": {
+   "name": "Fredrick W. Brown"
+  },
+  "gene-perry": {
+   "name": "Gene Perry"
+  },
+  "george-a-zapata": {
+   "name": "George A. Zapata"
+  },
+  "gerald-ficeto": {
+   "name": "Gerald Ficeto"
+  },
+  "germaine-m-ortiz": {
+   "name": "Germaine M. Ortiz"
+  },
+  "hugo-cabrera": {
+   "name": "Hugo Cabrera"
+  },
+  "jack-degroot": {
+   "name": "Jack DeGroot"
+  },
+  "jake-ephros": {
+   "name": "Jake Ephros"
+  },
+  "james-a-bertino": {
+   "name": "James A. Bertino"
+  },
+  "james-a-fife": {
+   "name": "James A. Fife"
+  },
+  "james-clancy": {
+   "name": "James Clancy"
+  },
+  "james-e-baker-jr": {
+   "name": "James E. Baker Jr."
+  },
+  "james-h-kostoplis": {
+   "name": "James H. Kostoplis"
+  },
+  "james-j-tedesco-iii": {
+   "name": "James J. Tedesco III"
+  },
+  "james-m-davis": {
+   "name": "James M. Davis"
+  },
+  "james-m-gannon": {
+   "name": "James M. Gannon"
+  },
+  "james-mcdonald-sr": {
+   "name": "James McDonald Sr."
+  },
+  "james-p-doran": {
+   "name": "James P. Doran"
+  },
+  "james-r-kern-iii": {
+   "name": "James R. Kern III"
+  },
+  "james-r-sauro": {
+   "name": "James R. \"Jim\" Sauro"
+  },
+  "james-s-solomon": {
+   "name": "James S. Solomon"
+  },
+  "james-t-woods": {
+   "name": "James T. Woods"
+  },
+  "jason-j-sarnoski": {
+   "name": "Jason J. Sarnoski"
+  },
+  "jeanne-zincavage": {
+   "name": "Jeanne Zincavage"
+  },
+  "jeff-kuhl": {
+   "name": "Jeff Kuhl"
+  },
+  "jeffrey-l-nash": {
+   "name": "Jeffrey L. Nash"
+  },
+  "jeffrey-pinto": {
+   "name": "Jeffrey Pinto"
+  },
+  "jennifer-bacchione": {
+   "name": "Jennifer Bacchione"
+  },
+  "jennifer-cooley-fleisher": {
+   "name": "Jennifer Cooley Fleisher"
+  },
+  "jesus-huaranga": {
+   "name": "Jesus Huaranga"
+  },
+  "jill-space": {
+   "name": "Jill Space"
+  },
+  "jim-jefferson": {
+   "name": "Jim Jefferson"
+  },
+  "joan-m-voss": {
+   "name": "Joan M. Voss"
+  },
+  "joann-gattinelli": {
+   "name": "Joann Gattinelli"
+  },
+  "joe-odonoghue": {
+   "name": "Joe O'Donoghue"
+  },
+  "joel-a-brooks": {
+   "name": "Joel A. Brooks"
+  },
+  "john-a-cimino": {
+   "name": "John A. Cimino"
+  },
+  "john-a-kemler": {
+   "name": "John A. \"Jack\" Kemler"
+  },
+  "john-ayars": {
+   "name": "John \"Buddy\" Ayars"
+  },
+  "john-capizola-jr": {
+   "name": "John \"Johnny\" Capizola Jr."
+  },
+  "john-d-habermann": {
+   "name": "John D. Habermann"
+  },
+  "john-e-lanza": {
+   "name": "John E. Lanza"
+  },
+  "john-gerbasio": {
+   "name": "John Gerbasio"
+  },
+  "john-krickus": {
+   "name": "John Krickus"
+  },
+  "john-w-risley-jr": {
+   "name": "John W. Risley Jr."
+  },
+  "jonathan-chebra": {
+   "name": "Jonathan Chebra"
+  },
+  "jonathan-l-young-sr": {
+   "name": "Jonathan L. Young Sr."
+  },
+  "jonathan-marcellus": {
+   "name": "Jonathan Marcellus"
+  },
+  "jose-rodrigues": {
+   "name": "Jose Rodrigues"
+  },
+  "joseph-c-bodek": {
+   "name": "Joseph C. Bodek"
+  },
+  "joseph-diaco": {
+   "name": "Joseph Diaco"
+  },
+  "joseph-n-divincenzo-jr": {
+   "name": "Joseph N. DiVincenzo Jr."
+  },
+  "joseph-pepitone": {
+   "name": "Joseph Pepitone"
+  },
+  "joseph-quintero": {
+   "name": "Joseph Quintero"
+  },
+  "joseph-signorello-iii": {
+   "name": "Joseph Signorello III"
+  },
+  "juana-malave": {
+   "name": "Juana Malave"
+  },
+  "julio-huancaya": {
+   "name": "Julio Huancaya"
+  },
+  "june-byrnes": {
+   "name": "June Byrnes"
+  },
+  "kenneth-j-graham": {
+   "name": "Kenneth J. Graham"
+  },
+  "kenneth-kopacz": {
+   "name": "Kenneth Kopacz"
+  },
+  "kimberly-palmieri-mouded": {
+   "name": "Kimberly Palmieri-Mouded"
+  },
+  "kristin-l-mclaughlin": {
+   "name": "Kristin L. McLaughlin"
+  },
+  "kyle-gornick": {
+   "name": "Kyle Gornick"
+  },
+  "larae-h-smith": {
+   "name": "LaRae H. Smith"
+  },
+  "laurence-bennett": {
+   "name": "Laurence Bennett"
+  },
+  "leonard-c-desiderio": {
+   "name": "Leonard C. Desiderio"
+  },
+  "leonard-m-luciano": {
+   "name": "Leonard M. Luciano"
+  },
+  "leslie-koppel": {
+   "name": "Leslie Koppel"
+  },
+  "lori-ciesla": {
+   "name": "Lori Ciesla"
+  },
+  "louis-cappelli-jr": {
+   "name": "Louis Cappelli Jr."
+  },
+  "lourdes-m-leon": {
+   "name": "Lourdes M. Leon"
+  },
+  "lucio-p-fernandez": {
+   "name": "Lucio P. Fernandez"
+  },
+  "lucylle-r-s-walter": {
+   "name": "Lucylle R. S. Walter"
+  },
+  "mamta-singh": {
+   "name": "Mamta Singh"
+  },
+  "marcos-a-arroyo": {
+   "name": "Marcos A. Arroyo"
+  },
+  "maria-camano": {
+   "name": "Maria Camano"
+  },
+  "mariam-salama": {
+   "name": "Mariam Salama"
+  },
+  "marielka-a-diaz": {
+   "name": "Marielka A. Diaz"
+  },
+  "mark-bottino": {
+   "name": "Mark Bottino"
+  },
+  "mark-dehnert": {
+   "name": "Mark Dehnert"
+  },
+  "mary-j-amoroso": {
+   "name": "Mary J. Amoroso"
+  },
+  "marytrine-de-castro": {
+   "name": "Marytrine De Castro"
+  },
+  "maryury-a-martinetti": {
+   "name": "Maryury A. Martinetti"
+  },
+  "matt-weng": {
+   "name": "Matt Weng"
+  },
+  "maureen-kern": {
+   "name": "Maureen Kern"
+  },
+  "medinah-muhammad": {
+   "name": "Medinah Muhammad"
+  },
+  "melissa-godesky-rodriguez": {
+   "name": "Melissa Godesky Rodriguez"
+  },
+  "melonie-marano": {
+   "name": "Melonie Marano"
+  },
+  "michael-donato": {
+   "name": "Michael Donato"
+  },
+  "michael-f-strada": {
+   "name": "Michael F. Strada"
+  },
+  "michael-g-mastronardy": {
+   "name": "Michael G. Mastronardy"
+  },
+  "michael-gonnelli": {
+   "name": "Michael Gonnelli"
+  },
+  "michael-o-griffin": {
+   "name": "Michael O. Griffin"
+  },
+  "michael-ramaglia": {
+   "name": "Michael Ramaglia"
+  },
+  "michael-ruffu": {
+   "name": "Michael Ruffu"
+  },
+  "michael-russo": {
+   "name": "Michael Russo"
+  },
+  "michael-t-dolaghan": {
+   "name": "Michael T. Dolaghan"
+  },
+  "michele-s-delisfort": {
+   "name": "Michèle S. Delisfort"
+  },
+  "mildred-s-scott": {
+   "name": "Mildred S. Scott"
+  },
+  "monica-fundora": {
+   "name": "Monica Fundora"
+  },
+  "nakia-white-barr": {
+   "name": "Nakia White Barr"
+  },
+  "nicholas-desilvio": {
+   "name": "Nicholas DeSilvio"
+  },
+  "nick-sacco-jr": {
+   "name": "Nick Sacco Jr."
+  },
+  "nick-veliky": {
+   "name": "Nick Veliky"
+  },
+  "nina-d-melker": {
+   "name": "Nina D. Melker"
+  },
+  "orietta-tringali": {
+   "name": "Orietta Tringali"
+  },
+  "orlando-cruz": {
+   "name": "Orlando Cruz"
+  },
+  "orlando-miranda": {
+   "name": "Orlando Miranda"
+  },
+  "pam-johnson": {
+   "name": "Pam Johnson"
+  },
+  "patricia-sebold": {
+   "name": "Patricia Sebold"
+  },
+  "patrick-rosenello": {
+   "name": "Patrick Rosenello"
+  },
+  "paul-m-collier": {
+   "name": "Paul M. Collier"
+  },
+  "paul-m-drake": {
+   "name": "Paul M. Drake"
+  },
+  "paul-presinzano": {
+   "name": "Paul Presinzano"
+  },
+  "peter-corvelli": {
+   "name": "Peter Corvelli"
+  },
+  "phil-cohen": {
+   "name": "Phil Cohen"
+  },
+  "rafael-marte": {
+   "name": "Rafael Marte"
+  },
+  "randy-brolo": {
+   "name": "Randy Brolo"
+  },
+  "ray-gormley": {
+   "name": "Ray Gormley"
+  },
+  "raymond-graham": {
+   "name": "Raymond Graham"
+  },
+  "rebecca-l-williams": {
+   "name": "Rebecca L. Williams"
+  },
+  "richard-delafuente": {
+   "name": "Richard Delafuente"
+  },
+  "richard-f-turner": {
+   "name": "Richard F. Turner"
+  },
+  "richard-healey": {
+   "name": "Richard Healey"
+  },
+  "richard-r-dase": {
+   "name": "Richard R. Dase"
+  },
+  "robert-a-austino": {
+   "name": "Robert A. Austino"
+  },
+  "robert-a-nolan": {
+   "name": "Robert A. \"Bob\" Nolan"
+  },
+  "robert-barr": {
+   "name": "Robert \"Bob\" Barr"
+  },
+  "robert-baselice": {
+   "name": "Robert Baselice"
+  },
+  "robert-costantino": {
+   "name": "Robert Costantino"
+  },
+  "robert-j-sosa": {
+   "name": "Robert J. Sosa"
+  },
+  "robert-mercado": {
+   "name": "Robert Mercado"
+  },
+  "robert-s-arace": {
+   "name": "Robert S. Arace"
+  },
+  "rodney-devore": {
+   "name": "Rodney DeVore"
+  },
+  "rolando-r-lavarro-jr": {
+   "name": "Rolando R. Lavarro Jr."
+  },
+  "romaine-graham": {
+   "name": "Romaine Graham"
+  },
+  "ron-bautista": {
+   "name": "Ron Bautista"
+  },
+  "ronald-g-rios": {
+   "name": "Ronald G. Rios"
+  },
+  "ronald-j-franceschini-jr": {
+   "name": "Ronald J. Franceschini Jr."
+  },
+  "rose-m-evaristo": {
+   "name": "Rose M. Evaristo"
+  },
+  "ross-f-licitra": {
+   "name": "Ross F. Licitra"
+  },
+  "ruben-ramos-jr": {
+   "name": "Ruben Ramos Jr."
+  },
+  "sam-shmuel-ellenbogen": {
+   "name": "Sam (Shmuel) Ellenbogen"
+  },
+  "samuel-t-frisby-sr": {
+   "name": "Samuel T. Frisby Sr."
+  },
+  "sandra-j-taylor": {
+   "name": "Sandra J. Taylor"
+  },
+  "sara-sooy": {
+   "name": "Sara Sooy"
+  },
+  "sarah-bonilla": {
+   "name": "Sarah Bonilla"
+  },
+  "sean-riggin": {
+   "name": "Sean Riggin"
+  },
+  "shanel-y-robinson": {
+   "name": "Shanel Y. Robinson"
+  },
+  "shanti-narra": {
+   "name": "Shanti Narra"
+  },
+  "sharon-ashe-nadrowski": {
+   "name": "Sharon Ashe-Nadrowski"
+  },
+  "shaun-c-van-doren": {
+   "name": "Shaun C. Van Doren"
+  },
+  "shaun-golden": {
+   "name": "Shaun Golden"
+  },
+  "sofia-j-ugarte": {
+   "name": "Sofia J. Ugarte"
+  },
+  "stanley-j-neron": {
+   "name": "Stanley J. Neron"
+  },
+  "stathis-theodoropoulos": {
+   "name": "Stathis Theodoropoulos"
+  },
+  "stephen-h-shaw": {
+   "name": "Stephen H. Shaw"
+  },
+  "steve-firestone": {
+   "name": "Steve Firestone"
+  },
+  "steven-a-tanelli": {
+   "name": "Steven A. Tanelli"
+  },
+  "susan-m-kiley": {
+   "name": "Susan M. Kiley"
+  },
+  "susan-morales-jennings": {
+   "name": "Susan Morales-Jennings"
+  },
+  "susan-soloway": {
+   "name": "Susan Soloway"
+  },
+  "tayfun-selen": {
+   "name": "Tayfun Selen"
+  },
+  "terrance-stokes": {
+   "name": "Terrance Stokes"
+  },
+  "thomas-a-arnone": {
+   "name": "Thomas A. Arnone"
+  },
+  "thomas-adamo": {
+   "name": "Thomas Adamo"
+  },
+  "thomas-bianco": {
+   "name": "Thomas \"Tom\" Bianco"
+  },
+  "thomas-j-mastrangelo": {
+   "name": "Thomas J. Mastrangelo"
+  },
+  "thomas-j-sullivan": {
+   "name": "Thomas J. Sullivan"
+  },
+  "thomas-zuppa-jr": {
+   "name": "Thomas Zuppa Jr."
+  },
+  "tiffanie-fisher": {
+   "name": "Tiffanie Fisher"
+  },
+  "tom-pullion": {
+   "name": "Tom Pullion"
+  },
+  "tommy-gillen": {
+   "name": "Tommy Gillen"
+  },
+  "tracy-silna-zur": {
+   "name": "Tracy Silna Zur"
+  },
+  "tyler-burrell": {
+   "name": "Tyler Burrell"
+  },
+  "tyshammie-l-cooper": {
+   "name": "Tyshammie L. Cooper"
+  },
+  "victor-m-barrera": {
+   "name": "Victor M. Barrera"
+  },
+  "virgil-c-taylor": {
+   "name": "Virgil C. \"Cordy\" Taylor"
+  },
+  "wayne-l-richardson": {
+   "name": "Wayne L. Richardson"
+  },
+  "wayne-zitt": {
+   "name": "Wayne Zitt"
+  },
+  "wendy-a-grullon": {
+   "name": "Wendy A. Grullon"
+  },
+  "will-morey": {
+   "name": "Will Morey"
+  },
+  "william-hokien": {
+   "name": "William Hokien"
+  },
+  "william-mckeever": {
+   "name": "William McKeever"
+  },
+  "william-odea": {
+   "name": "William \"Bill\" O'Dea"
+  },
+  "wilson-a-pichardo": {
+   "name": "Wilson A. Pichardo"
+  },
+  "yolanda-garcia-balicki": {
+   "name": "Yolanda Garcia-Balicki"
+  },
+  "yraida-aponte-lipski": {
+   "name": "Yraida Aponte-Lipski"
+  },
+  "zachary-t-rich": {
+   "name": "Zachary T. Rich"
+  }
+ },
+ "terms": [
+  {
+   "person": "art-schenker",
+   "office": "county_commissioner",
+   "jurisdiction": "34001",
+   "area": "34001",
+   "seat": "At-large",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "secondary"
+  },
+  {
+   "person": "john-w-risley-jr",
+   "office": "county_commissioner",
+   "jurisdiction": "34001",
+   "area": "34001",
+   "seat": "At-large",
+   "party": "R",
+   "end": "2027-01-01",
+   "observed": "2026-12-16",
+   "basis": "secondary",
+   "roles": [
+    {
+     "role": "director",
+     "title": "Chairman",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "jonathan-marcellus",
+   "office": "county_commissioner",
+   "jurisdiction": "34001",
+   "area": "34001",
+   "seat": "At-large",
+   "party": "D",
+   "start": "2027-01-01",
+   "basis": "secondary"
+  },
+  {
+   "person": "june-byrnes",
+   "office": "county_commissioner",
+   "jurisdiction": "34001",
+   "area": "34001",
+   "seat": "At-large",
+   "party": "R",
+   "end": "2027-01-01",
+   "observed": "2026-12-16",
+   "basis": "secondary"
+  },
+  {
+   "person": "kyle-gornick",
+   "office": "county_commissioner",
+   "jurisdiction": "34001",
+   "area": "34001",
+   "seat": "At-large",
+   "party": "D",
+   "start": "2027-01-01",
+   "basis": "secondary"
+  },
+  {
+   "person": "michael-ruffu",
+   "office": "county_commissioner",
+   "jurisdiction": "34001",
+   "area": "34001",
+   "seat": "At-large",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "secondary"
+  },
+  {
+   "person": "collins-a-days-sr",
+   "office": "county_commissioner",
+   "jurisdiction": "34001",
+   "area": "34001-commissioner-district-1",
+   "seat": "District 1",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "secondary"
+  },
+  {
+   "person": "maureen-kern",
+   "office": "county_commissioner",
+   "jurisdiction": "34001",
+   "area": "34001-commissioner-district-2",
+   "seat": "District 2",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "secondary"
+  },
+  {
+   "person": "andrew-w-parker-iii",
+   "office": "county_commissioner",
+   "jurisdiction": "34001",
+   "area": "34001-commissioner-district-3",
+   "seat": "District 3",
+   "party": "R",
+   "end": "2027-01-01",
+   "observed": "2026-12-16",
+   "basis": "secondary"
+  },
+  {
+   "person": "richard-healey",
+   "office": "county_commissioner",
+   "jurisdiction": "34001",
+   "area": "34001-commissioner-district-3",
+   "seat": "District 3",
+   "party": "D",
+   "start": "2027-01-01",
+   "basis": "secondary"
+  },
+  {
+   "person": "richard-r-dase",
+   "office": "county_commissioner",
+   "jurisdiction": "34001",
+   "area": "34001-commissioner-district-4",
+   "seat": "District 4",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "secondary"
+  },
+  {
+   "person": "james-a-bertino",
+   "office": "county_commissioner",
+   "jurisdiction": "34001",
+   "area": "34001-commissioner-district-5",
+   "seat": "District 5",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "secondary"
+  },
+  {
+   "person": "dennis-levinson",
+   "office": "county_executive",
+   "jurisdiction": "34001",
+   "area": "34001",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "secondary"
+  },
+  {
+   "person": "joe-odonoghue",
+   "office": "sheriff",
+   "jurisdiction": "34001",
+   "area": "34001",
+   "party": "R",
+   "end": "2027-01-01",
+   "observed": "2026-12-16",
+   "basis": "secondary"
+  },
+  {
+   "person": "sean-riggin",
+   "office": "sheriff",
+   "jurisdiction": "34001",
+   "area": "34001",
+   "party": "D",
+   "start": "2027-01-01",
+   "basis": "secondary"
+  },
+  {
+   "person": "germaine-m-ortiz",
+   "office": "county_commissioner",
+   "jurisdiction": "34003",
+   "area": "34003",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "joan-m-voss",
+   "office": "county_commissioner",
+   "jurisdiction": "34003",
+   "area": "34003",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official",
+   "roles": [
+    {
+     "title": "Chair Pro Tempore",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "mary-j-amoroso",
+   "office": "county_commissioner",
+   "jurisdiction": "34003",
+   "area": "34003",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "rafael-marte",
+   "office": "county_commissioner",
+   "jurisdiction": "34003",
+   "area": "34003",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "steven-a-tanelli",
+   "office": "county_commissioner",
+   "jurisdiction": "34003",
+   "area": "34003",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official",
+   "roles": [
+    {
+     "role": "director",
+     "title": "Chair",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "thomas-j-sullivan",
+   "office": "county_commissioner",
+   "jurisdiction": "34003",
+   "area": "34003",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "tracy-silna-zur",
+   "office": "county_commissioner",
+   "jurisdiction": "34003",
+   "area": "34003",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official",
+   "roles": [
+    {
+     "role": "deputy_director",
+     "title": "Vice Chair",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "james-j-tedesco-iii",
+   "office": "county_executive",
+   "jurisdiction": "34003",
+   "area": "34003",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "anthony-cureton",
+   "office": "sheriff",
+   "jurisdiction": "34003",
+   "area": "34003",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "allison-eckel",
+   "office": "county_commissioner",
+   "jurisdiction": "34005",
+   "area": "34005",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official",
+   "roles": [
+    {
+     "role": "deputy_director",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "felicia-hopson",
+   "office": "county_commissioner",
+   "jurisdiction": "34005",
+   "area": "34005",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official",
+   "roles": [
+    {
+     "role": "director",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "jonathan-chebra",
+   "office": "county_commissioner",
+   "jurisdiction": "34005",
+   "area": "34005",
+   "party": "D",
+   "start": "2027-01-01",
+   "basis": "official"
+  },
+  {
+   "person": "randy-brolo",
+   "office": "county_commissioner",
+   "jurisdiction": "34005",
+   "area": "34005",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "tom-pullion",
+   "office": "county_commissioner",
+   "jurisdiction": "34005",
+   "area": "34005",
+   "party": "D",
+   "end": "2027-01-01",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "tyler-burrell",
+   "office": "county_commissioner",
+   "jurisdiction": "34005",
+   "area": "34005",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "james-h-kostoplis",
+   "office": "sheriff",
+   "jurisdiction": "34005",
+   "area": "34005",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "almar-dyer",
+   "office": "county_commissioner",
+   "jurisdiction": "34007",
+   "area": "34007",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "colleen-bianco-bezich",
+   "office": "county_commissioner",
+   "jurisdiction": "34007",
+   "area": "34007",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "edward-t-mcdonnell",
+   "office": "county_commissioner",
+   "jurisdiction": "34007",
+   "area": "34007",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official",
+   "roles": [
+    {
+     "role": "deputy_director",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "jeffrey-l-nash",
+   "office": "county_commissioner",
+   "jurisdiction": "34007",
+   "area": "34007",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "jennifer-cooley-fleisher",
+   "office": "county_commissioner",
+   "jurisdiction": "34007",
+   "area": "34007",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "jonathan-l-young-sr",
+   "office": "county_commissioner",
+   "jurisdiction": "34007",
+   "area": "34007",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "louis-cappelli-jr",
+   "office": "county_commissioner",
+   "jurisdiction": "34007",
+   "area": "34007",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official",
+   "roles": [
+    {
+     "role": "director",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "charles-billingham",
+   "office": "sheriff",
+   "jurisdiction": "34007",
+   "area": "34007",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "andrew-bulakowski",
+   "office": "county_commissioner",
+   "jurisdiction": "34009",
+   "area": "34009",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official",
+   "roles": [
+    {
+     "role": "deputy_director",
+     "title": "Vice-Director",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "curtis-bashaw",
+   "office": "county_commissioner",
+   "jurisdiction": "34009",
+   "area": "34009",
+   "party": "R",
+   "start": "2027-01-01",
+   "basis": "official"
+  },
+  {
+   "person": "leonard-c-desiderio",
+   "office": "county_commissioner",
+   "jurisdiction": "34009",
+   "area": "34009",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official",
+   "roles": [
+    {
+     "role": "director",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "patrick-rosenello",
+   "office": "county_commissioner",
+   "jurisdiction": "34009",
+   "area": "34009",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official",
+   "notes": "sworn in 2026-04-14 to Melanie Collette's seat (she resigned in March 2026)"
+  },
+  {
+   "person": "robert-barr",
+   "office": "county_commissioner",
+   "jurisdiction": "34009",
+   "area": "34009",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "will-morey",
+   "office": "county_commissioner",
+   "jurisdiction": "34009",
+   "area": "34009",
+   "party": "R",
+   "end": "2027-01-01",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "robert-a-nolan",
+   "office": "sheriff",
+   "jurisdiction": "34009",
+   "area": "34009",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "albert-jones",
+   "office": "county_commissioner",
+   "jurisdiction": "34011",
+   "area": "34011",
+   "party": "D",
+   "start": "2026-12-14",
+   "basis": "official",
+   "notes": "appointed 2026-12-14 (certified 2026-12-15) to Robert Austino's seat after Austino resigned 2026-12-04 to become sheriff; serves through 2027"
+  },
+  {
+   "person": "antonio-romero",
+   "office": "county_commissioner",
+   "jurisdiction": "34011",
+   "area": "34011",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "arthur-l-marchand-ii",
+   "office": "county_commissioner",
+   "jurisdiction": "34011",
+   "area": "34011",
+   "party": "R",
+   "end": "2027-01-01",
+   "observed": "2026-12-16",
+   "basis": "official",
+   "roles": [
+    {
+     "role": "deputy_director",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "james-r-sauro",
+   "office": "county_commissioner",
+   "jurisdiction": "34011",
+   "area": "34011",
+   "party": "R",
+   "end": "2027-01-01",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "john-capizola-jr",
+   "office": "county_commissioner",
+   "jurisdiction": "34011",
+   "area": "34011",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "joseph-pepitone",
+   "office": "county_commissioner",
+   "jurisdiction": "34011",
+   "area": "34011",
+   "party": "D",
+   "start": "2027-01-01",
+   "basis": "official"
+  },
+  {
+   "person": "larae-h-smith",
+   "office": "county_commissioner",
+   "jurisdiction": "34011",
+   "area": "34011",
+   "party": "D",
+   "start": "2027-01-01",
+   "basis": "official"
+  },
+  {
+   "person": "robert-a-austino",
+   "office": "county_commissioner",
+   "jurisdiction": "34011",
+   "area": "34011",
+   "party": "D",
+   "end": "2026-12-04",
+   "basis": "official",
+   "notes": "resigned 2026-12-04 to become sheriff (takes office 2027-01-01); start of his commissioner term not recorded here"
+  },
+  {
+   "person": "ronald-j-franceschini-jr",
+   "office": "county_commissioner",
+   "jurisdiction": "34011",
+   "area": "34011",
+   "party": "D",
+   "start": "2027-01-01",
+   "basis": "official"
+  },
+  {
+   "person": "sandra-j-taylor",
+   "office": "county_commissioner",
+   "jurisdiction": "34011",
+   "area": "34011",
+   "party": "R",
+   "end": "2027-01-01",
+   "observed": "2026-12-16",
+   "basis": "official",
+   "roles": [
+    {
+     "role": "director",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "yolanda-garcia-balicki",
+   "office": "county_commissioner",
+   "jurisdiction": "34011",
+   "area": "34011",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "michael-donato",
+   "office": "sheriff",
+   "jurisdiction": "34011",
+   "area": "34011",
+   "party": "R",
+   "end": "2027-01-01",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "robert-a-austino",
+   "office": "sheriff",
+   "jurisdiction": "34011",
+   "area": "34011",
+   "party": "D",
+   "start": "2027-01-01",
+   "basis": "official"
+  },
+  {
+   "person": "abdur-r-yasin",
+   "office": "county_commissioner",
+   "jurisdiction": "34013",
+   "area": "34013",
+   "seat": "At-large",
+   "party": "D",
+   "start": "2027-01-01",
+   "basis": "official"
+  },
+  {
+   "person": "brendan-w-gill",
+   "office": "county_commissioner",
+   "jurisdiction": "34013",
+   "area": "34013",
+   "seat": "At-large",
+   "party": "D",
+   "end": "2027-01-01",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "christine-mcgrath",
+   "office": "county_commissioner",
+   "jurisdiction": "34013",
+   "area": "34013",
+   "seat": "At-large",
+   "party": "D",
+   "start": "2027-01-01",
+   "basis": "official"
+  },
+  {
+   "person": "deborah-engel",
+   "office": "county_commissioner",
+   "jurisdiction": "34013",
+   "area": "34013",
+   "seat": "At-large",
+   "party": "D",
+   "start": "2027-01-01",
+   "basis": "official"
+  },
+  {
+   "person": "patricia-sebold",
+   "office": "county_commissioner",
+   "jurisdiction": "34013",
+   "area": "34013",
+   "seat": "At-large",
+   "party": "D",
+   "end": "2027-01-01",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "romaine-graham",
+   "office": "county_commissioner",
+   "jurisdiction": "34013",
+   "area": "34013",
+   "seat": "At-large",
+   "party": "D",
+   "end": "2027-01-01",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "wayne-l-richardson",
+   "office": "county_commissioner",
+   "jurisdiction": "34013",
+   "area": "34013",
+   "seat": "At-large",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "robert-mercado",
+   "office": "county_commissioner",
+   "jurisdiction": "34013",
+   "area": "34013-commissioner-district-1",
+   "seat": "District 1",
+   "party": "D",
+   "end": "2027-01-01",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "wilson-a-pichardo",
+   "office": "county_commissioner",
+   "jurisdiction": "34013",
+   "area": "34013-commissioner-district-1",
+   "seat": "District 1",
+   "party": "D",
+   "start": "2027-01-01",
+   "basis": "official"
+  },
+  {
+   "person": "adorian-murray-thomas",
+   "office": "county_commissioner",
+   "jurisdiction": "34013",
+   "area": "34013-commissioner-district-2",
+   "seat": "District 2",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official",
+   "roles": [
+    {
+     "role": "deputy_director",
+     "title": "Vice President",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "medinah-muhammad",
+   "office": "county_commissioner",
+   "jurisdiction": "34013",
+   "area": "34013-commissioner-district-3",
+   "seat": "District 3",
+   "party": "D",
+   "start": "2027-01-01",
+   "basis": "official"
+  },
+  {
+   "person": "tyshammie-l-cooper",
+   "office": "county_commissioner",
+   "jurisdiction": "34013",
+   "area": "34013-commissioner-district-3",
+   "seat": "District 3",
+   "party": "D",
+   "end": "2027-01-01",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "leonard-m-luciano",
+   "office": "county_commissioner",
+   "jurisdiction": "34013",
+   "area": "34013-commissioner-district-4",
+   "seat": "District 4",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "carlos-m-pomares",
+   "office": "county_commissioner",
+   "jurisdiction": "34013",
+   "area": "34013-commissioner-district-5",
+   "seat": "District 5",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official",
+   "roles": [
+    {
+     "role": "director",
+     "title": "President",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "joseph-n-divincenzo-jr",
+   "office": "county_executive",
+   "jurisdiction": "34013",
+   "area": "34013",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "amir-jones",
+   "office": "sheriff",
+   "jurisdiction": "34013",
+   "area": "34013",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "christopher-konawel-jr",
+   "office": "county_commissioner",
+   "jurisdiction": "34015",
+   "area": "34015",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "frank-j-dimarco",
+   "office": "county_commissioner",
+   "jurisdiction": "34015",
+   "area": "34015",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official",
+   "roles": [
+    {
+     "role": "director",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "jim-jefferson",
+   "office": "county_commissioner",
+   "jurisdiction": "34015",
+   "area": "34015",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official",
+   "roles": [
+    {
+     "role": "deputy_director",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "joann-gattinelli",
+   "office": "county_commissioner",
+   "jurisdiction": "34015",
+   "area": "34015",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "matt-weng",
+   "office": "county_commissioner",
+   "jurisdiction": "34015",
+   "area": "34015",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "nicholas-desilvio",
+   "office": "county_commissioner",
+   "jurisdiction": "34015",
+   "area": "34015",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "thomas-bianco",
+   "office": "county_commissioner",
+   "jurisdiction": "34015",
+   "area": "34015",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "carmel-morina",
+   "office": "sheriff",
+   "jurisdiction": "34015",
+   "area": "34015",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "kenneth-kopacz",
+   "office": "county_commissioner",
+   "jurisdiction": "34017",
+   "area": "34017-commissioner-district-1",
+   "seat": "District 1",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "william-odea",
+   "office": "county_commissioner",
+   "jurisdiction": "34017",
+   "area": "34017-commissioner-district-2",
+   "seat": "District 2",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official",
+   "roles": [
+    {
+     "title": "Chair Pro Tempore",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "celeste-williams",
+   "office": "county_commissioner",
+   "jurisdiction": "34017",
+   "area": "34017-commissioner-district-3",
+   "seat": "District 3",
+   "party": "D",
+   "end": "2027-01-01",
+   "observed": "2026-12-16",
+   "basis": "official",
+   "notes": "appointed early 2026 to replace Jerry Walker, who left for the Assembly (LD31)"
+  },
+  {
+   "person": "pam-johnson",
+   "office": "county_commissioner",
+   "jurisdiction": "34017",
+   "area": "34017-commissioner-district-3",
+   "seat": "District 3",
+   "party": "D",
+   "start": "2027-01-01",
+   "basis": "official"
+  },
+  {
+   "person": "yraida-aponte-lipski",
+   "office": "county_commissioner",
+   "jurisdiction": "34017",
+   "area": "34017-commissioner-district-4",
+   "seat": "District 4",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "anthony-l-romano",
+   "office": "county_commissioner",
+   "jurisdiction": "34017",
+   "area": "34017-commissioner-district-5",
+   "seat": "District 5",
+   "party": "D",
+   "end": "2027-01-01",
+   "observed": "2026-12-16",
+   "basis": "official",
+   "roles": [
+    {
+     "role": "director",
+     "title": "Chair",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "ron-bautista",
+   "office": "county_commissioner",
+   "jurisdiction": "34017",
+   "area": "34017-commissioner-district-5",
+   "seat": "District 5",
+   "party": "D",
+   "start": "2027-01-01",
+   "basis": "official"
+  },
+  {
+   "person": "fanny-cedeno",
+   "office": "county_commissioner",
+   "jurisdiction": "34017",
+   "area": "34017-commissioner-district-6",
+   "seat": "District 6",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official",
+   "roles": [
+    {
+     "role": "deputy_director",
+     "title": "Vice Chair",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "caridad-rodriguez",
+   "office": "county_commissioner",
+   "jurisdiction": "34017",
+   "area": "34017-commissioner-district-7",
+   "seat": "District 7",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "robert-baselice",
+   "office": "county_commissioner",
+   "jurisdiction": "34017",
+   "area": "34017-commissioner-district-8",
+   "seat": "District 8",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "albert-j-cifelli",
+   "office": "county_commissioner",
+   "jurisdiction": "34017",
+   "area": "34017-commissioner-district-9",
+   "seat": "District 9",
+   "party": "D",
+   "end": "2027-01-01",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "alex-valdez",
+   "office": "county_commissioner",
+   "jurisdiction": "34017",
+   "area": "34017-commissioner-district-9",
+   "seat": "District 9",
+   "party": "D",
+   "start": "2027-01-01",
+   "basis": "official"
+  },
+  {
+   "person": "craig-guy",
+   "office": "county_executive",
+   "jurisdiction": "34017",
+   "area": "34017",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "james-m-davis",
+   "office": "sheriff",
+   "jurisdiction": "34017",
+   "area": "34017",
+   "party": "D",
+   "start": "2026-01-01",
+   "basis": "official"
+  },
+  {
+   "person": "sharon-ashe-nadrowski",
+   "office": "mayor",
+   "jurisdiction": "3401703580",
+   "area": "3401703580",
+   "start": "2026-07-01",
+   "basis": "official"
+  },
+  {
+   "person": "mariam-salama",
+   "office": "municipal_council",
+   "jurisdiction": "3401703580",
+   "area": "3401703580",
+   "seat": "At-large",
+   "start": "2026-07-01",
+   "basis": "official"
+  },
+  {
+   "person": "mark-bottino",
+   "office": "municipal_council",
+   "jurisdiction": "3401703580",
+   "area": "3401703580",
+   "seat": "At-large",
+   "start": "2026-07-01",
+   "basis": "official"
+  },
+  {
+   "person": "gene-perry",
+   "office": "municipal_council",
+   "jurisdiction": "3401703580",
+   "area": "3401703580-ward-1",
+   "seat": "Ward 1",
+   "start": "2026-07-01",
+   "basis": "official"
+  },
+  {
+   "person": "melissa-godesky-rodriguez",
+   "office": "municipal_council",
+   "jurisdiction": "3401703580",
+   "area": "3401703580-ward-2",
+   "seat": "Ward 2",
+   "start": "2026-07-01",
+   "basis": "official",
+   "roles": [
+    {
+     "role": "director",
+     "title": "City Council President",
+     "start": "2026-07-01"
+    }
+   ]
+  },
+  {
+   "person": "tommy-gillen",
+   "office": "municipal_council",
+   "jurisdiction": "3401703580",
+   "area": "3401703580-ward-3",
+   "seat": "Ward 3",
+   "start": "2026-07-01",
+   "basis": "official"
+  },
+  {
+   "person": "dina-m-grilo",
+   "office": "mayor",
+   "jurisdiction": "3401719360",
+   "area": "3401719360",
+   "party": "D",
+   "start": "2020-01-01",
+   "basis": "official"
+  },
+  {
+   "person": "acacio-deoliveira",
+   "office": "municipal_council",
+   "jurisdiction": "3401719360",
+   "area": "3401719360",
+   "party": "D",
+   "start": "2025-01-30",
+   "basis": "official",
+   "notes": "appointed to an unexpired term; spelled De Oliveira in minutes"
+  },
+  {
+   "person": "jeanne-zincavage",
+   "office": "municipal_council",
+   "jurisdiction": "3401719360",
+   "area": "3401719360",
+   "party": "D",
+   "observed": "2026-12-19",
+   "basis": "official",
+   "notes": "on the council since before 2017-01-04; start not found",
+   "roles": [
+    {
+     "role": "director",
+     "title": "Council President",
+     "start": "2026-01-07",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "jeffrey-pinto",
+   "office": "municipal_council",
+   "jurisdiction": "3401719360",
+   "area": "3401719360",
+   "party": "D",
+   "start": "2026-01-07",
+   "basis": "official"
+  },
+  {
+   "person": "kenneth-j-graham",
+   "office": "municipal_council",
+   "jurisdiction": "3401719360",
+   "area": "3401719360",
+   "party": "D",
+   "start": "2018-06-06",
+   "basis": "official"
+  },
+  {
+   "person": "raymond-graham",
+   "office": "municipal_council",
+   "jurisdiction": "3401719360",
+   "area": "3401719360",
+   "party": "D",
+   "start": "2026-01-07",
+   "basis": "official"
+  },
+  {
+   "person": "rose-m-evaristo",
+   "office": "municipal_council",
+   "jurisdiction": "3401719360",
+   "area": "3401719360",
+   "party": "D",
+   "start": "2018-02-14",
+   "basis": "official"
+  },
+  {
+   "person": "wayne-zitt",
+   "office": "mayor",
+   "jurisdiction": "3401728650",
+   "area": "3401728650",
+   "party": "D",
+   "start": "2018-01-02",
+   "basis": "official"
+  },
+  {
+   "person": "john-d-habermann",
+   "office": "municipal_council",
+   "jurisdiction": "3401728650",
+   "area": "3401728650",
+   "party": "D",
+   "observed": "2026-12-19",
+   "basis": "official",
+   "notes": "already on the council before 2018-01-02; start not found"
+  },
+  {
+   "person": "juana-malave",
+   "office": "municipal_council",
+   "jurisdiction": "3401728650",
+   "area": "3401728650",
+   "party": "D",
+   "start": "2019-01-02",
+   "basis": "official"
+  },
+  {
+   "person": "monica-fundora",
+   "office": "municipal_council",
+   "jurisdiction": "3401728650",
+   "area": "3401728650",
+   "party": "D",
+   "observed": "2026-12-19",
+   "basis": "official",
+   "notes": "already on the council before 2018-01-02; start not found"
+  },
+  {
+   "person": "richard-delafuente",
+   "office": "municipal_council",
+   "jurisdiction": "3401728650",
+   "area": "3401728650",
+   "party": "D",
+   "start": "2018-01-02",
+   "basis": "official"
+  },
+  {
+   "person": "william-hokien",
+   "office": "municipal_council",
+   "jurisdiction": "3401728650",
+   "area": "3401728650",
+   "party": "D",
+   "start": "2019-01-02",
+   "basis": "official"
+  },
+  {
+   "person": "james-a-fife",
+   "office": "mayor",
+   "jurisdiction": "3401730210",
+   "area": "3401730210",
+   "party": "D",
+   "start": "2014-02-27",
+   "basis": "official",
+   "notes": "installed after Raymond McDonough's death (town page)"
+  },
+  {
+   "person": "jesus-huaranga",
+   "office": "municipal_council",
+   "jurisdiction": "3401730210",
+   "area": "3401730210-ward-1",
+   "seat": "Ward 1",
+   "party": "D",
+   "observed": "2026-12-19",
+   "basis": "official"
+  },
+  {
+   "person": "maria-camano",
+   "office": "municipal_council",
+   "jurisdiction": "3401730210",
+   "area": "3401730210-ward-1",
+   "seat": "Ward 1",
+   "party": "D",
+   "observed": "2026-12-19",
+   "basis": "official"
+  },
+  {
+   "person": "eleanor-villalta",
+   "office": "municipal_council",
+   "jurisdiction": "3401730210",
+   "area": "3401730210-ward-2",
+   "seat": "Ward 2",
+   "party": "D",
+   "observed": "2026-12-19",
+   "basis": "official"
+  },
+  {
+   "person": "joseph-diaco",
+   "office": "municipal_council",
+   "jurisdiction": "3401730210",
+   "area": "3401730210-ward-2",
+   "seat": "Ward 2",
+   "party": "D",
+   "start": "2026-01-20",
+   "basis": "official",
+   "notes": "appointed to Ellen Mendoza's seat; won a full term Nov 2026"
+  },
+  {
+   "person": "delfim-sarabando",
+   "office": "municipal_council",
+   "jurisdiction": "3401730210",
+   "area": "3401730210-ward-3",
+   "seat": "Ward 3",
+   "party": "D",
+   "observed": "2026-12-19",
+   "basis": "official",
+   "notes": "appointed around February 2022; exact day not found"
+  },
+  {
+   "person": "james-t-woods",
+   "office": "municipal_council",
+   "jurisdiction": "3401730210",
+   "area": "3401730210-ward-3",
+   "seat": "Ward 3",
+   "party": "D",
+   "start": "2027-01-01",
+   "basis": "secondary",
+   "notes": "also spelled Wood; see the file's notes",
+   "sources": [
+    "https://www.yourharrison.com/blog/write-in-challengers-confront-steep-odds-mayor-fife-incumbents-win",
+    "https://www.yourharrison.com/blog/primary-election-day-2026-6-am-to-8-pm-voters-guide-go-out-to-vote",
+    "https://newjerseyglobe.com/local/a-look-at-federal-county-and-municipal-races-in-hudson-county-in-2026/"
+   ]
+  },
+  {
+   "person": "laurence-bennett",
+   "office": "municipal_council",
+   "jurisdiction": "3401730210",
+   "area": "3401730210-ward-3",
+   "seat": "Ward 3",
+   "party": "D",
+   "end": "2027-01-01",
+   "observed": "2026-12-19",
+   "basis": "official",
+   "notes": "didn't seek re-election in 2026"
+  },
+  {
+   "person": "james-p-doran",
+   "office": "municipal_council",
+   "jurisdiction": "3401730210",
+   "area": "3401730210-ward-4",
+   "seat": "Ward 4",
+   "party": "D",
+   "observed": "2026-12-19",
+   "basis": "official",
+   "roles": [
+    {
+     "role": "director",
+     "title": "Council President"
+    }
+   ]
+  },
+  {
+   "person": "michael-t-dolaghan",
+   "office": "municipal_council",
+   "jurisdiction": "3401730210",
+   "area": "3401730210-ward-4",
+   "seat": "Ward 4",
+   "party": "D",
+   "start": "2025-11-18",
+   "basis": "official",
+   "notes": "returned to the seat after resigning effective 2024-11-01",
+   "sources": [
+    "https://www.townofharrison.com/184/Mayor-City-Council",
+    "https://www.townofharrison.com/AgendaCenter/ViewFile/Minutes/_11182025-643",
+    "https://theobserver.com/2024/11/25/stunner-dolaghan-resigns-retires-from-harrison-council"
+   ]
+  },
+  {
+   "person": "emily-b-jabbour",
+   "office": "mayor",
+   "jurisdiction": "3401732250",
+   "area": "3401732250",
+   "start": "2026-01-15",
+   "basis": "official",
+   "sources": [
+    "https://hobokennj.gov/news/city-of-hoboken-inaugurates-emily-b-jabbour-as-40th-mayor",
+    "https://en.wikipedia.org/wiki/Mayor_of_Hoboken,_New_Jersey"
+   ]
+  },
+  {
+   "person": "caitlin-layson",
+   "office": "municipal_council",
+   "jurisdiction": "3401732250",
+   "area": "3401732250",
+   "seat": "At-large",
+   "start": "2026-01-15",
+   "basis": "official"
+  },
+  {
+   "person": "joseph-quintero",
+   "office": "municipal_council",
+   "jurisdiction": "3401732250",
+   "area": "3401732250",
+   "seat": "At-large",
+   "start": "2022-01-01",
+   "basis": "official",
+   "sources": [
+    "https://hobokennj.gov/departments/city-council",
+    "https://www.hobokennj.gov/members/joe-quintero",
+    "https://www.hobokennj.gov/news/mayor-bhalla-and-councilmembers-doyle-jabbour-and-quintero-sworn-into-office",
+    "http://hobokennj.iqm2.com/Citizens/FileOpen.aspx?Type=12&ID=2390&Inline=True"
+   ]
+  },
+  {
+   "person": "steve-firestone",
+   "office": "municipal_council",
+   "jurisdiction": "3401732250",
+   "area": "3401732250",
+   "seat": "At-large",
+   "start": "2026-01-15",
+   "basis": "official"
+  },
+  {
+   "person": "paul-presinzano",
+   "office": "municipal_council",
+   "jurisdiction": "3401732250",
+   "area": "3401732250-ward-1",
+   "seat": "Ward 1",
+   "start": "2024-01-01",
+   "basis": "official",
+   "sources": [
+    "https://hobokennj.gov/departments/city-council",
+    "http://hobokennj.iqm2.com/Citizens/FileOpen.aspx?Type=12&ID=1998&Inline=True",
+    "http://hobokennj.iqm2.com/Citizens/FileOpen.aspx?Type=12&ID=2390&Inline=True"
+   ]
+  },
+  {
+   "person": "tiffanie-fisher",
+   "office": "municipal_council",
+   "jurisdiction": "3401732250",
+   "area": "3401732250-ward-2",
+   "seat": "Ward 2",
+   "start": "2016-01-01",
+   "basis": "official",
+   "sources": [
+    "https://hobokennj.gov/departments/city-council",
+    "https://www.hobokennj.gov/members/tiffanie-fisher",
+    "http://hobokennj.iqm2.com/Citizens/FileOpen.aspx?Type=12&ID=2390&Inline=True"
+   ]
+  },
+  {
+   "person": "michael-russo",
+   "office": "municipal_council",
+   "jurisdiction": "3401732250",
+   "area": "3401732250-ward-3",
+   "seat": "Ward 3",
+   "observed": "2026-12-19",
+   "basis": "official",
+   "notes": "has held the seat since 2003 (city bio); exact day not found",
+   "sources": [
+    "https://hobokennj.gov/departments/city-council",
+    "https://www.hobokennj.gov/members/michael-russo",
+    "http://hobokennj.iqm2.com/Citizens/FileOpen.aspx?Type=12&ID=2390&Inline=True"
+   ]
+  },
+  {
+   "person": "ruben-ramos-jr",
+   "office": "municipal_council",
+   "jurisdiction": "3401732250",
+   "area": "3401732250-ward-4",
+   "seat": "Ward 4",
+   "observed": "2026-12-19",
+   "basis": "official",
+   "sources": [
+    "https://hobokennj.gov/departments/city-council",
+    "http://hobokennj.iqm2.com/Citizens/FileOpen.aspx?Type=12&ID=2269&Inline=True",
+    "http://hobokennj.iqm2.com/Citizens/FileOpen.aspx?Type=12&ID=2390&Inline=True"
+   ],
+   "roles": [
+    {
+     "role": "director",
+     "title": "Council President",
+     "start": "2026-01-15",
+     "end": "2027-01-15"
+    }
+   ]
+  },
+  {
+   "person": "phil-cohen",
+   "office": "municipal_council",
+   "jurisdiction": "3401732250",
+   "area": "3401732250-ward-5",
+   "seat": "Ward 5",
+   "start": "2020-01-01",
+   "basis": "official",
+   "notes": "the city bio says \"since 2020\" and the Jan 2, 2020 minutes list Cohen; the day is from the Jan 1 start of ward terms",
+   "sources": [
+    "https://hobokennj.gov/departments/city-council",
+    "https://www.hobokennj.gov/members/phil-cohen",
+    "http://hobokennj.iqm2.com/Citizens/FileOpen.aspx?Type=12&ID=1457&Inline=True",
+    "http://hobokennj.iqm2.com/Citizens/FileOpen.aspx?Type=12&ID=2269&Inline=True",
+    "http://hobokennj.iqm2.com/Citizens/FileOpen.aspx?Type=12&ID=2390&Inline=True"
+   ],
+   "roles": [
+    {
+     "role": "deputy_director",
+     "title": "Council Vice President",
+     "start": "2026-01-15",
+     "end": "2027-01-15"
+    }
+   ]
+  },
+  {
+   "person": "diane-imus",
+   "office": "municipal_council",
+   "jurisdiction": "3401732250",
+   "area": "3401732250-ward-6",
+   "seat": "Ward 6",
+   "observed": "2026-12-19",
+   "basis": "official",
+   "notes": "won the Nov 4, 2025 special election for the rest of Jen Giattino's term; took office between Nov 6 and Nov 17, 2025",
+   "sources": [
+    "https://hobokennj.gov/departments/city-council",
+    "http://hobokennj.iqm2.com/Citizens/FileOpen.aspx?Type=12&ID=2247&Inline=True",
+    "http://hobokennj.iqm2.com/Citizens/FileOpen.aspx?Type=12&ID=2253&Inline=True",
+    "http://hobokennj.iqm2.com/Citizens/FileOpen.aspx?Type=12&ID=2390&Inline=True",
+    "https://en.wikipedia.org/wiki/Hoboken,_New_Jersey"
+   ]
+  },
+  {
+   "person": "james-s-solomon",
+   "office": "mayor",
+   "jurisdiction": "3401736000",
+   "area": "3401736000",
+   "start": "2026-01-15",
+   "basis": "official",
+   "sources": [
+    "https://www.jerseycitynj.gov/mayorsolomon",
+    "https://en.wikipedia.org/wiki/James_Solomon_(politician)"
+   ]
+  },
+  {
+   "person": "mamta-singh",
+   "office": "municipal_council",
+   "jurisdiction": "3401736000",
+   "area": "3401736000",
+   "seat": "At-large",
+   "start": "2026-01-15",
+   "basis": "official",
+   "sources": [
+    "https://www.jerseycitynj.gov/cityhall/CityCouncil",
+    "https://www.jerseycitynj.gov/cityhall/CityCouncil/mamta_singh__council_at-large_"
+   ]
+  },
+  {
+   "person": "michael-o-griffin",
+   "office": "municipal_council",
+   "jurisdiction": "3401736000",
+   "area": "3401736000",
+   "seat": "At-large",
+   "start": "2026-01-15",
+   "basis": "official",
+   "sources": [
+    "https://www.jerseycitynj.gov/cityhall/CityCouncil",
+    "https://www.jerseycitynj.gov/cityhall/CityCouncil/michael_o__griffin__council_at-large"
+   ]
+  },
+  {
+   "person": "rolando-r-lavarro-jr",
+   "office": "municipal_council",
+   "jurisdiction": "3401736000",
+   "area": "3401736000",
+   "seat": "At-large",
+   "start": "2026-01-15",
+   "basis": "official",
+   "notes": "also served on the council from 2011 to the end of 2021 (city page)",
+   "sources": [
+    "https://www.jerseycitynj.gov/cityhall/CityCouncil",
+    "https://www.jerseycitynj.gov/cityhall/CityCouncil/rolando_r__lavarro_jr___city_council_at-large"
+   ]
+  },
+  {
+   "person": "denise-ridley",
+   "office": "municipal_council",
+   "jurisdiction": "3401736000",
+   "area": "3401736000-ward-a",
+   "seat": "Ward A",
+   "start": "2018-01-01",
+   "basis": "official",
+   "notes": "won the Dec 5, 2017 runoff (city page); the start day is the swearing-in date Wikipedia gives for Solomon, who joined the council in the same class",
+   "sources": [
+    "https://www.jerseycitynj.gov/cityhall/CityCouncil/deniseridleywarda",
+    "https://en.wikipedia.org/wiki/Jersey_City_Council",
+    "https://en.wikipedia.org/wiki/James_Solomon_(politician)"
+   ],
+   "roles": [
+    {
+     "role": "director",
+     "title": "Council President",
+     "start": "2026-01-15"
+    }
+   ]
+  },
+  {
+   "person": "joel-a-brooks",
+   "office": "municipal_council",
+   "jurisdiction": "3401736000",
+   "area": "3401736000-ward-b",
+   "seat": "Ward B",
+   "start": "2026-01-15",
+   "basis": "official",
+   "sources": [
+    "https://www.jerseycitynj.gov/cityhall/CityCouncil",
+    "https://www.jerseycitynj.gov/cityhall/CityCouncil/joel_a__brooks__ward_b"
+   ]
+  },
+  {
+   "person": "thomas-zuppa-jr",
+   "office": "municipal_council",
+   "jurisdiction": "3401736000",
+   "area": "3401736000-ward-c",
+   "seat": "Ward C",
+   "start": "2026-01-15",
+   "basis": "official",
+   "sources": [
+    "https://www.jerseycitynj.gov/cityhall/CityCouncil",
+    "https://www.jerseycitynj.gov/cityhall/CityCouncil/thomas_zuppa_jr___ward_c"
+   ]
+  },
+  {
+   "person": "jake-ephros",
+   "office": "municipal_council",
+   "jurisdiction": "3401736000",
+   "area": "3401736000-ward-d",
+   "seat": "Ward D",
+   "start": "2026-01-15",
+   "basis": "official",
+   "sources": [
+    "https://www.jerseycitynj.gov/cityhall/CityCouncil",
+    "https://www.jerseycitynj.gov/cityhall/CityCouncil/jake_ephros__ward_d"
+   ]
+  },
+  {
+   "person": "eleana-little",
+   "office": "municipal_council",
+   "jurisdiction": "3401736000",
+   "area": "3401736000-ward-e",
+   "seat": "Ward E",
+   "start": "2026-01-15",
+   "basis": "official",
+   "sources": [
+    "https://www.jerseycitynj.gov/cityhall/CityCouncil",
+    "https://www.jerseycitynj.gov/cityhall/CityCouncil/eleana_little__ward_e"
+   ]
+  },
+  {
+   "person": "frank-e-gilmore",
+   "office": "municipal_council",
+   "jurisdiction": "3401736000",
+   "area": "3401736000-ward-f",
+   "seat": "Ward F",
+   "start": "2022-01-01",
+   "basis": "official",
+   "sources": [
+    "https://www.jerseycitynj.gov/cityhall/CityCouncil/frankegilmore",
+    "https://hudsontv.com/?p=56323",
+    "https://en.wikipedia.org/wiki/Jersey_City_Council"
+   ],
+   "roles": [
+    {
+     "role": "deputy_director",
+     "title": "Council President Pro Tempore",
+     "start": "2026-01-15"
+    }
+   ]
+  },
+  {
+   "person": "carol-jean-doyle",
+   "office": "mayor",
+   "jurisdiction": "3401736510",
+   "area": "3401736510",
+   "party": "D",
+   "start": "2023-11-08",
+   "basis": "official",
+   "notes": "won the Nov 7, 2023 special election as an unaffiliated Democrat (The Observer; Wikipedia says independent); re-elected on the Democratic line Nov 2025",
+   "sources": [
+    "https://www.kearnynj.org/mayors-office/",
+    "https://www.kearnynj.org/wp-content/uploads/2026/06/0907_certifiedintrobudget_2026.pdf",
+    "https://theobserver.com/2023/11/15/madame-mayor-doyle-sworn-in-as-kearnys-first-elected-female-mayor",
+    "https://www.theobserver.com/2025/11/04/doyle-kearny-dems-cruise-to-lopsided-victory-over-ferreira-gop-slate/"
+   ]
+  },
+  {
+   "person": "george-a-zapata",
+   "office": "municipal_council",
+   "jurisdiction": "3401736510",
+   "area": "3401736510-ward-1",
+   "seat": "Ward 1",
+   "party": "D",
+   "start": "2023-01-03",
+   "basis": "official",
+   "sources": [
+    "https://www.kearnynj.org/town-council/",
+    "https://www.kearnynj.org/wp-content/uploads/2022/12/1...January-03-2023-Reorganization-Meeting2.pdf",
+    "https://www.kearnynj.org/wp-content/uploads/2026/06/0907_certifiedintrobudget_2026.pdf",
+    "https://www.theobserver.com/2026/11/11/kearny-dems-sweep-to-victory-last-week/"
+   ]
+  },
+  {
+   "person": "marytrine-de-castro",
+   "office": "municipal_council",
+   "jurisdiction": "3401736510",
+   "area": "3401736510-ward-1",
+   "seat": "Ward 1",
+   "party": "D",
+   "observed": "2026-12-19",
+   "basis": "official",
+   "notes": "appointed around February 2015; exact day not found",
+   "roles": [
+    {
+     "role": "director",
+     "title": "Council President",
+     "start": "2026-01-07",
+     "end": "2027-01-07"
+    }
+   ]
+  },
+  {
+   "person": "dennis-solano",
+   "office": "municipal_council",
+   "jurisdiction": "3401736510",
+   "area": "3401736510-ward-2",
+   "seat": "Ward 2",
+   "party": "D",
+   "start": "2023-08-08",
+   "end": "2027-01-01",
+   "basis": "official",
+   "notes": "lost the June 2026 primary",
+   "sources": [
+    "https://www.kearnynj.org/town-council/",
+    "https://www.kearnynj.org/wp-content/uploads/2026/06/0907_certifiedintrobudget_2026.pdf",
+    "https://www.kearnynj.org/news/2nd-ward-councilman-dennis-solano-swearing-in/",
+    "https://www.theobserver.com/2023/08/08/solano-appointed-to-kearny-town-council/",
+    "https://newjerseyglobe.com/campaigns/kearny-mayor-rival-slate-split-each-win-two-council-seats/"
+   ]
+  },
+  {
+   "person": "jose-rodrigues",
+   "office": "municipal_council",
+   "jurisdiction": "3401736510",
+   "area": "3401736510-ward-2",
+   "seat": "Ward 2",
+   "party": "D",
+   "start": "2025-01-21",
+   "basis": "official",
+   "notes": "appointed after Richard Konopka resigned; elected Nov 2025",
+   "sources": [
+    "https://www.kearnynj.org/town-council/",
+    "https://www.kearnynj.org/wp-content/uploads/2026/06/0907_certifiedintrobudget_2026.pdf",
+    "https://www.kearnynj.org/news/kearny-welcomes-newest-town-council-member/",
+    "https://theobserver.com/2025/01/21/developing-rodrigues-takes-oath-as-kearnys-second-ward-councilman-after-unanimous-vote"
+   ]
+  },
+  {
+   "person": "julio-huancaya",
+   "office": "municipal_council",
+   "jurisdiction": "3401736510",
+   "area": "3401736510-ward-2",
+   "seat": "Ward 2",
+   "party": "D",
+   "start": "2027-01-01",
+   "basis": "secondary",
+   "notes": "spelled Juancaya in The Observer's Nov 11, 2026 story",
+   "sources": [
+    "https://www.theobserver.com/2026/11/11/kearny-dems-sweep-to-victory-last-week/",
+    "https://newjerseyglobe.com/campaigns/kearny-mayor-rival-slate-split-each-win-two-council-seats/",
+    "https://www.kearnynj.org/wp-content/uploads/2026/01/1.January-07-2026-Reorganization-Meeting.pdf"
+   ]
+  },
+  {
+   "person": "eileen-eckel",
+   "office": "municipal_council",
+   "jurisdiction": "3401736510",
+   "area": "3401736510-ward-3",
+   "seat": "Ward 3",
+   "party": "D",
+   "end": "2027-01-01",
+   "observed": "2026-12-19",
+   "basis": "official",
+   "notes": "elected 2004; exact first day not found; didn't seek re-election in 2026",
+   "sources": [
+    "https://www.kearnynj.org/town-council/",
+    "https://www.kearnynj.org/wp-content/uploads/2026/06/0907_certifiedintrobudget_2026.pdf",
+    "https://www.theobserver.com/2026/11/11/kearny-dems-sweep-to-victory-last-week/",
+    "https://newjerseyglobe.com/local/bonilla-wins-kearnys-3rd-ward-council-seat/"
+   ]
+  },
+  {
+   "person": "fred-esteves",
+   "office": "municipal_council",
+   "jurisdiction": "3401736510",
+   "area": "3401736510-ward-3",
+   "seat": "Ward 3",
+   "party": "D",
+   "start": "2024-11-06",
+   "basis": "official",
+   "notes": "won the Nov 5, 2024 special election; re-elected Nov 2025",
+   "sources": [
+    "https://www.kearnynj.org/town-council/",
+    "https://www.kearnynj.org/wp-content/uploads/2026/06/0907_certifiedintrobudget_2026.pdf",
+    "https://www.kearnynj.org/news/swearing/",
+    "https://www.theobserver.com/2024/11/07/esteves-holds-off-strong-showing-from-santos-in-kearnys-third-ward-council-race-nagop-incumbents-cruise/"
+   ]
+  },
+  {
+   "person": "sarah-bonilla",
+   "office": "municipal_council",
+   "jurisdiction": "3401736510",
+   "area": "3401736510-ward-3",
+   "seat": "Ward 3",
+   "party": "D",
+   "start": "2027-01-01",
+   "basis": "secondary",
+   "sources": [
+    "https://www.theobserver.com/2026/11/11/kearny-dems-sweep-to-victory-last-week/",
+    "https://newjerseyglobe.com/local/bonilla-wins-kearnys-3rd-ward-council-seat/"
+   ]
+  },
+  {
+   "person": "gerald-ficeto",
+   "office": "municipal_council",
+   "jurisdiction": "3401736510",
+   "area": "3401736510-ward-4",
+   "seat": "Ward 4",
+   "party": "D",
+   "start": "2019-02-05",
+   "basis": "official"
+  },
+  {
+   "person": "orlando-miranda",
+   "office": "municipal_council",
+   "jurisdiction": "3401736510",
+   "area": "3401736510-ward-4",
+   "seat": "Ward 4",
+   "party": "D",
+   "start": "2027-01-01",
+   "basis": "secondary",
+   "sources": [
+    "https://www.theobserver.com/2026/11/11/kearny-dems-sweep-to-victory-last-week/",
+    "https://newjerseyglobe.com/campaigns/kearny-mayor-rival-slate-split-each-win-two-council-seats/"
+   ]
+  },
+  {
+   "person": "stathis-theodoropoulos",
+   "office": "municipal_council",
+   "jurisdiction": "3401736510",
+   "area": "3401736510-ward-4",
+   "seat": "Ward 4",
+   "party": "D",
+   "start": "2023-01-03",
+   "end": "2027-01-01",
+   "basis": "official",
+   "notes": "lost the June 2026 primary",
+   "sources": [
+    "https://www.kearnynj.org/town-council/",
+    "https://www.kearnynj.org/wp-content/uploads/2022/12/1...January-03-2023-Reorganization-Meeting2.pdf",
+    "https://www.kearnynj.org/wp-content/uploads/2026/06/0907_certifiedintrobudget_2026.pdf",
+    "https://newjerseyglobe.com/campaigns/kearny-mayor-rival-slate-split-each-win-two-council-seats/"
+   ]
+  },
+  {
+   "person": "allen-pascual",
+   "office": "municipal_commission",
+   "jurisdiction": "3401752470",
+   "area": "3401752470",
+   "observed": "2026-12-19",
+   "basis": "official",
+   "notes": "elected to the commission in 2002 (township bio); exact day not found"
+  },
+  {
+   "person": "anthony-p-vainieri-jr",
+   "office": "municipal_commission",
+   "jurisdiction": "3401752470",
+   "area": "3401752470",
+   "start": "2023-05-16",
+   "basis": "official",
+   "notes": "start is the reorganization meeting; a swearing-in ceremony was held a few days earlier"
+  },
+  {
+   "person": "claudia-rodriguez",
+   "office": "municipal_commission",
+   "jurisdiction": "3401752470",
+   "area": "3401752470",
+   "start": "2023-05-16",
+   "basis": "official",
+   "notes": "start is the reorganization meeting; a swearing-in ceremony was held a few days earlier"
+  },
+  {
+   "person": "hugo-cabrera",
+   "office": "municipal_commission",
+   "jurisdiction": "3401752470",
+   "area": "3401752470",
+   "observed": "2026-12-19",
+   "basis": "official",
+   "notes": "first elected to the commission in 1999 (township bio); exact day not found",
+   "roles": [
+    {
+     "role": "mayor",
+     "title": "Mayor",
+     "start": "2026-10-28"
+    }
+   ]
+  },
+  {
+   "person": "nick-sacco-jr",
+   "office": "municipal_commission",
+   "jurisdiction": "3401752470",
+   "area": "3401752470",
+   "start": "2026-10-28",
+   "basis": "official",
+   "notes": "appointed to the unexpired term of Nicholas J. Sacco"
+  },
+  {
+   "person": "michael-gonnelli",
+   "office": "mayor",
+   "jurisdiction": "3401766570",
+   "area": "3401766570",
+   "observed": "2026-12-19",
+   "basis": "official",
+   "notes": "elected Nov 2009, mayor since 2010 (town site); exact day not found"
+  },
+  {
+   "person": "john-gerbasio",
+   "office": "municipal_council",
+   "jurisdiction": "3401766570",
+   "area": "3401766570-ward-1",
+   "seat": "Ward 1",
+   "observed": "2026-12-19",
+   "basis": "official",
+   "notes": "on the council since January 2017 (town site); exact day not found"
+  },
+  {
+   "person": "robert-costantino",
+   "office": "municipal_council",
+   "jurisdiction": "3401766570",
+   "area": "3401766570-ward-1",
+   "seat": "Ward 1",
+   "observed": "2026-12-19",
+   "basis": "official",
+   "notes": "on the council since January 2010 (town site); exact day not found"
+  },
+  {
+   "person": "james-clancy",
+   "office": "municipal_council",
+   "jurisdiction": "3401766570",
+   "area": "3401766570-ward-2",
+   "seat": "Ward 2",
+   "observed": "2026-12-19",
+   "basis": "official",
+   "notes": "on the council since 2010, and earlier 1986-1993 (town site); exact day not found"
+  },
+  {
+   "person": "mark-dehnert",
+   "office": "municipal_council",
+   "jurisdiction": "3401766570",
+   "area": "3401766570-ward-2",
+   "seat": "Ward 2",
+   "observed": "2026-12-19",
+   "basis": "official",
+   "notes": "on the council since 2014 (town site); exact day not found"
+  },
+  {
+   "person": "orietta-tringali",
+   "office": "municipal_council",
+   "jurisdiction": "3401766570",
+   "area": "3401766570-ward-3",
+   "seat": "Ward 3",
+   "observed": "2026-12-19",
+   "basis": "official",
+   "notes": "on the council since January 2018 (town site); exact day not found"
+  },
+  {
+   "person": "william-mckeever",
+   "office": "municipal_council",
+   "jurisdiction": "3401766570",
+   "area": "3401766570-ward-3",
+   "seat": "Ward 3",
+   "observed": "2026-12-19",
+   "basis": "official",
+   "notes": "on the council since 2010 (town site); exact day not found"
+  },
+  {
+   "person": "brian-p-stack",
+   "office": "municipal_commission",
+   "jurisdiction": "3401774630",
+   "area": "3401774630",
+   "observed": "2026-12-19",
+   "basis": "official",
+   "roles": [
+    {
+     "role": "mayor",
+     "title": "Mayor",
+     "start": "2000-10-24"
+    }
+   ]
+  },
+  {
+   "person": "celin-j-valdivia",
+   "office": "municipal_commission",
+   "jurisdiction": "3401774630",
+   "area": "3401774630",
+   "observed": "2026-12-19",
+   "basis": "official"
+  },
+  {
+   "person": "lucio-p-fernandez",
+   "office": "municipal_commission",
+   "jurisdiction": "3401774630",
+   "area": "3401774630",
+   "observed": "2026-12-19",
+   "basis": "official",
+   "notes": "elected to the commission in 2006 (city bio); exact day not found"
+  },
+  {
+   "person": "maryury-a-martinetti",
+   "office": "municipal_commission",
+   "jurisdiction": "3401774630",
+   "area": "3401774630",
+   "observed": "2026-12-19",
+   "basis": "official",
+   "notes": "commissioner since 2004 (city bio); exact day not found"
+  },
+  {
+   "person": "wendy-a-grullon",
+   "office": "municipal_commission",
+   "jurisdiction": "3401774630",
+   "area": "3401774630",
+   "start": "2018-05-18",
+   "basis": "official",
+   "notes": "start is the day of the ceremonial oath and reorganization meeting; the term may have legally begun a few days earlier",
+   "sources": [
+    "https://www.ucnj.com/Directory",
+    "https://www.ucnj.com/_Content/pdf/minutes/2018-05-09-Commissioners-Minutes.pdf",
+    "https://www.ucnj.com/_Content/pdf/minutes/2018-05-18-Commissioners-Minutes.pdf",
+    "https://www.ucnj.com/_Content/pdf/minutes/2026-05-21-Commissioner-Minutes.pdf",
+    "https://www.ucnj.com/_Content/pdf/minutes/2026-11-17-Commissioners-Minutes.pdf"
+   ]
+  },
+  {
+   "person": "richard-f-turner",
+   "office": "municipal_council",
+   "jurisdiction": "3401777930",
+   "area": "3401777930",
+   "seat": "At-large",
+   "observed": "2026-12-19",
+   "basis": "secondary",
+   "notes": "mayor since July 1990",
+   "roles": [
+    {
+     "role": "mayor",
+     "title": "Mayor"
+    }
+   ]
+  },
+  {
+   "person": "robert-j-sosa",
+   "office": "municipal_council",
+   "jurisdiction": "3401777930",
+   "area": "3401777930",
+   "seat": "At-large",
+   "observed": "2026-12-19",
+   "basis": "secondary",
+   "notes": "held Ward 3 as of July 2022; date of the move to at-large not confirmed",
+   "sources": [
+    "https://hudsontv.com/weehawken-holds-inauguration-ceremony/",
+    "https://hudsontv.com/only-one-contested-race-in-may-12th-weehawken-municipal-election/",
+    "https://hudsontv.com/mayor-turner-weehawken-township-council-sworn-in-for-4-more-years/",
+    "https://en.wikipedia.org/wiki/Weehawken,_New_Jersey"
+   ]
+  },
+  {
+   "person": "carmela-silvestri-ehret",
+   "office": "municipal_council",
+   "jurisdiction": "3401777930",
+   "area": "3401777930-ward-1",
+   "seat": "Ward 1",
+   "observed": "2026-12-19",
+   "basis": "secondary",
+   "notes": "Wikipedia gives the deputy mayor as Sosa; see the file's notes",
+   "sources": [
+    "https://hudsontv.com/weehawken-holds-inauguration-ceremony/",
+    "https://hudsontv.com/only-one-contested-race-in-may-12th-weehawken-municipal-election/",
+    "https://hudsontv.com/mayor-turner-weehawken-township-council-sworn-in-for-4-more-years/",
+    "https://en.wikipedia.org/wiki/Weehawken,_New_Jersey"
+   ],
+   "roles": [
+    {
+     "role": "deputy_mayor",
+     "title": "Deputy Mayor"
+    }
+   ]
+  },
+  {
+   "person": "susan-morales-jennings",
+   "office": "municipal_council",
+   "jurisdiction": "3401777930",
+   "area": "3401777930-ward-2",
+   "seat": "Ward 2",
+   "start": "2026-07-01",
+   "basis": "secondary",
+   "notes": "succeeded Rosemary Lavagnino, who didn't run; won the only contested race"
+  },
+  {
+   "person": "david-j-curtis",
+   "office": "municipal_council",
+   "jurisdiction": "3401777930",
+   "area": "3401777930-ward-3",
+   "seat": "Ward 3",
+   "observed": "2026-12-19",
+   "basis": "secondary",
+   "notes": "held an at-large seat as of July 2022; date of the move to Ward 3 not confirmed",
+   "sources": [
+    "https://hudsontv.com/weehawken-holds-inauguration-ceremony/",
+    "https://hudsontv.com/only-one-contested-race-in-may-12th-weehawken-municipal-election/",
+    "https://hudsontv.com/mayor-turner-weehawken-township-council-sworn-in-for-4-more-years/",
+    "https://en.wikipedia.org/wiki/Weehawken,_New_Jersey"
+   ]
+  },
+  {
+   "person": "adam-w-parkinson",
+   "office": "municipal_commission",
+   "jurisdiction": "3401779610",
+   "area": "3401779610",
+   "start": "2023-05-16",
+   "basis": "official"
+  },
+  {
+   "person": "albio-sires",
+   "office": "municipal_commission",
+   "jurisdiction": "3401779610",
+   "area": "3401779610",
+   "start": "2023-05-16",
+   "basis": "official",
+   "roles": [
+    {
+     "role": "mayor",
+     "title": "Mayor",
+     "start": "2023-05-16"
+    }
+   ]
+  },
+  {
+   "person": "marcos-a-arroyo",
+   "office": "municipal_commission",
+   "jurisdiction": "3401779610",
+   "area": "3401779610",
+   "start": "2023-05-16",
+   "basis": "official"
+  },
+  {
+   "person": "marielka-a-diaz",
+   "office": "municipal_commission",
+   "jurisdiction": "3401779610",
+   "area": "3401779610",
+   "start": "2023-05-16",
+   "basis": "official"
+  },
+  {
+   "person": "victor-m-barrera",
+   "office": "municipal_commission",
+   "jurisdiction": "3401779610",
+   "area": "3401779610",
+   "start": "2019-05-21",
+   "basis": "official",
+   "sources": [
+    "https://www.westnewyorknj.org/officials/",
+    "https://www.westnewyorknj.org/wp-content/uploads/2026/12/1-Approval-of-Minutes-December-2-2026.pdf",
+    "https://newjerseyglobe.com/local/rodriguez-slate-takes-office/",
+    "https://hudsontv.com/?p=66577"
+   ]
+  },
+  {
+   "person": "jeff-kuhl",
+   "office": "county_commissioner",
+   "jurisdiction": "34019",
+   "area": "34019",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official",
+   "roles": [
+    {
+     "role": "deputy_director",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "john-e-lanza",
+   "office": "county_commissioner",
+   "jurisdiction": "34019",
+   "area": "34019",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official",
+   "roles": [
+    {
+     "role": "director",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "shaun-c-van-doren",
+   "office": "county_commissioner",
+   "jurisdiction": "34019",
+   "area": "34019",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "susan-soloway",
+   "office": "county_commissioner",
+   "jurisdiction": "34019",
+   "area": "34019",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "zachary-t-rich",
+   "office": "county_commissioner",
+   "jurisdiction": "34019",
+   "area": "34019",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "fredrick-w-brown",
+   "office": "sheriff",
+   "jurisdiction": "34019",
+   "area": "34019",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "cathleen-m-lewis",
+   "office": "county_commissioner",
+   "jurisdiction": "34021",
+   "area": "34021",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "secondary",
+   "roles": [
+    {
+     "role": "deputy_director",
+     "title": "Vice Chair",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "john-a-cimino",
+   "office": "county_commissioner",
+   "jurisdiction": "34021",
+   "area": "34021",
+   "party": "D",
+   "end": "2027-01-01",
+   "observed": "2026-12-16",
+   "basis": "secondary"
+  },
+  {
+   "person": "kristin-l-mclaughlin",
+   "office": "county_commissioner",
+   "jurisdiction": "34021",
+   "area": "34021",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "secondary"
+  },
+  {
+   "person": "lucylle-r-s-walter",
+   "office": "county_commissioner",
+   "jurisdiction": "34021",
+   "area": "34021",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "secondary"
+  },
+  {
+   "person": "nakia-white-barr",
+   "office": "county_commissioner",
+   "jurisdiction": "34021",
+   "area": "34021",
+   "party": "D",
+   "start": "2027-01-01",
+   "basis": "secondary"
+  },
+  {
+   "person": "nina-d-melker",
+   "office": "county_commissioner",
+   "jurisdiction": "34021",
+   "area": "34021",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "secondary"
+  },
+  {
+   "person": "samuel-t-frisby-sr",
+   "office": "county_commissioner",
+   "jurisdiction": "34021",
+   "area": "34021",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "secondary"
+  },
+  {
+   "person": "terrance-stokes",
+   "office": "county_commissioner",
+   "jurisdiction": "34021",
+   "area": "34021",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "secondary",
+   "roles": [
+    {
+     "role": "director",
+     "title": "Chair",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "daniel-r-benson",
+   "office": "county_executive",
+   "jurisdiction": "34021",
+   "area": "34021",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "secondary"
+  },
+  {
+   "person": "john-a-kemler",
+   "office": "sheriff",
+   "jurisdiction": "34021",
+   "area": "34021",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "secondary"
+  },
+  {
+   "person": "chanelle-scott-mccullum",
+   "office": "county_commissioner",
+   "jurisdiction": "34023",
+   "area": "34023",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "secondary"
+  },
+  {
+   "person": "charles-e-tomaro",
+   "office": "county_commissioner",
+   "jurisdiction": "34023",
+   "area": "34023",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "secondary"
+  },
+  {
+   "person": "charles-kenny",
+   "office": "county_commissioner",
+   "jurisdiction": "34023",
+   "area": "34023",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "secondary"
+  },
+  {
+   "person": "claribel-a-azcona-barber",
+   "office": "county_commissioner",
+   "jurisdiction": "34023",
+   "area": "34023",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "secondary"
+  },
+  {
+   "person": "leslie-koppel",
+   "office": "county_commissioner",
+   "jurisdiction": "34023",
+   "area": "34023",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "secondary"
+  },
+  {
+   "person": "ronald-g-rios",
+   "office": "county_commissioner",
+   "jurisdiction": "34023",
+   "area": "34023",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "secondary",
+   "roles": [
+    {
+     "role": "director",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "shanti-narra",
+   "office": "county_commissioner",
+   "jurisdiction": "34023",
+   "area": "34023",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "secondary",
+   "roles": [
+    {
+     "role": "deputy_director",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "mildred-s-scott",
+   "office": "sheriff",
+   "jurisdiction": "34023",
+   "area": "34023",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "secondary"
+  },
+  {
+   "person": "chelsey-tanner",
+   "office": "county_commissioner",
+   "jurisdiction": "34025",
+   "area": "34025",
+   "party": "D",
+   "start": "2027-01-01",
+   "basis": "official"
+  },
+  {
+   "person": "dominick-dirocco",
+   "office": "county_commissioner",
+   "jurisdiction": "34025",
+   "area": "34025",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official",
+   "roles": [
+    {
+     "role": "deputy_director",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "erik-anderson",
+   "office": "county_commissioner",
+   "jurisdiction": "34025",
+   "area": "34025",
+   "party": "R",
+   "end": "2027-01-01",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "ross-f-licitra",
+   "office": "county_commissioner",
+   "jurisdiction": "34025",
+   "area": "34025",
+   "party": "R",
+   "end": "2027-01-01",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "sofia-j-ugarte",
+   "office": "county_commissioner",
+   "jurisdiction": "34025",
+   "area": "34025",
+   "party": "D",
+   "start": "2027-01-01",
+   "basis": "official"
+  },
+  {
+   "person": "susan-m-kiley",
+   "office": "county_commissioner",
+   "jurisdiction": "34025",
+   "area": "34025",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "thomas-a-arnone",
+   "office": "county_commissioner",
+   "jurisdiction": "34025",
+   "area": "34025",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official",
+   "roles": [
+    {
+     "role": "director",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "shaun-golden",
+   "office": "sheriff",
+   "jurisdiction": "34025",
+   "area": "34025",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "christine-myers",
+   "office": "county_commissioner",
+   "jurisdiction": "34027",
+   "area": "34027",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "christopher-russo",
+   "office": "county_commissioner",
+   "jurisdiction": "34027",
+   "area": "34027",
+   "party": "D",
+   "start": "2027-01-01",
+   "basis": "official"
+  },
+  {
+   "person": "deborah-smith",
+   "office": "county_commissioner",
+   "jurisdiction": "34027",
+   "area": "34027",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "douglas-r-cabana",
+   "office": "county_commissioner",
+   "jurisdiction": "34027",
+   "area": "34027",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "john-krickus",
+   "office": "county_commissioner",
+   "jurisdiction": "34027",
+   "area": "34027",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official",
+   "roles": [
+    {
+     "role": "deputy_director",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "stephen-h-shaw",
+   "office": "county_commissioner",
+   "jurisdiction": "34027",
+   "area": "34027",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official",
+   "roles": [
+    {
+     "role": "director",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "tayfun-selen",
+   "office": "county_commissioner",
+   "jurisdiction": "34027",
+   "area": "34027",
+   "party": "R",
+   "end": "2027-01-01",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "thomas-j-mastrangelo",
+   "office": "county_commissioner",
+   "jurisdiction": "34027",
+   "area": "34027",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "james-m-gannon",
+   "office": "sheriff",
+   "jurisdiction": "34027",
+   "area": "34027",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "frank-sadeghi",
+   "office": "county_commissioner",
+   "jurisdiction": "34029",
+   "area": "34029",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official",
+   "roles": [
+    {
+     "role": "director",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "jennifer-bacchione",
+   "office": "county_commissioner",
+   "jurisdiction": "34029",
+   "area": "34029",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official",
+   "roles": [
+    {
+     "role": "deputy_director",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "ray-gormley",
+   "office": "county_commissioner",
+   "jurisdiction": "34029",
+   "area": "34029",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "robert-s-arace",
+   "office": "county_commissioner",
+   "jurisdiction": "34029",
+   "area": "34029",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "sam-shmuel-ellenbogen",
+   "office": "county_commissioner",
+   "jurisdiction": "34029",
+   "area": "34029",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "michael-g-mastronardy",
+   "office": "sheriff",
+   "jurisdiction": "34029",
+   "area": "34029",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "aleksandra-tasic",
+   "office": "county_commissioner",
+   "jurisdiction": "34031",
+   "area": "34031",
+   "party": "D",
+   "start": "2027-01-01",
+   "end": "2028-01-01",
+   "basis": "secondary",
+   "notes": "special election for the rest of Bartlett's term, through Dec 31, 2027"
+  },
+  {
+   "person": "bruce-james",
+   "office": "county_commissioner",
+   "jurisdiction": "34031",
+   "area": "34031",
+   "party": "D",
+   "end": "2026-08-27",
+   "basis": "secondary",
+   "notes": "died 2026-08-27; seat left vacant until Veliky's term starts 2027-01-01; start of his term not recorded here"
+  },
+  {
+   "person": "cassandra-lazzara",
+   "office": "county_commissioner",
+   "jurisdiction": "34031",
+   "area": "34031",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "secondary",
+   "roles": [
+    {
+     "role": "director",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "christina-schratz",
+   "office": "county_commissioner",
+   "jurisdiction": "34031",
+   "area": "34031",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "secondary"
+  },
+  {
+   "person": "michael-ramaglia",
+   "office": "county_commissioner",
+   "jurisdiction": "34031",
+   "area": "34031",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "secondary"
+  },
+  {
+   "person": "nick-veliky",
+   "office": "county_commissioner",
+   "jurisdiction": "34031",
+   "area": "34031",
+   "party": "D",
+   "end": "2027-01-01",
+   "observed": "2026-12-16",
+   "basis": "secondary",
+   "notes": "interim appointee in John Bartlett's seat, late June to Dec 31, 2026"
+  },
+  {
+   "person": "nick-veliky",
+   "office": "county_commissioner",
+   "jurisdiction": "34031",
+   "area": "34031",
+   "party": "D",
+   "start": "2027-01-01",
+   "basis": "secondary",
+   "notes": "full 3-year term; moves over from his interim seat"
+  },
+  {
+   "person": "orlando-cruz",
+   "office": "county_commissioner",
+   "jurisdiction": "34031",
+   "area": "34031",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "secondary",
+   "roles": [
+    {
+     "role": "deputy_director",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "rodney-devore",
+   "office": "county_commissioner",
+   "jurisdiction": "34031",
+   "area": "34031",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "secondary"
+  },
+  {
+   "person": "thomas-adamo",
+   "office": "sheriff",
+   "jurisdiction": "34031",
+   "area": "34031",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "secondary"
+  },
+  {
+   "person": "benjamin-h-laury",
+   "office": "county_commissioner",
+   "jurisdiction": "34033",
+   "area": "34033",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official",
+   "roles": [
+    {
+     "role": "director",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "charles-hassler",
+   "office": "county_commissioner",
+   "jurisdiction": "34033",
+   "area": "34033",
+   "party": "D",
+   "start": "2027-01-01",
+   "basis": "official"
+  },
+  {
+   "person": "daniel-s-timmerman",
+   "office": "county_commissioner",
+   "jurisdiction": "34033",
+   "area": "34033",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "edward-a-ramsay",
+   "office": "county_commissioner",
+   "jurisdiction": "34033",
+   "area": "34033",
+   "party": "R",
+   "end": "2027-01-01",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "john-ayars",
+   "office": "county_commissioner",
+   "jurisdiction": "34033",
+   "area": "34033",
+   "party": "D",
+   "start": "2027-01-01",
+   "end": "2028-01-01",
+   "basis": "official",
+   "notes": "1-year unexpired term through 2027-12-31. `start` is the latest it can be: NJ law seats unexpired-term winners on certification (results certified 2026-11-18), but no swearing-in record found and the county site still lists Collier"
+  },
+  {
+   "person": "paul-m-collier",
+   "office": "county_commissioner",
+   "jurisdiction": "34033",
+   "area": "34033",
+   "party": "R",
+   "end": "2027-01-01",
+   "observed": "2026-12-16",
+   "basis": "official",
+   "notes": "appointed early 2026 to Gordon Ostrum's unexpired term; lost the Nov 2026 special election for it to John Ayars (D), who may already be seated (unconfirmed)"
+  },
+  {
+   "person": "virgil-c-taylor",
+   "office": "county_commissioner",
+   "jurisdiction": "34033",
+   "area": "34033",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official",
+   "roles": [
+    {
+     "role": "deputy_director",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "charles-m-miller-iii",
+   "office": "sheriff",
+   "jurisdiction": "34033",
+   "area": "34033",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "elizabeth-graner",
+   "office": "county_commissioner",
+   "jurisdiction": "34035",
+   "area": "34035",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "secondary"
+  },
+  {
+   "person": "melonie-marano",
+   "office": "county_commissioner",
+   "jurisdiction": "34035",
+   "area": "34035",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "secondary"
+  },
+  {
+   "person": "paul-m-drake",
+   "office": "county_commissioner",
+   "jurisdiction": "34035",
+   "area": "34035",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "secondary",
+   "roles": [
+    {
+     "role": "deputy_director",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "sara-sooy",
+   "office": "county_commissioner",
+   "jurisdiction": "34035",
+   "area": "34035",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "secondary"
+  },
+  {
+   "person": "shanel-y-robinson",
+   "office": "county_commissioner",
+   "jurisdiction": "34035",
+   "area": "34035",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "secondary",
+   "roles": [
+    {
+     "role": "director",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "darrin-russo",
+   "office": "sheriff",
+   "jurisdiction": "34035",
+   "area": "34035",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "secondary"
+  },
+  {
+   "person": "alan-henderson",
+   "office": "county_commissioner",
+   "jurisdiction": "34037",
+   "area": "34037",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "chris-carney",
+   "office": "county_commissioner",
+   "jurisdiction": "34037",
+   "area": "34037",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "david-silverthorne",
+   "office": "county_commissioner",
+   "jurisdiction": "34037",
+   "area": "34037",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "jack-degroot",
+   "office": "county_commissioner",
+   "jurisdiction": "34037",
+   "area": "34037",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official",
+   "roles": [
+    {
+     "role": "deputy_director",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "jill-space",
+   "office": "county_commissioner",
+   "jurisdiction": "34037",
+   "area": "34037",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official",
+   "roles": [
+    {
+     "role": "director",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "michael-f-strada",
+   "office": "sheriff",
+   "jurisdiction": "34037",
+   "area": "34037",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "alexander-mirabella",
+   "office": "county_commissioner",
+   "jurisdiction": "34039",
+   "area": "34039",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "james-e-baker-jr",
+   "office": "county_commissioner",
+   "jurisdiction": "34039",
+   "area": "34039",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "joseph-c-bodek",
+   "office": "county_commissioner",
+   "jurisdiction": "34039",
+   "area": "34039",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official",
+   "roles": [
+    {
+     "role": "director",
+     "title": "Chairman",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "joseph-signorello-iii",
+   "office": "county_commissioner",
+   "jurisdiction": "34039",
+   "area": "34039",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "kimberly-palmieri-mouded",
+   "office": "county_commissioner",
+   "jurisdiction": "34039",
+   "area": "34039",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "lourdes-m-leon",
+   "office": "county_commissioner",
+   "jurisdiction": "34039",
+   "area": "34039",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "michele-s-delisfort",
+   "office": "county_commissioner",
+   "jurisdiction": "34039",
+   "area": "34039",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "rebecca-l-williams",
+   "office": "county_commissioner",
+   "jurisdiction": "34039",
+   "area": "34039",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official",
+   "roles": [
+    {
+     "role": "deputy_director",
+     "title": "Vice Chair",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "stanley-j-neron",
+   "office": "county_commissioner",
+   "jurisdiction": "34039",
+   "area": "34039",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "peter-corvelli",
+   "office": "sheriff",
+   "jurisdiction": "34039",
+   "area": "34039",
+   "party": "D",
+   "observed": "2026-12-16",
+   "basis": "official"
+  },
+  {
+   "person": "james-r-kern-iii",
+   "office": "county_commissioner",
+   "jurisdiction": "34041",
+   "area": "34041",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "secondary",
+   "roles": [
+    {
+     "role": "deputy_director",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "jason-j-sarnoski",
+   "office": "county_commissioner",
+   "jurisdiction": "34041",
+   "area": "34041",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "secondary"
+  },
+  {
+   "person": "lori-ciesla",
+   "office": "county_commissioner",
+   "jurisdiction": "34041",
+   "area": "34041",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "secondary",
+   "roles": [
+    {
+     "role": "director",
+     "end": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "person": "james-mcdonald-sr",
+   "office": "sheriff",
+   "jurisdiction": "34041",
+   "area": "34041",
+   "party": "R",
+   "observed": "2026-12-16",
+   "basis": "secondary"
+  }
+ ]
+}

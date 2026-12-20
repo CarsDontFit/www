@@ -29,11 +29,20 @@ export interface JurisFile {
 
 export interface Role {
   office: string
+  /** Title within the office's board or council ("Chair", "Council President", "Mayor"). */
   title?: string
+  titleUntil?: string
   seat?: string
   juris: string
   since?: string
+  /** First day out of office. */
   until?: string
+  /** No known start date: a date they were confirmed to be in office. */
+  observed?: string
+  /** Not (yet) confirmed on an official page. */
+  basis?: 'secondary'
+  note?: string
+  /** `sources.json` ids, jurisdiction keys (that place's source list), or URLs. */
   src: string[]
 }
 
@@ -41,6 +50,8 @@ export interface Person {
   name: string
   party?: string
   photo?: { url: string; credit: string; bioguide?: string }
+  /** On electeds.hccs.dev too, under the same id. */
+  electeds?: true
   roles: Role[]
 }
 
@@ -94,17 +105,23 @@ export function officeRank(office: string): number {
   return i < 0 ? OFFICE_RANK.length : i
 }
 
+/** A role's rank: a mayor chosen from a commission or council still ranks as mayor. */
+export function roleRank(r: Role): number {
+  return officeRank(r.title === 'Mayor' ? 'Mayor' : r.office)
+}
+
 export type RoleStatus = 'current' | 'upcoming' | 'past'
 
 export function roleStatus(r: Role, today = new Date().toISOString().slice(0, 10)): RoleStatus {
   if (r.since && r.since > today) return 'upcoming'
-  if (r.until && r.until < today) return 'past'
+  if (r.until && r.until <= today) return 'past'
   return 'current'
 }
 
-/** "Chair, County Commissioner (District 5)". */
-export function roleLabel(r: Role): string {
-  const head = r.title ? `${r.title}, ${r.office}` : r.office
+/** "Chair, County Commissioner (District 5)"; "Mayor and Municipal Commissioner". */
+export function roleLabel(r: Role, today = new Date().toISOString().slice(0, 10)): string {
+  const title = r.titleUntil && r.titleUntil <= today ? undefined : r.title
+  const head = !title ? r.office : title === 'Mayor' ? `${title} and ${r.office}` : `${title}, ${r.office}`
   return r.seat ? `${head} (${r.seat})` : head
 }
 
@@ -124,8 +141,9 @@ export function seatsFor(electeds: ElectedsFile | null, key: string): Seat[] {
     }
   }
   return out.sort((a, b) =>
-    officeRank(a.role.office) - officeRank(b.role.office)
+    roleRank(a.role) - roleRank(b.role)
     || (roleStatus(a.role) === 'upcoming' ? 1 : 0) - (roleStatus(b.role) === 'upcoming' ? 1 : 0)
+    || (a.role.title ? 0 : 1) - (b.role.title ? 0 : 1)
     || a.person.name.localeCompare(b.person.name))
 }
 
@@ -151,5 +169,5 @@ export function jurisCrumb(juris: Record<string, Juris>, key: string): string {
 export function sortRoles(roles: Role[]): Role[] {
   const order = { current: 0, upcoming: 1, past: 2 } as const
   return [...roles].sort((a, b) =>
-    order[roleStatus(a)] - order[roleStatus(b)] || officeRank(a.office) - officeRank(b.office))
+    order[roleStatus(a)] - order[roleStatus(b)] || roleRank(a) - roleRank(b))
 }

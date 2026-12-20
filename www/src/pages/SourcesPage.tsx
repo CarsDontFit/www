@@ -1,5 +1,6 @@
+import { useJuris } from '../lib/electeds'
 import { Link } from '../lib/route'
-import { Loading, fmtDate, useDocTitle, useSources, type SourceEntry } from './shared'
+import { LinkGroups, Loading, fmtDate, useDocTitle, useSources, type SourceEntry } from './shared'
 
 const AUTOMATED: Record<SourceEntry['automated'], string> = {
   ok: 'automated fetch OK',
@@ -11,6 +12,7 @@ const AUTOMATED: Record<SourceEntry['automated'], string> = {
 /** `/sources`: every source, its terms, and how it's used. */
 export default function SourcesPage() {
   const src = useSources()
+  const jf = useJuris()
   useDocTitle('Sources and methods')
   if (!src) return <Loading />
   return (
@@ -50,29 +52,28 @@ export default function SourcesPage() {
         </section>
       ))}
       <section className="sources">
-        <h2>County officials, by county</h2>
+        <h2>County and town officials, by place</h2>
         <p className="muted small">
-          Each county's roster cites the pages below. <span className="auto auto-refused">Marked</span> links are on
-          sites that refused automated fetches on Dec 16 and again Dec 17, 2026; rosters for those counties come from
-          election results and news coverage and should be checked against the county's own page.
+          Each place's officials come from the pages below; "record" is the data file itself, with notes on gaps and
+          conflicts between sources. <span className="auto auto-refused">Marked</span> links are on sites that refuse
+          automated fetches and should be checked by hand.
         </p>
         <table className="county-sources">
-          <thead><tr><th>County</th><th>As of</th><th>Sources</th></tr></thead>
+          <thead><tr><th>Place</th><th>As of</th><th>Sources</th></tr></thead>
           <tbody>
-            {src.counties.map((c) => (
-              <tr key={c.fips}>
-                <td><Link href={`/nj/${c.name.toLowerCase().replace(/\s+/g, '-')}`}>{c.name}</Link></td>
-                <td className="nowrap">{c.asOf ? fmtDate(c.asOf) : ''}</td>
-                <td>
-                  {c.sources.map((s, i) => (
-                    <span key={s.url}>
-                      {i > 0 && ', '}
-                      <a href={s.url} target="_blank" rel="noreferrer" className={s.refused ? 'auto-refused' : undefined}>{s.host.replace(/^www\./, '')}</a>
-                    </span>
-                  ))}
-                </td>
-              </tr>
-            ))}
+            {Object.entries(src.places).map(([key, p]) => {
+              const path = jf?.juris[key]?.path
+              return (
+                <tr key={key}>
+                  <td>
+                    {path ? <Link href={path}>{p.name}</Link> : p.name}
+                    {' '}<a href={p.file} target="_blank" rel="noreferrer" className="muted small">record</a>
+                  </td>
+                  <td className="nowrap">{fmtDate(p.asOf)}</td>
+                  <td><LinkGroups links={p.sources} /></td>
+                </tr>
+              )
+            })}
           </tbody>
         </table>
       </section>

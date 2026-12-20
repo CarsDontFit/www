@@ -512,7 +512,7 @@ def wards_cmd(pct, out_dir, force, states):
 @opt("-o", "--out-dir", default=WWW_DATA, show_default=True, help="Output directory for TopoJSON")
 @flag("-f", "--force", help="Re-fetch + rebuild even if output exists")
 def districts_cmd(pct, out_dir, force):
-    """Build Hudson County voting districts + their officials (`districts_34017.json`)."""
+    """Build Hudson County voting districts, with their state legislators (`districts_34017.json`)."""
     polygons.build_hudson_districts(Path(out_dir), pct=pct, force=force)
 
 
@@ -536,14 +536,31 @@ def juris_cmd(pct, out_dir, year, force, states):
         juris.build(st, year, Path(out_dir), force=False)
 
 
+@cli.command("electeds-snapshot")
+@opt("-r", "--ref", default="HEAD", show_default=True, help="Commit to copy")
+@arg("repo", type=click.Path(exists=True, file_okay=False, path_type=Path))
+@arg("states", nargs=-1)
+def electeds_snapshot_cmd(ref, repo, states):
+    """Copy officials from a clone of hudcostreets/electeds (REPO), as of a
+    commit, to `data/officials/electeds_<state>.json`.
+
+    \b
+      hhvs electeds-snapshot ../electeds && hhvs electeds && hhvs sources
+    """
+    for st in states or ("34",):
+        electeds.snapshot(st, repo, ref)
+
+
 @cli.command("electeds")
 @opt("-o", "--out-dir", default=WWW_DATA, show_default=True, help="Output directory")
 @arg("states", nargs=-1)
 def electeds_cmd(out_dir, states):
-    """Elected officials index (`electeds_<state>.json`), from the county
-    rosters, Hudson's precinct layer and @unitedstates/congress-legislators.
+    """Elected officials index (`electeds_<state>.json`), from the electeds
+    project's snapshot, Hudson's precinct layer and
+    @unitedstates/congress-legislators.
 
-    Needs `hhvs juris` and `hhvs districts` outputs.
+    Needs `hhvs juris` and `hhvs districts` outputs. Refresh the snapshot with
+    `hhvs electeds-snapshot`.
     """
     for st in states or ("34",):
         electeds.build(st, Path(out_dir))
@@ -552,7 +569,7 @@ def electeds_cmd(out_dir, states):
 @cli.command("sources")
 @opt("-o", "--out-dir", default=WWW_DATA, show_default=True, help="Output directory")
 def sources_cmd(out_dir):
-    """Sources registry (`data/sources.yml` + county roster sources) → `sources.json`."""
+    """Sources registry (`data/sources.yml` + each county's and town's officials sources) → `sources.json`."""
     sources.build(Path(out_dir))
 
 

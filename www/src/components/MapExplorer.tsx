@@ -11,7 +11,7 @@ import { useParquet } from '../lib/useParquet'
 import { usePolygons, type PolygonFeature } from '../lib/usePolygons'
 import { topLevelByGeoYear } from '../lib/transform'
 import { bboxOf, findContaining, inverseMask } from '../lib/geo'
-import MapInfo, { rollupsFor, type DistrictOfficials } from './MapInfo'
+import MapInfo, { officialRows, rollupsFor, type DistrictIds, type OfficialRows } from './MapInfo'
 import {
   releaseParam,
   levelParam,
@@ -40,7 +40,7 @@ import {
   type GeoLevel,
 } from '../lib/types'
 import { STRONG_MCD_STATES } from '../lib/states'
-import type { JurisKind } from '../lib/juris'
+import { seatsFor, useElecteds, type JurisKind } from '../lib/electeds'
 import { NARROW, NO_HOVER, useMediaQuery } from '../lib/useMediaQuery'
 import { useWheelZoomGate, ZOOM_KEY } from '../lib/useWheelZoomGate'
 
@@ -311,9 +311,10 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
   const muniBorders = borders.includes('m') ? muniPolys : null
   const wardBorders = borders.includes('w') ? wardPolys : null
   // Hover-drawer rollups: muni- and county-level ACS for the containing
-  // regions (5Y — the only release with MCD coverage), and Hudson's voting
-  // districts, which carry every official representing them. Munis also
-  // when one is pinned on a coarser map, for the pinned panel.
+  // regions (5Y — the only release with MCD coverage), NJ's officials, and
+  // Hudson's voting districts, which say whose legislative, congressional and
+  // commissioner districts a spot is in. Munis also when one is pinned on a
+  // coarser map, for the pinned panel.
   const { data: muniRollupRows } = useParquet<B08201Row>(
     stateFips && (mapLevel === 'tract' || (muni && mapLevel === 'county'))
       ? `/data/b08201_5y_${muniLevel}_${stateFips}.parquet`
@@ -323,6 +324,8 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
     mapLevel === 'tract' || mapLevel === 'cousub' || mapLevel === 'place' ? '/data/b08201_5y_county.parquet' : '',
   )
   const { features: districts } = usePolygons(stateFips === '34' ? '/data/districts_34017.json' : '')
+  const electeds = useElecteds()
+  const officialsOf = useCallback((key: string): OfficialRows => officialRows(seatsFor(electeds, key)), [electeds])
   const countyById = useMemo(() => new Map((countyPolys ?? []).map((f) => [f.id, f])), [countyPolys])
   const selMuniLevel = muni.length === 10 ? 'cousub' : 'place'
   const { features: selMuniPolys } = usePolygons(muni ? `/data/${selMuniLevel}_${muni.slice(0, 2)}_2024.json` : '')
@@ -763,18 +766,23 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
     // Over water (see `tractWard`), look up from inside the hovered ward.
     const wp = hoverCtx?.ward && labelPoint(hoverCtx.ward)
     const d = findContaining(districts, hover.lon, hover.lat) ?? (wp ? findContaining(districts, wp[0], wp[1]) : null)
-    return (d?.properties as unknown as DistrictOfficials | undefined) ?? null
+    return (d?.properties as unknown as DistrictIds | undefined) ?? null
   }, [hover, hoverCtx, districts])
   const rollups = hover ? rollupsFor({
-    ward: hoverCtx?.ward && String(hoverCtx.ward.properties?.NAME ?? ''),
+    ward: hoverCtx?.ward && { id: hoverCtx.ward.id, name: String(hoverCtx.ward.properties?.NAME ?? '') },
     wardMetric: wardRollup?.metric ?? null,
     wardTracts: wardRollup?.n ?? 0,
-    muni: hoverCtx?.muni?.properties?.NAME,
+    muni: hoverCtx?.muni && { id: hoverCtx.muni.id, name: String(hoverCtx.muni.properties?.NAME ?? '') },
     muniMetric: (hoverCtx?.muni && muniRollup?.get(hoverCtx.muni.id)) || null,
-    county: hoverCtx?.county && `${hoverCtx.county.properties?.NAME} County`,
+    county: hoverCtx?.county && { id: hoverCtx.county.id, name: `${hoverCtx.county.properties?.NAME} County` },
     countyMetric: (hoverCtx?.county && countyRollup?.get(hoverCtx.county.id)) || null,
     district,
+    officials: officialsOf,
   }) : []
+
+  const hoverOfficials = hover && mapLevel === 'county' ? officialsOf(`county:${hover.f.id}`)
+    : hover && mapLevel === 'cousub' ? officialsOf(`muni:${hover.f.id}`)
+    : []
 
   // Nothing hovered: the drawer shows the pinned region (stats from the map's
   // own level, else the ward / muni / county rollups) and the regions
@@ -804,20 +812,21 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
       : p ? findContaining(countyPolys, p[0], p[1]) ?? undefined : undefined
     const rollups = rollupsFor({
       wardMetric: null, wardTracts: 0,
-      muni: muniF?.properties?.NAME,
+      muni: muniF && { id: muniF.id, name: String(muniF.properties?.NAME ?? '') },
       muniMetric: (muniF && muniRollup?.get(muniF.id)) || null,
-      county: county && `${county.properties?.NAME} County`,
+      county: county && { id: county.id, name: `${county.properties?.NAME} County` },
       countyMetric: (county && countyRollup?.get(county.id)) || null,
       district: null,
+      officials: officialsOf,
     })
-    return { title, metric, rollups }
-  }, [fitSel, selFeature, selPending, focus, muni, mapLevel, muniLevel, wardMetricFor, metricByGeoid, countyRollup, muniRollup, muniPolys, countyById, countyPolys])
+    return { title, metric, officials: officialsOf(`${kind}:${id}`), rollups }
+  }, [fitSel, selFeature, selPending, focus, muni, mapLevel, muniLevel, wardMetricFor, metricByGeoid, countyRollup, muniRollup, muniPolys, countyById, countyPolys, officialsOf])
   const pinnedHint = onRegionClick ? undefined : `Pinned · ${noHover ? 'tap' : 'click'} an empty spot on the map to clear`
   const info = hover
-    ? { title: tooltipMetric?.name.split(/[;,]/)[0], metric: tooltipMetric, rollups, pinned: undefined }
+    ? { title: tooltipMetric?.name.split(/[;,]/)[0], metric: tooltipMetric, officials: hoverOfficials, rollups, pinned: undefined }
     : pinnedInfo
       ? { ...pinnedInfo, pinned: pinnedHint }
-      : { title: undefined, metric: undefined, rollups: [], pinned: undefined }
+      : { title: undefined, metric: undefined, officials: [], rollups: [], pinned: undefined }
 
   if (error) return <div className="error">Error: {error}</div>
 

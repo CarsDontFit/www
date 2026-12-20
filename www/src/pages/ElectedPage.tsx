@@ -4,7 +4,10 @@ import {
   type ElectedsFile, type JurisFile, type Person,
 } from '../lib/electeds'
 import { Link } from '../lib/route'
-import { FocusMap, Loading, NotFound, PartyTag, TermNote, fmtDate, useDocTitle, useSources, type SourcesFile } from './shared'
+import {
+  FocusMap, LinkGroups, Loading, NotFound, PartyTag, TermNote, fmtDate, useDocTitle, useSources,
+  type SourceLink, type SourcesFile,
+} from './shared'
 
 /** `/e/<slug>`: one elected official. */
 export default function ElectedPage({ slug }: { slug: string }) {
@@ -13,46 +16,33 @@ export default function ElectedPage({ slug }: { slug: string }) {
   if (!el || !jf) return <Loading />
   const person = el.people[slug]
   if (!person) return <NotFound what="official" />
-  return <ElectedView key={slug} person={person} el={el} jf={jf} />
+  return <ElectedView key={slug} slug={slug} person={person} el={el} jf={jf} />
 }
 
 function SourceLinks({ ids, sources }: { ids: string[]; sources: SourcesFile | null }) {
   if (!sources) return null
-  const links: { label: string; url: string; refused?: boolean }[] = []
+  const links: SourceLink[] = []
   for (const id of ids) {
-    if (id.startsWith('county:')) {
-      const c = sources.counties.find((c) => c.fips === id.slice(7))
-      c?.sources.forEach((s) => links.push({ label: s.host.replace(/^(www|results\.enr)\./, ''), url: s.url, refused: s.refused }))
+    const place = sources.places[id]
+    if (place) links.push(...place.sources)
+    else if (id.startsWith('http')) {
+      const { hostname: host } = new URL(id)
+      links.push({ host, url: id, refused: sources.refusedHosts.includes(host) })
     } else {
       const s = sources.sources[id]
       if (s?.url) links.push({ label: s.label, url: s.url })
     }
   }
-  if (!links.length) return null
-  // Group by site: "clarityelections.com (1) (2), newjerseyglobe.com (1) (2)".
-  const groups = new Map<string, typeof links>()
-  for (const l of links) {
-    if (!groups.has(l.label)) groups.set(l.label, [])
-    groups.get(l.label)!.push(l)
-  }
-  // Refusing sites are marked (see /sources): their pages were checked by hand.
-  const cls = (l: (typeof links)[number]) => l.refused ? 'auto-refused' : undefined
-  return (
-    <span className="src-links">
-      Sources:{' '}
-      {[...groups].map(([label, ls], i) => (
-        <span key={label}>
-          {i > 0 && ', '}
-          {ls.length === 1
-            ? <a href={ls[0].url} target="_blank" rel="noreferrer" className={cls(ls[0])}>{label}</a>
-            : <>{label}{ls.map((l, j) => <span key={l.url}> <a href={l.url} target="_blank" rel="noreferrer" className={cls(l)}>({j + 1})</a></span>)}</>}
-        </span>
-      ))}
-    </span>
-  )
+  return links.length ? <span className="src-links">Sources: <LinkGroups links={links} /></span> : null
 }
 
-function ElectedView({ person, jf, el }: { person: Person; jf: JurisFile; el: ElectedsFile }) {
+/** A source note as a sentence: "resigned 2026-12-04" → "Resigned Dec 4, 2026.". */
+function sentence(note: string): string {
+  const s = note.replace(/\b\d{4}-\d{2}-\d{2}\b/g, fmtDate)
+  return `${s[0].toUpperCase()}${s.slice(1)}${/[.)]$/.test(s) ? '' : '.'}`
+}
+
+function ElectedView({ slug, person, jf, el }: { slug: string; person: Person; jf: JurisFile; el: ElectedsFile }) {
   const sources = useSources()
   const juris = jf.juris
   const roles = sortRoles(person.roles)
@@ -82,10 +72,14 @@ function ElectedView({ person, jf, el }: { person: Person; jf: JurisFile; el: El
           <h2>{person.name} <PartyTag party={person.party} /></h2>
           <ul className="roles">
             {roles.map((r) => (
-              <li key={`${r.office}:${r.juris}`} className={`role-${roleStatus(r)}`}>
+              <li key={`${r.office}:${r.juris}:${r.since ?? ''}`} className={`role-${roleStatus(r)}`}>
                 <strong>{roleLabel(r)}</strong>
                 {' · '}<Link href={juris[r.juris].path}>{jurisTitle(juris, r.juris)}</Link>
-                {' '}<TermNote since={r.since} until={r.until} />
+                {' '}<TermNote since={r.since} until={r.until} observed={r.observed} />
+                {r.note && <div className="role-note">{sentence(r.note)}</div>}
+                {r.basis === 'secondary' && (
+                  <div className="role-note">From election results and news; not confirmed on an official page yet.</div>
+                )}
                 <div><SourceLinks ids={r.src} sources={sources} /></div>
               </li>
             ))}
@@ -108,13 +102,18 @@ function ElectedView({ person, jf, el }: { person: Person; jf: JurisFile; el: El
             <div className="muted">
               {status === 'upcoming' && primary.since
                 ? `${person.name} takes office ${fmtDate(primary.since)}; showing this year so far.`
-                : `${person.name}'s start date isn't recorded yet; showing this year so far.`}
+                : status === 'past' && primary.until
+                  ? `${person.name} was in office until ${fmtDate(primary.until)}; showing this year so far.`
+                  : `${person.name}'s start date isn't recorded yet; showing this year so far.`}
             </div>
           )}
           <CounterGrid stats={{ households: j.hh, vehicles: j.veh, carFree: j.cf, year: jf.year, approx }} range={range} />
         </div>
       </section>
-      <p className="muted coverage">Officials data as of {fmtDate(el.asOf)}. <Link href="/sources">Sources and methods</Link>.</p>
+      <p className="muted coverage">
+        Officials data as of {fmtDate(el.asOf)}. <Link href="/sources">Sources and methods</Link>.
+        {person.electeds && <>{' '}<a href={`https://electeds.hccs.dev/people/${slug}`} target="_blank" rel="noreferrer">This record on electeds.hccs.dev</a>.</>}
+      </p>
     </>
   )
 }
