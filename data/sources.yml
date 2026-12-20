@@ -102,15 +102,6 @@ sources:
     used_for: Not used yet. Atlantic's commissioner districts here predate its 2022 redistricting; Essex's are probably current but unconfirmed (details in the repo's data/officials/README.md).
     automated: ok
 
-  hudson-precincts:
-    category: boundaries
-    label: Hudson County voting districts
-    publisher: Hudson County (ArcGIS Online)
-    url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/HC_Wards_and_Committee_Person_Districts/FeatureServer/17
-    terms: Public web service; no license or copyright text stated
-    as_of: "2026-11-09 (layer data last edited; fetched 2026-12-17)"
-    used_for: Which legislative, congressional and commissioner district each precinct is in. It names officials too, but some are out of date, so those come from the electeds project instead.
-    automated: ok
   electeds:
     category: officials
     label: "Hudson County Complete Streets, electeds: NJ elected officials"

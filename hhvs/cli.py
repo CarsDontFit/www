@@ -507,15 +507,6 @@ def wards_cmd(pct, out_dir, force, states):
         apportion.build_ward_crosswalk(st, Path(RAW) / "wards" / "tmp" / f"wards_{st}.geojson", Path(out_dir))
 
 
-@cli.command("districts")
-@opt("-p", "--pct", type=float, default=0.15, show_default=True, help="Fraction of vertices to keep after simplification (0..1)")
-@opt("-o", "--out-dir", default=WWW_DATA, show_default=True, help="Output directory for TopoJSON")
-@flag("-f", "--force", help="Re-fetch + rebuild even if output exists")
-def districts_cmd(pct, out_dir, force):
-    """Build Hudson County voting districts, with the districts each is in (`districts_34017.json`)."""
-    polygons.build_hudson_districts(Path(out_dir), pct=pct, force=force)
-
-
 @cli.command("juris")
 @opt("-p", "--pct", type=float, default=0.15, show_default=True, help="Commissioner-district polygons: fraction of vertices to keep")
 @opt("-o", "--out-dir", default=WWW_DATA, show_default=True, help="Output directory")
