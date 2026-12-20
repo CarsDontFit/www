@@ -178,6 +178,25 @@
   pointer-events: none;
 }
 
+// Shown briefly when a plain scroll passes over the map (`useWheelZoomGate`).
+.map-wheel-hint {
+  position: absolute;
+  bottom: 1.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: .35rem .8rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, .72);
+  color: #fff;
+  font-size: .85rem;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .25s;
+
+  &.on { opacity: 1; }
+}
+
 // Fixed-position hover info, docked top-right of the canvas: updates in
 // place rather than chasing the cursor and covering what you're pointing at.
 .map-info {

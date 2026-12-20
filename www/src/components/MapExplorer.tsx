@@ -42,6 +42,7 @@ import {
 import { STRONG_MCD_STATES } from '../lib/states'
 import type { JurisKind } from '../lib/juris'
 import { NARROW, NO_HOVER, useMediaQuery } from '../lib/useMediaQuery'
+import { useWheelZoomGate, ZOOM_KEY } from '../lib/useWheelZoomGate'
 
 // States with ward polygons (`hhvs wards`), from 2020 Census voting districts.
 const WARD_STATES: ReadonlySet<string> = new Set(['34'])
@@ -346,6 +347,7 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
   // override if the user has already moved the map (we track which URLs
   // we've fitted to).
   const canvasRef = useRef<HTMLDivElement>(null)
+  const wheelHint = useWheelZoomGate(canvasRef)
   const fittedUrls = useRef<Set<string>>(new Set())
   // A page loaded with an explicit `?llz=` keeps that camera: skip the
   // first auto-fit (later level/state changes still re-fit).
@@ -843,6 +845,9 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
         {(dataLoading || polysLoading) && (
           <div className="map-loading">Loading…</div>
         )}
+        <div className={`map-wheel-hint ${wheelHint ? 'on' : ''}`} aria-hidden>
+          {ZOOM_KEY} + scroll to zoom the map
+        </div>
         {!narrow && (
           <MapInfo
             {...info}
