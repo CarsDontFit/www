@@ -1,5 +1,6 @@
 import { useMemo, useCallback } from 'react'
 import { Plot, useTheme } from 'pltly/react'
+import { NARROW, useMediaQuery } from '../lib/useMediaQuery'
 import type { Layout, PlotData } from 'plotly.js'
 import { useUrlState } from 'use-prms'
 import { useActions } from 'use-kbd'
@@ -232,9 +233,9 @@ export default function Explorer() {
   }, [data, popData, effectiveYear, effectiveRelease, level, stateFips, countyFips, view, sort, placeGeoidsInCounty, placeCounties])
 
   const { theme } = useTheme()
+  const narrow = useMediaQuery(NARROW)
   const layout = useMemo<Partial<Layout>>(
     () => ({
-      title: { text: title, font: { size: 13 } },
       barmode: view === 'pcap' ? 'group' : 'stack',
       showlegend: view !== 'pcap',
       hovermode: view === 'pcap' ? 'closest' : 'x unified',
@@ -243,21 +244,28 @@ export default function Explorer() {
         bordercolor: theme.grid,
         font: { color: theme.annFont, size: 12 },
       },
-      margin: { t: 40, l: 60, r: 10, b: 110 },
+      // Bottom margin grows via `xaxis.automargin` to fit the rotated names;
+      // the legend sits above the plot (top margin grows to fit it) so it
+      // can't collide with them. The title is HTML above the chart, so it
+      // wraps at phone width instead of colliding with a wrapped legend.
+      margin: { t: 10, l: 60, r: 10, b: 10 },
       yaxis: {
         tickformat: view === 'pct' ? ',.0%' : view === 'pcap' ? '.2f' : ',d',
         range: view === 'pct' ? [0, 1] : undefined,
         title: view === 'pcap' ? { text: 'vehicles / person' } : undefined,
       },
-      xaxis: { tickangle: -45, automargin: true },
+      // At phone width a -45° first label overhangs far left of the plot,
+      // and automargin pads for it; vertical labels don't overhang.
+      xaxis: { tickangle: narrow ? -90 : -45, automargin: true },
       legend: {
         orientation: 'h',
-        x: 0.5,
-        xanchor: 'center',
-        y: -0.25,
+        x: 1,
+        xanchor: 'right',
+        y: 1.02,
+        yanchor: 'bottom',
       },
     }),
-    [title, view, theme],
+    [view, theme, narrow],
   )
 
   const toolbar = (
@@ -329,8 +337,10 @@ export default function Explorer() {
       {!needsStatePick && data && munis.length === 0 && !loading && (
         <div className="loading">No rows for this filter.</div>
       )}
+      {!needsStatePick && data && munis.length > 0 && <div className="chart-title">{title}</div>}
       {!needsStatePick && data && munis.length > 0 && (
         <Plot
+          backend="svg"
           data={traces}
           layout={layout}
           config={{ displayModeBar: false, responsive: true }}

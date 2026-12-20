@@ -9,7 +9,6 @@ import {
   type SpeedDialAction,
 } from 'use-kbd'
 import { useUrlState } from 'use-prms'
-import { PlotlyProvider } from 'pltly/react'
 import 'use-kbd/styles.css'
 import Counters from './components/Counters'
 import Explorer from './components/Explorer'
@@ -161,12 +160,8 @@ function AppShell() {
 
 export default function App() {
   return (
-    <PlotlyProvider
-      loader={() => import('plotly.js/lib/index-basic.js').then((m) => ((m as { default?: unknown }).default ?? m) as typeof import('plotly.js'))}
-    >
-      <HotkeysProvider config={{ storageKey: 'cdf-www' }}>
-        <AppShell />
-      </HotkeysProvider>
-    </PlotlyProvider>
+    <HotkeysProvider config={{ storageKey: 'cdf-www' }}>
+      <AppShell />
+    </HotkeysProvider>
   )
 }
