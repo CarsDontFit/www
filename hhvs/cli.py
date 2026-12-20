@@ -512,7 +512,7 @@ def wards_cmd(pct, out_dir, force, states):
 @opt("-o", "--out-dir", default=WWW_DATA, show_default=True, help="Output directory for TopoJSON")
 @flag("-f", "--force", help="Re-fetch + rebuild even if output exists")
 def districts_cmd(pct, out_dir, force):
-    """Build Hudson County voting districts, with their state legislators (`districts_34017.json`)."""
+    """Build Hudson County voting districts, with the districts each is in (`districts_34017.json`)."""
     polygons.build_hudson_districts(Path(out_dir), pct=pct, force=force)
 
 
@@ -556,11 +556,9 @@ def electeds_snapshot_cmd(ref, repo, states):
 @arg("states", nargs=-1)
 def electeds_cmd(out_dir, states):
     """Elected officials index (`electeds_<state>.json`), from the electeds
-    project's snapshot, Hudson's precinct layer and
-    @unitedstates/congress-legislators.
+    project's snapshot (refresh it with `hhvs electeds-snapshot`).
 
-    Needs `hhvs juris` and `hhvs districts` outputs. Refresh the snapshot with
-    `hhvs electeds-snapshot`.
+    Needs `hhvs juris` output.
     """
     for st in states or ("34",):
         electeds.build(st, Path(out_dir))
@@ -569,7 +567,7 @@ def electeds_cmd(out_dir, states):
 @cli.command("sources")
 @opt("-o", "--out-dir", default=WWW_DATA, show_default=True, help="Output directory")
 def sources_cmd(out_dir):
-    """Sources registry (`data/sources.yml` + each county's and town's officials sources) → `sources.json`."""
+    """Sources registry (`data/sources.yml` + each place's officials sources) → `sources.json`."""
     sources.build(Path(out_dir))
 
 

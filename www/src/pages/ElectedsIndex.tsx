@@ -27,7 +27,7 @@ export default function ElectedsIndex() {
         if (roleStatus(role) === 'past') continue
         const s = { slug, person, role }
         if (role.office.startsWith('U.S.')) add('Congress', s)
-        else if (role.office === 'Governor') add('Statewide', s)
+        else if (role.office === 'Governor' || role.office === 'Lieutenant Governor') add('Statewide', s)
         else if (role.office === 'State Senator' || role.office === 'Assembly Member') add('State legislature', s)
         else {
           const c = countyOf(jf.juris, role.juris)
@@ -39,6 +39,7 @@ export default function ElectedsIndex() {
       seats.sort((a, b) => roleRank(a.role) - roleRank(b.role)
         || jf.juris[a.role.juris].name.localeCompare(jf.juris[b.role.juris].name, 'en', { numeric: true })
         || (a.role.seat ?? '').localeCompare(b.role.seat ?? '', 'en', { numeric: true })
+        || (roleStatus(a.role) === 'upcoming' ? 1 : 0) - (roleStatus(b.role) === 'upcoming' ? 1 : 0)
         || a.person.name.localeCompare(b.person.name))
     }
     const head = ['Congress', 'Statewide', 'State legislature'].filter((g) => out.has(g))
@@ -53,8 +54,8 @@ export default function ElectedsIndex() {
       <section className="page-head">
         <h2>New Jersey elected officials</h2>
         <div className="page-sub">
-          {Object.keys(el.people).length} people, as of {fmtDate(el.asOf)}. Congress and the governor; county
-          commissioners, executives and sheriffs in all 21 counties; mayors, councils and state legislators in Hudson
+          {Object.keys(el.people).length} people, as of {fmtDate(el.asOf)}. Congress, the governor and the state
+          legislature; county commissioners, executives and sheriffs in all 21 counties; mayors and councils in Hudson
           County so far. Includes people elected Nov 3, 2026 who haven't taken office yet. <Link href="/sources">Sources</Link>.
         </div>
       </section>

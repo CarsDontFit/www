@@ -48,6 +48,7 @@ function Officials({ rows }: { rows: OfficialRows }) {
 const OFFICE_SHORT: Record<string, string> = {
   'U.S. Senator': 'Senate',
   'U.S. Representative': 'House',
+  'Lieutenant Governor': 'Lt. Governor',
   'State Senator': 'Senate',
   'Assembly Member': 'Assembly',
   'County Executive': 'Executive',

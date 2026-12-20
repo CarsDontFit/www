@@ -1,23 +1,17 @@
 """Elected officials index: ``www/public/data/electeds_<state>.json``.
 
-Sources, merged by person:
+Everyone in it comes from the electeds project
+(https://github.com/hudcostreets/electeds, served at electeds.hccs.dev).
+``snapshot`` copies its people and terms at one commit into
+``data/officials/electeds_<state>.json``; ``build`` reads that file, so this
+site changes only when a new snapshot is committed.
 
-- County and municipal officials: the electeds project
-  (https://github.com/hudcostreets/electeds, served at electeds.hccs.dev).
-  ``snapshot`` copies its terms at one commit into
-  ``data/officials/electeds_<state>.json``; ``build`` reads that file, so this
-  site changes only when a new snapshot is committed.
-- US senators and representatives: @unitedstates/congress-legislators (CC0),
-  with term dates and official portraits.
-- State legislators (Hudson County's districts only) and the governor: Hudson
-  County's precinct layer (``hhvs districts``).
-
-People from the electeds project keep their id there as their slug, so
-``/e/<slug>`` here is ``/people/<slug>`` on electeds.hccs.dev.
+People keep their electeds id as their slug, so ``/e/<slug>`` here is
+``/people/<slug>`` on electeds.hccs.dev.
 
 Each role names its jurisdiction (``juris_<state>.json`` key) and its sources:
-ids from ``data/sources.yml``, jurisdiction keys (that place's source list in
-``sources.json``), or URLs. ``until`` is the first day out of office.
+jurisdiction keys (that place's source list in ``sources.json``) or URLs.
+``until`` is the first day out of office.
 """
 
 from __future__ import annotations
@@ -26,89 +20,25 @@ import json
 import re
 import subprocess
 import sys
-from collections import Counter, defaultdict
-from datetime import date, timedelta
+from collections import Counter
+from datetime import date
 from functools import partial
+from os.path import commonpath
 from pathlib import Path
 
 import yaml
 
-from hhvs.juris import slugify
-from hhvs.paths import DATA, RAW, WWW_DATA
-from hhvs.polygons import _cached_get
+from hhvs.paths import DATA, WWW_DATA
 
 err = partial(print, file=sys.stderr)
 
-CONGRESS_URL = "https://unitedstates.github.io/congress-legislators/legislators-current.json"
-PHOTO_URL = "https://unitedstates.github.io/images/congress/225x275/{bioguide}.jpg"
-PARTY = {"Democrat": "D", "Republican": "R", "Independent": "I"}
-STATE_ABBR = {"34": "NJ"}
-
-_SUFFIX = re.compile(r",?\s+(Jr\.?|Sr\.?|II|III|IV)$", re.I)
-
-
-def clean_name(name: str) -> str:
-    """Tidy a source's name string: "Celin J.Valdivia" → "Celin J. Valdivia"."""
-    name = re.sub(r"\.(?=[A-Z])", ". ", name.strip())
-    return re.sub(r"\s+", " ", name)
-
-
-def name_key(name: str) -> str:
-    """Match key: lowercase first + last name, without nicknames, middle
-    initials, suffixes or punctuation ("William \"Bill\" O'Dea" → "william odea")."""
-    n = re.sub(r"[\"“”][^\"“”]*[\"“”]", " ", name)
-    n = _SUFFIX.sub("", n.strip())
-    words = [w for w in re.sub(r"[^\w\s]", "", n.lower().replace("-", " ")).split() if len(w) > 1]
-    return " ".join([words[0], words[-1]]) if len(words) >= 2 else " ".join(words)
-
-
-class People:
-    """People by slug; a name already seen (``name_key``) is the same person."""
-
-    def __init__(self) -> None:
-        self.by_slug: dict[str, dict] = {}
-        self.slugs: dict[str, str] = {}
-
-    def add(self, name: str, role: dict, party: str | None = None, photo: dict | None = None, slug: str | None = None) -> None:
-        name = clean_name(name)
-        slug = slug or self.slugs.get(name_key(name)) or slugify(name)
-        self.slugs.setdefault(name_key(name), slug)
-        p = self.by_slug.setdefault(slug, {"name": name, "roles": []})
-        if party:
-            p["party"] = party
-        if photo:
-            p["photo"] = photo
-        p["roles"].append({k: v for k, v in role.items() if v is not None})
-
-
-def congress(state: str, people: People) -> None:
-    raw = _cached_get(CONGRESS_URL, Path(RAW) / "officials" / "congress-legislators" / f"legislators-current-{date.today()}.json", force=False)
-    abbr = STATE_ABBR[state]
-    for leg in json.loads(raw.read_text()):
-        terms = leg["terms"]
-        cur = terms[-1]
-        if cur["state"] != abbr:
-            continue
-        # Continuous service in this chamber: walk back while terms abut.
-        since = cur["start"]
-        for t in reversed(terms[:-1]):
-            if t["type"] != cur["type"] or date.fromisoformat(t["end"]) < date.fromisoformat(since) - timedelta(days=7):
-                break
-            since = t["start"]
-        if cur["type"] == "sen":
-            office, juris = "U.S. Senator", f"state:{state}"
-        else:
-            office, juris = "U.S. Representative", f"cd:{state}{int(cur['district']):02d}"
-        bio = leg["id"]["bioguide"]
-        people.add(
-            leg["name"].get("official_full") or f"{leg['name']['first']} {leg['name']['last']}",
-            {"office": office, "juris": juris, "since": since, "until": cur["end"], "src": ["congress-legislators"]},
-            party=PARTY.get(cur["party"], cur["party"][:1]),
-            photo={"url": PHOTO_URL.format(bioguide=bio), "credit": "Official portrait (public domain), via @unitedstates/images", "bioguide": bio},
-        )
-
-
 OFFICES = {
+    "us_senate": "U.S. Senator",
+    "us_house": "U.S. Representative",
+    "governor": "Governor",
+    "lieutenant_governor": "Lieutenant Governor",
+    "state_senate": "State Senator",
+    "state_assembly": "Assembly Member",
     "county_commissioner": "County Commissioner",
     "county_executive": "County Executive",
     "sheriff": "Sheriff",
@@ -143,19 +73,25 @@ def snapshot(state: str, repo: Path, ref: str = "HEAD") -> Path:
     people_path = f"data/{PEOPLE_FILE}"
     seeds = load_texts(texts, people_path if people_path in texts else None)
 
-    files = {}
+    docs: dict[str, dict[str, dict]] = {}
     for path, text in texts.items():
         if path == people_path or not path.startswith(f"data/{state}/"):
             continue
         doc = yaml.safe_load(text)
         if not doc.get("offices"):
             continue
-        files[str(doc["area"]["id"])] = {
-            "path": path,
-            "name": doc["area"]["name"],
-            "as_of": str(doc["as_of"]),
-            "sources": doc.get("sources") or [],
+        # A file either defines its area or names one defined in another file.
+        area = doc["area"]
+        docs.setdefault(str(area["id"] if isinstance(area, dict) else area), {})[path] = doc
+    files = {
+        area_id: {
+            "path": commonpath(by_path),
+            "name": seeds.areas[area_id].name,
+            "as_of": min(str(doc["as_of"]) for doc in by_path.values()),
+            "sources": list(dict.fromkeys(u for doc in by_path.values() for u in doc.get("sources") or [])),
         }
+        for area_id, by_path in docs.items()
+    }
 
     def compact(d: dict) -> dict:
         return {k: v for k, v in d.items() if v not in (None, [])}
@@ -168,6 +104,8 @@ def snapshot(state: str, repo: Path, ref: str = "HEAD") -> Path:
             continue
         # A single-seat-label office (a lone mayor, an all-at-large board) needs no seat label.
         labels = {x.label for x in seeds.seats.values() if x.office_id == office.id}
+        # A term without sources uses its place's list, which has to be its own file's.
+        listed = files[office.jurisdiction_id]["sources"] if len(docs[office.jurisdiction_id]) == 1 else None
         terms.append(compact({
             "person": t.person_id,
             "office": office.type,
@@ -180,7 +118,7 @@ def snapshot(state: str, repo: Path, ref: str = "HEAD") -> Path:
             "observed": t.observed,
             "basis": t.basis,
             "notes": t.notes,
-            "sources": t.sources if t.sources != files[office.jurisdiction_id]["sources"] else None,
+            "sources": t.sources if t.sources != listed else None,
             "roles": [
                 compact({"role": r.role, "title": r.title, "start": r.start, "end": r.end})
                 for r in seeds.roles if r.person_id == t.person_id and r.office_id == office.id
@@ -205,37 +143,46 @@ def snapshot(state: str, repo: Path, ref: str = "HEAD") -> Path:
     return path
 
 
+# Census GEOIDs: legislative districts are state + 3 digits, congressional + 2.
+DISTRICT_DIGITS = {"ld": 3, "cd": 2}
+
+
 def place_key(area_id: str) -> str:
     """Jurisdiction key for an electeds area id: `34017` → `county:34017`,
-    `3401736000-ward-e` → `ward:3401736000-E`, `34017-commissioner-district-5` → `cocom:34017-5`."""
+    `3401736000-ward-e` → `ward:3401736000-E`, `34017-commissioner-district-5` → `cocom:34017-5`,
+    `34-ld-33` → `ld:34033`, `34-cd-8` → `cd:3408`."""
     if m := re.fullmatch(r"(\d{10})-ward-(\w+)", area_id):
         return f"ward:{m[1]}-{m[2].upper()}"
     if m := re.fullmatch(r"(\d{5})-commissioner-district-(\d+)", area_id):
         return f"cocom:{m[1]}-{m[2]}"
+    if m := re.fullmatch(r"(\d{2})-(ld|cd)-(\d+)", area_id):
+        return f"{m[2]}:{m[1]}{int(m[3]):0{DISTRICT_DIGITS[m[2]]}d}"
     kinds = {2: "state", 5: "county", 10: "muni"}
     if not area_id.isdigit() or len(area_id) not in kinds:
         raise ValueError(f"unrecognized area id {area_id!r}")
     return f"{kinds[len(area_id)]}:{area_id}"
 
 
-def electeds_terms(state: str, juris: dict, people: People) -> None:
-    snap = json.loads(snapshot_path(state).read_text())
+def people_index(snap: dict, juris: dict) -> dict[str, dict]:
+    """The snapshot's people by id, each with a role per term."""
     today = str(date.today())
+    people: dict[str, dict] = {}
     for t in snap["terms"]:
-        p = snap["people"][t["person"]]
         key = place_key(t["area"])
         home = place_key(t["jurisdiction"])
-        # Board titles turn over at each reorganization; the site drops one past its end.
+        # Titles turn over at each reorganization; the site drops one past its end.
         held = [r for r in t.get("roles", []) if today < r.get("end", "9999")]
-        if len(held) > 1 or any(r.get("start", "") > today for r in held):
-            raise ValueError(f"{t['person']}: expected at most one current title, got {held}")
-        title = held[0] if held and t.get("start", "") <= today else None
-        photo = {"url": p["photo_url"], "credit": p.get("photo_credit", "")} if p.get("photo_url") else None
-        people.add(p["name"], {
+        ends = {r.get("end") for r in held}
+        if len(ends) > 1 or any(r.get("start", "") > today for r in held):
+            raise ValueError(f"{t['person']}: expected current titles with one end date, got {held}")
+        if t.get("start", "") > today:
+            held = []
+        role = {
             "office": OFFICES[t["office"]],
-            "title": title and (title.get("title") or ROLE_TITLES[title["role"]]),
-            "titleUntil": title and title.get("end"),
-            "seat": t.get("seat"),
+            "title": ", ".join(r.get("title") or ROLE_TITLES[r["role"]] for r in held) or None,
+            "titleUntil": held[0].get("end") if held else None,
+            # "District 12" says nothing the congressional or legislative district doesn't.
+            "seat": t.get("seat") if key.split(":")[0] not in DISTRICT_DIGITS else None,
             # Districts without an outline here (Essex's, Atlantic's) map to the whole county.
             "juris": key if key in juris else home,
             "since": t.get("start"),
@@ -244,45 +191,23 @@ def electeds_terms(state: str, juris: dict, people: People) -> None:
             "basis": "secondary" if t["basis"] == "secondary" else None,
             "note": t.get("notes"),
             "src": t.get("sources") or [home],
-        }, party=t.get("party"), photo=photo, slug=t["person"])
-        people.by_slug[t["person"]]["electeds"] = True
-
-
-def hudson_precincts(state: str, people: People) -> None:
-    """State legislators and the governor from Hudson's precinct layer (the
-    most common value across each legislative district's precincts)."""
-    topo = json.loads((Path(WWW_DATA) / f"districts_{state}017.json").read_text())
-    rows = [g["properties"] for g in topo["objects"]["hudson-districts"]["geometries"]]
-    src = ["hudson-precincts"]
-
-    def mode(vals):
-        vals = [v for v in vals if v]
-        return Counter(vals).most_common(1)[0][0] if vals else None
-
-    by_ld = defaultdict(list)
-    for r in rows:
-        if r["ld"]:
-            by_ld[int(r["ld"])].append(r)
-    for ld, rs in by_ld.items():
-        lj = f"ld:{state}{ld:03d}"
-        sen = mode(r["stateSenator"] for r in rs)
-        if sen:
-            people.add(sen, {"office": "State Senator", "juris": lj, "src": list(src)})
-        for n in sorted({n for r in rs for n in r["assembly"]}):
-            people.add(n, {"office": "Assembly Member", "juris": lj, "src": list(src)})
-    gov = mode(r["governor"] for r in rows)
-    if gov:
-        people.add(gov, {"office": "Governor", "juris": f"state:{state}", "src": list(src)})
+        }
+        src = snap["people"][t["person"]]
+        p = people.setdefault(t["person"], {"name": src["name"], "roles": []})
+        if t.get("party"):
+            p["party"] = t["party"]
+        if src.get("photo_url"):
+            p["photo"] = {"url": src["photo_url"], "credit": src.get("photo_credit", "")}
+        p["roles"].append({k: v for k, v in role.items() if v is not None})
+    return people
 
 
 def build(state: str, out_dir: Path) -> Path:
     juris = json.loads((Path(WWW_DATA) / f"juris_{state}.json").read_text())["juris"]
-    people = People()
-    congress(state, people)
-    electeds_terms(state, juris, people)
-    hudson_precincts(state, people)
+    snap = json.loads(snapshot_path(state).read_text())
+    people = people_index(snap, juris)
 
-    out = dict(sorted(people.by_slug.items(), key=lambda kv: kv[1]["name"]))
+    out = dict(sorted(people.items(), key=lambda kv: kv[1]["name"]))
     for p in out.values():
         for r in p["roles"]:
             if r["juris"] not in juris:

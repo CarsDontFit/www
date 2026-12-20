@@ -1,8 +1,8 @@
 """Sources registry → ``www/public/data/sources.json`` (rendered at ``/sources``).
 
-``data/sources.yml`` (hand-maintained) plus each county's and town's officials
-sources from the electeds snapshot (``hhvs electeds-snapshot``), with every URL
-whose host refuses automated fetches flagged for checking by hand.
+``data/sources.yml`` (hand-maintained) plus each place's officials sources from
+the electeds snapshot (``hhvs electeds-snapshot``), with every URL whose host
+refuses automated fetches flagged for checking by hand.
 """
 
 from __future__ import annotations
@@ -30,7 +30,8 @@ def build(out_dir: Path = Path(WWW_DATA), state: str = "34") -> Path:
         places[electeds.place_key(area)] = {
             "name": f["name"],
             "asOf": f["as_of"],
-            "file": f"{snap['repo']}/blob/{snap['sha']}/{f['path']}",
+            # A folder where a place has several files.
+            "file": f"{snap['repo']}/{'blob' if f['path'].endswith('.yml') else 'tree'}/{snap['sha']}/{f['path']}",
             "sources": [{"url": u, "host": urlparse(u).hostname, "refused": urlparse(u).hostname in refused} for u in f["sources"]],
         }
     # Dates that come from the snapshot rather than by hand.

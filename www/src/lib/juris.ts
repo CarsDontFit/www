@@ -29,7 +29,7 @@ export interface JurisFile {
 
 export interface Role {
   office: string
-  /** Title within the office's board or council ("Chair", "Council President", "Mayor"). */
+  /** Title within the office's board, council or chamber ("Chair", "Mayor", "Senate President"). */
   title?: string
   titleUntil?: string
   seat?: string
@@ -42,22 +42,21 @@ export interface Role {
   /** Not (yet) confirmed on an official page. */
   basis?: 'secondary'
   note?: string
-  /** `sources.json` ids, jurisdiction keys (that place's source list), or URLs. */
+  /** Jurisdiction keys (that place's source list in `sources.json`) or URLs. */
   src: string[]
 }
 
 export interface Person {
   name: string
   party?: string
-  photo?: { url: string; credit: string; bioguide?: string }
-  /** On electeds.hccs.dev too, under the same id. */
-  electeds?: true
+  photo?: { url: string; credit: string }
   roles: Role[]
 }
 
 export interface ElectedsFile {
   state: string
   asOf: string
+  /** By id, the same one as on electeds.hccs.dev. */
   people: Record<string, Person>
 }
 
@@ -96,7 +95,7 @@ export const KIND_LABEL: Record<JurisKind, string> = {
 
 /** Display order of offices, broadest first. */
 const OFFICE_RANK = [
-  'U.S. Senator', 'U.S. Representative', 'Governor', 'State Senator', 'Assembly Member',
+  'U.S. Senator', 'U.S. Representative', 'Governor', 'Lieutenant Governor', 'State Senator', 'Assembly Member',
   'County Executive', 'County Commissioner', 'Sheriff', 'Mayor', 'Municipal Commissioner', 'Council Member',
 ]
 

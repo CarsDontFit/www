@@ -405,10 +405,9 @@ def _clean(v) -> str | None:
 
 
 def build_hudson_districts(out_dir: Path, pct: float, force: bool) -> Path:
-    """Write `districts_34017.json`: Hudson voting districts, the legislative /
-    congressional / commissioner district each is in, and its state legislators
-    (the rest of the layer's officials are out of date in places; see
-    `hhvs electeds`)."""
+    """Write `districts_34017.json`: Hudson voting districts, and the legislative
+    / congressional / commissioner district each is in. (The layer names
+    officials too, but they're out of date in places; see `hhvs electeds`.)"""
     import json
 
     out = Path(out_dir) / "districts_34017.json"
@@ -428,9 +427,6 @@ def build_hudson_districts(out_dir: Path, pct: float, force: bool) -> Path:
             "ward": _clean(a["Ward"]),
             "district": _clean(a["District"]),
             "ld": a["LD"], "cd": a["CD"], "hccd": a["HCCD"],
-            "stateSenator": _clean(a["StateSenator"]),
-            "assembly": [x for x in (_clean(a["Assemblyperson1"]), _clean(a["Assemblyperson2"])) if x],
-            "governor": _clean(a["Governor"]),
         }
         features.append({"type": "Feature", "properties": props, "geometry": f["geometry"]})
     tmp = Path(RAW) / "wards" / "tmp" / "hudson-districts.geojson"

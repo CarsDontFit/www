@@ -52,7 +52,7 @@ export default function SourcesPage() {
         </section>
       ))}
       <section className="sources">
-        <h2>County and town officials, by place</h2>
+        <h2>Officials, by place</h2>
         <p className="muted small">
           Each place's officials come from the pages below; "record" is the data file itself, with notes on gaps and
           conflicts between sources. <span className="auto auto-refused">Marked</span> links are on sites that refuse

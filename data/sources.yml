@@ -1,7 +1,7 @@
 # Every source this project uses (or considered and set aside): what it is,
 # a link a person can check by hand, its terms of use, and whether automated
-# fetches work. `hhvs sources` merges it with each county's and
-# town's officials sources (`officials/electeds_34.json`) into
+# fetches work. `hhvs sources` merges it with each place's
+# officials sources (`officials/electeds_34.json`) into
 # `www/public/data/sources.json`, rendered at `/sources`.
 #
 # `automated`:
@@ -103,21 +103,21 @@ sources:
     automated: ok
 
   hudson-precincts:
-    category: officials
-    label: Hudson County voting districts and their representatives
+    category: boundaries
+    label: Hudson County voting districts
     publisher: Hudson County (ArcGIS Online)
     url: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/HC_Wards_and_Committee_Person_Districts/FeatureServer/17
     terms: Public web service; no license or copyright text stated
     as_of: "2026-11-09 (layer data last edited; fetched 2026-12-17)"
-    used_for: State legislators for Hudson's legislative districts, and the governor; which legislative, congressional and commissioner district each precinct is in. Its municipal and county names are out of date in places, so those come from the electeds project instead.
+    used_for: Which legislative, congressional and commissioner district each precinct is in. It names officials too, but some are out of date, so those come from the electeds project instead.
     automated: ok
   electeds:
     category: officials
-    label: "Hudson County Complete Streets, electeds: NJ county and municipal officials"
-    publisher: Compiled by Hudson County Complete Streets from county, town, election-results and news pages (listed by place, below)
+    label: "Hudson County Complete Streets, electeds: NJ elected officials"
+    publisher: Compiled by Hudson County Complete Streets from state, county, town, election-results and news pages (listed by place, below)
     url: https://electeds.hccs.dev
     data: https://github.com/hudcostreets/electeds/tree/main/data
-    used_for: County commissioners, executives and sheriffs in all 21 counties, and mayors and councils in Hudson County's 12 towns, incl. people elected 2026-11-03 who take office 2027-01-01.
+    used_for: The governor and lieutenant governor, the state legislature and members of Congress; county commissioners, executives and sheriffs in all 21 counties; mayors and councils in Hudson County's 12 towns. Includes people elected 2026-11-03 who take office in January 2027.
     automated: manual
   congress-legislators:
     category: officials
@@ -126,8 +126,7 @@ sources:
     url: https://github.com/unitedstates/congress-legislators
     data: https://unitedstates.github.io/congress-legislators/legislators-current.json
     terms: CC0 1.0 (public domain dedication; see the repo README)
-    as_of: "fetched 2026-12-17"
-    used_for: NJ's US senators and representatives, their parties and term dates.
+    used_for: Start dates and portraits of NJ's members of Congress, by way of the electeds project.
     automated: ok
   clarity-enr:
     category: officials

@@ -35,9 +35,7 @@ export interface SourceEntry {
 
 export interface SourceLink {
   url: string
-  host?: string
-  /** Shown instead of the host. */
-  label?: string
+  host: string
   /** The host refuses automated fetches (see `/sources`): checked by hand. */
   refused?: boolean
 }
@@ -46,7 +44,7 @@ export interface SourcesFile {
   categories: { id: string; label: string }[]
   sources: Record<string, SourceEntry>
   refusedHosts: string[]
-  /** Officials' sources by county / town (jurisdiction key). */
+  /** Officials' sources by place (jurisdiction key). */
   places: Record<string, { name: string; asOf: string; file: string; sources: SourceLink[] }>
 }
 
@@ -58,7 +56,7 @@ export function useSources() {
 export function LinkGroups({ links }: { links: SourceLink[] }) {
   const groups = new Map<string, SourceLink[]>()
   for (const l of links) {
-    const label = l.label ?? l.host?.replace(/^(www|results\.enr)\./, '') ?? l.url
+    const label = l.host.replace(/^(www|results\.enr)\./, '')
     groups.set(label, [...groups.get(label) ?? [], l])
   }
   const a = (l: SourceLink, text: string) => (

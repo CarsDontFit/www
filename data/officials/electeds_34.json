@@ -1,8 +1,21 @@
 {
  "repo": "https://github.com/hudcostreets/electeds",
- "sha": "3073d91bc905774ade8c1455e670b52764813c7d",
- "committed": "2026-12-19",
+ "sha": "48eca4fa14450d865c91b8537819eb24a08068df",
+ "committed": "2026-12-20",
  "files": {
+  "34": {
+   "path": "data/34",
+   "name": "New Jersey",
+   "as_of": "2026-12-20",
+   "sources": [
+    "https://github.com/unitedstates/congress-legislators",
+    "https://www.nj.gov/state/elections/election-information-2026.shtml",
+    "https://www.njleg.state.nj.us/legislative-roster",
+    "https://www.njleg.state.nj.us/leadership",
+    "https://en.wikipedia.org/wiki/222nd_New_Jersey_Legislature",
+    "https://www.nj.gov/governor/"
+   ]
+  },
   "34001": {
    "path": "data/34/counties/001-atlantic.yml",
    "name": "Atlantic County",
@@ -469,11 +482,20 @@
   "acacio-deoliveira": {
    "name": "Acacio DeOliveira"
   },
+  "adam-hamawy": {
+   "name": "Adam Hamawy"
+  },
   "adam-w-parkinson": {
    "name": "Adam W. Parkinson"
   },
   "adorian-murray-thomas": {
    "name": "A'Dorian Murray-Thomas"
+  },
+  "al-abdelaziz": {
+   "name": "Al Abdelaziz"
+  },
+  "al-barlas": {
+   "name": "Al Barlas"
   },
   "alan-henderson": {
    "name": "Alan Henderson"
@@ -490,11 +512,20 @@
   "aleksandra-tasic": {
    "name": "Aleksandra Tasić"
   },
+  "alex-sauickie": {
+   "name": "Alex Sauickie"
+  },
   "alex-valdez": {
    "name": "Alex Valdez"
   },
   "alexander-mirabella": {
    "name": "Alexander Mirabella"
+  },
+  "alexander-schnall": {
+   "name": "Alexander \"Avi\" Schnall"
+  },
+  "alixon-collazos-gill": {
+   "name": "Alixon Collazos-Gill"
   },
   "allen-pascual": {
    "name": "Allen Pascual"
@@ -508,11 +539,37 @@
   "amir-jones": {
    "name": "Amir Jones"
   },
+  "analilia-mejia": {
+   "name": "Analilia Mejia"
+  },
+  "andrea-katz": {
+   "name": "Andrea Katz"
+  },
   "andrew-bulakowski": {
    "name": "Andrew Bulakowski"
   },
+  "andrew-macurdy": {
+   "name": "Andrew Macurdy"
+  },
   "andrew-w-parker-iii": {
    "name": "Andrew W. Parker III"
+  },
+  "andrew-zwicker": {
+   "name": "Andrew Zwicker"
+  },
+  "andy-kim": {
+   "name": "Andy Kim",
+   "photo_url": "https://unitedstates.github.io/images/congress/225x275/K000394.jpg",
+   "photo_credit": "Official congressional portrait (public domain)"
+  },
+  "angela-v-mcknight": {
+   "name": "Angela V. McKnight"
+  },
+  "annette-quijano": {
+   "name": "Annette Quijano"
+  },
+  "anthony-angelozzi": {
+   "name": "Anthony Angelozzi"
   },
   "anthony-cureton": {
    "name": "Anthony Cureton"
@@ -520,11 +577,20 @@
   "anthony-l-romano": {
    "name": "Anthony L. Romano"
   },
+  "anthony-m-bucco": {
+   "name": "Anthony M. Bucco"
+  },
   "anthony-p-vainieri-jr": {
    "name": "Anthony P. Vainieri Jr."
   },
+  "anthony-s-verrelli": {
+   "name": "Anthony S. Verrelli"
+  },
   "antonio-romero": {
    "name": "Antonio \"Tony\" Romero"
+  },
+  "antwan-l-mcclellan": {
+   "name": "Antwan L. McClellan"
   },
   "art-schenker": {
    "name": "Art Schenker"
@@ -532,14 +598,40 @@
   "arthur-l-marchand-ii": {
    "name": "Arthur L. \"Art\" Marchand II"
   },
+  "aura-k-dunn": {
+   "name": "Aura K. Dunn"
+  },
+  "balvir-singh": {
+   "name": "Balvir Singh"
+  },
   "benjamin-h-laury": {
    "name": "Benjamin H. \"Ben\" Laury"
+  },
+  "benjie-e-wimberly": {
+   "name": "Benjie E. Wimberly"
+  },
+  "bob-smith": {
+   "name": "Bob Smith"
+  },
+  "bonnie-watson-coleman": {
+   "name": "Bonnie Watson Coleman",
+   "photo_url": "https://unitedstates.github.io/images/congress/225x275/W000822.jpg",
+   "photo_credit": "Official congressional portrait (public domain)"
   },
   "brendan-w-gill": {
    "name": "Brendan W. Gill"
   },
+  "brian-bergen": {
+   "name": "Brian Bergen"
+  },
+  "brian-e-rumpf": {
+   "name": "Brian E. Rumpf"
+  },
   "brian-p-stack": {
    "name": "Brian P. Stack"
+  },
+  "britnee-n-timberlake": {
+   "name": "Britnee N. Timberlake"
   },
   "bruce-james": {
    "name": "Bruce James"
@@ -558,6 +650,15 @@
   },
   "carmela-silvestri-ehret": {
    "name": "Carmela Silvestri-Ehret"
+  },
+  "carmen-f-amato-jr": {
+   "name": "Carmen F. Amato Jr."
+  },
+  "carmen-theresa-morales": {
+   "name": "Carmen Theresa Morales"
+  },
+  "carol-a-murphy": {
+   "name": "Carol A. Murphy"
   },
   "carol-jean-doyle": {
    "name": "Carol Jean Doyle"
@@ -595,8 +696,14 @@
   "chelsey-tanner": {
    "name": "Chelsey Tanner"
   },
+  "chigozie-u-onyema": {
+   "name": "Chigozie U. Onyema"
+  },
   "chris-carney": {
    "name": "Chris Carney"
+  },
+  "chris-tully": {
+   "name": "Chris Tully"
   },
   "christina-schratz": {
    "name": "Christina Schratz"
@@ -607,8 +714,16 @@
   "christine-myers": {
    "name": "Christine Myers"
   },
+  "christopher-h-smith": {
+   "name": "Christopher H. Smith",
+   "photo_url": "https://unitedstates.github.io/images/congress/225x275/S000522.jpg",
+   "photo_credit": "Official congressional portrait (public domain)"
+  },
   "christopher-konawel-jr": {
    "name": "Christopher Konawel Jr."
+  },
+  "christopher-p-dephillips": {
+   "name": "Christopher P. DePhillips"
   },
   "christopher-russo": {
    "name": "Christopher \"Chris\" Russo"
@@ -619,17 +734,40 @@
   "claudia-rodriguez": {
    "name": "Claudia Rodriguez"
   },
+  "cleopatra-g-tucker": {
+   "name": "Cleopatra G. Tucker"
+  },
+  "clinton-calabrese": {
+   "name": "Clinton Calabrese"
+  },
+  "cody-d-miller": {
+   "name": "Cody D. Miller"
+  },
   "colleen-bianco-bezich": {
    "name": "Colleen Bianco Bezich"
   },
   "collins-a-days-sr": {
    "name": "Collins A. Days Sr."
   },
+  "cory-a-booker": {
+   "name": "Cory A. Booker",
+   "photo_url": "https://unitedstates.github.io/images/congress/225x275/B001288.jpg",
+   "photo_credit": "Official congressional portrait (public domain)"
+  },
   "craig-guy": {
    "name": "Craig Guy"
   },
+  "craig-j-coughlin": {
+   "name": "Craig J. Coughlin"
+  },
   "curtis-bashaw": {
    "name": "Curtis Bashaw"
+  },
+  "dale-caldwell": {
+   "name": "Dale Caldwell"
+  },
+  "dan-hutchison": {
+   "name": "Dan Hutchison"
   },
   "daniel-r-benson": {
    "name": "Daniel R. Benson"
@@ -640,17 +778,26 @@
   "darrin-russo": {
    "name": "Darrin Russo"
   },
+  "david-bailey-jr": {
+   "name": "David Bailey Jr."
+  },
   "david-j-curtis": {
    "name": "David J. Curtis"
   },
   "david-silverthorne": {
    "name": "David Silverthorne"
   },
+  "dawn-fantasia": {
+   "name": "Dawn Fantasia"
+  },
   "deborah-engel": {
    "name": "Deborah Engel"
   },
   "deborah-smith": {
    "name": "Deborah Smith"
+  },
+  "declan-j-oscanlon-jr": {
+   "name": "Declan J. O'Scanlon Jr."
   },
   "delfim-sarabando": {
    "name": "Delfim Sarabando"
@@ -673,8 +820,22 @@
   "dominick-dirocco": {
    "name": "Dominick \"Nick\" DiRocco"
   },
+  "donald-a-guardian": {
+   "name": "Donald A. Guardian"
+  },
+  "donald-norcross": {
+   "name": "Donald Norcross",
+   "photo_url": "https://unitedstates.github.io/images/congress/225x275/N000188.jpg",
+   "photo_credit": "Official congressional portrait (public domain)"
+  },
+  "douglas-j-steinhardt": {
+   "name": "Douglas J. Steinhardt"
+  },
   "douglas-r-cabana": {
    "name": "Douglas R. Cabana"
+  },
+  "ed-rodriguez": {
+   "name": "Ed Rodriguez"
   },
   "edward-a-ramsay": {
    "name": "Edward A. \"Ed\" Ramsay"
@@ -691,14 +852,26 @@
   "eleanor-villalta": {
    "name": "Eleanor Villalta"
   },
+  "eliana-pintor-marin": {
+   "name": "Eliana Pintor Marin"
+  },
   "elizabeth-graner": {
    "name": "Elizabeth Graner"
+  },
+  "ellen-j-park": {
+   "name": "Ellen J. Park"
   },
   "emily-b-jabbour": {
    "name": "Emily B. Jabbour"
   },
   "erik-anderson": {
    "name": "Erik Anderson"
+  },
+  "erik-k-simonsen": {
+   "name": "Erik K. Simonsen"
+  },
+  "erik-peterson": {
+   "name": "Erik Peterson"
   },
   "fanny-cedeno": {
    "name": "Fanny Cedeño"
@@ -712,6 +885,11 @@
   "frank-j-dimarco": {
    "name": "Frank J. DiMarco"
   },
+  "frank-pallone-jr": {
+   "name": "Frank Pallone Jr.",
+   "photo_url": "https://unitedstates.github.io/images/congress/225x275/P000034.jpg",
+   "photo_credit": "Official congressional portrait (public domain)"
+  },
   "frank-sadeghi": {
    "name": "Frank Sadeghi"
   },
@@ -720,6 +898,12 @@
   },
   "fredrick-w-brown": {
    "name": "Fredrick W. Brown"
+  },
+  "gabriel-rodriguez": {
+   "name": "Gabriel Rodriguez"
+  },
+  "gary-s-schaer": {
+   "name": "Gary S. Schaer"
   },
   "gene-perry": {
    "name": "Gene Perry"
@@ -732,6 +916,29 @@
   },
   "germaine-m-ortiz": {
    "name": "Germaine M. Ortiz"
+  },
+  "gerry-scharfenberger": {
+   "name": "Gerry Scharfenberger"
+  },
+  "gordon-m-johnson": {
+   "name": "Gordon M. Johnson"
+  },
+  "gregory-e-myhre": {
+   "name": "Gregory E. Myhre"
+  },
+  "gregory-p-mcguckin": {
+   "name": "Gregory P. McGuckin"
+  },
+  "heather-simmons": {
+   "name": "Heather Simmons"
+  },
+  "herbert-c-conaway-jr": {
+   "name": "Herbert C. Conaway Jr.",
+   "photo_url": "https://unitedstates.github.io/images/congress/225x275/C001136.jpg",
+   "photo_credit": "Official congressional portrait (public domain)"
+  },
+  "holly-t-schepisi": {
+   "name": "Holly T. Schepisi"
   },
   "hugo-cabrera": {
    "name": "Hugo Cabrera"
@@ -748,6 +955,9 @@
   "james-a-fife": {
    "name": "James A. Fife"
   },
+  "james-beach": {
+   "name": "James Beach"
+  },
   "james-clancy": {
    "name": "James Clancy"
   },
@@ -756,6 +966,9 @@
   },
   "james-h-kostoplis": {
    "name": "James H. Kostoplis"
+  },
+  "james-j-kennedy": {
+   "name": "James J. Kennedy"
   },
   "james-j-tedesco-iii": {
    "name": "James J. Tedesco III"
@@ -784,14 +997,25 @@
   "james-t-woods": {
    "name": "James T. Woods"
   },
+  "james-w-holzapfel": {
+   "name": "James W. Holzapfel"
+  },
   "jason-j-sarnoski": {
    "name": "Jason J. Sarnoski"
+  },
+  "jay-webber": {
+   "name": "Jay Webber"
   },
   "jeanne-zincavage": {
    "name": "Jeanne Zincavage"
   },
   "jeff-kuhl": {
    "name": "Jeff Kuhl"
+  },
+  "jefferson-van-drew": {
+   "name": "Jefferson Van Drew",
+   "photo_url": "https://unitedstates.github.io/images/congress/225x275/V000133.jpg",
+   "photo_credit": "Official congressional portrait (public domain)"
   },
   "jeffrey-l-nash": {
    "name": "Jeffrey L. Nash"
@@ -804,6 +1028,9 @@
   },
   "jennifer-cooley-fleisher": {
    "name": "Jennifer Cooley Fleisher"
+  },
+  "jerry-walker": {
+   "name": "Jerry Walker"
   },
   "jesus-huaranga": {
    "name": "Jesus Huaranga"
@@ -819,6 +1046,9 @@
   },
   "joann-gattinelli": {
    "name": "Joann Gattinelli"
+  },
+  "joe-danielsen": {
+   "name": "Joe Danielsen"
   },
   "joe-odonoghue": {
    "name": "Joe O'Donoghue"
@@ -841,17 +1071,32 @@
   "john-d-habermann": {
    "name": "John D. Habermann"
   },
+  "john-dimaio": {
+   "name": "John DiMaio"
+  },
   "john-e-lanza": {
    "name": "John E. Lanza"
+  },
+  "john-f-mckeon": {
+   "name": "John F. McKeon"
   },
   "john-gerbasio": {
    "name": "John Gerbasio"
   },
+  "john-j-burzichelli": {
+   "name": "John J. Burzichelli"
+  },
   "john-krickus": {
    "name": "John Krickus"
   },
+  "john-v-azzariti-jr": {
+   "name": "John V. Azzariti Jr."
+  },
   "john-w-risley-jr": {
    "name": "John W. Risley Jr."
+  },
+  "jon-m-bramnick": {
+   "name": "Jon M. Bramnick"
   },
   "jonathan-chebra": {
    "name": "Jonathan Chebra"
@@ -865,14 +1110,26 @@
   "jose-rodrigues": {
    "name": "Jose Rodrigues"
   },
+  "joseph-a-lagana": {
+   "name": "Joseph A. Lagana"
+  },
   "joseph-c-bodek": {
    "name": "Joseph C. Bodek"
   },
   "joseph-diaco": {
    "name": "Joseph Diaco"
   },
+  "joseph-f-vitale": {
+   "name": "Joseph F. Vitale"
+  },
   "joseph-n-divincenzo-jr": {
    "name": "Joseph N. DiVincenzo Jr."
+  },
+  "joseph-p-cryan": {
+   "name": "Joseph P. Cryan"
+  },
+  "joseph-pennacchio": {
+   "name": "Joseph Pennacchio"
   },
   "joseph-pepitone": {
    "name": "Joseph Pepitone"
@@ -883,6 +1140,11 @@
   "joseph-signorello-iii": {
    "name": "Joseph Signorello III"
   },
+  "josh-gottheimer": {
+   "name": "Josh Gottheimer",
+   "photo_url": "https://unitedstates.github.io/images/congress/225x275/G000583.jpg",
+   "photo_credit": "Official congressional portrait (public domain)"
+  },
   "juana-malave": {
    "name": "Juana Malave"
   },
@@ -892,11 +1154,20 @@
   "june-byrnes": {
    "name": "June Byrnes"
   },
+  "katie-brennan": {
+   "name": "Katie Brennan"
+  },
   "kenneth-j-graham": {
    "name": "Kenneth J. Graham"
   },
   "kenneth-kopacz": {
    "name": "Kenneth Kopacz"
+  },
+  "kenyatta-stewart": {
+   "name": "Kenyatta Stewart"
+  },
+  "kevin-p-egan": {
+   "name": "Kevin P. Egan"
   },
   "kimberly-palmieri-mouded": {
    "name": "Kimberly Palmieri-Mouded"
@@ -904,11 +1175,25 @@
   "kristin-l-mclaughlin": {
    "name": "Kristin L. McLaughlin"
   },
+  "kristin-m-corrado": {
+   "name": "Kristin M. Corrado"
+  },
   "kyle-gornick": {
    "name": "Kyle Gornick"
   },
+  "lamonica-mciver": {
+   "name": "LaMonica McIver",
+   "photo_url": "https://unitedstates.github.io/images/congress/225x275/M001229.jpg",
+   "photo_credit": "Official congressional portrait (public domain)"
+  },
   "larae-h-smith": {
    "name": "LaRae H. Smith"
+  },
+  "larry-wainstein": {
+   "name": "Larry Wainstein"
+  },
+  "latham-tiver": {
+   "name": "Latham Tiver"
   },
   "laurence-bennett": {
    "name": "Laurence Bennett"
@@ -922,14 +1207,29 @@
   "leslie-koppel": {
    "name": "Leslie Koppel"
   },
+  "linda-r-greenstein": {
+   "name": "Linda R. Greenstein"
+  },
+  "linda-s-carter": {
+   "name": "Linda S. Carter"
+  },
+  "lisa-swain": {
+   "name": "Lisa Swain"
+  },
   "lori-ciesla": {
    "name": "Lori Ciesla"
   },
   "louis-cappelli-jr": {
    "name": "Louis Cappelli Jr."
   },
+  "louis-d-greenwald": {
+   "name": "Louis D. Greenwald"
+  },
   "lourdes-m-leon": {
    "name": "Lourdes M. Leon"
+  },
+  "luanne-m-peterpaul": {
+   "name": "Luanne M. Peterpaul"
   },
   "lucio-p-fernandez": {
    "name": "Lucio P. Fernandez"
@@ -937,11 +1237,17 @@
   "lucylle-r-s-walter": {
    "name": "Lucylle R. S. Walter"
   },
+  "m-teresa-ruiz": {
+   "name": "M. Teresa Ruiz"
+  },
   "mamta-singh": {
    "name": "Mamta Singh"
   },
   "marcos-a-arroyo": {
    "name": "Marcos A. Arroyo"
+  },
+  "margie-donlon": {
+   "name": "Margie Donlon"
   },
   "maria-camano": {
    "name": "Maria Camano"
@@ -951,6 +1257,9 @@
   },
   "marielka-a-diaz": {
    "name": "Marielka A. Diaz"
+  },
+  "marisa-sweeney": {
+   "name": "Marisa Sweeney"
   },
   "mark-bottino": {
    "name": "Mark Bottino"
@@ -973,8 +1282,14 @@
   "maureen-kern": {
    "name": "Maureen Kern"
   },
+  "maureen-rowan": {
+   "name": "Maureen Rowan"
+  },
   "medinah-muhammad": {
    "name": "Medinah Muhammad"
+  },
+  "melinda-kane": {
+   "name": "Melinda Kane"
   },
   "melissa-godesky-rodriguez": {
    "name": "Melissa Godesky Rodriguez"
@@ -994,6 +1309,12 @@
   "michael-gonnelli": {
    "name": "Michael Gonnelli"
   },
+  "michael-inganamort": {
+   "name": "Michael Inganamort"
+  },
+  "michael-l-testa-jr": {
+   "name": "Michael L. Testa Jr."
+  },
   "michael-o-griffin": {
    "name": "Michael O. Griffin"
   },
@@ -1009,11 +1330,22 @@
   "michael-t-dolaghan": {
    "name": "Michael T. Dolaghan"
   },
+  "michael-venezia": {
+   "name": "Michael Venezia"
+  },
   "michele-s-delisfort": {
    "name": "Michèle S. Delisfort"
   },
+  "mikie-sherrill": {
+   "name": "Mikie Sherrill",
+   "photo_url": "https://unitedstates.github.io/images/congress/225x275/S001207.jpg",
+   "photo_credit": "Official congressional portrait (public domain)"
+  },
   "mildred-s-scott": {
    "name": "Mildred S. Scott"
+  },
+  "mitchelle-drulis": {
+   "name": "Mitchelle Drulis"
   },
   "monica-fundora": {
    "name": "Monica Fundora"
@@ -1021,14 +1353,25 @@
   "nakia-white-barr": {
    "name": "Nakia White Barr"
   },
+  "nellie-pou": {
+   "name": "Nellie Pou",
+   "photo_url": "https://unitedstates.github.io/images/congress/225x275/P000621.jpg",
+   "photo_credit": "Official congressional portrait (public domain)"
+  },
   "nicholas-desilvio": {
    "name": "Nicholas DeSilvio"
+  },
+  "nicholas-p-scutari": {
+   "name": "Nicholas P. Scutari"
   },
   "nick-sacco-jr": {
    "name": "Nick Sacco Jr."
   },
   "nick-veliky": {
    "name": "Nick Veliky"
+  },
+  "nilsa-i-cruz-perez": {
+   "name": "Nilsa I. Cruz-Perez"
   },
   "nina-d-melker": {
    "name": "Nina D. Melker"
@@ -1042,14 +1385,32 @@
   "orlando-miranda": {
    "name": "Orlando Miranda"
   },
+  "owen-henry": {
+   "name": "Owen Henry"
+  },
   "pam-johnson": {
    "name": "Pam Johnson"
+  },
+  "parker-space": {
+   "name": "Parker Space"
   },
   "patricia-sebold": {
    "name": "Patricia Sebold"
   },
+  "patrick-j-diegnan-jr": {
+   "name": "Patrick J. Diegnan Jr."
+  },
   "patrick-rosenello": {
    "name": "Patrick Rosenello"
+  },
+  "paul-a-sarlo": {
+   "name": "Paul A. Sarlo"
+  },
+  "paul-d-moriarty": {
+   "name": "Paul D. Moriarty"
+  },
+  "paul-kanitra": {
+   "name": "Paul Kanitra"
   },
   "paul-m-collier": {
    "name": "Paul M. Collier"
@@ -1069,8 +1430,14 @@
   "rafael-marte": {
    "name": "Rafael Marte"
   },
+  "raj-mukherji": {
+   "name": "Raj Mukherji"
+  },
   "randy-brolo": {
    "name": "Randy Brolo"
+  },
+  "ravi-s-bhalla": {
+   "name": "Ravi S. Bhalla"
   },
   "ray-gormley": {
    "name": "Ray Gormley"
@@ -1078,8 +1445,14 @@
   "raymond-graham": {
    "name": "Raymond Graham"
   },
+  "rebecca-bennett": {
+   "name": "Rebecca Bennett"
+  },
   "rebecca-l-williams": {
    "name": "Rebecca L. Williams"
+  },
+  "renee-c-burgess": {
+   "name": "Renee C. Burgess"
   },
   "richard-delafuente": {
    "name": "Richard Delafuente"
@@ -1093,11 +1466,19 @@
   "richard-r-dase": {
    "name": "Richard R. Dase"
   },
+  "rob-menendez": {
+   "name": "Rob Menendez",
+   "photo_url": "https://unitedstates.github.io/images/congress/225x275/M001226.jpg",
+   "photo_credit": "Official congressional portrait (public domain)"
+  },
   "robert-a-austino": {
    "name": "Robert A. Austino"
   },
   "robert-a-nolan": {
    "name": "Robert A. \"Bob\" Nolan"
+  },
+  "robert-auth": {
+   "name": "Robert Auth"
   },
   "robert-barr": {
    "name": "Robert \"Bob\" Barr"
@@ -1108,6 +1489,12 @@
   "robert-costantino": {
    "name": "Robert Costantino"
   },
+  "robert-d-clifton": {
+   "name": "Robert D. Clifton"
+  },
+  "robert-j-karabinchak": {
+   "name": "Robert J. Karabinchak"
+  },
   "robert-j-sosa": {
    "name": "Robert J. Sosa"
   },
@@ -1116,6 +1503,9 @@
   },
   "robert-s-arace": {
    "name": "Robert S. Arace"
+  },
+  "robert-w-singer": {
+   "name": "Robert W. Singer"
   },
   "rodney-devore": {
    "name": "Rodney DeVore"
@@ -1135,11 +1525,17 @@
   "ronald-j-franceschini-jr": {
    "name": "Ronald J. Franceschini Jr."
   },
+  "rosaura-bagolie": {
+   "name": "Rosaura \"Rosy\" Bagolie"
+  },
   "rose-m-evaristo": {
    "name": "Rose M. Evaristo"
   },
   "ross-f-licitra": {
    "name": "Ross F. Licitra"
+  },
+  "roy-freiman": {
+   "name": "Roy Freiman"
   },
   "ruben-ramos-jr": {
    "name": "Ruben Ramos Jr."
@@ -1162,8 +1558,17 @@
   "sean-riggin": {
    "name": "Sean Riggin"
   },
+  "sean-t-kean": {
+   "name": "Sean T. Kean"
+  },
+  "shama-a-haider": {
+   "name": "Shama A. Haider"
+  },
   "shanel-y-robinson": {
    "name": "Shanel Y. Robinson"
+  },
+  "shanique-speight": {
+   "name": "Shanique Speight"
   },
   "shanti-narra": {
    "name": "Shanti Narra"
@@ -1177,6 +1582,12 @@
   "shaun-golden": {
    "name": "Shaun Golden"
   },
+  "shirley-k-turner": {
+   "name": "Shirley K. Turner"
+  },
+  "shirley-u-emehelu": {
+   "name": "Shirley U. Emehelu"
+  },
   "sofia-j-ugarte": {
    "name": "Sofia J. Ugarte"
   },
@@ -1188,6 +1599,9 @@
   },
   "stephen-h-shaw": {
    "name": "Stephen H. Shaw"
+  },
+  "sterley-s-stanley": {
+   "name": "Sterley S. Stanley"
   },
   "steve-firestone": {
    "name": "Steve Firestone"
@@ -1207,6 +1621,9 @@
   "tayfun-selen": {
    "name": "Tayfun Selen"
   },
+  "tennille-r-mccoy": {
+   "name": "Tennille R. McCoy"
+  },
   "terrance-stokes": {
    "name": "Terrance Stokes"
   },
@@ -1218,6 +1635,11 @@
   },
   "thomas-bianco": {
    "name": "Thomas \"Tom\" Bianco"
+  },
+  "thomas-h-kean-jr": {
+   "name": "Thomas H. Kean Jr.",
+   "photo_url": "https://unitedstates.github.io/images/congress/225x275/K000398.jpg",
+   "photo_credit": "Official congressional portrait (public domain)"
   },
   "thomas-j-mastrangelo": {
    "name": "Thomas J. Mastrangelo"
@@ -1240,20 +1662,41 @@
   "tracy-silna-zur": {
    "name": "Tracy Silna Zur"
   },
+  "troy-singleton": {
+   "name": "Troy Singleton"
+  },
   "tyler-burrell": {
    "name": "Tyler Burrell"
   },
   "tyshammie-l-cooper": {
    "name": "Tyshammie L. Cooper"
   },
+  "verlina-reynolds-jackson": {
+   "name": "Verlina Reynolds-Jackson"
+  },
   "victor-m-barrera": {
    "name": "Victor M. Barrera"
+  },
+  "victoria-a-flynn": {
+   "name": "Victoria A. Flynn"
+  },
+  "vin-gopal": {
+   "name": "Vin Gopal"
+  },
+  "vincent-j-polistina": {
+   "name": "Vincent J. Polistina"
+  },
+  "vincent-m-kearney": {
+   "name": "Vincent M. \"Vinnie\" Kearney"
   },
   "virgil-c-taylor": {
    "name": "Virgil C. \"Cordy\" Taylor"
   },
   "wayne-l-richardson": {
    "name": "Wayne L. Richardson"
+  },
+  "wayne-p-deangelo": {
+   "name": "Wayne P. DeAngelo"
   },
   "wayne-zitt": {
    "name": "Wayne Zitt"
@@ -1264,6 +1707,12 @@
   "will-morey": {
    "name": "Will Morey"
   },
+  "william-b-sampson-iv": {
+   "name": "William B. Sampson IV"
+  },
+  "william-f-moen-jr": {
+   "name": "William F. Moen Jr."
+  },
   "william-hokien": {
    "name": "William Hokien"
   },
@@ -1272,6 +1721,9 @@
   },
   "william-odea": {
    "name": "William \"Bill\" O'Dea"
+  },
+  "william-w-spearman": {
+   "name": "William W. Spearman"
   },
   "wilson-a-pichardo": {
    "name": "Wilson A. Pichardo"
@@ -1282,11 +1734,2229 @@
   "yraida-aponte-lipski": {
    "name": "Yraida Aponte-Lipski"
   },
+  "yvonne-lopez": {
+   "name": "Yvonne Lopez"
+  },
   "zachary-t-rich": {
    "name": "Zachary T. Rich"
+  },
+  "zack-mullock": {
+   "name": "Zack Mullock"
   }
  },
  "terms": [
+  {
+   "person": "mikie-sherrill",
+   "office": "governor",
+   "jurisdiction": "34",
+   "area": "34",
+   "party": "D",
+   "start": "2026-01-20",
+   "basis": "official",
+   "sources": [
+    "https://www.nj.gov/governor/admin/about/",
+    "https://whyy.org/articles/mikie-sherrill-new-jersey-governor-sworn/"
+   ]
+  },
+  {
+   "person": "dale-caldwell",
+   "office": "lieutenant_governor",
+   "jurisdiction": "34",
+   "area": "34",
+   "party": "D",
+   "start": "2026-01-20",
+   "end": "2026-09-25",
+   "basis": "secondary",
+   "notes": "Resigned. The office was vacant until November 9, 2026.",
+   "sources": [
+    "https://newjerseyglobe.com/section-2/caldwell-will-resign-as-lieutenant-governor-after-harassment-ethics-findings/",
+    "https://en.wikipedia.org/wiki/Lieutenant_Governor_of_New_Jersey"
+   ]
+  },
+  {
+   "person": "shirley-u-emehelu",
+   "office": "lieutenant_governor",
+   "jurisdiction": "34",
+   "area": "34",
+   "party": "D",
+   "start": "2026-11-09",
+   "basis": "official",
+   "notes": "Appointed by the governor for the rest of the term, which ends in January 2030. Also secretary of state.",
+   "sources": [
+    "https://www.nj.gov/governor/news/2026/20261109a.shtml",
+    "https://www.nj.gov/governor/admin/ltgovernor"
+   ]
+  },
+  {
+   "person": "antwan-l-mcclellan",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-1",
+   "seat": "District 1",
+   "party": "R",
+   "start": "2020-01-14",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/425/assemblyman-mcclellan"
+   ],
+   "roles": [
+    {
+     "title": "Deputy Minority Leader"
+    }
+   ]
+  },
+  {
+   "person": "erik-k-simonsen",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-1",
+   "seat": "District 1",
+   "party": "R",
+   "start": "2020-01-14",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/426/assemblyman-simonsen"
+   ]
+  },
+  {
+   "person": "gregory-p-mcguckin",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-10",
+   "seat": "District 10",
+   "party": "R",
+   "start": "2012-01-10",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/341/assemblyman-mcguckin"
+   ]
+  },
+  {
+   "person": "paul-kanitra",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-10",
+   "seat": "District 10",
+   "party": "R",
+   "start": "2024-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/467/assemblyman-kanitra"
+   ]
+  },
+  {
+   "person": "luanne-m-peterpaul",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-11",
+   "seat": "District 11",
+   "party": "D",
+   "start": "2024-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/469/assemblywoman-peterpaul"
+   ],
+   "roles": [
+    {
+     "title": "Deputy Majority Leader"
+    }
+   ]
+  },
+  {
+   "person": "margie-donlon",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-11",
+   "seat": "District 11",
+   "party": "D",
+   "start": "2024-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/468/assemblywoman-donlon"
+   ]
+  },
+  {
+   "person": "alex-sauickie",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-12",
+   "seat": "District 12",
+   "party": "R",
+   "start": "2022-09-15",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/454/assemblyman-sauickie",
+    "https://www.njleg.state.nj.us/legislativepub/digest/091522.htm"
+   ]
+  },
+  {
+   "person": "robert-d-clifton",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-12",
+   "seat": "District 12",
+   "party": "R",
+   "start": "2012-01-10",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/342/assemblyman-clifton"
+   ],
+   "roles": [
+    {
+     "title": "Assistant Minority Leader"
+    }
+   ]
+  },
+  {
+   "person": "gerry-scharfenberger",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-13",
+   "seat": "District 13",
+   "party": "R",
+   "start": "2020-01-14",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/422/assemblyman-scharfenberger"
+   ],
+   "roles": [
+    {
+     "title": "Minority Policy Chair"
+    }
+   ]
+  },
+  {
+   "person": "victoria-a-flynn",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-13",
+   "seat": "District 13",
+   "party": "R",
+   "start": "2022-01-11",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/446/assemblywoman-flynn"
+   ],
+   "roles": [
+    {
+     "title": "Minority Parliamentarian"
+    }
+   ]
+  },
+  {
+   "person": "tennille-r-mccoy",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-14",
+   "seat": "District 14",
+   "party": "D",
+   "start": "2024-01-08",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/471/assemblywoman-mccoy",
+    "https://www.njleg.state.nj.us/legislativepub/digest/010824.htm"
+   ],
+   "roles": [
+    {
+     "title": "Deputy Conference Leader"
+    }
+   ]
+  },
+  {
+   "person": "wayne-p-deangelo",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-14",
+   "seat": "District 14",
+   "party": "D",
+   "start": "2008-01-08",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/279/assemblyman-deangelo"
+   ],
+   "roles": [
+    {
+     "title": "Deputy Speaker"
+    },
+    {
+     "title": "Deputy Whip"
+    }
+   ]
+  },
+  {
+   "person": "anthony-s-verrelli",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-15",
+   "seat": "District 15",
+   "party": "D",
+   "start": "2018-08-06",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/416/assemblyman-verrelli",
+    "https://newjerseyglobe.com/legislature/verrelli-sworn-in/"
+   ],
+   "roles": [
+    {
+     "title": "Deputy Majority Leader"
+    }
+   ]
+  },
+  {
+   "person": "verlina-reynolds-jackson",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-15",
+   "seat": "District 15",
+   "party": "D",
+   "start": "2018-02-15",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/409/assemblywoman-reynolds-jackson",
+    "https://www.njleg.state.nj.us/legislativepub/digest/021518.htm"
+   ]
+  },
+  {
+   "person": "mitchelle-drulis",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-16",
+   "seat": "District 16",
+   "party": "D",
+   "start": "2024-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/472/assemblywoman-drulis"
+   ]
+  },
+  {
+   "person": "roy-freiman",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-16",
+   "seat": "District 16",
+   "party": "D",
+   "start": "2018-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/400/assemblyman-freiman"
+   ],
+   "roles": [
+    {
+     "title": "Deputy Majority Leader"
+    }
+   ]
+  },
+  {
+   "person": "joe-danielsen",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-17",
+   "seat": "District 17",
+   "party": "D",
+   "start": "2014-10-16",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/370/assemblyman-danielsen",
+    "https://www.njleg.state.nj.us/legislativepub/digest/101614.htm"
+   ],
+   "roles": [
+    {
+     "title": "Deputy Parliamentarian"
+    }
+   ]
+  },
+  {
+   "person": "kevin-p-egan",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-17",
+   "seat": "District 17",
+   "party": "D",
+   "start": "2024-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/495/assemblyman-egan"
+   ]
+  },
+  {
+   "person": "robert-j-karabinchak",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-18",
+   "seat": "District 18",
+   "party": "D",
+   "start": "2016-05-26",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/388/assemblyman-karabinchak",
+    "https://www.njleg.state.nj.us/legislativepub/digest/052616.htm"
+   ],
+   "roles": [
+    {
+     "title": "Deputy Speaker"
+    }
+   ]
+  },
+  {
+   "person": "sterley-s-stanley",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-18",
+   "seat": "District 18",
+   "party": "D",
+   "start": "2021-01-27",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/429/assemblyman-stanley",
+    "https://www.njleg.state.nj.us/legislativepub/digest/012721.htm"
+   ]
+  },
+  {
+   "person": "craig-j-coughlin",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-19",
+   "seat": "District 19",
+   "party": "D",
+   "start": "2010-01-12",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/319/assemblyman-coughlin"
+   ],
+   "roles": [
+    {
+     "role": "director",
+     "title": "Assembly Speaker"
+    }
+   ]
+  },
+  {
+   "person": "yvonne-lopez",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-19",
+   "seat": "District 19",
+   "party": "D",
+   "start": "2018-01-09",
+   "end": "2027-01-01",
+   "basis": "official",
+   "notes": "Resigning at the end of 2026. The district’s Democratic county committee members choose a successor in January 2027.",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/401/assemblywoman-lopez",
+    "https://newjerseyglobe.com/legislature/yvonne-lopez-will-resign-from-state-assembly/"
+   ],
+   "roles": [
+    {
+     "title": "Deputy Speaker"
+    }
+   ]
+  },
+  {
+   "person": "donald-a-guardian",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-2",
+   "seat": "District 2",
+   "party": "R",
+   "start": "2022-01-11",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/437/assemblyman-guardian"
+   ],
+   "roles": [
+    {
+     "title": "Assistant Minority Whip"
+    }
+   ]
+  },
+  {
+   "person": "maureen-rowan",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-2",
+   "seat": "District 2",
+   "party": "D",
+   "start": "2026-01-13",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/501/assemblywoman-rowan"
+   ]
+  },
+  {
+   "person": "annette-quijano",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-20",
+   "seat": "District 20",
+   "party": "D",
+   "start": "2008-09-25",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/309/assemblywoman-quijano",
+    "https://www.njleg.state.nj.us/legislativepub/digest/092508.htm"
+   ],
+   "roles": [
+    {
+     "role": "deputy_director",
+     "title": "Speaker Pro Tempore"
+    }
+   ]
+  },
+  {
+   "person": "ed-rodriguez",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-20",
+   "seat": "District 20",
+   "party": "D",
+   "start": "2026-01-13",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/503/assemblyman-rodriguez"
+   ]
+  },
+  {
+   "person": "andrew-macurdy",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-21",
+   "seat": "District 21",
+   "party": "D",
+   "start": "2026-01-13",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/505/assemblyman-macurdy"
+   ]
+  },
+  {
+   "person": "vincent-m-kearney",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-21",
+   "seat": "District 21",
+   "party": "D",
+   "start": "2026-01-13",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/504/assemblyman-kearney"
+   ]
+  },
+  {
+   "person": "james-j-kennedy",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-22",
+   "seat": "District 22",
+   "party": "D",
+   "start": "2016-01-12",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/381/assemblyman-kennedy"
+   ]
+  },
+  {
+   "person": "linda-s-carter",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-22",
+   "seat": "District 22",
+   "party": "D",
+   "start": "2018-05-24",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/414/assemblywoman-carter",
+    "https://www.njleg.state.nj.us/legislativepub/digest/052418.htm"
+   ],
+   "roles": [
+    {
+     "title": "Majority Conference Leader"
+    }
+   ]
+  },
+  {
+   "person": "erik-peterson",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-23",
+   "seat": "District 23",
+   "party": "R",
+   "start": "2009-12-07",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/320/assemblyman-peterson",
+    "https://www.njleg.state.nj.us/legislativepub/digest/120709.htm"
+   ],
+   "roles": [
+    {
+     "title": "Deputy Minority Whip"
+    }
+   ]
+  },
+  {
+   "person": "john-dimaio",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-23",
+   "seat": "District 23",
+   "party": "R",
+   "start": "2009-03-16",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/313/assemblyman-dimaio",
+    "https://www.njleg.state.nj.us/legislativepub/digest/031609.htm"
+   ],
+   "roles": [
+    {
+     "title": "Minority Leader"
+    }
+   ]
+  },
+  {
+   "person": "dawn-fantasia",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-24",
+   "seat": "District 24",
+   "party": "R",
+   "start": "2024-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/474/assemblywoman-fantasia"
+   ]
+  },
+  {
+   "person": "michael-inganamort",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-24",
+   "seat": "District 24",
+   "party": "R",
+   "start": "2024-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/475/assemblyman-inganamort"
+   ]
+  },
+  {
+   "person": "aura-k-dunn",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-25",
+   "seat": "District 25",
+   "party": "R",
+   "start": "2020-02-03",
+   "basis": "official",
+   "notes": "Also held this seat from November 2019 to January 14, 2020.",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/428/assemblywoman-dunn",
+    "https://www.njleg.state.nj.us/legislativepub/digest/020320.htm"
+   ],
+   "roles": [
+    {
+     "title": "Assistant Minority Whip"
+    }
+   ]
+  },
+  {
+   "person": "marisa-sweeney",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-25",
+   "seat": "District 25",
+   "party": "D",
+   "start": "2026-01-13",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/506/assemblywoman-sweeney"
+   ]
+  },
+  {
+   "person": "brian-bergen",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-26",
+   "seat": "District 26",
+   "party": "R",
+   "start": "2024-01-09",
+   "basis": "official",
+   "notes": "In the Assembly since January 14, 2020, from District 25 until District 26 in January 2024.",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/423/assemblyman-bergen"
+   ],
+   "roles": [
+    {
+     "title": "Minority Whip"
+    }
+   ]
+  },
+  {
+   "person": "jay-webber",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-26",
+   "seat": "District 26",
+   "party": "R",
+   "start": "2008-01-08",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/283/assemblyman-webber"
+   ]
+  },
+  {
+   "person": "alixon-collazos-gill",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-27",
+   "seat": "District 27",
+   "party": "D",
+   "start": "2024-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/480/assemblywoman-collazos-gill"
+   ],
+   "roles": [
+    {
+     "title": "Deputy Conference Leader"
+    }
+   ]
+  },
+  {
+   "person": "rosaura-bagolie",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-27",
+   "seat": "District 27",
+   "party": "D",
+   "start": "2024-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/479/assemblywoman-bagolie"
+   ],
+   "roles": [
+    {
+     "title": "Deputy Parliamentarian"
+    }
+   ]
+  },
+  {
+   "person": "chigozie-u-onyema",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-28",
+   "seat": "District 28",
+   "party": "D",
+   "start": "2026-01-13",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/507/assemblyman-onyema"
+   ]
+  },
+  {
+   "person": "cleopatra-g-tucker",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-28",
+   "seat": "District 28",
+   "party": "D",
+   "start": "2008-01-08",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/285/assemblywoman-tucker"
+   ]
+  },
+  {
+   "person": "eliana-pintor-marin",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-29",
+   "seat": "District 29",
+   "party": "D",
+   "start": "2013-11-18",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/362/assemblywoman-pintor-marin",
+    "https://www.njleg.state.nj.us/legislativepub/digest/111813.htm"
+   ],
+   "roles": [
+    {
+     "title": "Assembly Budget Chair"
+    }
+   ]
+  },
+  {
+   "person": "shanique-speight",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-29",
+   "seat": "District 29",
+   "party": "D",
+   "start": "2018-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/403/assemblywoman-speight"
+   ],
+   "roles": [
+    {
+     "title": "Deputy Speaker"
+    }
+   ]
+  },
+  {
+   "person": "david-bailey-jr",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-3",
+   "seat": "District 3",
+   "party": "D",
+   "start": "2024-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/459/assemblyman-bailey"
+   ],
+   "roles": [
+    {
+     "title": "Deputy Majority Leader"
+    }
+   ]
+  },
+  {
+   "person": "heather-simmons",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-3",
+   "seat": "District 3",
+   "party": "D",
+   "start": "2024-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/460/assemblywoman-simmons"
+   ],
+   "roles": [
+    {
+     "title": "Deputy Whip"
+    }
+   ]
+  },
+  {
+   "person": "alexander-schnall",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-30",
+   "seat": "District 30",
+   "party": "D",
+   "start": "2024-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/482/assemblyman-schnall"
+   ],
+   "roles": [
+    {
+     "title": "Deputy Whip"
+    }
+   ]
+  },
+  {
+   "person": "sean-t-kean",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-30",
+   "seat": "District 30",
+   "party": "R",
+   "start": "2012-01-10",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/333/assemblyman-kean"
+   ]
+  },
+  {
+   "person": "jerry-walker",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-31",
+   "seat": "District 31",
+   "party": "D",
+   "start": "2026-01-13",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/508/assemblyman-walker"
+   ]
+  },
+  {
+   "person": "william-b-sampson-iv",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-31",
+   "seat": "District 31",
+   "party": "D",
+   "start": "2022-01-11",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/451/assemblyman-sampson"
+   ],
+   "roles": [
+    {
+     "title": "Deputy Speaker"
+    }
+   ]
+  },
+  {
+   "person": "katie-brennan",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-32",
+   "seat": "District 32",
+   "party": "D",
+   "start": "2026-01-13",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/510/assemblywoman-brennan"
+   ]
+  },
+  {
+   "person": "ravi-s-bhalla",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-32",
+   "seat": "District 32",
+   "party": "D",
+   "start": "2026-01-13",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/509/assemblyman-bhalla"
+   ]
+  },
+  {
+   "person": "gabriel-rodriguez",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-33",
+   "seat": "District 33",
+   "party": "D",
+   "start": "2024-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/489/assemblyman-rodriguez"
+   ],
+   "roles": [
+    {
+     "title": "Constituent Outreach Chair"
+    }
+   ]
+  },
+  {
+   "person": "larry-wainstein",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-33",
+   "seat": "District 33",
+   "party": "D",
+   "start": "2026-01-13",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/511/assemblyman-wainstein"
+   ]
+  },
+  {
+   "person": "carmen-theresa-morales",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-34",
+   "seat": "District 34",
+   "party": "D",
+   "start": "2024-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/491/assemblywoman-morales"
+   ],
+   "roles": [
+    {
+     "title": "Deputy Whip"
+    }
+   ]
+  },
+  {
+   "person": "michael-venezia",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-34",
+   "seat": "District 34",
+   "party": "D",
+   "start": "2024-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/492/assemblyman-venezia"
+   ],
+   "roles": [
+    {
+     "title": "Majority Whip"
+    }
+   ]
+  },
+  {
+   "person": "al-abdelaziz",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-35",
+   "seat": "District 35",
+   "party": "D",
+   "start": "2025-01-23",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/498/assemblyman-abdelaziz",
+    "https://www.njleg.state.nj.us/legislativepub/digest/012325.htm"
+   ]
+  },
+  {
+   "person": "kenyatta-stewart",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-35",
+   "seat": "District 35",
+   "party": "D",
+   "start": "2026-01-13",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/512/assemblyman-stewart"
+   ]
+  },
+  {
+   "person": "clinton-calabrese",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-36",
+   "seat": "District 36",
+   "party": "D",
+   "start": "2018-02-08",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/408/assemblyman-calabrese",
+    "https://www.njleg.state.nj.us/legislativepub/digest/020818.htm"
+   ],
+   "roles": [
+    {
+     "title": "Deputy Speaker"
+    }
+   ]
+  },
+  {
+   "person": "gary-s-schaer",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-36",
+   "seat": "District 36",
+   "party": "D",
+   "start": "2006-01-10",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/258/assemblyman-schaer"
+   ],
+   "roles": [
+    {
+     "title": "Policy Chair"
+    },
+    {
+     "title": "Deputy Speaker"
+    }
+   ]
+  },
+  {
+   "person": "ellen-j-park",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-37",
+   "seat": "District 37",
+   "party": "D",
+   "start": "2022-01-11",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/453/assemblywoman-park"
+   ],
+   "roles": [
+    {
+     "title": "Deputy Speaker"
+    },
+    {
+     "title": "Parliamentarian"
+    }
+   ]
+  },
+  {
+   "person": "shama-a-haider",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-37",
+   "seat": "District 37",
+   "party": "D",
+   "start": "2022-01-11",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/452/assemblywoman-haider"
+   ],
+   "roles": [
+    {
+     "title": "Deputy Majority Leader"
+    },
+    {
+     "title": "Deputy Conference Leader"
+    }
+   ]
+  },
+  {
+   "person": "chris-tully",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-38",
+   "seat": "District 38",
+   "party": "D",
+   "start": "2018-05-24",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/412/assemblyman-tully",
+    "https://www.njleg.state.nj.us/legislativepub/digest/052418.htm"
+   ],
+   "roles": [
+    {
+     "title": "Deputy Majority Leader"
+    }
+   ]
+  },
+  {
+   "person": "lisa-swain",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-38",
+   "seat": "District 38",
+   "party": "D",
+   "start": "2018-05-24",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/413/assemblywoman-swain",
+    "https://www.njleg.state.nj.us/legislativepub/digest/052418.htm"
+   ],
+   "roles": [
+    {
+     "title": "Assembly Appropriations Chair"
+    }
+   ]
+  },
+  {
+   "person": "john-v-azzariti-jr",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-39",
+   "seat": "District 39",
+   "party": "R",
+   "start": "2024-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/493/assemblyman-azzariti-jr."
+   ]
+  },
+  {
+   "person": "robert-auth",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-39",
+   "seat": "District 39",
+   "party": "R",
+   "start": "2014-01-14",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/366/assemblyman-auth"
+   ]
+  },
+  {
+   "person": "cody-d-miller",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-4",
+   "seat": "District 4",
+   "party": "D",
+   "start": "2024-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/463/assemblyman-miller"
+   ]
+  },
+  {
+   "person": "dan-hutchison",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-4",
+   "seat": "District 4",
+   "party": "D",
+   "start": "2024-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/462/assemblyman-hutchison"
+   ],
+   "roles": [
+    {
+     "title": "Deputy Whip"
+    }
+   ]
+  },
+  {
+   "person": "al-barlas",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-40",
+   "seat": "District 40",
+   "party": "R",
+   "start": "2024-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/494/assemblyman-barlas"
+   ]
+  },
+  {
+   "person": "christopher-p-dephillips",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-40",
+   "seat": "District 40",
+   "party": "R",
+   "start": "2018-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/404/assemblyman-dephillips"
+   ],
+   "roles": [
+    {
+     "title": "Minority Conference Leader"
+    }
+   ]
+  },
+  {
+   "person": "william-f-moen-jr",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-5",
+   "seat": "District 5",
+   "party": "D",
+   "start": "2020-01-14",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/420/assemblyman-moen"
+   ],
+   "roles": [
+    {
+     "title": "Deputy Speaker"
+    }
+   ]
+  },
+  {
+   "person": "william-w-spearman",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-5",
+   "seat": "District 5",
+   "party": "D",
+   "start": "2018-06-30",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/415/assemblyman-spearman",
+    "https://www.njleg.state.nj.us/legislativepub/digest/070118.htm"
+   ]
+  },
+  {
+   "person": "louis-d-greenwald",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-6",
+   "seat": "District 6",
+   "party": "D",
+   "start": "1996-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/155/assemblyman-greenwald"
+   ],
+   "roles": [
+    {
+     "title": "Majority Leader"
+    }
+   ]
+  },
+  {
+   "person": "melinda-kane",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-6",
+   "seat": "District 6",
+   "party": "D",
+   "start": "2025-01-23",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/497/assemblywoman-kane",
+    "https://www.njleg.state.nj.us/legislativepub/digest/012325.htm"
+   ]
+  },
+  {
+   "person": "balvir-singh",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-7",
+   "seat": "District 7",
+   "party": "D",
+   "start": "2025-01-30",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/500/assemblyman-singh",
+    "https://www.njleg.state.nj.us/legislativepub/digest/013025.htm"
+   ]
+  },
+  {
+   "person": "carol-a-murphy",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-7",
+   "seat": "District 7",
+   "party": "D",
+   "start": "2018-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/397/assemblywoman-murphy"
+   ],
+   "roles": [
+    {
+     "title": "Deputy Speaker"
+    }
+   ]
+  },
+  {
+   "person": "andrea-katz",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-8",
+   "seat": "District 8",
+   "party": "D",
+   "start": "2024-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/496/assemblywoman-katz"
+   ]
+  },
+  {
+   "person": "anthony-angelozzi",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-8",
+   "seat": "District 8",
+   "party": "D",
+   "start": "2026-01-13",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/502/assemblyman-angelozzi"
+   ]
+  },
+  {
+   "person": "brian-e-rumpf",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-9",
+   "seat": "District 9",
+   "party": "R",
+   "start": "2003-06-23",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/228/assemblyman-rumpf",
+    "https://en.wikipedia.org/wiki/Brian_E._Rumpf"
+   ],
+   "roles": [
+    {
+     "title": "Minority Budget Officer"
+    }
+   ]
+  },
+  {
+   "person": "gregory-e-myhre",
+   "office": "state_assembly",
+   "jurisdiction": "34",
+   "area": "34-ld-9",
+   "seat": "District 9",
+   "party": "R",
+   "start": "2024-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/466/assemblyman-myhre"
+   ]
+  },
+  {
+   "person": "michael-l-testa-jr",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-1",
+   "seat": "District 1",
+   "party": "R",
+   "start": "2019-12-05",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/424/senator-testa",
+    "https://www.njleg.state.nj.us/legislativepub/digest/120519.htm"
+   ],
+   "roles": [
+    {
+     "title": "Republican Whip"
+    }
+   ]
+  },
+  {
+   "person": "james-w-holzapfel",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-10",
+   "seat": "District 10",
+   "party": "R",
+   "start": "2012-01-10",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/334/senator-holzapfel"
+   ]
+  },
+  {
+   "person": "vin-gopal",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-11",
+   "seat": "District 11",
+   "party": "D",
+   "start": "2018-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/405/senator-gopal"
+   ],
+   "roles": [
+    {
+     "title": "Majority Whip"
+    }
+   ]
+  },
+  {
+   "person": "owen-henry",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-12",
+   "seat": "District 12",
+   "party": "R",
+   "start": "2024-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/470/senator-henry"
+   ]
+  },
+  {
+   "person": "declan-j-oscanlon-jr",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-13",
+   "seat": "District 13",
+   "party": "R",
+   "start": "2018-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/394/senator-o'scanlon"
+   ],
+   "roles": [
+    {
+     "title": "Republican Budget Officer"
+    }
+   ]
+  },
+  {
+   "person": "linda-r-greenstein",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-14",
+   "seat": "District 14",
+   "party": "D",
+   "start": "2010-12-06",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/329/senator-greenstein",
+    "https://www.njleg.state.nj.us/legislativepub/digest/120610.htm"
+   ],
+   "roles": [
+    {
+     "title": "Assistant Majority Leader"
+    }
+   ]
+  },
+  {
+   "person": "shirley-k-turner",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-15",
+   "seat": "District 15",
+   "party": "D",
+   "start": "1998-01-13",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/47/senator-turner"
+   ],
+   "roles": [
+    {
+     "role": "deputy_director",
+     "title": "Senate President Pro Tempore"
+    }
+   ]
+  },
+  {
+   "person": "andrew-zwicker",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-16",
+   "seat": "District 16",
+   "party": "D",
+   "start": "2022-01-11",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/436/senator-zwicker"
+   ]
+  },
+  {
+   "person": "bob-smith",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-17",
+   "seat": "District 17",
+   "party": "D",
+   "start": "2002-01-08",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/53/senator-smith"
+   ]
+  },
+  {
+   "person": "patrick-j-diegnan-jr",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-18",
+   "seat": "District 18",
+   "party": "D",
+   "start": "2016-05-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/387/senator-diegnan",
+    "https://www.njleg.state.nj.us/legislativepub/digest/050916.htm"
+   ]
+  },
+  {
+   "person": "joseph-f-vitale",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-19",
+   "seat": "District 19",
+   "party": "D",
+   "start": "1998-01-13",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/175/senator-vitale"
+   ]
+  },
+  {
+   "person": "vincent-j-polistina",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-2",
+   "seat": "District 2",
+   "party": "R",
+   "start": "2021-11-08",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/432/senator-polistina",
+    "https://www.njleg.state.nj.us/legislativepub/digest/110821.htm"
+   ],
+   "roles": [
+    {
+     "title": "Deputy Conference Leader"
+    }
+   ]
+  },
+  {
+   "person": "joseph-p-cryan",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-20",
+   "seat": "District 20",
+   "party": "D",
+   "start": "2018-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/406/senator-cryan"
+   ]
+  },
+  {
+   "person": "jon-m-bramnick",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-21",
+   "seat": "District 21",
+   "party": "R",
+   "start": "2022-01-11",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/433/senator-bramnick"
+   ]
+  },
+  {
+   "person": "nicholas-p-scutari",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-22",
+   "seat": "District 22",
+   "party": "D",
+   "start": "2004-01-13",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/237/senator-scutari"
+   ],
+   "roles": [
+    {
+     "role": "director",
+     "title": "Senate President"
+    }
+   ]
+  },
+  {
+   "person": "douglas-j-steinhardt",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-23",
+   "seat": "District 23",
+   "party": "R",
+   "start": "2022-12-19",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/456/senator-steinhardt",
+    "https://www.njleg.state.nj.us/legislativepub/digest/121922.htm"
+   ]
+  },
+  {
+   "person": "parker-space",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-24",
+   "seat": "District 24",
+   "party": "R",
+   "start": "2024-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/473/senator-space"
+   ]
+  },
+  {
+   "person": "anthony-m-bucco",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-25",
+   "seat": "District 25",
+   "party": "R",
+   "start": "2019-10-24",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/419/senator-bucco",
+    "https://www.njleg.state.nj.us/legislativepub/digest/102419.htm"
+   ],
+   "roles": [
+    {
+     "title": "Republican Leader"
+    }
+   ]
+  },
+  {
+   "person": "joseph-pennacchio",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-26",
+   "seat": "District 26",
+   "party": "R",
+   "start": "2008-01-08",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/305/senator-pennacchio"
+   ],
+   "roles": [
+    {
+     "title": "Deputy Republican Leader"
+    }
+   ]
+  },
+  {
+   "person": "john-f-mckeon",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-27",
+   "seat": "District 27",
+   "party": "D",
+   "start": "2024-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/478/senator-mckeon"
+   ]
+  },
+  {
+   "person": "renee-c-burgess",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-28",
+   "seat": "District 28",
+   "party": "D",
+   "start": "2022-09-29",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/455/senator-burgess",
+    "https://www.njleg.state.nj.us/legislativepub/digest/092922.htm"
+   ]
+  },
+  {
+   "person": "m-teresa-ruiz",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-29",
+   "seat": "District 29",
+   "party": "D",
+   "start": "2008-01-08",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/287/senator-ruiz"
+   ],
+   "roles": [
+    {
+     "title": "Senate Majority Leader"
+    }
+   ]
+  },
+  {
+   "person": "john-j-burzichelli",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-3",
+   "seat": "District 3",
+   "party": "D",
+   "start": "2024-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/458/senator-burzichelli"
+   ]
+  },
+  {
+   "person": "robert-w-singer",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-30",
+   "seat": "District 30",
+   "party": "R",
+   "start": "1993-10-14",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/93/senator-singer",
+    "https://en.wikipedia.org/wiki/Robert_Singer_(American_politician)"
+   ],
+   "roles": [
+    {
+     "title": "Deputy Republican Leader"
+    }
+   ]
+  },
+  {
+   "person": "angela-v-mcknight",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-31",
+   "seat": "District 31",
+   "party": "D",
+   "start": "2024-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/483/senator-mcknight"
+   ]
+  },
+  {
+   "person": "raj-mukherji",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-32",
+   "seat": "District 32",
+   "party": "D",
+   "start": "2024-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/485/senator-mukherji"
+   ]
+  },
+  {
+   "person": "brian-p-stack",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-33",
+   "seat": "District 33",
+   "party": "D",
+   "start": "2008-01-08",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/306/senator-stack"
+   ]
+  },
+  {
+   "person": "britnee-n-timberlake",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-34",
+   "seat": "District 34",
+   "party": "D",
+   "start": "2024-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/490/senator-timberlake"
+   ]
+  },
+  {
+   "person": "benjie-e-wimberly",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-35",
+   "seat": "District 35",
+   "party": "D",
+   "start": "2025-01-30",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/499/senator-wimberly",
+    "https://www.njleg.state.nj.us/legislativepub/digest/013025.htm"
+   ]
+  },
+  {
+   "person": "paul-a-sarlo",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-36",
+   "seat": "District 36",
+   "party": "D",
+   "start": "2003-05-19",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/223/senator-sarlo",
+    "https://en.wikipedia.org/wiki/Paul_Sarlo"
+   ],
+   "roles": [
+    {
+     "title": "Deputy Majority Leader"
+    }
+   ]
+  },
+  {
+   "person": "gordon-m-johnson",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-37",
+   "seat": "District 37",
+   "party": "D",
+   "start": "2022-01-11",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/434/senator-johnson"
+   ],
+   "roles": [
+    {
+     "title": "Assistant Majority Leader"
+    }
+   ]
+  },
+  {
+   "person": "joseph-a-lagana",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-38",
+   "seat": "District 38",
+   "party": "D",
+   "start": "2018-04-12",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/411/senator-lagana",
+    "https://www.njleg.state.nj.us/legislativepub/digest/041218.htm"
+   ]
+  },
+  {
+   "person": "holly-t-schepisi",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-39",
+   "seat": "District 39",
+   "party": "R",
+   "start": "2021-03-25",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/430/senator-schepisi",
+    "https://www.njleg.state.nj.us/legislativepub/digest/032521.htm"
+   ],
+   "roles": [
+    {
+     "title": "Conference Leader"
+    }
+   ]
+  },
+  {
+   "person": "paul-d-moriarty",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-4",
+   "seat": "District 4",
+   "party": "D",
+   "start": "2024-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/461/senator-moriarty"
+   ]
+  },
+  {
+   "person": "kristin-m-corrado",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-40",
+   "seat": "District 40",
+   "party": "R",
+   "start": "2017-10-05",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/392/senator-corrado",
+    "https://www.njleg.state.nj.us/legislativepub/digest/100517.htm"
+   ],
+   "roles": [
+    {
+     "title": "Ranking Member Judiciary Committee"
+    }
+   ]
+  },
+  {
+   "person": "nilsa-i-cruz-perez",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-5",
+   "seat": "District 5",
+   "party": "D",
+   "start": "2014-12-15",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/371/senator-cruz-perez",
+    "https://www.njleg.state.nj.us/legislativepub/digest/121514.htm"
+   ]
+  },
+  {
+   "person": "james-beach",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-6",
+   "seat": "District 6",
+   "party": "D",
+   "start": "2009-01-13",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/310/senator-beach",
+    "https://www.njleg.state.nj.us/legislativepub/digest/011309.htm"
+   ],
+   "roles": [
+    {
+     "title": "Deputy Majority Whip"
+    }
+   ]
+  },
+  {
+   "person": "troy-singleton",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-7",
+   "seat": "District 7",
+   "party": "D",
+   "start": "2018-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/395/senator-singleton"
+   ],
+   "roles": [
+    {
+     "title": "Majority Caucus Chair"
+    }
+   ]
+  },
+  {
+   "person": "latham-tiver",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-8",
+   "seat": "District 8",
+   "party": "R",
+   "start": "2024-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/464/senator-tiver"
+   ]
+  },
+  {
+   "person": "carmen-f-amato-jr",
+   "office": "state_senate",
+   "jurisdiction": "34",
+   "area": "34-ld-9",
+   "seat": "District 9",
+   "party": "R",
+   "start": "2024-01-09",
+   "basis": "official",
+   "sources": [
+    "https://www.njleg.state.nj.us/legislative-roster/465/senator-amato"
+   ]
+  },
+  {
+   "person": "donald-norcross",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-1",
+   "seat": "District 1",
+   "party": "D",
+   "start": "2014-11-12",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/N000188",
+    "https://norcross.house.gov",
+    "https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house-district1.pdf"
+   ]
+  },
+  {
+   "person": "lamonica-mciver",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-10",
+   "seat": "District 10",
+   "party": "D",
+   "start": "2024-09-18",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/M001229",
+    "https://mciver.house.gov",
+    "https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house-district10.pdf"
+   ]
+  },
+  {
+   "person": "analilia-mejia",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-11",
+   "seat": "District 11",
+   "party": "D",
+   "start": "2026-04-20",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/M001246",
+    "https://mejia.house.gov",
+    "https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house-district11.pdf"
+   ]
+  },
+  {
+   "person": "adam-hamawy",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-12",
+   "seat": "District 12",
+   "party": "D",
+   "start": "2027-01-03",
+   "basis": "official",
+   "sources": [
+    "https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house-district12.pdf"
+   ]
+  },
+  {
+   "person": "bonnie-watson-coleman",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-12",
+   "seat": "District 12",
+   "party": "D",
+   "start": "2015-01-06",
+   "end": "2027-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/W000822",
+    "https://watsoncoleman.house.gov",
+    "https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house-district12.pdf"
+   ]
+  },
+  {
+   "person": "jefferson-van-drew",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-2",
+   "seat": "District 2",
+   "party": "R",
+   "start": "2019-01-03",
+   "end": "2027-01-03",
+   "basis": "official",
+   "notes": "Elected in 2018 as a Democrat; became a Republican on December 19, 2019.",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/V000133",
+    "https://vandrew.house.gov",
+    "https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house-district2.pdf"
+   ]
+  },
+  {
+   "person": "zack-mullock",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-2",
+   "seat": "District 2",
+   "party": "D",
+   "start": "2027-01-03",
+   "basis": "official",
+   "sources": [
+    "https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house-district2.pdf"
+   ]
+  },
+  {
+   "person": "herbert-c-conaway-jr",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-3",
+   "seat": "District 3",
+   "party": "D",
+   "start": "2025-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/C001136",
+    "https://conaway.house.gov",
+    "https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house-district3.pdf"
+   ]
+  },
+  {
+   "person": "christopher-h-smith",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-4",
+   "seat": "District 4",
+   "party": "R",
+   "start": "1981-01-05",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/S000522",
+    "https://chrissmith.house.gov",
+    "https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house-district4.pdf"
+   ]
+  },
+  {
+   "person": "josh-gottheimer",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-5",
+   "seat": "District 5",
+   "party": "D",
+   "start": "2017-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/G000583",
+    "https://gottheimer.house.gov",
+    "https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house-district5.pdf"
+   ]
+  },
+  {
+   "person": "frank-pallone-jr",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-6",
+   "seat": "District 6",
+   "party": "D",
+   "start": "1993-01-05",
+   "basis": "official",
+   "notes": "In the House since November 8, 1988, from District 3 until District 6 in January 1993.",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/P000034",
+    "https://pallone.house.gov",
+    "https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house-district6.pdf"
+   ]
+  },
+  {
+   "person": "rebecca-bennett",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-7",
+   "seat": "District 7",
+   "party": "D",
+   "start": "2027-01-03",
+   "basis": "official",
+   "sources": [
+    "https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house-district7.pdf"
+   ]
+  },
+  {
+   "person": "thomas-h-kean-jr",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-7",
+   "seat": "District 7",
+   "party": "R",
+   "start": "2023-01-03",
+   "end": "2027-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/K000398",
+    "https://kean.house.gov",
+    "https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house-district7.pdf"
+   ]
+  },
+  {
+   "person": "rob-menendez",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-8",
+   "seat": "District 8",
+   "party": "D",
+   "start": "2023-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/M001226",
+    "https://menendez.house.gov",
+    "https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house-district8.pdf"
+   ]
+  },
+  {
+   "person": "nellie-pou",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-9",
+   "seat": "District 9",
+   "party": "D",
+   "start": "2025-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/P000621",
+    "https://pou.house.gov",
+    "https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house-district9.pdf"
+   ]
+  },
+  {
+   "person": "andy-kim",
+   "office": "us_senate",
+   "jurisdiction": "34",
+   "area": "34",
+   "party": "D",
+   "start": "2024-12-09",
+   "basis": "official",
+   "notes": "Represented House District 3 from January 3, 2019, to December 8, 2024.",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/K000394",
+    "https://www.kim.senate.gov"
+   ]
+  },
+  {
+   "person": "cory-a-booker",
+   "office": "us_senate",
+   "jurisdiction": "34",
+   "area": "34",
+   "party": "D",
+   "start": "2013-10-31",
+   "basis": "official",
+   "notes": "Re-elected November 3, 2026, to a term that runs to January 3, 2033.",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/B001288",
+    "https://www.booker.senate.gov",
+    "https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-senate.pdf"
+   ]
+  },
   {
    "person": "art-schenker",
    "office": "county_commissioner",

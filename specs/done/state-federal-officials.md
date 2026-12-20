@@ -1,5 +1,12 @@
 # State and federal officials from the `electeds` project
 
+**Done 2026-12-20**, from `electeds@48eca4f`: 413 people (300 before). As specced, plus:
+
+- `districts_34017.json` no longer carries officials' names at all.
+- The "District 12" seat label is dropped for legislative and congressional districts, where the linked district already says it.
+- No redirects for the three changed addresses: only the dev site had the old ones.
+- Not done here: Atlantic's and Essex's commissioner-district outlines ("Also available", below).
+
 From the `electeds` project, 2026-12-20. It now has everyone this site shows: the governor and lieutenant governor, all 120 legislators, and New Jersey's members of Congress, on top of the counties and Hudson's towns ([electeds.hccs.dev/nj][nj]). So all officials here can come from the one snapshot, and two other readers can go.
 
 If the code has moved to `~/c/cdf/www` by the time this is picked up, it applies there unchanged.

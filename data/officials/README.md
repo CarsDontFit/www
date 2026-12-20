@@ -1,6 +1,6 @@
-# NJ county and municipal officials
+# NJ elected officials
 
-[`electeds_34.json`] is a copy, at one commit, of the people and terms in the [electeds] project ([electeds.hccs.dev]): commissioners, executives and sheriffs in all 21 counties, and mayors and councils in Hudson County's 12 towns. Corrections go there, not here; each place's file there has its sources and notes on gaps and conflicts. This file records that commit (`sha`) and each place's `as_of` date and sources.
+[`electeds_34.json`] is a copy, at one commit, of the people and terms in the [electeds] project ([electeds.hccs.dev]): the governor and lieutenant governor, the state legislature and members of Congress; commissioners, executives and sheriffs in all 21 counties; and mayors and councils in Hudson County's 12 towns. Corrections go there, not here; each place's file there has its sources and notes on gaps and conflicts. This file records that commit (`sha`) and each place's `as_of` date and sources.
 
 To pick up changes:
 
@@ -9,8 +9,6 @@ hhvs electeds-snapshot ../electeds  # a clone of hudcostreets/electeds; `-r` pic
 hhvs electeds                       # → www/public/data/electeds_34.json
 hhvs sources                        # → www/public/data/sources.json
 ```
-
-Members of Congress come from [@unitedstates/congress-legislators][congress-legislators]; state legislators and the governor still come from Hudson's precinct layer, so only Hudson's legislative districts (29, 31, 32, 33) have names.
 
 ## Districted counties
 
@@ -32,7 +30,6 @@ NJOGIS layer fields: `OBJECTID, CONGR_DIST, LEGIS_DIST, COCOM_DIST, ELECD_KEY, C
 [`electeds_34.json`]: electeds_34.json
 [electeds]: https://github.com/hudcostreets/electeds
 [electeds.hccs.dev]: https://electeds.hccs.dev
-[congress-legislators]: https://github.com/unitedstates/congress-legislators
 [wiki-bocc]: https://en.wikipedia.org/wiki/Board_of_County_Commissioners_(New_Jersey)
 [njogis-ed]: https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Election_Districts_for_New_Jersey/FeatureServer/0
 [hudson-cd]: https://services3.arcgis.com/Stu7jwuXrnM0myT0/arcgis/rest/services/Hudson_County_Commissioner_Districts/FeatureServer/4

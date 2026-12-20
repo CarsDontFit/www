@@ -25,12 +25,9 @@ function SourceLinks({ ids, sources }: { ids: string[]; sources: SourcesFile | n
   for (const id of ids) {
     const place = sources.places[id]
     if (place) links.push(...place.sources)
-    else if (id.startsWith('http')) {
+    else {
       const { hostname: host } = new URL(id)
       links.push({ host, url: id, refused: sources.refusedHosts.includes(host) })
-    } else {
-      const s = sources.sources[id]
-      if (s?.url) links.push({ label: s.label, url: s.url })
     }
   }
   return links.length ? <span className="src-links">Sources: <LinkGroups links={links} /></span> : null
@@ -112,7 +109,7 @@ function ElectedView({ slug, person, jf, el }: { slug: string; person: Person; j
       </section>
       <p className="muted coverage">
         Officials data as of {fmtDate(el.asOf)}. <Link href="/sources">Sources and methods</Link>.
-        {person.electeds && <>{' '}<a href={`https://electeds.hccs.dev/people/${slug}`} target="_blank" rel="noreferrer">This record on electeds.hccs.dev</a>.</>}
+        {' '}<a href={`https://electeds.hccs.dev/people/${slug}`} target="_blank" rel="noreferrer">This record on electeds.hccs.dev</a>.
       </p>
     </>
   )
