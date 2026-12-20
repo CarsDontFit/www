@@ -39,7 +39,7 @@ hhvs export
 hhvs transit
 
 # Run the dev server
-cd www && pnpm dev              # http://localhost:7366
+cd www && pnpm dev              # http://localhost:5592
 ```
 
 `CENSUS_API_KEY` (free, sign up at [api.census.gov/data/key_signup.html])
