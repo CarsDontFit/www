@@ -3,23 +3,8 @@ import { FloatingPortal, flip, offset, shift, useFloating, useHover, useInteract
 import { idOf, kindOf, roleLabel, roleStatus, seatsFor, type ElectedsFile, type JurisFile, type Seat } from '../lib/electeds'
 import type { DistrictLevel } from '../lib/params'
 import { Link } from '../lib/route'
-import { fmtDate } from '../pages/shared'
-
-const SUFFIX = /,?\s+(Jr\.?|Sr\.?|II|III|IV)$/
-
-/** Two-word surnames, which a name alone doesn't tell from a middle name. */
-const SURNAMES: Record<string, string> = {
-  'bonnie-watson-coleman': 'Watson Coleman',
-  'eliana-pintor-marin': 'Pintor Marin',
-  'jefferson-van-drew': 'Van Drew',
-}
-
-/** "Thomas H. Kean Jr." → ["TK", "Kean"]. */
-function shortName(slug: string, name: string): [initials: string, last: string] {
-  const words = name.replace(SUFFIX, '').split(/\s+/)
-  const last = SURNAMES[slug] ?? words.at(-1)!
-  return [words[0][0] + last[0], last]
-}
+import { termShort } from '../lib/terms'
+import Avatar, { lastName } from './Avatar'
 
 /** One official: portrait (or initials), ringed by party, and last name. */
 function Face({ seat: { slug, person, role }, current }: { seat: Seat; current: boolean }) {
@@ -30,17 +15,13 @@ function Face({ seat: { slug, person, role }, current }: { seat: Seat; current: 
     middleware: [offset(6), flip(), shift({ padding: 8 })],
   })
   const { getReferenceProps, getFloatingProps } = useInteractions([useHover(context)])
-  const [initials, last] = shortName(slug, person.name)
   const upcoming = roleStatus(role) === 'upcoming'
-  const cls = ['face', person.party && `face-${person.party.toLowerCase()}`, upcoming && 'upcoming', current && 'current']
   return (
     <>
       <span ref={refs.setReference} {...getReferenceProps()}>
-        <Link href={`/e/${slug}`} keepMap className={cls.filter(Boolean).join(' ')} aria-label={person.name} aria-current={current ? 'page' : undefined}>
-          <span className="face-img">
-            {person.photo ? <img src={person.photo.url} alt="" loading="lazy" /> : initials}
-          </span>
-          <span className="face-name">{last}</span>
+        <Link href={`/e/${slug}`} keepMap className={`face ${current ? 'current' : ''}`} aria-label={person.name} aria-current={current ? 'page' : undefined}>
+          <Avatar slug={slug} person={person} upcoming={upcoming} />
+          <span className="face-name">{lastName(slug, person)}</span>
         </Link>
       </span>
       {open && (
@@ -48,7 +29,7 @@ function Face({ seat: { slug, person, role }, current }: { seat: Seat; current: 
           <div ref={refs.setFloating} className="toggle-tooltip" style={floatingStyles} {...getFloatingProps()}>
             <strong>{person.name}</strong>{person.party && ` (${person.party})`}<br />
             {roleLabel(role)}
-            {upcoming && role.since && <><br />takes office {fmtDate(role.since)}</>}
+            <br />{termShort(slug, role)}
           </div>
         </FloatingPortal>
       )}

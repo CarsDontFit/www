@@ -25,15 +25,19 @@ export const levelParam = codeParam<GeoLevel>('cousub', [
   ['place', 'p'],
 ])
 
-// ?mv=cf|v4|pc|id (default cf → omitted)
-// Map-view metric: which value to color the choropleth by. `distinct` (district
-// levels only) shows no value: each district just differs from its neighbors.
-export type MapMetric = 'cf' | 'v4' | 'pcap'
+// ?mv=cf|v4|pc|r|fb|id (default cf → omitted)
+// Map-view metric: which value to color the choropleth by. `rail` / `freq` (NJ)
+// are the share of homes near a rail station / a frequent bus. `distinct`
+// (district levels only) shows no value: each district just differs from its
+// neighbors.
+export type MapMetric = 'cf' | 'v4' | 'pcap' | 'rail' | 'freq'
 export type MapColor = MapMetric | 'distinct'
 export const mapColorParam = codeParam<MapColor>('cf', [
   ['cf', 'cf'],
   ['v4', 'v4'],
   ['pcap', 'pc'],
+  ['rail', 'r'],
+  ['freq', 'fb'],
   ['distinct', 'id'],
 ])
 
@@ -155,11 +159,11 @@ export const opacityParam: Param<number> = {
   },
 }
 
-// ?b=<letters> — boundary overlays drawn over the choropleth:
-// c = county, m = municipality; NJ only: w = ward, l / d = legislative /
-// congressional district. `-` = none. Omitted = the page's default.
-export type Border = 'c' | 'm' | 'w' | 'l' | 'd'
-export const BORDERS: Border[] = ['c', 'm', 'w', 'l', 'd']
+// ?b=<letters> — lines drawn over the choropleth: c = county, m = municipality;
+// NJ only: w = ward, l / d = legislative / congressional district, r = rail.
+// `-` = none. Omitted = the default for the map's level.
+export type Border = 'c' | 'm' | 'w' | 'l' | 'd' | 'r'
+export const BORDERS: Border[] = ['c', 'm', 'w', 'l', 'd', 'r']
 export const bordersParam: Param<Border[] | undefined> = {
   encode: (v) => v && (BORDERS.filter((b) => v.includes(b)).join('') || '-'),
   decode: (e) => (e === undefined ? undefined : BORDERS.filter((b) => e.includes(b))),

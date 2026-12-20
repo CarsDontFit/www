@@ -5,9 +5,11 @@ import { usePolygons, type PolygonFeature } from '../lib/usePolygons'
 import { useJson } from '../lib/useJson'
 import {
   idOf, jurisCrumb, jurisTitle, kindOf, polygonsUrl, roleLabel, roleStatus,
-  type Juris, type JurisFile, type Seat,
+  type Juris, type JurisFile, type Role, type Seat,
 } from '../lib/electeds'
-import { Link, navigate } from '../lib/route'
+import { Link, withMapSettings } from '../lib/route'
+import { fmtDate, nextElection, tenure } from '../lib/terms'
+import { openFromMap } from '../lib/useFocusToZoom'
 
 export const SITE_NAME: string = import.meta.env.VITE_SITE_NAME ?? 'Cars Don’t Fit'
 
@@ -98,7 +100,7 @@ export function useDrillClick(jf: JurisFile | null, pageKey: string) {
       : kind === 'muni' || kind === 'ward' ? [ward, muni, county]
       : [muni, county]
     const hit = order.find((k): k is string => !!k && !!j[k] && k !== pageKey)
-    if (hit) navigate(j[hit].path)
+    if (hit) openFromMap(withMapSettings(j[hit].path, { drill: true }))
   }, [jf, pageKey])
 }
 
@@ -128,17 +130,17 @@ export function PartyTag({ party }: { party?: string }) {
   return <span className={`party party-${party.toLowerCase()}`}>{party}</span>
 }
 
-export function fmtDate(ymd: string): string {
-  const [y, m, d] = ymd.split('-').map(Number)
-  return new Date(y, m - 1, d).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
-}
-
-export function TermNote({ since, until, observed }: { since?: string; until?: string; observed?: string }) {
-  const status = roleStatus({ office: '', juris: '', src: [], since, until })
+/** When someone took office, how long that's been, and what's next for the seat. */
+export function TermNote({ slug, role }: { slug: string; role: Role }) {
+  const { since, until, observed } = role
+  const status = roleStatus(role)
+  const next = nextElection(slug, role)
   if (status === 'upcoming' && since) return <span className="term upcoming">takes office {fmtDate(since)}</span>
   const parts = [
-    since ? `since ${fmtDate(since)}` : observed && status === 'current' && `in office as of ${fmtDate(observed)}`,
-    until && (status === 'past' ? `until ${fmtDate(until)}` : `term ends ${fmtDate(until)}`),
+    since ? `since ${fmtDate(since)}${status === 'current' ? ` (${tenure(since)})` : ''}`
+      : observed && status === 'current' && `in office as of ${fmtDate(observed)}`,
+    until && (status === 'past' ? `until ${fmtDate(until)}` : `leaves ${fmtDate(until)}`),
+    next && `next election ${fmtDate(next)}`,
   ].filter(Boolean)
   return parts.length ? <span className="term">{parts.join(' · ')}</span> : null
 }
@@ -156,7 +158,7 @@ export function SeatList({ seats, showJuris, juris }: { seats: Seat[]; showJuris
           {showJuris && juris?.[role.juris] && (
             <Link href={juris[role.juris].path} className="seat-juris">{jurisTitle(juris, role.juris)}</Link>
           )}
-          <TermNote since={role.since} until={role.until} />
+          <TermNote slug={slug} role={role} />
         </li>
       ))}
     </ul>

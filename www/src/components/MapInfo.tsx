@@ -1,6 +1,9 @@
 import type { ReactNode } from 'react'
 import { STATE_FIPS, idOf, kindOf, roleStatus, type JurisKind, type Seat } from '../lib/juris'
 import { Link } from '../lib/route'
+import { termShort } from '../lib/terms'
+import type { Transit } from '../lib/transit'
+import Avatar from './Avatar'
 import type { RegionMetric } from './MapExplorer'
 
 /** Rows of officials: ["Council", [{ name, slug }, …]]. */
@@ -16,7 +19,10 @@ export interface Band {
   stats?: BandStats | null
   /** e.g. "≈ 7 tracts" when the stats are approximated from finer units. */
   note?: string
+  transit?: Transit
   officials: OfficialRows
+  /** A district's members, incoming ones too: shown instead of `officials`. */
+  members?: Seat[]
 }
 
 /** The region under the cursor, at the map's own level. */
@@ -25,26 +31,62 @@ export interface Hovered {
   kind: JurisKind | 'unit'
   title: string
   metric?: RegionMetric
+  transit?: Transit
   officials: OfficialRows
+  members?: Seat[]
   /** Finer than the selected region, and outside it. */
   outside: boolean
 }
 
 const pct = (v: number) => `${(v * 100).toFixed(1)}%`
+const pct0 = (v: number) => `${(v * 100).toFixed(v > 0 && v < 0.1 ? 1 : 0)}%`
+
+const Row = ({ label, value }: { label: string; value?: string }) => (
+  <div className="mi-row"><span>{label}</span><span>{value ?? '–'}</span></div>
+)
+
+/** How many homes are near transit. */
+function TransitRows({ t }: { t: Transit }) {
+  return (
+    <div className="mi-transit">
+      <Row label="homes ≤ ½ mi from rail" value={pct0(t.rail)} />
+      <Row label="typical home to rail" value={`${t.railMi < 10 ? t.railMi.toFixed(1) : Math.round(t.railMi)} mi`} />
+      <Row label="homes ≤ ¼ mi from a bus" value={pct0(t.bus)} />
+      <Row label="… from a frequent bus" value={pct0(t.freq)} />
+    </div>
+  )
+}
 
 /** Always the same rows, so they stay put from one region to the next. */
 function Stats({ m }: { m?: RegionMetric }) {
-  const row = (label: string, value: string | undefined) => (
-    <div className="mi-row"><span>{label}</span><span>{value ?? '–'}</span></div>
-  )
   return (
     <>
-      {row('car-free', m && `${pct(m.cf)} · ${m.cfHH.toLocaleString()}`)}
-      {row('4+ veh', m && `${pct(m.v4)} · ${m.v4HH.toLocaleString()}`)}
-      {row('vehicles', m && m.totalVeh.toLocaleString())}
-      {m && m.pcap > 0 && row('veh/person', m.pcap.toFixed(2))}
-      {row('total HH', m && m.total.toLocaleString())}
+      <Row label="car-free" value={m && `${pct(m.cf)} · ${m.cfHH.toLocaleString()}`} />
+      <Row label="4+ veh" value={m && `${pct(m.v4)} · ${m.v4HH.toLocaleString()}`} />
+      <Row label="vehicles" value={m && m.totalVeh.toLocaleString()} />
+      {m && m.pcap > 0 && <Row label="veh/person" value={m.pcap.toFixed(2)} />}
+      <Row label="total HH" value={m && m.total.toLocaleString()} />
     </>
+  )
+}
+
+/** A district's members: who they are, how long they've served, when they're up. */
+function Members({ seats, linked }: { seats: Seat[]; linked?: boolean }) {
+  return (
+    <ul className="mi-members">
+      {seats.map(({ slug, person, role }) => (
+        <li key={`${slug}:${role.office}`}>
+          <Avatar slug={slug} person={person} upcoming={roleStatus(role) === 'upcoming'} />
+          <span>
+            <span className="mi-who">
+              {linked ? <Link href={`/e/${slug}`} keepMap>{person.name}</Link> : person.name}
+              {person.party && ` (${person.party})`}
+            </span>
+            <span className="mi-sub">{OFFICE_SHORT[role.office] ?? role.office} · {termShort(slug, role)}</span>
+          </span>
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -66,7 +108,7 @@ function Officials({ rows, linked }: { rows: OfficialRows; linked?: boolean }) {
   )
 }
 
-function BandView({ band: { kind, label, stats, note, officials }, selected }: { band: Band; selected?: boolean }) {
+function BandView({ band: { kind, label, stats, note, transit, officials, members }, selected }: { band: Band; selected?: boolean }) {
   return (
     <div className={`mi-band mi-${selected ? 'selected' : kind}`}>
       <div className="mi-head">
@@ -80,7 +122,8 @@ function BandView({ band: { kind, label, stats, note, officials }, selected }: {
           {note && <> · {note}</>}
         </div>
       )}
-      <Officials rows={officials} linked={selected} />
+      {transit && <TransitRows t={transit} />}
+      {members ? <Members seats={members} linked={selected} /> : <Officials rows={officials} linked={selected} />}
     </div>
   )
 }
@@ -210,7 +253,8 @@ export default function MapInfo({
                 {hovered.outside && <span className="mi-tag">outside</span>}
               </div>
               <Stats m={hovered.metric} />
-              <Officials rows={hovered.officials} />
+              {hovered.transit && <TransitRows t={hovered.transit} />}
+              {hovered.members ? <Members seats={hovered.members} /> : <Officials rows={hovered.officials} />}
             </div>
           )}
           {bands.map((b) => <BandView key={b.kind} band={b} />)}

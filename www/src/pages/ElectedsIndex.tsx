@@ -4,7 +4,8 @@ import {
   type Juris, type Seat,
 } from '../lib/electeds'
 import { Link } from '../lib/route'
-import { Loading, SeatList, fmtDate, useDocTitle } from './shared'
+import { fmtDate } from '../lib/terms'
+import { Loading, SeatList, useDocTitle } from './shared'
 
 /** The county a jurisdiction belongs to (`null` for statewide / federal districts). */
 function countyOf(juris: Record<string, Juris>, key: string): string | null {

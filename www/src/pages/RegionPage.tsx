@@ -6,6 +6,7 @@ import {
 } from '../lib/electeds'
 import { Link } from '../lib/route'
 import DistrictBank from '../components/DistrictBank'
+import TransitSection from '../components/TransitSection'
 import { Crumbs, FocusMap, Loading, NotFound, SeatList, useDocTitle } from './shared'
 
 /** `/nj/…`: one jurisdiction (state, county, muni, ward, district). */
@@ -74,6 +75,7 @@ function RegionView({ jkey, jf, el }: { jkey: string; jf: JurisFile; el: Elected
       <section>
         <FocusMap jkey={jkey} jf={jf} />
       </section>
+      <TransitSection jkey={jkey} jf={jf} />
       <section>
         <div className="counters">
           <div className="counters-head">

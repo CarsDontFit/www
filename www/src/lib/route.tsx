@@ -4,23 +4,25 @@ import { notifyLocationChange } from 'use-prms'
 const PATH_EVENT = 'hhvs:path'
 
 /** Client-side navigation: push `href`, tell `use-prms` hooks the query
- *  changed, and re-render `usePath` subscribers. */
-export function navigate(href: string) {
+ *  changed, and re-render `usePath` subscribers. Starts at the top of the new
+ *  page, unless `keepScroll`. */
+export function navigate(href: string, { keepScroll = false } = {}) {
   if (href === location.pathname + location.search) return
   history.pushState(null, '', href)
   notifyLocationChange()
   window.dispatchEvent(new Event(PATH_EVENT))
-  window.scrollTo(0, 0)
+  if (!keepScroll) window.scrollTo(0, 0)
 }
 
 /** Map settings that carry over from one region's page to another's (not the
  *  camera, which reframes). */
 const MAP_PARAMS = ['mv', 'ml', 'b', 'op', 'h', '3d']
 
-/** `path`, with the current page's map settings. */
-export function withMapSettings(path: string): string {
+/** `path`, with the current page's map settings. `drill`: except the level,
+ *  for a page about something smaller. */
+export function withMapSettings(path: string, { drill = false } = {}): string {
   const here = new URLSearchParams(location.search)
-  const kept = new URLSearchParams(MAP_PARAMS.flatMap((k) => here.has(k) ? [[k, here.get(k)!]] : []))
+  const kept = new URLSearchParams(MAP_PARAMS.flatMap((k) => here.has(k) && !(drill && k === 'ml') ? [[k, here.get(k)!]] : []))
   return kept.size ? `${path}?${kept}` : path
 }
 

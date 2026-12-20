@@ -4,9 +4,11 @@ import {
   type ElectedsFile, type JurisFile, type Person,
 } from '../lib/electeds'
 import { Link } from '../lib/route'
+import { fmtDate } from '../lib/terms'
 import DistrictBank from '../components/DistrictBank'
+import TransitSection from '../components/TransitSection'
 import {
-  FocusMap, LinkGroups, Loading, NotFound, PartyTag, TermNote, fmtDate, useDocTitle, useSources,
+  FocusMap, LinkGroups, Loading, NotFound, PartyTag, TermNote, useDocTitle, useSources,
   type SourceLink, type SourcesFile,
 } from './shared'
 
@@ -74,7 +76,7 @@ function ElectedView({ slug, person, jf, el }: { slug: string; person: Person; j
               <li key={`${r.office}:${r.juris}:${r.since ?? ''}`} className={`role-${roleStatus(r)}`}>
                 <strong>{roleLabel(r)}</strong>
                 {' · '}<Link href={juris[r.juris].path}>{jurisTitle(juris, r.juris)}</Link>
-                {' '}<TermNote since={r.since} until={r.until} observed={r.observed} />
+                {' '}<TermNote slug={slug} role={r} />
                 {r.note && <div className="role-note">{sentence(r.note)}</div>}
                 {r.basis === 'secondary' && (
                   <div className="role-note">From election results and news; not confirmed on an official page yet.</div>
@@ -109,6 +111,7 @@ function ElectedView({ slug, person, jf, el }: { slug: string; person: Person; j
           <CounterGrid stats={{ households: j.hh, vehicles: j.veh, carFree: j.cf, year: jf.year, approx }} range={range} />
         </div>
       </section>
+      <TransitSection jkey={primary.juris} jf={jf} />
       {(kind === 'ld' || kind === 'cd') && <DistrictBank kind={kind} jf={jf} el={el} district={primary.juris} person={slug} />}
       <p className="muted coverage">
         Officials data as of {fmtDate(el.asOf)}. <Link href="/sources">Sources and methods</Link>.

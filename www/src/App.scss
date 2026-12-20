@@ -7,6 +7,8 @@
   --text-muted: #a0a0b0;
   --link: #6b9fd4;
   --border: #2a2a4a;
+  --map-label: #fff;
+  --map-halo: #10131c;
   --plot-bg: rgba(0,0,0,0);
   --plot-font: #ccc;
   --plot-grid: #333;
@@ -31,6 +33,8 @@
   --text-muted: #666;
   --link: #4a6fa5;
   --border: #eee;
+  --map-label: #14181f;
+  --map-halo: #fff;
   --plot-bg: rgba(0,0,0,0);
   --plot-font: #444;
   --plot-grid: #e5e5e5;
@@ -55,6 +59,8 @@
     --text-muted: #666;
     --link: #4a6fa5;
     --border: #eee;
+    --map-label: #14181f;
+    --map-halo: #fff;
     --plot-bg: rgba(0,0,0,0);
     --plot-font: #444;
     --plot-grid: #e5e5e5;
@@ -178,8 +184,14 @@
   pointer-events: none;
 }
 
-// Shown briefly when a plain scroll passes over the map (`useWheelZoomGate`).
-.map-wheel-hint {
+// Until it's clicked, a map lets scrolls and one-finger drags move the page
+// (`useFocusToZoom`). deck.gl sets `touch-action: none` inline, hence the
+// `!important`.
+.map-canvas:not(.focused) :is(#deckgl-wrapper, .deck-events-root, canvas) { touch-action: pan-x pan-y !important; }
+.map-canvas.focused { border-color: var(--link); box-shadow: 0 0 0 2px color-mix(in srgb, var(--link) 55%, transparent); }
+
+// What a scroll or click on the map does, shown briefly when that changes.
+.map-hint {
   position: absolute;
   bottom: 1.6rem;
   left: 50%;
@@ -191,6 +203,7 @@
   font-size: .85rem;
   white-space: nowrap;
   pointer-events: none;
+  z-index: 8;
   opacity: 0;
   transition: opacity .25s;
 
@@ -264,6 +277,16 @@
     .mi-name { font-weight: 600; }
     .mi-cf { font-variant-numeric: tabular-nums; white-space: nowrap; }
   }
+  .mi-transit { margin-top: .2rem; padding-top: .2rem; border-top: 1px dashed var(--border); }
+  .mi-members {
+    --avatar: 28px;
+    list-style: none;
+    margin: .3rem 0 0;
+    padding: 0;
+    li { display: flex; align-items: center; gap: .45rem; padding: .12rem 0; line-height: 1.25; }
+    li > span:last-child { display: flex; flex-direction: column; min-width: 0; }
+    .mi-who { font-size: .78rem; }
+  }
   .mi-sub { color: var(--text-muted); font-size: .72rem; font-variant-numeric: tabular-nums; }
   .mi-official {
     display: flex;
@@ -280,10 +303,8 @@
   left: .6rem;
   bottom: .6rem;
   z-index: 10;
-  display: flex;
-  align-items: center;
-  gap: .4rem;
-  padding: .35rem .55rem;
+  max-width: 250px;
+  padding: .45rem .6rem;
   background: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: 5px;
@@ -291,23 +312,63 @@
   color: var(--text);
   pointer-events: none;
 
-  .lg-title {
-    font-weight: 600;
-    margin-right: .15rem;
-  }
-  .lg-lo, .lg-hi { color: var(--text-muted); }
-  .lg-bar {
-    display: inline-block;
-    width: 110px;
-    height: 9px;
-    border-radius: 2px;
-  }
-  .lg-height {
+  .lg-title { font-weight: 600; }
+  .lg-scale { margin-top: .25rem; }
+  .lg-bar { height: 9px; border-radius: 2px; }
+  .lg-ticks {
+    display: flex;
+    justify-content: space-between;
+    margin-top: .1rem;
     color: var(--text-muted);
-    border-left: 1px solid var(--border);
-    padding-left: .45rem;
-    margin-left: .1rem;
+    font-size: .68rem;
+    font-variant-numeric: tabular-nums;
   }
+  .lg-note { color: var(--text-muted); font-size: .68rem; }
+  .lg-lines {
+    list-style: none;
+    margin: .35rem 0 0;
+    padding: 0;
+    li { display: flex; align-items: center; gap: .4rem; line-height: 1.45; }
+    svg { flex: none; }
+  }
+  &.docked {
+    position: static;
+    max-width: none;
+    .lg-lines { display: flex; flex-wrap: wrap; gap: 0 .9rem; }
+  }
+}
+
+// Region names over the map (`MapLabels`).
+.map-labels {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+}
+.map-label {
+  --avatar: 30px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  text-align: center;
+  color: var(--map-label);
+  font-size: .75rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  // Legible over any fill.
+  text-shadow: 0 0 2px var(--map-halo), 0 0 3px var(--map-halo), 0 0 4px var(--map-halo), 0 0 6px var(--map-halo);
+  .ml-head { font-weight: 700; }
+  .ml-value { margin-left: .35em; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .ml-seats {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 2px;
+    > span { display: flex; flex-direction: column; align-items: center; }
+  }
+  .ml-names > span { width: 64px; }
+  .ml-who { max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-size: .65rem; }
 }
 
 .map-toolbar {
@@ -530,28 +591,35 @@
     &:hover { text-decoration: underline; }
   }
 }
-.face {
+// An official's portrait or initials (`Avatar`), ringed by party.
+.avatar {
   --ring: var(--text-muted);
+  flex: none;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--avatar, 38px);
+  height: var(--avatar, 38px);
+  overflow: hidden;
+  border: 2px solid var(--ring);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--ring) 35%, var(--bg-surface));
+  color: var(--text);
+  font-size: calc(var(--avatar, 38px) * .32);
+  font-weight: 600;
+  text-shadow: none;
+  img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  &.avatar-d { --ring: #4f83d1; }
+  &.avatar-r { --ring: #cf5252; }
+  &.upcoming { border-style: dashed; }
+}
+.face {
   display: flex;
   flex-direction: column;
   align-items: center;
   width: 48px;
   color: var(--text);
   text-decoration: none;
-  .face-img {
-    display: grid;
-    place-items: center;
-    box-sizing: border-box;
-    width: 38px;
-    height: 38px;
-    overflow: hidden;
-    border: 2px solid var(--ring);
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--ring) 22%, transparent);
-    font-size: .75rem;
-    font-weight: 600;
-    img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-  }
   .face-name {
     max-width: 100%;
     overflow: hidden;
@@ -560,12 +628,9 @@
     font-size: .62rem;
     color: var(--text-muted);
   }
-  &.face-d { --ring: #4f83d1; }
-  &.face-r { --ring: #cf5252; }
-  &.upcoming .face-img { border-style: dashed; }
   &:hover .face-name { color: var(--link); }
   &.current {
-    .face-img { box-shadow: 0 0 0 2px rgb(255, 225, 60); }
+    .avatar { box-shadow: 0 0 0 2px rgb(255, 225, 60); }
     .face-name { color: var(--text); font-weight: 600; }
   }
 }
@@ -577,7 +642,40 @@
     li { gap: 0; padding: .25rem 0; }
     .bank-n { width: 1.5rem; font-size: .9rem; }
   }
-  .face { width: 41px; .face-img { width: 34px; height: 34px; } }
+  .face { --avatar: 34px; width: 41px; }
+}
+
+// Transit next to car ownership (`TransitSection`).
+.transit {
+  .transit-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: .75rem 1rem;
+  }
+  .tile-v { font-size: 1.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .tile-l { font-size: .85rem; line-height: 1.3; }
+  .tile-nj { color: var(--text-muted); font-size: .75rem; }
+  .stations { margin: .9rem 0 .5rem; font-size: .9rem; }
+  .routes {
+    margin-top: .5rem;
+    border-collapse: collapse;
+    font-size: .85rem;
+    th { text-align: left; font-weight: 600; color: var(--text-muted); font-size: .75rem; }
+    th, td { padding: .2rem .9rem .2rem 0; border-bottom: 1px solid var(--border); }
+    .num { text-align: right; font-variant-numeric: tabular-nums; padding-right: 0; padding-left: .9rem; }
+    .route-id { font-weight: 600; }
+  }
+  .show-all {
+    margin-top: .35rem;
+    padding: 0;
+    background: none;
+    border: none;
+    color: var(--link);
+    font: inherit;
+    font-size: .85rem;
+    cursor: pointer;
+    &:hover { text-decoration: underline; }
+  }
 }
 
 .subregions {

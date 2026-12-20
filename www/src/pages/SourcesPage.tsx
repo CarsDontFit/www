@@ -1,6 +1,7 @@
 import { useJuris } from '../lib/electeds'
 import { Link } from '../lib/route'
-import { LinkGroups, Loading, fmtDate, useDocTitle, useSources, type SourceEntry } from './shared'
+import { fmtDate } from '../lib/terms'
+import { LinkGroups, Loading, useDocTitle, useSources, type SourceEntry } from './shared'
 
 const AUTOMATED: Record<SourceEntry['automated'], string> = {
   ok: 'automated fetch OK',
@@ -93,6 +94,13 @@ export default function SourcesPage() {
           <li>
             <strong>Who represents a place</strong>: a municipality or ward lists the districts holding at least 1% of
             its 2020 housing units.
+          </li>
+          <li>
+            <strong>Transit near homes</strong>: each 2020 Census block's housing units are measured from its internal
+            point, in a straight line, to the nearest rail station (½ mile, about a 10-minute walk) and to bus stops
+            (¼ mile). Walks are longer than that where a river, highway or rail yard is in the way. A stop is
+            "frequent" if 4 or more buses an hour leave it between 9am and 4pm on a weekday, all routes together, in
+            one direction. These are schedules, not what actually ran.
           </li>
           <li>
             <strong>Shorelines</strong>: Census boundaries extend into rivers and bays; NJ maps erase water bodies of
