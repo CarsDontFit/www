@@ -269,11 +269,13 @@ def build_wards(
     out_dir: Path,
     pct: float,
     force: bool,
+    tract_year: int = 2024,
 ) -> Path:
     """Build `wards_<state>.json`: one polygon per municipal ward.
 
     Each ward is keyed `<cousubGeoid>-<ward>`, joined to `munis`
-    (`munis.json` rows) by name within its county.
+    (`munis.json` rows) by name within its county. Needs the state's tract
+    polygons (`hhvs polygons -l tract`), whose shoreline the wards share.
     """
     import json
 
@@ -362,10 +364,22 @@ def build_wards(
     # The unclipped `merged` feeds the block crosswalk (`apportion`); the map
     # layer is clipped to the shoreline.
     water = areawater_zips(state_fips)
+    simplified = tmp_dir / f"wards_{state_fips}_simplified.geojson"
     _mapshaper(
         "-i", str(merged), *map(str, water), "combine-files",
         *_erase_water_args(merged.stem, water),
         "-simplify", "weighted", f"{pct}", "keep-shapes", f"target={merged.stem}",
+        "-o", "format=geojson", f"target={merged.stem}", str(simplified),
+    )
+    # Then to the simplified tracts the map fills: those drop narrow piers,
+    # which would otherwise leave ward outlines running over bare water.
+    # (Separate run: `-simplify` would simplify the tracts' arcs again.)
+    tracts = output_path("tract", tract_year, state_fips, out_dir)
+    tract_layer = next(iter(json.loads(tracts.read_text())["objects"]))
+    _mapshaper(
+        "-i", str(simplified), str(tracts), "combine-files",
+        "-clip", tract_layer, f"target={simplified.stem}",
+        "-rename-layers", merged.stem, f"target={simplified.stem}",
         "-o", "format=topojson", "id-field=GEOID", "precision=0.00001", f"target={merged.stem}", str(out),
     )
     n_munis = len({f["properties"]["MUNI"] for f in features})
