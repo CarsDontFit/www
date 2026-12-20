@@ -335,10 +335,9 @@
 
   .counters-head {
     display: flex;
-    justify-content: space-between;
     align-items: baseline;
     flex-wrap: wrap;
-    gap: .5rem;
+    gap: .35rem .75rem;
   }
   .crumbs {
     font-size: 1rem;
@@ -385,6 +384,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .frac { font-size: .7em; color: var(--text-muted); }
     .label { font-size: .9rem; }
     .rate { font-size: .75rem; color: var(--text-muted); margin-top: .15rem; }
   }

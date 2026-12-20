@@ -91,8 +91,26 @@ export function CounterRange({ range, presets }: { range: CounterRangeState; pre
   )
 }
 
+/** Totals under this show hundredths while they tick. */
+const FRACTION_BELOW = 1e8
+
+/**
+ * A counter's value. Small running totals tick too slowly in whole units to
+ * look alive, so they get hundredths; a fixed range (`live` false) doesn't
+ * tick, and big totals move fast enough (and are long enough) without.
+ */
+function CounterValue({ value, live, prefix, suffix }: { value: number; live: boolean; prefix?: string; suffix?: string }) {
+  const [whole, frac] = fmt(value, live && value < FRACTION_BELOW ? 2 : 0).split('.')
+  return (
+    <div className="value">
+      {prefix}{whole}{frac && <span className="frac">.{frac}</span>}{suffix}
+    </div>
+  )
+}
+
 /** Running totals: each counter = vehicles × per-vehicle annual rate × years. */
-export function CounterGrid({ stats, years }: { stats: CounterStats; years: number }) {
+export function CounterGrid({ stats, range }: { stats: CounterStats; range: CounterRangeState }) {
+  const { years, until } = range
   return (
     <>
       <div className="counter-grid">
@@ -100,7 +118,7 @@ export function CounterGrid({ stats, years }: { stats: CounterStats; years: numb
           const perYear = stats.vehicles * c.perVehicle
           return (
             <div key={c.key} className="counter">
-              <div className="value">{c.prefix}{fmt(perYear * years)}{c.suffix}</div>
+              <CounterValue value={perYear * years} live={!until} prefix={c.prefix} suffix={c.suffix} />
               <div className="label">{c.label}</div>
               <div className="rate">
                 ≈ {c.prefix}{fmtBig(perYear)}{c.suffix}/yr · {c.basis}

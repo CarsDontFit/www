@@ -4,7 +4,7 @@ import type { MapLevel } from '../lib/params'
 import { usePolygons, type PolygonFeature } from '../lib/usePolygons'
 import { useJson } from '../lib/useJson'
 import {
-  idOf, jurisTitle, kindOf, polygonsUrl, roleLabel, roleStatus,
+  idOf, jurisCrumb, jurisTitle, kindOf, polygonsUrl, roleLabel, roleStatus,
   type Juris, type JurisFile, type Seat,
 } from '../lib/electeds'
 import { Link, navigate } from '../lib/route'
@@ -84,7 +84,7 @@ export function Crumbs({ chain, juris }: { chain: string[]; juris: Record<string
           {i > 0 && <span className="sep">›</span>}
           {i < chain.length - 1
             ? <Link href={juris[k].path}>{juris[k].name}</Link>
-            : <strong>{jurisTitle(juris, k)}</strong>}
+            : <strong>{jurisCrumb(juris, k)}</strong>}
         </span>
       ))}
     </nav>

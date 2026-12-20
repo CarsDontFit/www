@@ -95,7 +95,7 @@ export default function Counters() {
       {stats && (
         <CounterGrid
           stats={{ households: stats.households, vehicles: stats.vehicles, carFree: stats.carFree, year: stats.year }}
-          years={range.years}
+          range={range}
         />
       )}
     </div>

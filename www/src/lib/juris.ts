@@ -136,17 +136,15 @@ export function ancestors(juris: Record<string, Juris>, key: string): string[] {
   return out
 }
 
-/** Short page title for a jurisdiction: "Hoboken, NJ", "Ward E, Jersey City". */
+/** A jurisdiction's name on its own: "Hoboken", "Jersey City Ward E". */
 export function jurisTitle(juris: Record<string, Juris>, key: string): string {
-  const j = juris[key]
-  if (!j) return key
-  const kind = kindOf(key)
-  if (kind === 'ward') {
-    const muni = j.parent ? juris[j.parent]?.name : undefined
-    const w = j.name.replace(/^.* Ward /, 'Ward ')
-    return muni ? `${w}, ${muni}` : j.name
-  }
-  return j.name
+  return juris[key]?.name ?? key
+}
+
+/** Its name after its parents', as in breadcrumbs: "Ward E". */
+export function jurisCrumb(juris: Record<string, Juris>, key: string): string {
+  const title = jurisTitle(juris, key)
+  return kindOf(key) === 'ward' ? title.replace(/^.* Ward /, 'Ward ') : title
 }
 
 /** An official's roles, current first, then upcoming, then past; broadest office first within each. */

@@ -111,7 +111,7 @@ function ElectedView({ person, jf, el }: { person: Person; jf: JurisFile; el: El
                 : `${person.name}'s start date isn't recorded yet; showing this year so far.`}
             </div>
           )}
-          <CounterGrid stats={{ households: j.hh, vehicles: j.veh, carFree: j.cf, year: jf.year, approx }} years={range.years} />
+          <CounterGrid stats={{ households: j.hh, vehicles: j.veh, carFree: j.cf, year: jf.year, approx }} range={range} />
         </div>
       </section>
       <p className="muted coverage">Officials data as of {fmtDate(el.asOf)}. <Link href="/sources">Sources and methods</Link>.</p>

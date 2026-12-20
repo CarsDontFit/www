@@ -79,7 +79,7 @@ function RegionView({ jkey, jf, el }: { jkey: string; jf: JurisFile; el: Elected
             <strong>What cars cost {jurisTitle(juris, jkey)}</strong>
             <CounterRange range={range} presets={standardPresets()} />
           </div>
-          <CounterGrid stats={{ households: j.hh, vehicles: j.veh, carFree: j.cf, year: jf.year, approx }} years={range.years} />
+          <CounterGrid stats={{ households: j.hh, vehicles: j.veh, carFree: j.cf, year: jf.year, approx }} range={range} />
         </div>
       </section>
       <section className="officials">
