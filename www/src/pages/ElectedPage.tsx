@@ -1,3 +1,7 @@
+import { useState } from 'react'
+import {
+  FloatingPortal, flip, offset, safePolygon, shift, useClick, useDismiss, useFloating, useHover, useInteractions, useRole,
+} from '@floating-ui/react'
 import { CounterGrid, CounterRange, jan1, standardPresets, useCounterRange, type RangePreset } from '../components/CounterGrid'
 import {
   jurisTitle, kindOf, roleLabel, roleStatus, sortRoles, useElecteds, useJuris,
@@ -36,6 +40,38 @@ function SourceLinks({ ids, sources }: { ids: string[]; sources: SourcesFile | n
   return links.length ? <span className="src-links">Sources: <LinkGroups links={links} /></span> : null
 }
 
+/** An "i" on the photo's corner; its credit and license show on hover (mouse) or tap. */
+function PhotoCredit({ photo }: { photo: NonNullable<Person['photo']> }) {
+  const [open, setOpen] = useState(false)
+  const { refs, floatingStyles, context } = useFloating({
+    open,
+    onOpenChange: setOpen,
+    placement: 'bottom-start',
+    middleware: [offset(6), flip(), shift({ padding: 8 })],
+  })
+  const { getReferenceProps, getFloatingProps } = useInteractions([
+    useHover(context, { mouseOnly: true, handleClose: safePolygon() }),
+    useClick(context, { ignoreMouse: true }),
+    useDismiss(context),
+    useRole(context),
+  ])
+  return (
+    <>
+      <button ref={refs.setReference} type="button" className="photo-credit-btn" aria-label="Photo credit" {...getReferenceProps()}>i</button>
+      {open && (
+        <FloatingPortal>
+          <div ref={refs.setFloating} className="toggle-tooltip photo-credit" style={floatingStyles} {...getFloatingProps()}>
+            Photo: <a href={photo.source} target="_blank" rel="noreferrer">{photo.credit}</a>
+            {' '}({photo.licenseUrl
+              ? <a href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.license}</a>
+              : photo.license}), cropped
+          </div>
+        </FloatingPortal>
+      )}
+    </>
+  )
+}
+
 /** A source note as a sentence: "resigned 2026-12-04" → "Resigned Dec 4, 2026.". */
 function sentence(note: string): string {
   const s = note.replace(/\b\d{4}-\d{2}-\d{2}\b/g, fmtDate)
@@ -65,12 +101,7 @@ function ElectedView({ slug, person, jf, el }: { slug: string; person: Person; j
         {person.photo && (
           <figure className="photo">
             <img src={person.photo.url} alt={person.name} width={112} height={137} />
-            <figcaption>
-              Photo: <a href={person.photo.source} target="_blank" rel="noreferrer">{person.photo.credit}</a>
-              {' '}({person.photo.licenseUrl
-                ? <a href={person.photo.licenseUrl} target="_blank" rel="noreferrer">{person.photo.license}</a>
-                : person.photo.license}), cropped
-            </figcaption>
+            <PhotoCredit photo={person.photo} />
           </figure>
         )}
         <div>

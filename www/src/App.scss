@@ -75,15 +75,14 @@
 
   header {
     margin-bottom: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .25rem 1.5rem;
 
     h1 {
-      margin: 0 0 .25rem;
-      font-size: 1.6rem;
-    }
-    p {
       margin: 0;
-      color: var(--text-muted);
-      font-size: .95rem;
+      font-size: 1.6rem;
     }
   }
 
@@ -499,10 +498,8 @@
     flex-wrap: wrap;
     align-items: baseline;
     gap: .35rem 1rem;
-    margin-top: .5rem;
     font-size: .9rem;
     a { color: var(--link); text-decoration: none; &:hover { text-decoration: underline; } }
-    .muted { font-size: .8rem; }
   }
 }
 .muted { color: var(--text-muted); }
@@ -525,8 +522,8 @@
   .photo {
     margin: 0;
     flex: none;
+    position: relative;
     img { display: block; width: 112px; height: auto; border-radius: 6px; }
-    figcaption { font-size: .65rem; color: var(--text-muted); max-width: 112px; margin-top: .2rem; }
   }
   .roles {
     list-style: none;
@@ -537,7 +534,30 @@
     a { color: var(--link); }
   }
   .role-note { font-size: .85rem; color: var(--text-muted); }
-  .src-links { font-size: .75rem; color: var(--text-muted); a { color: var(--text-muted); } }
+  .src-links { font-size: .75rem; color: var(--text-muted); a { color: var(--link); } }
+}
+.photo-credit-btn {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .55);
+  color: #fff;
+  font: italic 600 .75rem/20px Georgia, serif;
+  cursor: pointer;
+  opacity: .8;
+  &:hover, &[aria-expanded="true"] { opacity: 1; }
+}
+.photo-credit {
+  max-width: 240px;
+  white-space: normal;
+  pointer-events: auto;
+  line-height: 1.35;
+  a { color: var(--link); }
 }
 .party {
   display: inline-block;

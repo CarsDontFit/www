@@ -1,6 +1,7 @@
 import { useCallback, useEffect } from 'react'
 import {
   HotkeysProvider,
+  isMac,
   LookupModal,
   Omnibar,
   ShortcutsModal,
@@ -15,6 +16,7 @@ import Explorer from './components/Explorer'
 import { GeoOmnibar } from './components/GeoOmnibar'
 import MapExplorer from './components/MapExplorer'
 import { GitHubIcon, ThemeIcon } from './components/SDIcons'
+import SDTooltip from './components/SDTooltip'
 import { themeParam } from './lib/params'
 import type { Theme } from './lib/params'
 import { Link, navigate, usePath } from './lib/route'
@@ -123,16 +125,11 @@ function AppShell() {
       <div className="app">
         <header>
           <h1><Link href="/">Cars Don’t Fit</Link></h1>
-          <p>
-            US Census ACS B08201 — household vehicle ownership across years,
-            geographies, and household sizes.
-          </p>
           <nav className="site-nav">
             <Link href="/">Map</Link>
             <Link href="/nj">New Jersey</Link>
             <Link href="/e">Elected officials</Link>
             <Link href="/sources">Sources</Link>
-            <span className="muted">⌘K to search places, districts and people</span>
           </nav>
         </header>
         <main>
@@ -153,7 +150,14 @@ function AppShell() {
       <Omnibar />
       <ShortcutsModal editable />
       <LookupModal />
-      {!clean && <SpeedDial actions={sdActions} chevronMode="badge" />}
+      {!clean && (
+        <SpeedDial
+          actions={sdActions}
+          chevronMode="badge"
+          ariaLabel={`Search places, districts and people (${isMac() ? '⌘' : 'Ctrl+'}K)`}
+          TooltipRenderer={SDTooltip}
+        />
+      )}
     </>
   )
 }
