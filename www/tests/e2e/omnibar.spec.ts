@@ -41,6 +41,6 @@ test('Cmd+K omnibar selects Hudson County and updates URL', async ({ page }) => 
 
   // Plot should re-render at the Hudson MCD view.
   await waitForBars(page)
-  const title = page.locator('.plot-container .gtitle').first()
+  const title = page.locator('.chart-title').first()
   await expect(title).toHaveText('Hudson County, New Jersey — municipalities — households by vehicle count, ACS 5Y 2024')
 })

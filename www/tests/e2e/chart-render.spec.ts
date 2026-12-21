@@ -13,7 +13,7 @@ test.describe('Chart renders for each (level, view) combo', () => {
     // 51 states (50 + DC) capped at TOP_N=30 across 5 stacks.
     expect(points).toBe(STACKS * TOP_N)
     const title = await getChartTitle(page)
-    expect(title).toBe('States — households by vehicle count, ACS 5Y 2024')
+    expect(title).toBe('States (top 30) — households by vehicle count, ACS 5Y 2024')
   })
 
   test('county, # view', async ({ page }) => {
@@ -31,7 +31,7 @@ test.describe('Chart renders for each (level, view) combo', () => {
     // CA has many places; capped at TOP_N=30 across STACKS buckets.
     expect(points).toBe(STACKS * TOP_N)
     const title = await getChartTitle(page)
-    expect(title).toBe('California cities/places — households by vehicle count, ACS 5Y 2024')
+    expect(title).toBe('California cities/places (top 30) — households by vehicle count, ACS 5Y 2024')
   })
 
   test('cousub, per-capita view', async ({ page }) => {
@@ -41,6 +41,6 @@ test.describe('Chart renders for each (level, view) combo', () => {
     // pcap mode is a single trace (no stack), TOP_N=30 bars.
     expect(points).toBe(TOP_N)
     const title = await getChartTitle(page)
-    expect(title).toBe('New Jersey municipalities — vehicles per capita, ACS 5Y 2024')
+    expect(title).toBe('New Jersey municipalities (top 30) — vehicles per capita, ACS 5Y 2024')
   })
 })

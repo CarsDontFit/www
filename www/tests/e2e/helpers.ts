@@ -8,19 +8,19 @@ export async function gotoExplorer(page: Page, search: string = ''): Promise<voi
   await page.waitForLoadState('networkidle')
 }
 
-/** Wait for the Plotly bar chart to render its bar elements, returning the bar count. */
+/** Wait for the bar chart (pltly's SVG) to render its bars, returning the count across all traces. */
 export async function waitForBars(page: Page, opts: { timeout?: number } = {}): Promise<number> {
   const { timeout = 20_000 } = opts
-  const barsLoc = page.locator('.plot-container .bars .point')
+  const barsLoc = page.locator('.pltly-svg .pltly-bars rect')
   await expect(barsLoc.first()).toBeVisible({ timeout })
-  // Plotly may animate; give it a moment to settle, then read the count.
+  // Give a re-render a moment to settle, then read the count.
   await page.waitForTimeout(200)
   return await barsLoc.count()
 }
 
-/** Read the chart title text rendered by Plotly (the <text class="gtitle"> element). */
+/** Read the chart's title (`.chart-title`, above the plot). */
 export async function getChartTitle(page: Page): Promise<string> {
-  const title = page.locator('.plot-container .gtitle').first()
+  const title = page.locator('.chart-title').first()
   await expect(title).toBeVisible({ timeout: 20_000 })
   return ((await title.textContent()) ?? '').trim()
 }
