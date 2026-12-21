@@ -462,6 +462,17 @@
   }
   .counter-basis { font-size: .8rem; color: var(--text-muted); }
 }
+// Phones: counters two by two, so all four fit on one screen.
+@media (max-width: 600px) {
+  .counters {
+    .counter-grid { grid-template-columns: 1fr 1fr; gap: .75rem .6rem; }
+    .counter {
+      .value { font-size: 1.05rem; }
+      .label { font-size: .8rem; }
+      .rate { font-size: .68rem; }
+    }
+  }
+}
 
 .map-toolbar .opacity-control {
   input[type=range] { width: 90px; accent-color: var(--link); }
@@ -516,9 +527,15 @@
   a { color: var(--link); text-decoration: none; &:hover { text-decoration: underline; } }
 }
 .person-head {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas: "photo bio sketch" "counters counters counters";
   gap: 1rem;
-  align-items: flex-start;
+  align-items: start;
+  > .photo { grid-area: photo; }
+  > div:has(> .roles) { grid-area: bio; min-width: 0; }
+  > .district-sketch { grid-area: sketch; }
+  > .counters { grid-area: counters; border-top: 1px solid var(--border); padding-top: 1rem; }
   .photo {
     margin: 0;
     flex: none;
@@ -752,4 +769,38 @@
   background: color-mix(in srgb, var(--bg) 75%, transparent);
   border-radius: 4px 4px 0 0;
   a { color: inherit; text-decoration: none; &:hover { text-decoration: underline; } }
+}
+
+// A district's outline among its neighbors, with rail; links down to the full map.
+.district-sketch {
+  display: block;
+  width: 220px;
+  height: 150px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--bg);
+  svg { display: block; width: 100%; height: 100%; }
+  .ds-neighbor { fill: var(--bg-surface); stroke: var(--text-muted); stroke-width: .6; stroke-opacity: .5; }
+  .ds-focus { fill: rgba(255, 225, 60, .14); stroke: rgb(255, 225, 60); stroke-width: 1.6; }
+  .ds-line { fill: none; stroke: var(--text); stroke-width: 1.4; stroke-opacity: .7; }
+  .ds-light { stroke-dasharray: 3 2; }
+  .ds-station {
+    circle { fill: var(--bg); stroke: var(--text); stroke-width: 1.4; }
+    text { font-size: 9px; fill: var(--text); paint-order: stroke; stroke: var(--bg); stroke-width: 2.5px; }
+  }
+}
+@media (max-width: 900px) {
+  .person-head {
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "photo bio" "counters counters";
+    > .district-sketch { display: none; }
+  }
+}
+@media (max-width: 600px) {
+  .person-head {
+    gap: .75rem;
+    .photo img { width: 84px; }
+  }
+  .counters .counter-basis { font-size: .72rem; }
 }

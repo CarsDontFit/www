@@ -9,7 +9,9 @@ import {
 } from '../lib/electeds'
 import { Link } from '../lib/route'
 import { fmtDate } from '../lib/terms'
+import { lastName } from '../components/Avatar'
 import DistrictBank from '../components/DistrictBank'
+import DistrictSketch from '../components/DistrictSketch'
 import TransitSection from '../components/TransitSection'
 import {
   FocusMap, LinkGroups, Loading, NotFound, PartyTag, TermNote, useDocTitle, useSources,
@@ -122,16 +124,16 @@ function ElectedView({ slug, person, jf, el }: { slug: string; person: Person; j
             ))}
           </ul>
         </div>
-      </section>
-      <section>
-        <FocusMap jkey={primary.juris} jf={jf} />
-      </section>
-      <section>
+        <DistrictSketch jkey={primary.juris} href="#map" />
         <div className="counters">
           <div className="counters-head">
             <strong>
-              What cars cost {jurisTitle(juris, primary.juris)}
-              {range.effectiveSince === started ? ` since ${person.name} took office` : ''}
+              {status === 'current'
+                ? `What ${person.name}’s constituents have spent on cars`
+                : `What cars cost ${jurisTitle(juris, primary.juris)}`}
+              {started && range.effectiveSince === started && !range.until
+                ? ` since ${lastName(person)} took office in ${started.slice(0, 4)}`
+                : ''}
             </strong>
             <CounterRange range={range} presets={presets} />
           </div>
@@ -148,7 +150,13 @@ function ElectedView({ slug, person, jf, el }: { slug: string; person: Person; j
         </div>
       </section>
       <TransitSection jkey={primary.juris} jf={jf} />
-      {(kind === 'ld' || kind === 'cd') && <DistrictBank kind={kind} jf={jf} el={el} district={primary.juris} person={slug} />}
+      {kind === 'ld' || kind === 'cd'
+        ? (
+          <DistrictBank kind={kind} jf={jf} el={el} district={primary.juris} person={slug}>
+            <div id="map"><FocusMap jkey={primary.juris} jf={jf} /></div>
+          </DistrictBank>
+        )
+        : <section id="map"><FocusMap jkey={primary.juris} jf={jf} /></section>}
       <p className="muted coverage">
         Officials data as of {fmtDate(el.asOf)}. <Link href="/sources">Sources and methods</Link>.
         {' '}<a href={`https://electeds.hccs.dev/people/${slug}`} target="_blank" rel="noreferrer">This record on electeds.hccs.dev</a>.

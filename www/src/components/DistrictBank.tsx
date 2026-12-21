@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import { FloatingPortal, flip, offset, shift, useFloating, useHover, useInteractions } from '@floating-ui/react'
 import { idOf, kindOf, roleLabel, roleStatus, seatsFor, type ElectedsFile, type JurisFile, type Seat } from '../lib/electeds'
 import type { DistrictLevel } from '../lib/params'
@@ -44,13 +44,15 @@ const NOTE: Record<DistrictLevel, string> = {
 }
 
 /** Every district of a kind with its members, to move between them. */
-export default function DistrictBank({ kind, jf, el, district, person }: {
+export default function DistrictBank({ kind, jf, el, district, person, children }: {
   kind: DistrictLevel
   jf: JurisFile
   el: ElectedsFile | null
   /** The page's district (key) or official (slug). */
   district?: string
   person?: string
+  /** Shown between the heading and the bank, e.g. a map of the districts. */
+  children?: ReactNode
 }) {
   const rows = useMemo(() => Object.keys(jf.juris)
     .filter((k) => kindOf(k) === kind)
@@ -59,6 +61,7 @@ export default function DistrictBank({ kind, jf, el, district, person }: {
   return (
     <section className="district-bank">
       <h2>{TITLE[kind]} <span className="muted small">{NOTE[kind]}</span></h2>
+      {children}
       <ul className={`bank bank-${kind}`}>
         {rows.map(({ key, n, seats }) => (
           <li key={key} className={key === district ? 'current' : undefined}>
