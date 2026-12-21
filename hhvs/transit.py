@@ -23,6 +23,8 @@ Outputs, in `www/public/data/`:
 - `transit_routes_<state>.json`: bus routes by region, and every route's name,
   trips and riders.
 - `rail_<state>.json`: stations and line shapes, for the map.
+- `rail_times_<state>.json` (`hhvs rail-times`): each NJ TRANSIT station's
+  departures on a weekday, a Saturday and a Sunday, by direction.
 """
 
 from __future__ import annotations
@@ -346,3 +348,77 @@ def build(state: str, bus_zip: Path, rail_zip: Path, riders_json: Path, day: dat
         },
     }) + "\n")
     err(f"wrote {out}: {len(info)} routes ({sum('riders' in v for v in info.values())} with riders), {out.stat().st_size:,} bytes")
+
+
+def minutes(hms: str) -> int:
+    """"25:10:00" → 1510: GTFS times run past 24:00 for trips that start the day before."""
+    h, m, _ = hms.split(":")
+    return int(h) * 60 + int(m)
+
+
+def rail_times(path: Path, days: dict[str, date]) -> dict[str, dict]:
+    """Per station name: its lines, and for each of `days`, departures by direction.
+
+    A direction is a line's GTFS `direction_id`, and lines whose trains mostly end
+    at the same terminal merge: Metuchen has "New York Penn" and "Trenton" (some of
+    whose trains end at Jersey Ave.); Newark Penn's "New York Penn" has Northeast
+    Corridor, Coast Line and Raritan Valley trains. Each one lists every departure (minutes
+    after midnight, ≥ 1440 past midnight), the terminal it runs to (an index into
+    `to`, omitted when there's only one), and the median minutes to the main
+    terminal.
+    """
+    routes = read_gtfs(path, "routes.txt", ["route_id", "route_long_name"])
+    line_of = dict(zip(routes.route_id, routes.route_long_name))
+    trips = read_gtfs(path, "trips.txt", ["route_id", "service_id", "trip_id", "trip_headsign", "direction_id"])
+    stops = read_gtfs(path, "stops.txt", ["stop_id", "stop_name"])
+    name_of = {i: station_name(n) for i, n in zip(stops.stop_id, stops.stop_name)}
+    st = read_gtfs(path, "stop_times.txt", ["trip_id", "arrival_time", "departure_time", "stop_id", "stop_sequence"])
+    st["stop_sequence"] = st.stop_sequence.astype(int)
+    st["dep"] = st.departure_time.map(minutes)
+    st["arr"] = st.arrival_time.map(minutes)
+    st["name"] = st.stop_id.map(name_of)
+    ends = st.loc[st.groupby("trip_id").stop_sequence.idxmax(), ["trip_id", "name", "arr"]].rename(columns={"name": "end", "arr": "end_arr"})
+    trips = trips.merge(ends, on="trip_id")
+    out: dict[str, dict] = defaultdict(lambda: {"lines": set(), "days": {}})
+    for key, day in days.items():
+        t = trips[trips.service_id.isin(services_on(path, day))]
+        x = st.merge(t, on="trip_id")
+        x = x[x.name != x.end]  # nobody boards at a trip's last stop
+        for name, g in x.groupby("name"):
+            out[name]["lines"] |= set(g.route_id.map(line_of))
+            dirs = []
+            for _, d in g.groupby(["route_id", "direction_id"]):
+                # One stop can see a route's train twice (e.g. a loop); keep its first departure.
+                d = d.sort_values("dep").drop_duplicates("trip_id")
+                to = d.end.value_counts().index.tolist()
+                main = d[d.end == to[0]]
+                row = {"to": to, "t": d.dep.tolist(), "mins": int((main.end_arr - main.dep).median())}
+                if len(to) > 1:
+                    idx = {e: i for i, e in enumerate(to)}
+                    row["e"] = d.end.map(idx).tolist()
+                dirs.append(row)
+            # Biggest first; merge lines' directions that share a main terminal.
+            merged: dict[str, dict] = {}
+            for r in sorted(dirs, key=lambda r: -len(r["t"])):
+                m = merged.get(r["to"][0])
+                if m is None:
+                    merged[r["to"][0]] = r
+                    continue
+                to = m["to"] + [e for e in r["to"] if e not in m["to"]]
+                pairs = sorted(
+                    [(t, m["to"][e]) for t, e in zip(m["t"], m.get("e", [0] * len(m["t"])))]
+                    + [(t, r["to"][e]) for t, e in zip(r["t"], r.get("e", [0] * len(r["t"])))]
+                )
+                m["to"], m["t"] = to, [t for t, _ in pairs]
+                if len(to) > 1:
+                    m["e"] = [to.index(e) for _, e in pairs]
+            out[name]["days"][key] = list(merged.values())
+    return {n: {"lines": sorted(v["lines"]), "days": v["days"]} for n, v in sorted(out.items())}
+
+
+def build_rail_times(state: str, rail_zip: Path, days: dict[str, date], out_dir: Path) -> None:
+    times = rail_times(rail_zip, days)
+    out = Path(out_dir) / f"rail_times_{state}.json"
+    out.write_text(json.dumps({"days": {k: str(d) for k, d in days.items()}, "stations": times}, separators=(",", ":")) + "\n")
+    err(f"wrote {out}: {len(times)} stations, {out.stat().st_size:,} bytes")
+

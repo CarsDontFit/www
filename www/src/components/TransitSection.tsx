@@ -4,6 +4,7 @@ import { fmtDate } from '../lib/terms'
 import { useBusRoutes, useRail, useTransit, type Station } from '../lib/transit'
 import { Link } from '../lib/route'
 import { fmt } from './CounterGrid'
+import RailTimes from './RailTimes'
 
 /** "5%", "1.4%", "0%". */
 const pct = (v: number) => `${fmt(100 * v, v > 0 && v < 0.0995 ? 1 : 0)}%`
@@ -33,6 +34,8 @@ export default function TransitSection({ jkey, jf }: { jkey: string; jf: JurisFi
   const bus = useBusRoutes(jkey)
   const [all, setAll] = useState(false)
   const stations = useMemo(() => rail && stationsIn(rail.stations, jkey), [rail, jkey])
+  const [showTimes, setShowTimes] = useState(false)
+  const railNames = useMemo(() => (stations ?? []).filter((s) => s.trips > 0).map((s) => s.name), [stations])
   const t = transitOf(jkey)
   const state = transitOf('state:34')
   if (!t || !state) return null
@@ -72,6 +75,13 @@ export default function TransitSection({ jkey, jf }: { jkey: string; jf: JurisFi
           ))}
         </p>
       )}
+      {railNames.length > 0 && !isState && (railNames.length <= 6 || showTimes
+        ? <RailTimes names={railNames} />
+        : (
+          <button type="button" className="link-button" onClick={() => setShowTimes(true)}>
+            Train times at these {railNames.length} stations
+          </button>
+        ))}
       {bus && !isState && (bus.routes.length === 0 ? <p>No NJ TRANSIT bus routes stop here.</p> : (
         <>
           <div className="table-scroll">

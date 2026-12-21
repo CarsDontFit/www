@@ -540,6 +540,20 @@ def transit_cmd(bus, day, out_dir, rail, riders, state):
     transit.build(state, bus, rail, riders, day.date(), Path(out_dir))
 
 
+@cli.command("rail-times")
+@opt("-d", "--day", type=click.DateTime(["%Y-%m-%d"]), default="2027-01-12", show_default=True, help="A weekday to describe; the Saturday and Sunday after it come too")
+@opt("-o", "--out-dir", default=WWW_DATA, show_default=True, help="Output directory")
+@opt("-r", "--rail", default=Path(RAW) / "gtfs" / "njt-rail-20261218.zip", show_default=True, type=click.Path(exists=True, path_type=Path), help="NJ TRANSIT rail schedule (public GTFS zip)")
+@arg("state", default="34")
+def rail_times_cmd(day, out_dir, rail, state):
+    """Each NJ TRANSIT station's departures by direction, on a weekday, Saturday
+    and Sunday: `rail_times_<state>.json`."""
+    from datetime import timedelta
+    wd = day.date()
+    sat = wd + timedelta(days=(5 - wd.weekday()) % 7)
+    transit.build_rail_times(state, rail, {"weekday": wd, "saturday": sat, "sunday": sat + timedelta(days=1)}, Path(out_dir))
+
+
 @cli.command("electeds-snapshot")
 @opt("-r", "--ref", default="HEAD", show_default=True, help="Commit to copy")
 @arg("repo", type=click.Path(exists=True, file_okay=False, path_type=Path))

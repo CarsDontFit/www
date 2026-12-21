@@ -804,3 +804,64 @@
   }
   .counters .counter-basis { font-size: .72rem; }
 }
+
+.link-button {
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--link);
+  font: inherit;
+  font-size: .85rem;
+  cursor: pointer;
+  &:hover { text-decoration: underline; }
+}
+
+// Train times by station (`RailTimes`).
+.rail-times {
+  margin: .25rem 0 1rem;
+  .rt-days {
+    display: flex;
+    align-items: baseline;
+    gap: .35rem;
+    margin-bottom: .5rem;
+    button {
+      padding: .15rem .55rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: none;
+      color: var(--text);
+      font: inherit;
+      font-size: .8rem;
+      cursor: pointer;
+      &.active { background: var(--link); border-color: var(--link); color: var(--bg); }
+    }
+    .muted { margin-left: .4rem; }
+  }
+  .station-times {
+    padding: .5rem 0;
+    border-top: 1px solid var(--border);
+    .st-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: .2rem .6rem; font-size: .9rem; }
+    .st-dirs { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: .4rem 1.5rem; margin-top: .3rem; }
+    .st-sum { display: flex; flex-wrap: wrap; gap: 0 .6rem; font-size: .82rem; }
+    .st-to { font-weight: 600; }
+  }
+  .hour-bars {
+    display: block;
+    max-width: 320px;
+    margin: .2rem 0 .1rem;
+    .bars { display: flex; align-items: flex-end; gap: 1px; height: 22px; }
+    .bars > span { flex: 1; background: var(--link); opacity: .75; border-radius: 1px 1px 0 0; }
+    .axis { display: block; position: relative; height: .9rem; font-size: .6rem; color: var(--text-muted); }
+    .axis > span { position: absolute; transform: translateX(-50%); }
+  }
+  .timetable {
+    margin-top: .3rem;
+    font-size: .78rem;
+    table { border-collapse: collapse; }
+    th { text-align: right; padding: .05rem .5rem .05rem 0; color: var(--text-muted); font-weight: 500; vertical-align: top; white-space: nowrap; }
+    td { padding: .05rem 0; font-variant-numeric: tabular-nums; }
+    td > span { display: inline-block; min-width: 2.4em; }
+    sup { font-size: .65em; color: var(--text-muted); }
+  }
+}
+
