@@ -54,6 +54,20 @@ export function useRail(enabled = true): RailFile | null {
   return useJson<RailFile>(enabled ? '/data/rail_34.json' : '')
 }
 
+export interface BusFile {
+  day: string
+  frequentPerHour: number
+  /** Route shapes, fewest buses first: one per distinct run of stops. */
+  lines: { route: string; trips: number; path: [number, number][] }[]
+  /** [lon, lat, midday buses an hour, buses on the day]. */
+  stops: [number, number, number, number][]
+}
+
+/** NJ TRANSIT bus routes and stops, for the map (~1.7 MB; load only when shown). */
+export function useBus(enabled = true): BusFile | null {
+  return useJson<BusFile>(enabled ? '/data/bus_34.json' : '')
+}
+
 export interface BusRoute {
   id: string
   name: string

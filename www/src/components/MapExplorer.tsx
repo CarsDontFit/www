@@ -12,7 +12,7 @@ import { usePolygons, type PolygonFeature } from '../lib/usePolygons'
 import { topLevelByGeoYear } from '../lib/transform'
 import { bboxOf, containsPoint, findContaining, inverseMask } from '../lib/geo'
 import { withMapSettings } from '../lib/route'
-import { useRail, useTransit, type RailKind, type Station, type Transit } from '../lib/transit'
+import { useBus, useRail, useTransit, type BusFile, type RailKind, type Station, type Transit } from '../lib/transit'
 import MapInfo, { containingBands, officialRows, type Band, type BandStats, type Hovered, type OfficialRows } from './MapInfo'
 import MapLabels, { type MapLabel } from './MapLabels'
 import MapLegend, { type LineKey, type Rgb } from './MapLegend'
@@ -130,6 +130,15 @@ const RAIL_KEYS: Record<RailKind, LineKey> = {
   light: { label: 'Light rail', color: [60, 200, 255], width: 2.5, dot: true },
   metro: { label: 'PATH, PATCO', color: [175, 110, 255], width: 2.5, dot: true },
 }
+
+// Magenta: apart from the choropleth's red-to-green and the other lines' colors.
+const BUS_INK: Rgb = [225, 70, 215]
+const BUS_KEYS: LineKey[] = [
+  { label: 'Bus routes (wider: more buses)', color: BUS_INK, width: 2 },
+  { label: 'Bus stops (white: 4+ an hour at midday)', color: BUS_INK, width: 2, dot: true },
+]
+type BusLine = BusFile['lines'][number]
+type BusStop = BusFile['stops'][number]
 
 /** One region at each level, for titles and hints. */
 const LEVEL_NOUN: Record<MapLevel, string> = {
@@ -428,6 +437,7 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
   const juris = useJuris()?.juris
   const transitOf = useTransit(stateFips === '34')
   const rail = useRail(stateFips === '34' && borders.includes('r'))
+  const bus = useBus(stateFips === '34' && borders.includes('u'))
   const officialsOf = useCallback((key: string): OfficialRows => officialRows(seatsFor(electeds, key)), [electeds])
   const countyById = useMemo(() => new Map((countyPolys ?? []).map((f) => [f.id, f])), [countyPolys])
   const selMuniLevel = muni.length === 10 ? 'cousub' : 'place'
@@ -842,6 +852,30 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
         const own = mapLevel === kind
         return [outline(`borders-${kind}`, polys, own ? [...ink, 190] : [...color, 255], zWidth(own ? 2 : 2.6))]
       }),
+      bus && new PathLayer<BusLine>({
+        id: 'bus-lines',
+        data: bus.lines,
+        getPath: (d) => d.path,
+        getColor: [...BUS_INK, 210],
+        // 1px for a few buses a day, ~3.5px for 300+.
+        getWidth: (d) => 0.8 + Math.log10(1 + d.trips) * 1.1,
+        widthUnits: 'pixels',
+        capRounded: true,
+        jointRounded: true,
+      }),
+      bus && zoomStep >= 13 && new ScatterplotLayer<BusStop>({
+        id: 'bus-stops',
+        data: bus.stops,
+        getPosition: (d) => [d[0], d[1]],
+        getFillColor: (d) => (d[2] >= bus.frequentPerHour ? [255, 255, 255, 255] : [...BUS_INK, 255]),
+        getLineColor: [...BUS_INK, 255],
+        stroked: true,
+        radiusUnits: 'pixels',
+        lineWidthUnits: 'pixels',
+        getRadius: zoomStep >= 15 ? 3.5 : 2.5,
+        getLineWidth: 1,
+        updateTriggers: { getRadius: zoomStep },
+      }),
       rail && new PathLayer<{ kind: RailKind; path: [number, number][] }>({
         id: 'rail-lines',
         data: rail.lines,
@@ -914,7 +948,7 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
       }),
       ...overlays,
     ]
-  }, [polys, metricByGeoid, metric, valueOf, stops, extruded, elevationOf, densityHi, opacity, mapLevel, isDark, ink, tileUrl, borders, rail, countyBorders, muniBorders, wardBorders, wardLabels, ldPolys, cdPolys, distinctById, sel, selKind, peers, viewport.zoom >= 12, zoomStep, hover, hoverCtx])
+  }, [polys, metricByGeoid, metric, valueOf, stops, extruded, elevationOf, densityHi, opacity, mapLevel, isDark, ink, tileUrl, borders, rail, bus, countyBorders, muniBorders, wardBorders, wardLabels, ldPolys, cdPolys, distinctById, sel, selKind, peers, viewport.zoom >= 12, zoomStep, hover, hoverCtx])
 
 
   // Click a region to drive the detail chart below: set the shared state,
@@ -1096,13 +1130,14 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
     const on = (b: Border) => borders.includes(b)
     return [
       ...(on('r') && rail ? Object.values(RAIL_KEYS) : []),
+      ...(on('u') && bus ? BUS_KEYS : []),
       on('l') && ldPolys && mapLevel !== 'ld' && { label: 'Legislative districts (LD)', color: LD_INK, width: 2.5 },
       on('d') && cdPolys && mapLevel !== 'cd' && { label: 'Congressional districts (CD)', color: CD_INK, width: 2.5 },
       on('c') && countyPolys && mapLevel !== 'county' && { label: 'Counties', color: ink, width: 2.5 },
       on('m') && muniPolys && mapLevel !== 'cousub' && { label: 'Towns and cities', color: ink, width: 1.2 },
       on('w') && wardPolys && { label: 'Wards', color: WARD_INK, width: 1.5 },
     ].filter((k): k is LineKey => !!k)
-  }, [borders, rail, ldPolys, cdPolys, countyPolys, muniPolys, wardPolys, ink, mapLevel])
+  }, [borders, rail, bus, ldPolys, cdPolys, countyPolys, muniPolys, wardPolys, ink, mapLevel])
 
   if (error) return <div className="error">Error: {error}</div>
 
@@ -1234,6 +1269,7 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
             { value: 'l', label: 'LD', tooltip: 'NJ legislative districts', disabled: stateFips !== '34' },
             { value: 'd', label: 'CD', tooltip: 'NJ congressional districts', disabled: stateFips !== '34' },
             { value: 'r', label: 'rail', tooltip: 'NJ TRANSIT rail and light rail, PATH and PATCO', disabled: stateFips !== '34' },
+            { value: 'u', label: 'bus', tooltip: 'NJ TRANSIT bus routes (wider: more buses a day); stops when zoomed in, white where 4+ buses an hour stop at midday', disabled: stateFips !== '34' },
           ]}
           values={borders}
           onChange={(v) => setBorders(sameSet(v, defaultBorders) ? undefined : v)}

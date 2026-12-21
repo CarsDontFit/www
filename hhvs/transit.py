@@ -25,6 +25,7 @@ Outputs, in `www/public/data/`:
 - `rail_<state>.json`: stations and line shapes, for the map.
 - `rail_times_<state>.json` (`hhvs rail-times`): each NJ TRANSIT station's
   departures on a weekday, a Saturday and a Sunday, by direction.
+- `bus_<state>.json` (`hhvs bus-map`): bus route shapes and stops, for the map.
 """
 
 from __future__ import annotations
@@ -421,4 +422,56 @@ def build_rail_times(state: str, rail_zip: Path, days: dict[str, date], out_dir:
     out = Path(out_dir) / f"rail_times_{state}.json"
     out.write_text(json.dumps({"days": {k: str(d) for k, d in days.items()}, "stations": times}, separators=(",", ":")) + "\n")
     err(f"wrote {out}: {len(times)} stations, {out.stat().st_size:,} bytes")
+
+
+def bus_map(bus_zip: Path, day: date) -> dict:
+    """NJ TRANSIT bus routes' shapes (one per distinct run of stops, simplified)
+    with their buses on `day`, and every stop with its midday buses an hour."""
+    routes = read_gtfs(bus_zip, "routes.txt")
+    routes = routes[(routes.route_type == "3") & ~routes.route_long_name.fillna("").str.contains(r"^A\.C\. ?Rail")]
+    st = day_stop_times(bus_zip, day, routes)
+    board = st[~st["last"]]
+    per_stop = board.groupby("stop_id").agg(
+        trips=("trip_id", "nunique"),
+        midday=("hour", lambda h: int(h.between(MIDDAY[0], MIDDAY[1] - 1).sum())),
+    ).reset_index()
+    stops = read_gtfs(bus_zip, "stops.txt", ["stop_id", "stop_lat", "stop_lon"]).merge(per_stop, on="stop_id")
+    shapes = read_gtfs(bus_zip, "shapes.txt", ["shape_id", "shape_pt_lat", "shape_pt_lon", "shape_pt_sequence"])
+    shapes = shapes[shapes.shape_id.isin(st.shape_id)]
+    shapes["shape_pt_sequence"] = shapes.shape_pt_sequence.astype(int)
+    by_shape = {k: g.sort_values("shape_pt_sequence") for k, g in shapes.groupby("shape_id")}
+    name_of = dict(zip(routes.route_id, routes.route_short_name.fillna(routes.route_id)))
+    trips_of = st.drop_duplicates("trip_id").groupby("route_id").size()
+    lines = []
+    for rid, g in st.groupby("route_id"):
+        seen: set[str] = set()
+        stops_of = g.groupby("shape_id").stop_id.agg(set)
+        for sid in sorted(stops_of.index, key=lambda k: (-len(stops_of[k]), k)):
+            if stops_of[sid] <= seen or sid not in by_shape:
+                continue
+            seen |= stops_of[sid]
+            p = by_shape[sid]
+            lines.append({
+                "route": name_of[rid],
+                "trips": int(trips_of[rid]),
+                "path": simplify(list(zip(p.shape_pt_lon.astype(float), p.shape_pt_lat.astype(float))), tol=0.0002),
+            })
+    hours = MIDDAY[1] - MIDDAY[0]
+    return {
+        "day": str(day),
+        "frequentPerHour": FREQUENT_PER_HOUR,
+        "lines": sorted(lines, key=lambda l: l["trips"]),
+        # [lon, lat, midday buses an hour, buses that day]
+        "stops": [
+            [round(float(lon), 5), round(float(lat), 5), round(m / hours, 1), int(t)]
+            for lon, lat, m, t in zip(stops.stop_lon, stops.stop_lat, stops.midday, stops.trips)
+        ],
+    }
+
+
+def build_bus_map(state: str, bus_zip: Path, day: date, out_dir: Path) -> None:
+    out = Path(out_dir) / f"bus_{state}.json"
+    m = bus_map(bus_zip, day)
+    out.write_text(json.dumps(m, separators=(",", ":")) + "\n")
+    err(f"wrote {out}: {len(m['lines'])} shapes, {len(m['stops']):,} stops, {out.stat().st_size:,} bytes")
 

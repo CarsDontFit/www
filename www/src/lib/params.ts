@@ -160,10 +160,10 @@ export const opacityParam: Param<number> = {
 }
 
 // ?b=<letters> — lines drawn over the choropleth: c = county, m = municipality;
-// NJ only: w = ward, l / d = legislative / congressional district, r = rail.
-// `-` = none. Omitted = the default for the map's level.
-export type Border = 'c' | 'm' | 'w' | 'l' | 'd' | 'r'
-export const BORDERS: Border[] = ['c', 'm', 'w', 'l', 'd', 'r']
+// NJ only: w = ward, l / d = legislative / congressional district, r = rail,
+// u = bus. `-` = none. Omitted = the default for the map's level.
+export type Border = 'c' | 'm' | 'w' | 'l' | 'd' | 'r' | 'u'
+export const BORDERS: Border[] = ['c', 'm', 'w', 'l', 'd', 'r', 'u']
 export const bordersParam: Param<Border[] | undefined> = {
   encode: (v) => v && (BORDERS.filter((b) => v.includes(b)).join('') || '-'),
   decode: (e) => (e === undefined ? undefined : BORDERS.filter((b) => e.includes(b))),
