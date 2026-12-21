@@ -1,0 +1,12 @@
+[core]
+    # Anonymous public pull would go here once the bucket has a public domain;
+    # for now pulls and pushes both use `r2`.
+    remote = r2
+# The `cdf-www` R2 bucket (RAC account), S3 API. Credentials live in
+# `.dvc/config.local` (mode 600): `access_key_id` = the Cloudflare API token's
+# id, `secret_access_key` = the SHA-256 of its value. CI gets read-only ones
+# from GitHub secrets.
+['remote "r2"']
+    url = s3://cdf-www/.dvc
+    endpointurl = https://0dcad5654e9744de6616f74b8df4af63.r2.cloudflarestorage.com
+    region = auto

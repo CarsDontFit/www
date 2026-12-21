@@ -49,6 +49,12 @@ state-level for both releases on a single day's budget.
 - [`CarsDontFit/www`] (public) holds what's live. It only gets `main`, as the same commits, once they're ready.
 - `CarsDontFit/www-dev` (private) is where work in progress happens.
 
+Publishing to the public `main` (`git mirror publish`) deploys cars.dont.fit, from GitHub Actions ([`deploy.yml`]).
+
+The parquet files in `www/public/data/` aren't in Git: DVC tracks them, and they're stored in the `cdf-www` R2 bucket (remote `r2` in `.dvc/config`). After regenerating them, run `dvx push` before publishing, so CI can fetch them ([`www/scripts/fetch-data`]). `dvx pull` gets them for a new checkout.
+
+By hand, from a checkout that has the data:
+
 ```bash
 cd www
 pnpm deploy:dev     # dev.cars.dont.fit (not indexed by search engines)
@@ -56,7 +62,8 @@ pnpm run deploy     # cars.dont.fit
 pnpm deploy:apex    # dont.fit and www.dont.fit, which redirect to cars.dont.fit
 ```
 
-Deploys run from a checkout that has the exported parquet files in `www/public/data/`, which aren't in Git.
+[`deploy.yml`]: .github/workflows/deploy.yml
+[`www/scripts/fetch-data`]: www/scripts/fetch-data
 
 [`CarsDontFit/www`]: https://github.com/CarsDontFit/www
 

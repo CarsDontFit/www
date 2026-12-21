@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Fetch the site's DVC-tracked data (`public/data/*.parquet`) from the `cdf-www`
+# R2 bucket by md5, then check each file's md5. CI uses this so it needn't
+# install DVX; locally, `dvx pull` does the same.
+#
+# Needs read credentials for the bucket in `AWS_ACCESS_KEY_ID` /
+# `AWS_SECRET_ACCESS_KEY` (a Cloudflare API token's id, and the SHA-256 of its
+# value), plus `aws`, `yq` and `md5sum`.
+set -euo pipefail
+
+cd "$(dirname "$0")/../public/data"
+export endpoint=https://0dcad5654e9744de6616f74b8df4af63.r2.cloudflarestorage.com
+export remote=s3://cdf-www/.dvc/files/md5
+
+# One "<md5> <path>" line per `.dvc` file.
+list=$(yq -N '.outs[0] | .md5 + " " + .path' ./*.dvc)
+
+fetch() {
+    aws s3 cp --only-show-errors --endpoint-url "$endpoint" --region auto "$remote/${1:0:2}/${1:2}" "$2"
+}
+export -f fetch
+xargs -P 16 -n 2 bash -c 'fetch "$0" "$1"' <<< "$list"
+
+md5sum -c --quiet <<< "$(sed 's/ /  /' <<< "$list")"
+echo "Fetched and checked $(wc -l <<< "$list" | tr -d ' ') files" >&2
