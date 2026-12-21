@@ -3,7 +3,7 @@ name = "hhvs"
 version = "0.1.0"
 description = "Household-vehicle ownership data (US Census ACS B08201) + auto-debt + total-cost-of-ownership pipeline and viz"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.11.5"
 dependencies = [
     "click",
     "httpx",
