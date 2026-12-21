@@ -110,7 +110,7 @@ sources:
     publisher: Compiled by Hudson County Complete Streets from state, county, town, election-results and news pages (listed by place, below)
     url: https://electeds.hccs.dev
     data: https://github.com/hudcostreets/electeds/tree/main/data
-    used_for: The governor and lieutenant governor, the state legislature and members of Congress; county commissioners, executives and sheriffs in all 21 counties; mayors and councils in Hudson County's 12 towns. Includes people elected 2026-11-03 who take office in January 2027.
+    used_for: The governor and lieutenant governor, the state legislature and members of Congress; county commissioners, executives and sheriffs in all 21 counties; mayors and councils in Hudson County's 12 towns. Includes people elected 2026-11-03 who take office in January 2027. Also their photos where one has a reusable license (mostly public domain, some Creative Commons), as cropped copies the electeds site serves; each official's page credits its photo and license.
     automated: manual
   congress-legislators:
     category: officials

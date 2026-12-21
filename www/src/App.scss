@@ -367,8 +367,16 @@
     margin-top: 2px;
     > span { display: flex; flex-direction: column; align-items: center; }
   }
-  .ml-names > span { width: 64px; }
-  .ml-who { max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-size: .65rem; }
+  // Sizes here are mirrored in `SEAT_FORMS` (MapLabels.tsx), which decides where each label fits.
+  .ml-names { gap: 6px; }
+  .ml-names > span { min-width: var(--avatar); }
+  .ml-who { font-size: .65rem; }
+  &.ml-big {
+    --avatar: 44px;
+    font-size: .9rem;
+    .ml-names { gap: 8px; }
+    .ml-who { font-size: .75rem; }
+  }
 }
 
 .map-toolbar {

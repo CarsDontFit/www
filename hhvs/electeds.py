@@ -46,6 +46,9 @@ OFFICES = {
     "municipal_commission": "Municipal Commissioner",
     "municipal_council": "Council Member",
 }
+# Portraits cropped to a person's face (about 320×400), served by the electeds site with CORS.
+HEADSHOTS = "https://electeds.hccs.dev/photos"
+
 ROLE_TITLES = {"director": "Director", "deputy_director": "Deputy Director", "mayor": "Mayor", "deputy_mayor": "Deputy Mayor"}
 
 
@@ -66,6 +69,7 @@ def snapshot(state: str, repo: Path, ref: str = "HEAD") -> Path:
     if not git("branch", "-r", "--contains", sha).strip():
         err(f"warning: {sha[:7]} isn't on any remote branch; links to it on GitHub will 404")
     sys.path.insert(0, str(repo))
+    from electeds.photos import LICENSES
     from electeds.seeds import PEOPLE_FILE, load_texts
 
     paths = [p for p in git("ls-tree", "-r", "--name-only", sha, "data").split("\n") if p.endswith(".yml")]
@@ -127,7 +131,15 @@ def snapshot(state: str, repo: Path, ref: str = "HEAD") -> Path:
     terms.sort(key=lambda t: (t["jurisdiction"], t["office"], t["area"], t["person"], t.get("start", "")))
     held = {t["person"] for t in terms}
     people = {
-        p.id: compact({"name": p.name, "photo_url": p.photo_url, "photo_credit": p.photo_credit})
+        p.id: compact({
+            "name": p.name,
+            "last_name": p.last_name,
+            "photo_url": p.photo_url,
+            "photo_source": p.photo_source,
+            "photo_credit": p.photo_credit,
+            "photo_license": p.photo_license,
+            "photo_license_url": LICENSES[p.photo_license] if p.photo_license else None,
+        })
         for p in sorted(seeds.people.values(), key=lambda p: p.id) if p.id in held
     }
     path = snapshot_path(state)
@@ -196,8 +208,18 @@ def people_index(snap: dict, juris: dict) -> dict[str, dict]:
         p = people.setdefault(t["person"], {"name": src["name"], "roles": []})
         if t.get("party"):
             p["party"] = t["party"]
+        if src.get("last_name"):
+            p["lastName"] = src["last_name"]
         if src.get("photo_url"):
-            p["photo"] = {"url": src["photo_url"], "credit": src.get("photo_credit", "")}
+            # The electeds site's cropped copy, which it serves for this; `source` has the original.
+            p["photo"] = {
+                "url": f"{HEADSHOTS}/{t['person']}.jpg",
+                "credit": src["photo_credit"],
+                "license": src["photo_license"],
+                "source": src["photo_source"],
+            }
+            if src.get("photo_license_url"):
+                p["photo"]["licenseUrl"] = src["photo_license_url"]
         p["roles"].append({k: v for k, v in role.items() if v is not None})
     return people
 

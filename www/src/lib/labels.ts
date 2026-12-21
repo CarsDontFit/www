@@ -23,6 +23,9 @@ export interface PlacedLabel {
 const GRID = 16
 /** Candidate spots tried per size, roomiest first. */
 const TRIES = 40
+/** How far in from a label's edges (as a share of its size) the points that must be inside its region are. A
+ *  label's padding and corners can overhang the border. */
+const INSET = 0.1
 
 const overlaps = (a: Rect, b: Rect) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h
 
@@ -62,7 +65,7 @@ function edgeDist2(rings: number[][][], x: number, y: number): number {
 /**
  * Where each region's label goes: the roomiest spot in the part of it that's
  * in view, clear of `obstacles` (the panel, the legend) and earlier labels, at
- * the largest size that fits inside the region. The smallest size may stick
+ * the largest size that fits (nearly) inside the region. The smallest size may stick
  * out of its region. Regions too small for that get none.
  */
 export function placeLabels(specs: LabelSpec[], vp: WebMercatorViewport, obstacles: Rect[]): PlacedLabel[] {
@@ -94,7 +97,7 @@ export function placeLabels(specs: LabelSpec[], vp: WebMercatorViewport, obstacl
       const r = { x: x - size.w / 2, y: y - size.h / 2, w: size.w, h: size.h }
       if (r.x < 2 || r.y < 2 || r.x + r.w > vp.width - 2 || r.y + r.h > vp.height - 2) return false
       if (taken.some((t) => overlaps(r, t))) return false
-      return last || [0, 0.5, 1].every((u) => [0, 1].every((v) =>
+      return last || [INSET, 0.5, 1 - INSET].every((u) => [INSET, 1 - INSET].every((v) =>
         inside(rings, r.x + u * r.w, r.y + v * r.h)))
     })
     for (const [i, size] of sizes.entries()) {

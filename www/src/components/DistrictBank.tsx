@@ -20,8 +20,8 @@ function Face({ seat: { slug, person, role }, current }: { seat: Seat; current: 
     <>
       <span ref={refs.setReference} {...getReferenceProps()}>
         <Link href={`/e/${slug}`} keepMap className={`face ${current ? 'current' : ''}`} aria-label={person.name} aria-current={current ? 'page' : undefined}>
-          <Avatar slug={slug} person={person} upcoming={upcoming} />
-          <span className="face-name">{lastName(slug, person)}</span>
+          <Avatar person={person} upcoming={upcoming} />
+          <span className="face-name">{lastName(person)}</span>
         </Link>
       </span>
       {open && (

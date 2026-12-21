@@ -63,7 +63,7 @@ async function cardSvg(url: URL, env: OgEnv): Promise<string | null> {
     if (!p) return null
     const { key, text } = personCard(jf, p)
     const href = p.photo ? await photoDataUri(p.photo.url).catch(() => null) : null
-    const photo = href && p.photo ? { href, credit: p.photo.credit } : undefined
+    const photo = href && p.photo ? { href, credit: `Photo: ${p.photo.credit} (${p.photo.license}), cropped` } : undefined
     return regionCardSvg(src, jf, key, text, { site, host: url.host, photo })
 }
 

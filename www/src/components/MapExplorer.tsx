@@ -836,8 +836,11 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
       ...(borders.includes('m') ? borderSet('borders-muni', muniBorders, [...ink, 200], 1.6, 'muni', activeMuni) : []),
       ...(borders.includes('c') ? borderSet('borders-county', countyBorders, [...ink, 230], 2.5, 'county', activeCounty) : []),
       // District lines over the county / muni ones they mostly follow.
+      // A district level's own lines are plain edges between its regions; over another level they need their own color.
       ...([['l', 'ld', ldPolys, LD_INK], ['d', 'cd', cdPolys, CD_INK]] as const).flatMap(([b, kind, polys, color]) => {
-        return borders.includes(b) && polys ? [outline(`borders-${kind}`, polys, [...color, 255], zWidth(2.6))] : []
+        if (!borders.includes(b) || !polys) return []
+        const own = mapLevel === kind
+        return [outline(`borders-${kind}`, polys, own ? [...ink, 190] : [...color, 255], zWidth(own ? 2 : 2.6))]
       }),
       rail && new PathLayer<{ kind: RailKind; path: [number, number][] }>({
         id: 'rail-lines',
@@ -1087,19 +1090,19 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
     return [...districts, ...named]
   }, [mapLevel, borders, ldPolys, cdPolys, polys, stateFips, electeds, distinct, metricByGeoid, metric])
 
-  // What the lines are, in the order they're drawn, top first.
+  // What the lines are, in the order they're drawn, top first. Not the selection's outline, nor the edges of the
+  // map's own regions: those explain themselves.
   const lineKeys = useMemo<LineKey[]>(() => {
     const on = (b: Border) => borders.includes(b)
     return [
-      sel && { label: selected?.band.label ?? 'Selected', color: SELECTED_INK, width: 3 },
       ...(on('r') && rail ? Object.values(RAIL_KEYS) : []),
-      on('l') && ldPolys && { label: 'Legislative districts (LD)', color: LD_INK, width: 2.5 },
-      on('d') && cdPolys && { label: 'Congressional districts (CD)', color: CD_INK, width: 2.5 },
-      on('c') && countyPolys && { label: 'Counties', color: ink, width: 2.5 },
-      on('m') && muniPolys && { label: 'Towns and cities', color: ink, width: 1.2 },
+      on('l') && ldPolys && mapLevel !== 'ld' && { label: 'Legislative districts (LD)', color: LD_INK, width: 2.5 },
+      on('d') && cdPolys && mapLevel !== 'cd' && { label: 'Congressional districts (CD)', color: CD_INK, width: 2.5 },
+      on('c') && countyPolys && mapLevel !== 'county' && { label: 'Counties', color: ink, width: 2.5 },
+      on('m') && muniPolys && mapLevel !== 'cousub' && { label: 'Towns and cities', color: ink, width: 1.2 },
       on('w') && wardPolys && { label: 'Wards', color: WARD_INK, width: 1.5 },
     ].filter((k): k is LineKey => !!k)
-  }, [borders, sel, selected, rail, ldPolys, cdPolys, countyPolys, muniPolys, wardPolys, ink])
+  }, [borders, rail, ldPolys, cdPolys, countyPolys, muniPolys, wardPolys, ink, mapLevel])
 
   if (error) return <div className="error">Error: {error}</div>
 

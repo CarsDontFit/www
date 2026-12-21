@@ -65,7 +65,12 @@ function ElectedView({ slug, person, jf, el }: { slug: string; person: Person; j
         {person.photo && (
           <figure className="photo">
             <img src={person.photo.url} alt={person.name} width={112} height={137} />
-            <figcaption>{person.photo.credit}</figcaption>
+            <figcaption>
+              Photo: <a href={person.photo.source} target="_blank" rel="noreferrer">{person.photo.credit}</a>
+              {' '}({person.photo.licenseUrl
+                ? <a href={person.photo.licenseUrl} target="_blank" rel="noreferrer">{person.photo.license}</a>
+                : person.photo.license}), cropped
+            </figcaption>
           </figure>
         )}
         <div>

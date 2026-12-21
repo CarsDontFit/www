@@ -51,7 +51,10 @@ export interface Role {
 export interface Person {
   name: string
   party?: string
-  photo?: { url: string; credit: string }
+  /** Only where it isn't the last word of `name` ("Van Drew"). */
+  lastName?: string
+  /** A copy cropped to the face; `source` is the original's page. `licenseUrl` is absent for public domain. */
+  photo?: { url: string; credit: string; license: string; licenseUrl?: string; source: string }
   roles: Role[]
 }
 

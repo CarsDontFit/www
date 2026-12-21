@@ -1,6 +1,6 @@
 {
  "repo": "https://github.com/hudcostreets/electeds",
- "sha": "48eca4fa14450d865c91b8537819eb24a08068df",
+ "sha": "31c5c146e5526a3e74a05db1b726603f096970ef",
  "committed": "2026-12-20",
  "files": {
   "34": {
@@ -483,7 +483,11 @@
    "name": "Acacio DeOliveira"
   },
   "adam-hamawy": {
-   "name": "Adam Hamawy"
+   "name": "Adam Hamawy",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/1/11/Adam_Hamawy_in_2025.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Adam_Hamawy_in_2025.jpg",
+   "photo_credit": "Office of Congresswoman Bonnie Watson Coleman",
+   "photo_license": "public domain"
   },
   "adam-w-parkinson": {
    "name": "Adam W. Parkinson"
@@ -507,13 +511,21 @@
    "name": "Albert \"Al\" Jones"
   },
   "albio-sires": {
-   "name": "Albio Sires"
+   "name": "Albio Sires",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Albio_Sires_113th_Congress.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Albio_Sires_113th_Congress.jpg",
+   "photo_credit": "U.S. Congress",
+   "photo_license": "public domain"
   },
   "aleksandra-tasic": {
    "name": "Aleksandra Tasić"
   },
   "alex-sauickie": {
-   "name": "Alex Sauickie"
+   "name": "Alex Sauickie",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Alex_Sauickie_%28cropped%29.jpg/960px-New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Alex_Sauickie_%28cropped%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Alex_Sauickie_(cropped).jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "alex-valdez": {
    "name": "Alex Valdez"
@@ -522,7 +534,11 @@
    "name": "Alexander Mirabella"
   },
   "alexander-schnall": {
-   "name": "Alexander \"Avi\" Schnall"
+   "name": "Alexander \"Avi\" Schnall",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Avi_Schnall_USDA.jpg/960px-Avi_Schnall_USDA.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Avi_Schnall_USDA.jpg",
+   "photo_credit": "Paul Sale, U.S. Department of Agriculture",
+   "photo_license": "public domain"
   },
   "alixon-collazos-gill": {
    "name": "Alixon Collazos-Gill"
@@ -540,10 +556,18 @@
    "name": "Amir Jones"
   },
   "analilia-mejia": {
-   "name": "Analilia Mejia"
+   "name": "Analilia Mejia",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Analilia_Mejia_2026_Official_Portrait.jpg/960px-Analilia_Mejia_2026_Official_Portrait.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Analilia_Mejia_2026_Official_Portrait.jpg",
+   "photo_credit": "Nate Payne",
+   "photo_license": "public domain"
   },
   "andrea-katz": {
-   "name": "Andrea Katz"
+   "name": "Andrea Katz",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/NJDOMVA_Andrea_Katz_%28cropped%29.jpg/960px-NJDOMVA_Andrea_Katz_%28cropped%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:NJDOMVA_Andrea_Katz_(cropped).jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "andrew-bulakowski": {
    "name": "Andrew Bulakowski"
@@ -555,21 +579,41 @@
    "name": "Andrew W. Parker III"
   },
   "andrew-zwicker": {
-   "name": "Andrew Zwicker"
+   "name": "Andrew Zwicker",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Andrew_Zwicker.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Andrew_Zwicker.jpg",
+   "photo_credit": "New Jersey LCV",
+   "photo_license": "CC BY 2.0",
+   "photo_license_url": "https://creativecommons.org/licenses/by/2.0/"
   },
   "andy-kim": {
    "name": "Andy Kim",
-   "photo_url": "https://unitedstates.github.io/images/congress/225x275/K000394.jpg",
-   "photo_credit": "Official congressional portrait (public domain)"
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Sen_Andy_Kim_118th_Congress_%28cropped3%29.jpg/960px-Sen_Andy_Kim_118th_Congress_%28cropped3%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Sen_Andy_Kim_118th_Congress_(cropped3).jpg",
+   "photo_credit": "U.S. Senate Photographic Studio",
+   "photo_license": "public domain"
   },
   "angela-v-mcknight": {
-   "name": "Angela V. McKnight"
+   "name": "Angela V. McKnight",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Revitalized_Army_Reserve_center_opens_doors_in_northern_New_Jersey_-_Angela_McKnight_%28cropped%29.jpg/960px-Revitalized_Army_Reserve_center_opens_doors_in_northern_New_Jersey_-_Angela_McKnight_%28cropped%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Revitalized_Army_Reserve_center_opens_doors_in_northern_New_Jersey_-_Angela_McKnight_(cropped).jpg",
+   "photo_credit": "Shawn Morris, U.S. Army",
+   "photo_license": "public domain"
   },
   "annette-quijano": {
-   "name": "Annette Quijano"
+   "name": "Annette Quijano",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/%284-12-25%29_Annette_Quijano.jpg/960px-%284-12-25%29_Annette_Quijano.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:(4-12-25)_Annette_Quijano.jpg",
+   "photo_credit": "New Jersey National Guard",
+   "photo_license": "public domain"
   },
   "anthony-angelozzi": {
-   "name": "Anthony Angelozzi"
+   "name": "Anthony Angelozzi",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Angelozzi_headshot.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Angelozzi_headshot.jpg",
+   "photo_credit": "Aangelozzi8",
+   "photo_license": "CC0",
+   "photo_license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
   },
   "anthony-cureton": {
    "name": "Anthony Cureton"
@@ -578,19 +622,31 @@
    "name": "Anthony L. Romano"
   },
   "anthony-m-bucco": {
-   "name": "Anthony M. Bucco"
+   "name": "Anthony M. Bucco",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Veterdans_Day_2025_Anthony_M._Bucco_%28cropped%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Veterdans_Day_2025_Anthony_M._Bucco_(cropped).jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "anthony-p-vainieri-jr": {
    "name": "Anthony P. Vainieri Jr."
   },
   "anthony-s-verrelli": {
-   "name": "Anthony S. Verrelli"
+   "name": "Anthony S. Verrelli",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Anthony_Verrelli.jpg/960px-Anthony_Verrelli.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Anthony_Verrelli.jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "antonio-romero": {
    "name": "Antonio \"Tony\" Romero"
   },
   "antwan-l-mcclellan": {
-   "name": "Antwan L. McClellan"
+   "name": "Antwan L. McClellan",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Antwan_McClellan.jpg/960px-Antwan_McClellan.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Antwan_McClellan.jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "art-schenker": {
    "name": "Art Schenker"
@@ -599,24 +655,39 @@
    "name": "Arthur L. \"Art\" Marchand II"
   },
   "aura-k-dunn": {
-   "name": "Aura K. Dunn"
+   "name": "Aura K. Dunn",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Aura_K._Dunn_%28cropped%29.jpg/960px-Aura_K._Dunn_%28cropped%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Aura_K._Dunn_(cropped).jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "balvir-singh": {
-   "name": "Balvir Singh"
+   "name": "Balvir Singh",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/NJDOMVA_Balvir_Singh_%28cropped%29.jpg/960px-NJDOMVA_Balvir_Singh_%28cropped%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:NJDOMVA_Balvir_Singh_(cropped).jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "benjamin-h-laury": {
    "name": "Benjamin H. \"Ben\" Laury"
   },
   "benjie-e-wimberly": {
-   "name": "Benjie E. Wimberly"
+   "name": "Benjie E. Wimberly",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Benjie_Wimberly_%28cropped%29.jpg/960px-Benjie_Wimberly_%28cropped%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Benjie_Wimberly_(cropped).jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "bob-smith": {
    "name": "Bob Smith"
   },
   "bonnie-watson-coleman": {
    "name": "Bonnie Watson Coleman",
-   "photo_url": "https://unitedstates.github.io/images/congress/225x275/W000822.jpg",
-   "photo_credit": "Official congressional portrait (public domain)"
+   "last_name": "Watson Coleman",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Bonnie_Watson_Coleman.jpg/960px-Bonnie_Watson_Coleman.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Bonnie_Watson_Coleman.jpg",
+   "photo_credit": "U.S. Congress",
+   "photo_license": "public domain"
   },
   "brendan-w-gill": {
    "name": "Brendan W. Gill"
@@ -625,10 +696,19 @@
    "name": "Brian Bergen"
   },
   "brian-e-rumpf": {
-   "name": "Brian E. Rumpf"
+   "name": "Brian E. Rumpf",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Brian_E._Rumpf_%28March_5%2C_2025%29.jpg/960px-Brian_E._Rumpf_%28March_5%2C_2025%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Brian_E._Rumpf_(March_5,_2025).jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "brian-p-stack": {
-   "name": "Brian P. Stack"
+   "name": "Brian P. Stack",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Brian_P._Stack.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Brian_P._Stack.jpg",
+   "photo_credit": "Theornamentalist",
+   "photo_license": "CC BY-SA 3.0",
+   "photo_license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   "britnee-n-timberlake": {
    "name": "Britnee N. Timberlake"
@@ -652,13 +732,25 @@
    "name": "Carmela Silvestri-Ehret"
   },
   "carmen-f-amato-jr": {
-   "name": "Carmen F. Amato Jr."
+   "name": "Carmen F. Amato Jr.",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Carmen_Amato_%28March_5%2C_2025%29.jpg/960px-Carmen_Amato_%28March_5%2C_2025%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Carmen_Amato_(March_5,_2025).jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "carmen-theresa-morales": {
-   "name": "Carmen Theresa Morales"
+   "name": "Carmen Theresa Morales",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/NJDOMVA_Carmen_Morales_%28cropped%29.jpg/960px-NJDOMVA_Carmen_Morales_%28cropped%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:NJDOMVA_Carmen_Morales_(cropped).jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "carol-a-murphy": {
-   "name": "Carol A. Murphy"
+   "name": "Carol A. Murphy",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Carol_A._Murphy_%28cropped%29.jpg/960px-Carol_A._Murphy_%28cropped%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Carol_A._Murphy_(cropped).jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "carol-jean-doyle": {
    "name": "Carol Jean Doyle"
@@ -716,8 +808,10 @@
   },
   "christopher-h-smith": {
    "name": "Christopher H. Smith",
-   "photo_url": "https://unitedstates.github.io/images/congress/225x275/S000522.jpg",
-   "photo_credit": "Official congressional portrait (public domain)"
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Chris_Smith%2C_official_109th_Congress_photo.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Chris_Smith,_official_109th_Congress_photo.jpg",
+   "photo_credit": "U.S. Congress",
+   "photo_license": "public domain"
   },
   "christopher-konawel-jr": {
    "name": "Christopher Konawel Jr."
@@ -735,30 +829,49 @@
    "name": "Claudia Rodriguez"
   },
   "cleopatra-g-tucker": {
-   "name": "Cleopatra G. Tucker"
+   "name": "Cleopatra G. Tucker",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Cleopatra_Tucker.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Cleopatra_Tucker.jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "clinton-calabrese": {
-   "name": "Clinton Calabrese"
+   "name": "Clinton Calabrese",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Brig._Gen._Mays_meets_with_legislators_Clinton_Calabrese_%28cropped%29.jpg/960px-Brig._Gen._Mays_meets_with_legislators_Clinton_Calabrese_%28cropped%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Brig._Gen._Mays_meets_with_legislators_Clinton_Calabrese_(cropped).jpg",
+   "photo_credit": "New Jersey National Guard",
+   "photo_license": "public domain"
   },
   "cody-d-miller": {
-   "name": "Cody D. Miller"
+   "name": "Cody D. Miller",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/240127-Z-AL508-1648_-_53496263751_%28crop%29.jpg/960px-240127-Z-AL508-1648_-_53496263751_%28crop%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:240127-Z-AL508-1648_-_53496263751_(crop).jpg",
+   "photo_credit": "Mark C. Olsen, New Jersey National Guard",
+   "photo_license": "public domain"
   },
   "colleen-bianco-bezich": {
-   "name": "Colleen Bianco Bezich"
+   "name": "Colleen Bianco Bezich",
+   "last_name": "Bianco Bezich"
   },
   "collins-a-days-sr": {
    "name": "Collins A. Days Sr."
   },
   "cory-a-booker": {
    "name": "Cory A. Booker",
-   "photo_url": "https://unitedstates.github.io/images/congress/225x275/B001288.jpg",
-   "photo_credit": "Official congressional portrait (public domain)"
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Cory_Booker%2C_official_portrait_%28119th_Congress%29.jpg/960px-Cory_Booker%2C_official_portrait_%28119th_Congress%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Cory_Booker,_official_portrait_(119th_Congress).jpg",
+   "photo_credit": "U.S. Senate",
+   "photo_license": "public domain"
   },
   "craig-guy": {
    "name": "Craig Guy"
   },
   "craig-j-coughlin": {
-   "name": "Craig J. Coughlin"
+   "name": "Craig J. Coughlin",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/ESGR_recognizes_N.J._Assembly_Speaker_%28cropped%29.jpg/960px-ESGR_recognizes_N.J._Assembly_Speaker_%28cropped%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:ESGR_recognizes_N.J._Assembly_Speaker_(cropped).jpg",
+   "photo_credit": "Mark C. Olsen, New Jersey National Guard",
+   "photo_license": "public domain"
   },
   "curtis-bashaw": {
    "name": "Curtis Bashaw"
@@ -779,7 +892,11 @@
    "name": "Darrin Russo"
   },
   "david-bailey-jr": {
-   "name": "David Bailey Jr."
+   "name": "David Bailey Jr.",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Assemblymember_David_Bailey_%28cropped%29.jpg/960px-Assemblymember_David_Bailey_%28cropped%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Assemblymember_David_Bailey_(cropped).jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "david-j-curtis": {
    "name": "David J. Curtis"
@@ -821,15 +938,25 @@
    "name": "Dominick \"Nick\" DiRocco"
   },
   "donald-a-guardian": {
-   "name": "Donald A. Guardian"
+   "name": "Donald A. Guardian",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Don_Guardian_%28cropped%29.jpg/960px-Don_Guardian_%28cropped%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Don_Guardian_(cropped).jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "donald-norcross": {
    "name": "Donald Norcross",
-   "photo_url": "https://unitedstates.github.io/images/congress/225x275/N000188.jpg",
-   "photo_credit": "Official congressional portrait (public domain)"
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Donald_Norcross_official_photo.png/960px-Donald_Norcross_official_photo.png",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Donald_Norcross_official_photo.png",
+   "photo_credit": "U.S. House of Representatives",
+   "photo_license": "public domain"
   },
   "douglas-j-steinhardt": {
-   "name": "Douglas J. Steinhardt"
+   "name": "Douglas J. Steinhardt",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Senator_Doug_Steinhardt_%28cropped%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Senator_Doug_Steinhardt_(cropped).jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "douglas-r-cabana": {
    "name": "Douglas R. Cabana"
@@ -853,13 +980,18 @@
    "name": "Eleanor Villalta"
   },
   "eliana-pintor-marin": {
-   "name": "Eliana Pintor Marin"
+   "name": "Eliana Pintor Marin",
+   "last_name": "Pintor Marin"
   },
   "elizabeth-graner": {
    "name": "Elizabeth Graner"
   },
   "ellen-j-park": {
-   "name": "Ellen J. Park"
+   "name": "Ellen J. Park",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/NJDOMVA_Ellen_Park_%28cropped%29.jpg/960px-NJDOMVA_Ellen_Park_%28cropped%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:NJDOMVA_Ellen_Park_(cropped).jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "emily-b-jabbour": {
    "name": "Emily B. Jabbour"
@@ -871,7 +1003,11 @@
    "name": "Erik K. Simonsen"
   },
   "erik-peterson": {
-   "name": "Erik Peterson"
+   "name": "Erik Peterson",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/NJ_Assemblymember_Erik_Peterson.jpg/960px-NJ_Assemblymember_Erik_Peterson.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:NJ_Assemblymember_Erik_Peterson.jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "fanny-cedeno": {
    "name": "Fanny Cedeño"
@@ -887,8 +1023,10 @@
   },
   "frank-pallone-jr": {
    "name": "Frank Pallone Jr.",
-   "photo_url": "https://unitedstates.github.io/images/congress/225x275/P000034.jpg",
-   "photo_credit": "Official congressional portrait (public domain)"
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Frank_Pallone_Photo.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Frank_Pallone_Photo.jpg",
+   "photo_credit": "U.S. House of Representatives",
+   "photo_license": "public domain"
   },
   "frank-sadeghi": {
    "name": "Frank Sadeghi"
@@ -900,10 +1038,18 @@
    "name": "Fredrick W. Brown"
   },
   "gabriel-rodriguez": {
-   "name": "Gabriel Rodriguez"
+   "name": "Gabriel Rodriguez",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Yvette_Mays_and_Gabe_Rodriguez_%28cropped%29.jpg/960px-Yvette_Mays_and_Gabe_Rodriguez_%28cropped%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Yvette_Mays_and_Gabe_Rodriguez_(cropped).jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "gary-s-schaer": {
-   "name": "Gary S. Schaer"
+   "name": "Gary S. Schaer",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Gary_Schaer.jpg/960px-Gary_Schaer.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Gary_Schaer.jpg",
+   "photo_credit": "New Jersey National Guard",
+   "photo_license": "public domain"
   },
   "gene-perry": {
    "name": "Gene Perry"
@@ -918,27 +1064,50 @@
    "name": "Germaine M. Ortiz"
   },
   "gerry-scharfenberger": {
-   "name": "Gerry Scharfenberger"
+   "name": "Gerry Scharfenberger",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Gerry_Scharfenberger_%28cropped%29.jpg/960px-New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Gerry_Scharfenberger_%28cropped%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Gerry_Scharfenberger_(cropped).jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "gordon-m-johnson": {
-   "name": "Gordon M. Johnson"
+   "name": "Gordon M. Johnson",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/%2805-08-2025%29_Gordon_Johnson.jpg/960px-%2805-08-2025%29_Gordon_Johnson.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:(05-08-2025)_Gordon_Johnson.jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "gregory-e-myhre": {
-   "name": "Gregory E. Myhre"
+   "name": "Gregory E. Myhre",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Greg_Myhre_%28March_5%2C_2025%29.jpg/960px-Greg_Myhre_%28March_5%2C_2025%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Greg_Myhre_(March_5,_2025).jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "gregory-p-mcguckin": {
    "name": "Gregory P. McGuckin"
   },
   "heather-simmons": {
-   "name": "Heather Simmons"
+   "name": "Heather Simmons",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Brig._Gen._Mays_meets_with_legislators_Heather_Simmons_%28cropped%29.jpg/960px-Brig._Gen._Mays_meets_with_legislators_Heather_Simmons_%28cropped%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Brig._Gen._Mays_meets_with_legislators_Heather_Simmons_(cropped).jpg",
+   "photo_credit": "New Jersey National Guard",
+   "photo_license": "public domain"
   },
   "herbert-c-conaway-jr": {
    "name": "Herbert C. Conaway Jr.",
-   "photo_url": "https://unitedstates.github.io/images/congress/225x275/C001136.jpg",
-   "photo_credit": "Official congressional portrait (public domain)"
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Conaway_Herb_119th_Congress.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Conaway_Herb_119th_Congress.jpg",
+   "photo_credit": "Ike Hayman, House Creative Services",
+   "photo_license": "public domain"
   },
   "holly-t-schepisi": {
-   "name": "Holly T. Schepisi"
+   "name": "Holly T. Schepisi",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Assemblywoman_Holly_Schepisi.jpg/960px-Assemblywoman_Holly_Schepisi.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Assemblywoman_Holly_Schepisi.jpg",
+   "photo_credit": "Holly Schepisi",
+   "photo_license": "CC BY-SA 4.0",
+   "photo_license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
   "hugo-cabrera": {
    "name": "Hugo Cabrera"
@@ -971,7 +1140,12 @@
    "name": "James J. Kennedy"
   },
   "james-j-tedesco-iii": {
-   "name": "James J. Tedesco III"
+   "name": "James J. Tedesco III",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/JimTedesco.jpg/960px-JimTedesco.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:JimTedesco.jpg",
+   "photo_credit": "Erik Topp",
+   "photo_license": "CC BY-SA 3.0",
+   "photo_license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   "james-m-davis": {
    "name": "James M. Davis"
@@ -992,7 +1166,12 @@
    "name": "James R. \"Jim\" Sauro"
   },
   "james-s-solomon": {
-   "name": "James S. Solomon"
+   "name": "James S. Solomon",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/James-Solomon-2025-01_%28cropped%29.jpg/960px-James-Solomon-2025-01_%28cropped%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:James-Solomon-2025-01_(cropped).jpg",
+   "photo_credit": "DutchTreat",
+   "photo_license": "CC BY 4.0",
+   "photo_license_url": "https://creativecommons.org/licenses/by/4.0/"
   },
   "james-t-woods": {
    "name": "James T. Woods"
@@ -1014,8 +1193,11 @@
   },
   "jefferson-van-drew": {
    "name": "Jefferson Van Drew",
-   "photo_url": "https://unitedstates.github.io/images/congress/225x275/V000133.jpg",
-   "photo_credit": "Official congressional portrait (public domain)"
+   "last_name": "Van Drew",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Representative_Jeff_Van_Drew.jpg/960px-Representative_Jeff_Van_Drew.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Representative_Jeff_Van_Drew.jpg",
+   "photo_credit": "Office of Congressman Jeff Van Drew",
+   "photo_license": "public domain"
   },
   "jeffrey-l-nash": {
    "name": "Jeffrey L. Nash"
@@ -1030,7 +1212,11 @@
    "name": "Jennifer Cooley Fleisher"
   },
   "jerry-walker": {
-   "name": "Jerry Walker"
+   "name": "Jerry Walker",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Veterans_Health_Fair_and_Luncheon_held_in_Jersey_City_Jerry_Walker_%28cropped%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Veterans_Health_Fair_and_Luncheon_held_in_Jersey_City_Jerry_Walker_(cropped).jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "jesus-huaranga": {
    "name": "Jesus Huaranga"
@@ -1042,7 +1228,12 @@
    "name": "Jim Jefferson"
   },
   "joan-m-voss": {
-   "name": "Joan M. Voss"
+   "name": "Joan M. Voss",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/JoanVoss.jpg/960px-JoanVoss.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:JoanVoss.jpg",
+   "photo_credit": "Erik Topp",
+   "photo_license": "CC BY-SA 3.0",
+   "photo_license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   "joann-gattinelli": {
    "name": "Joann Gattinelli"
@@ -1084,7 +1275,12 @@
    "name": "John Gerbasio"
   },
   "john-j-burzichelli": {
-   "name": "John J. Burzichelli"
+   "name": "John J. Burzichelli",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/John_Burzichelli.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:John_Burzichelli.jpg",
+   "photo_credit": "Delaware River Basin Commission",
+   "photo_license": "CC BY 2.0",
+   "photo_license_url": "https://creativecommons.org/licenses/by/2.0/"
   },
   "john-krickus": {
    "name": "John Krickus"
@@ -1120,13 +1316,21 @@
    "name": "Joseph Diaco"
   },
   "joseph-f-vitale": {
-   "name": "Joseph F. Vitale"
+   "name": "Joseph F. Vitale",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/New_Jersey_Department_of_Corrections%E2%80%99_Enhancing_Veterans_Reentry_Services_ceremonial_signing_Joseph_F._Vitale_%28cropped%29.jpg/960px-New_Jersey_Department_of_Corrections%E2%80%99_Enhancing_Veterans_Reentry_Services_ceremonial_signing_Joseph_F._Vitale_%28cropped%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:New_Jersey_Department_of_Corrections%E2%80%99_Enhancing_Veterans_Reentry_Services_ceremonial_signing_Joseph_F._Vitale_(cropped).jpg",
+   "photo_credit": "New Jersey Department of Veterans Affairs",
+   "photo_license": "public domain"
   },
   "joseph-n-divincenzo-jr": {
    "name": "Joseph N. DiVincenzo Jr."
   },
   "joseph-p-cryan": {
-   "name": "Joseph P. Cryan"
+   "name": "Joseph P. Cryan",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Joe_Cryan_%28cropped%29.jpg/960px-Joe_Cryan_%28cropped%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Joe_Cryan_(cropped).jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "joseph-pennacchio": {
    "name": "Joseph Pennacchio"
@@ -1142,8 +1346,10 @@
   },
   "josh-gottheimer": {
    "name": "Josh Gottheimer",
-   "photo_url": "https://unitedstates.github.io/images/congress/225x275/G000583.jpg",
-   "photo_credit": "Official congressional portrait (public domain)"
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Josh_Gottheimer_Photo.jpg/960px-Josh_Gottheimer_Photo.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Josh_Gottheimer_Photo.jpg",
+   "photo_credit": "Kristie Boyd; U.S. House Office of Photography",
+   "photo_license": "public domain"
   },
   "juana-malave": {
    "name": "Juana Malave"
@@ -1176,15 +1382,21 @@
    "name": "Kristin L. McLaughlin"
   },
   "kristin-m-corrado": {
-   "name": "Kristin M. Corrado"
+   "name": "Kristin M. Corrado",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Kristin_Corrado.jpg/960px-Kristin_Corrado.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Kristin_Corrado.jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "kyle-gornick": {
    "name": "Kyle Gornick"
   },
   "lamonica-mciver": {
    "name": "LaMonica McIver",
-   "photo_url": "https://unitedstates.github.io/images/congress/225x275/M001229.jpg",
-   "photo_credit": "Official congressional portrait (public domain)"
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Representative_LaMonica_McIver_119th_congress.jpg/960px-Representative_LaMonica_McIver_119th_congress.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Representative_LaMonica_McIver_119th_congress.jpg",
+   "photo_credit": "Brian Thorpe",
+   "photo_license": "public domain"
   },
   "larae-h-smith": {
    "name": "LaRae H. Smith"
@@ -1193,7 +1405,11 @@
    "name": "Larry Wainstein"
   },
   "latham-tiver": {
-   "name": "Latham Tiver"
+   "name": "Latham Tiver",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Burlington_County_Veterans_honored_at_medal_ceremony_Latham_Tiver_%28cropped%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Burlington_County_Veterans_honored_at_medal_ceremony_Latham_Tiver_(cropped).jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "laurence-bennett": {
    "name": "Laurence Bennett"
@@ -1208,7 +1424,12 @@
    "name": "Leslie Koppel"
   },
   "linda-r-greenstein": {
-   "name": "Linda R. Greenstein"
+   "name": "Linda R. Greenstein",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Linda_R._Greenstein.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Linda_R._Greenstein.jpg",
+   "photo_credit": "slgckgc",
+   "photo_license": "CC BY 2.0",
+   "photo_license_url": "https://creativecommons.org/licenses/by/2.0/"
   },
   "linda-s-carter": {
    "name": "Linda S. Carter"
@@ -1229,10 +1450,19 @@
    "name": "Lourdes M. Leon"
   },
   "luanne-m-peterpaul": {
-   "name": "Luanne M. Peterpaul"
+   "name": "Luanne M. Peterpaul",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Brig._Gen._Mays_meets_with_legislators_%2855166244535%29_%28Luanne_Peterpaul%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Brig._Gen._Mays_meets_with_legislators_(55166244535)_(Luanne_Peterpaul).jpg",
+   "photo_credit": "New Jersey National Guard",
+   "photo_license": "public domain"
   },
   "lucio-p-fernandez": {
-   "name": "Lucio P. Fernandez"
+   "name": "Lucio P. Fernandez",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Commissioner_Lucio_P._Fernandez.jpg/960px-Commissioner_Lucio_P._Fernandez.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Commissioner_Lucio_P._Fernandez.jpg",
+   "photo_credit": "Actor1962",
+   "photo_license": "CC BY-SA 4.0",
+   "photo_license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
   "lucylle-r-s-walter": {
    "name": "Lucylle R. S. Walter"
@@ -1259,7 +1489,12 @@
    "name": "Marielka A. Diaz"
   },
   "marisa-sweeney": {
-   "name": "Marisa Sweeney"
+   "name": "Marisa Sweeney",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Marisa_Sweeney_Headshot.png",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Marisa_Sweeney_Headshot.png",
+   "photo_credit": "JerseyThroughandThrough",
+   "photo_license": "CC BY-SA 4.0",
+   "photo_license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
   "mark-bottino": {
    "name": "Mark Bottino"
@@ -1271,10 +1506,16 @@
    "name": "Mary J. Amoroso"
   },
   "marytrine-de-castro": {
-   "name": "Marytrine De Castro"
+   "name": "Marytrine De Castro",
+   "last_name": "De Castro"
   },
   "maryury-a-martinetti": {
-   "name": "Maryury A. Martinetti"
+   "name": "Maryury A. Martinetti",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/5.18.10MaryuryMartinettiByLuigiNovi1.jpg/960px-5.18.10MaryuryMartinettiByLuigiNovi1.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:5.18.10MaryuryMartinettiByLuigiNovi1.jpg",
+   "photo_credit": "Luigi Novi",
+   "photo_license": "CC BY 3.0",
+   "photo_license_url": "https://creativecommons.org/licenses/by/3.0/"
   },
   "matt-weng": {
    "name": "Matt Weng"
@@ -1289,10 +1530,15 @@
    "name": "Medinah Muhammad"
   },
   "melinda-kane": {
-   "name": "Melinda Kane"
+   "name": "Melinda Kane",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/%2804-13-2023%29_Melinda_Kane.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:(04-13-2023)_Melinda_Kane.jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "melissa-godesky-rodriguez": {
-   "name": "Melissa Godesky Rodriguez"
+   "name": "Melissa Godesky Rodriguez",
+   "last_name": "Godesky Rodriguez"
   },
   "melonie-marano": {
    "name": "Melonie Marano"
@@ -1310,10 +1556,18 @@
    "name": "Michael Gonnelli"
   },
   "michael-inganamort": {
-   "name": "Michael Inganamort"
+   "name": "Michael Inganamort",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/%2811-18-2024%29_Asm_Mike_Inganamort_%28cropped%29.jpg/960px-%2811-18-2024%29_Asm_Mike_Inganamort_%28cropped%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:(11-18-2024)_Asm_Mike_Inganamort_(cropped).jpg",
+   "photo_credit": "Alex Cadavid, U.S. Air National Guard",
+   "photo_license": "public domain"
   },
   "michael-l-testa-jr": {
-   "name": "Michael L. Testa Jr."
+   "name": "Michael L. Testa Jr.",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Michael_L._Testa_Jr.jpg/960px-Michael_L._Testa_Jr.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Michael_L._Testa_Jr.jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "michael-o-griffin": {
    "name": "Michael O. Griffin"
@@ -1338,14 +1592,21 @@
   },
   "mikie-sherrill": {
    "name": "Mikie Sherrill",
-   "photo_url": "https://unitedstates.github.io/images/congress/225x275/S001207.jpg",
-   "photo_credit": "Official congressional portrait (public domain)"
+   "photo_url": "https://www.nj.gov/governor/library/official/GovSherrill_hr.jpg",
+   "photo_source": "https://www.nj.gov/governor/news/presskits/",
+   "photo_credit": "Office of the Governor",
+   "photo_license": "NJ.gov",
+   "photo_license_url": "https://www.nj.gov/nj/legal.shtml"
   },
   "mildred-s-scott": {
    "name": "Mildred S. Scott"
   },
   "mitchelle-drulis": {
-   "name": "Mitchelle Drulis"
+   "name": "Mitchelle Drulis",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/NJDOMVA_Mitchelle_Drulis_%28cropped%29.jpg/960px-NJDOMVA_Mitchelle_Drulis_%28cropped%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:NJDOMVA_Mitchelle_Drulis_(cropped).jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "monica-fundora": {
    "name": "Monica Fundora"
@@ -1355,8 +1616,10 @@
   },
   "nellie-pou": {
    "name": "Nellie Pou",
-   "photo_url": "https://unitedstates.github.io/images/congress/225x275/P000621.jpg",
-   "photo_credit": "Official congressional portrait (public domain)"
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Representative_Nellie_Pou_Official_Portrait.jpg/960px-Representative_Nellie_Pou_Official_Portrait.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Representative_Nellie_Pou_Official_Portrait.jpg",
+   "photo_credit": "Ike Hayman, House Creative Services",
+   "photo_license": "public domain"
   },
   "nicholas-desilvio": {
    "name": "Nicholas DeSilvio"
@@ -1371,7 +1634,11 @@
    "name": "Nick Veliky"
   },
   "nilsa-i-cruz-perez": {
-   "name": "Nilsa I. Cruz-Perez"
+   "name": "Nilsa I. Cruz-Perez",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/2/28/%2804-13-2023%29_Nilsa_Cruz-Perez.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:(04-13-2023)_Nilsa_Cruz-Perez.jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "nina-d-melker": {
    "name": "Nina D. Melker"
@@ -1386,25 +1653,41 @@
    "name": "Orlando Miranda"
   },
   "owen-henry": {
-   "name": "Owen Henry"
+   "name": "Owen Henry",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Senator_Owen_Henry_%28cropped%29.jpg/960px-Senator_Owen_Henry_%28cropped%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Senator_Owen_Henry_(cropped).jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "pam-johnson": {
    "name": "Pam Johnson"
   },
   "parker-space": {
-   "name": "Parker Space"
+   "name": "Parker Space",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/ESGR_recognizes_N.J._Assembly_Speaker_-_Parker_Space.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:ESGR_recognizes_N.J._Assembly_Speaker_-_Parker_Space.jpg",
+   "photo_credit": "Mark C. Olsen, New Jersey National Guard",
+   "photo_license": "public domain"
   },
   "patricia-sebold": {
    "name": "Patricia Sebold"
   },
   "patrick-j-diegnan-jr": {
-   "name": "Patrick J. Diegnan Jr."
+   "name": "Patrick J. Diegnan Jr.",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Patrick_Diegnan_%28cropped%29.jpg/960px-Patrick_Diegnan_%28cropped%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Patrick_Diegnan_(cropped).jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "patrick-rosenello": {
    "name": "Patrick Rosenello"
   },
   "paul-a-sarlo": {
-   "name": "Paul A. Sarlo"
+   "name": "Paul A. Sarlo",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/0/07/%2805-08-2025%29_Paul_Sarlo.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:(05-08-2025)_Paul_Sarlo.jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "paul-d-moriarty": {
    "name": "Paul D. Moriarty"
@@ -1431,13 +1714,22 @@
    "name": "Rafael Marte"
   },
   "raj-mukherji": {
-   "name": "Raj Mukherji"
+   "name": "Raj Mukherji",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Ceremonial_check_presentation_at_Jersey_City_Armory_Raj_Mukherji_%28cropped%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Ceremonial_check_presentation_at_Jersey_City_Armory_Raj_Mukherji_(cropped).jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "randy-brolo": {
    "name": "Randy Brolo"
   },
   "ravi-s-bhalla": {
-   "name": "Ravi S. Bhalla"
+   "name": "Ravi S. Bhalla",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/12.19.17RaviBhallaByLuigiNovi1.jpg/960px-12.19.17RaviBhallaByLuigiNovi1.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:12.19.17RaviBhallaByLuigiNovi1.jpg",
+   "photo_credit": "Luigi Novi",
+   "photo_license": "CC BY 4.0",
+   "photo_license_url": "https://creativecommons.org/licenses/by/4.0/"
   },
   "ray-gormley": {
    "name": "Ray Gormley"
@@ -1446,13 +1738,21 @@
    "name": "Raymond Graham"
   },
   "rebecca-bennett": {
-   "name": "Rebecca Bennett"
+   "name": "Rebecca Bennett",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Rebecca_Bennett_and_Andy_Kim_Nov_2026_%28cropped1%29.jpeg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Rebecca_Bennett_and_Andy_Kim_Nov_2026_(cropped1).jpeg",
+   "photo_credit": "Office of Senator Andy Kim",
+   "photo_license": "public domain"
   },
   "rebecca-l-williams": {
    "name": "Rebecca L. Williams"
   },
   "renee-c-burgess": {
-   "name": "Renee C. Burgess"
+   "name": "Renee C. Burgess",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/%2805-08-2025%29_Renee_Burgess.jpg/960px-%2805-08-2025%29_Renee_Burgess.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:(05-08-2025)_Renee_Burgess.jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "richard-delafuente": {
    "name": "Richard Delafuente"
@@ -1468,8 +1768,10 @@
   },
   "rob-menendez": {
    "name": "Rob Menendez",
-   "photo_url": "https://unitedstates.github.io/images/congress/225x275/M001226.jpg",
-   "photo_credit": "Official congressional portrait (public domain)"
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/3/31/Rep._Rob_Menendez_Jr._-_118th_Congress.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Rep._Rob_Menendez_Jr._-_118th_Congress.jpg",
+   "photo_credit": "U.S. House of Representatives",
+   "photo_license": "public domain"
   },
   "robert-a-austino": {
    "name": "Robert A. Austino"
@@ -1478,7 +1780,12 @@
    "name": "Robert A. \"Bob\" Nolan"
   },
   "robert-auth": {
-   "name": "Robert Auth"
+   "name": "Robert Auth",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Robert_Auth_by_Gage_Skidmore.jpg/960px-Robert_Auth_by_Gage_Skidmore.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Robert_Auth_by_Gage_Skidmore.jpg",
+   "photo_credit": "Gage Skidmore",
+   "photo_license": "CC BY-SA 3.0",
+   "photo_license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   "robert-barr": {
    "name": "Robert \"Bob\" Barr"
@@ -1490,10 +1797,18 @@
    "name": "Robert Costantino"
   },
   "robert-d-clifton": {
-   "name": "Robert D. Clifton"
+   "name": "Robert D. Clifton",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/%2809-25-2017%29_Robert_Clifton.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:(09-25-2017)_Robert_Clifton.jpg",
+   "photo_credit": "Sherwood T. Goodenough, U.S. Army National Guard",
+   "photo_license": "public domain"
   },
   "robert-j-karabinchak": {
-   "name": "Robert J. Karabinchak"
+   "name": "Robert J. Karabinchak",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/2025_NJ_Veterans_Memorial_Home_Menlo_Park_Volunteer_Appreciation_Luncheon_-_Robert_Karabinchak_%28cropped%29.jpg/960px-2025_NJ_Veterans_Memorial_Home_Menlo_Park_Volunteer_Appreciation_Luncheon_-_Robert_Karabinchak_%28cropped%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:2025_NJ_Veterans_Memorial_Home_Menlo_Park_Volunteer_Appreciation_Luncheon_-_Robert_Karabinchak_(cropped).jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "robert-j-sosa": {
    "name": "Robert J. Sosa"
@@ -1526,7 +1841,11 @@
    "name": "Ronald J. Franceschini Jr."
   },
   "rosaura-bagolie": {
-   "name": "Rosaura \"Rosy\" Bagolie"
+   "name": "Rosaura \"Rosy\" Bagolie",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/NJDOMVA_Rosy_Bagolie_%28cropped%29.jpg/960px-NJDOMVA_Rosy_Bagolie_%28cropped%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:NJDOMVA_Rosy_Bagolie_(cropped).jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "rose-m-evaristo": {
    "name": "Rose M. Evaristo"
@@ -1535,7 +1854,11 @@
    "name": "Ross F. Licitra"
   },
   "roy-freiman": {
-   "name": "Roy Freiman"
+   "name": "Roy Freiman",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Roy_Freiman_%28cropped%29.jpg/960px-New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Roy_Freiman_%28cropped%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Roy_Freiman_(cropped).jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "ruben-ramos-jr": {
    "name": "Ruben Ramos Jr."
@@ -1562,7 +1885,11 @@
    "name": "Sean T. Kean"
   },
   "shama-a-haider": {
-   "name": "Shama A. Haider"
+   "name": "Shama A. Haider",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/NJDOMVA_Shama_Haider_%28cropped%29.jpg/960px-NJDOMVA_Shama_Haider_%28cropped%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:NJDOMVA_Shama_Haider_(cropped).jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "shanel-y-robinson": {
    "name": "Shanel Y. Robinson"
@@ -1577,7 +1904,8 @@
    "name": "Sharon Ashe-Nadrowski"
   },
   "shaun-c-van-doren": {
-   "name": "Shaun C. Van Doren"
+   "name": "Shaun C. Van Doren",
+   "last_name": "Van Doren"
   },
   "shaun-golden": {
    "name": "Shaun Golden"
@@ -1586,7 +1914,12 @@
    "name": "Shirley K. Turner"
   },
   "shirley-u-emehelu": {
-   "name": "Shirley U. Emehelu"
+   "name": "Shirley U. Emehelu",
+   "photo_url": "https://www.nj.gov/governor/library/official/ltGov_SEmehelu_300.jpg",
+   "photo_source": "https://www.nj.gov/governor/news/presskits/",
+   "photo_credit": "Office of the Governor",
+   "photo_license": "NJ.gov",
+   "photo_license_url": "https://www.nj.gov/nj/legal.shtml"
   },
   "sofia-j-ugarte": {
    "name": "Sofia J. Ugarte"
@@ -1622,7 +1955,11 @@
    "name": "Tayfun Selen"
   },
   "tennille-r-mccoy": {
-   "name": "Tennille R. McCoy"
+   "name": "Tennille R. McCoy",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/NJ_Assemblymember_Tennille_McCoy_2024_%28cropped%29.jpg/960px-NJ_Assemblymember_Tennille_McCoy_2024_%28cropped%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:NJ_Assemblymember_Tennille_McCoy_2024_(cropped).jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "terrance-stokes": {
    "name": "Terrance Stokes"
@@ -1638,8 +1975,10 @@
   },
   "thomas-h-kean-jr": {
    "name": "Thomas H. Kean Jr.",
-   "photo_url": "https://unitedstates.github.io/images/congress/225x275/K000398.jpg",
-   "photo_credit": "Official congressional portrait (public domain)"
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Rep._Tom_Kean_official_photo%2C_118th_Congress_%28cropped%29.jpg/960px-Rep._Tom_Kean_official_photo%2C_118th_Congress_%28cropped%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Rep._Tom_Kean_official_photo,_118th_Congress_(cropped).jpg",
+   "photo_credit": "Office of Congressman Tom Kean",
+   "photo_license": "public domain"
   },
   "thomas-j-mastrangelo": {
    "name": "Thomas J. Mastrangelo"
@@ -1663,7 +2002,11 @@
    "name": "Tracy Silna Zur"
   },
   "troy-singleton": {
-   "name": "Troy Singleton"
+   "name": "Troy Singleton",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Troy_Singleton.jpg/960px-Troy_Singleton.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Troy_Singleton.jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "tyler-burrell": {
    "name": "Tyler Burrell"
@@ -1681,7 +2024,12 @@
    "name": "Victoria A. Flynn"
   },
   "vin-gopal": {
-   "name": "Vin Gopal"
+   "name": "Vin Gopal",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Vin_Gopal.jpg/960px-Vin_Gopal.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Vin_Gopal.jpg",
+   "photo_credit": "Mackintoshw",
+   "photo_license": "CC BY-SA 4.0",
+   "photo_license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
   "vincent-j-polistina": {
    "name": "Vincent J. Polistina"
@@ -1696,7 +2044,11 @@
    "name": "Wayne L. Richardson"
   },
   "wayne-p-deangelo": {
-   "name": "Wayne P. DeAngelo"
+   "name": "Wayne P. DeAngelo",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/NJ_Assemblymember_Wayne_DeAngelo_2024_%28cropped%29.jpg/960px-NJ_Assemblymember_Wayne_DeAngelo_2024_%28cropped%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:NJ_Assemblymember_Wayne_DeAngelo_2024_(cropped).jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "wayne-zitt": {
    "name": "Wayne Zitt"
@@ -1711,7 +2063,11 @@
    "name": "William B. Sampson IV"
   },
   "william-f-moen-jr": {
-   "name": "William F. Moen Jr."
+   "name": "William F. Moen Jr.",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Bill_Moen_%28cropped%29.jpg/960px-New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Bill_Moen_%28cropped%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Bill_Moen_(cropped).jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "william-hokien": {
    "name": "William Hokien"
@@ -1723,7 +2079,11 @@
    "name": "William \"Bill\" O'Dea"
   },
   "william-w-spearman": {
-   "name": "William W. Spearman"
+   "name": "William W. Spearman",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/William_Spearman.jpg/960px-William_Spearman.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:William_Spearman.jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "wilson-a-pichardo": {
    "name": "Wilson A. Pichardo"
@@ -1735,13 +2095,21 @@
    "name": "Yraida Aponte-Lipski"
   },
   "yvonne-lopez": {
-   "name": "Yvonne Lopez"
+   "name": "Yvonne Lopez",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Yvonne_Lopez_%28cropped%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Yvonne_Lopez_(cropped).jpg",
+   "photo_credit": "New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "zachary-t-rich": {
    "name": "Zachary T. Rich"
   },
   "zack-mullock": {
-   "name": "Zack Mullock"
+   "name": "Zack Mullock",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/New_Jersey_House_Democrats_Nov_2026_%28Mullock-cropped%29.jpeg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:New_Jersey_House_Democrats_Nov_2026_(Mullock-cropped).jpeg",
+   "photo_credit": "Office of Congresswoman Nellie Pou",
+   "photo_license": "public domain"
   }
  },
  "terms": [

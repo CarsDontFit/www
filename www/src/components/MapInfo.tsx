@@ -76,7 +76,7 @@ function Members({ seats, linked }: { seats: Seat[]; linked?: boolean }) {
     <ul className="mi-members">
       {seats.map(({ slug, person, role }) => (
         <li key={`${slug}:${role.office}`}>
-          <Avatar slug={slug} person={person} upcoming={roleStatus(role) === 'upcoming'} />
+          <Avatar person={person} upcoming={roleStatus(role) === 'upcoming'} />
           <span>
             <span className="mi-who">
               {linked ? <Link href={`/e/${slug}`} keepMap>{person.name}</Link> : person.name}
