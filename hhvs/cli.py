@@ -14,7 +14,7 @@ from pandas import DataFrame, concat
 
 import json
 
-from hhvs import apportion, b01003, b08201, crashes, electeds, juris, places, polygons, sources, transit
+from hhvs import apportion, b01003, b08201, b25044, crashes, electeds, juris, places, polygons, sources, transit
 from hhvs.b08201 import fetch_release
 from hhvs.census import ALL_STATE_FIPS, Geo, FIPS_STATE, state_counties
 from hhvs.paths import DATA, PROCESSED, RAW, WWW_DATA
@@ -193,30 +193,7 @@ def export_cmd(in_dir, out_dir):
         err(f"no parquet files under {in_path}")
         return
     for p in parquets:
-        df = pd.read_parquet(p)
-        # B08201 has `estimate`; B01003 has `population`. Drop suppressed cells.
-        value_col = "estimate" if "estimate" in df.columns else "population"
-        df = df.dropna(subset=[value_col])
-        constants = {
-            c: df[c].iloc[0]
-            for c in ["release", "geo_level"]
-            if df[c].nunique() == 1
-        }
-        level = constants.get("geo_level")
-        df = df.drop(columns=list(constants.keys()))
-        # Narrow integer dtypes — saves bytes AND avoids INT64 → JS BigInt
-        # (which silently broke `===` comparisons against plain Numbers).
-        narrow: dict = {"year": df["year"].astype("int16")}
-        if "hh_size" in df.columns:
-            narrow["hh_size"] = df["hh_size"].astype("int8")
-            narrow["n_vehicles"] = df["n_vehicles"].astype("int8")
-        if "estimate" in df.columns:
-            narrow["estimate"] = df["estimate"].astype("Int32")
-        if "population" in df.columns:
-            narrow["population"] = df["population"].astype("Int32")
-        narrow["moe"] = df["moe"].astype("Int32")
-        df = df.assign(**narrow)
-
+        df, level = _web_frame(pd.read_parquet(p))
         if level in ("place", "cousub", "tract"):
             # Split per-state — first 2 chars of GEOID = state FIPS.
             df = df.assign(_st=df["geoid"].str[:2])
@@ -226,6 +203,46 @@ def export_cmd(in_dir, out_dir):
         else:
             out = Path(out_dir) / (p.stem + ".parquet")
             _write_parquet(df, out)
+
+
+def _web_frame(df: DataFrame) -> tuple[DataFrame, str | None]:
+    """A processed frame, trimmed for the web app; and its geo level."""
+    # B08201 has `estimate`; B01003 has `population`. Drop suppressed cells.
+    value_col = "estimate" if "estimate" in df.columns else "population"
+    df = df.dropna(subset=[value_col])
+    constants = {
+        c: df[c].iloc[0]
+        for c in ["release", "geo_level"]
+        if df[c].nunique() == 1
+    }
+    df = df.drop(columns=list(constants.keys()))
+    # Narrow integer dtypes — saves bytes AND avoids INT64 → JS BigInt
+    # (which silently broke `===` comparisons against plain Numbers).
+    narrow: dict = {"year": df["year"].astype("int16")}
+    if "hh_size" in df.columns:
+        narrow["hh_size"] = df["hh_size"].astype("int8")
+        narrow["n_vehicles"] = df["n_vehicles"].astype("int8")
+    if "estimate" in df.columns:
+        narrow["estimate"] = df["estimate"].astype("Int32")
+    if "population" in df.columns:
+        narrow["population"] = df["population"].astype("Int32")
+    narrow["moe"] = df["moe"].astype("Int32")
+    return df.assign(**narrow), constants.get("geo_level")
+
+
+@cli.command("block-groups")
+@opt("-c", "--cache-dir", default=f"{RAW}/acs-sf", show_default=True, help="Where the ACS summary files are kept")
+@opt("-o", "--out-dir", default=WWW_DATA, show_default=True, help="Output directory")
+@opt("-y", "--year", type=int, default=2024, show_default=True, help="ACS 5-year release (end year)")
+@arg("state", default="34")
+def block_groups_cmd(cache_dir, out_dir, year, state):
+    """Households by vehicles available (B25044, as B08201-shaped rows) and
+    population (B01003) by block group, ACS 5-year, from the Census summary
+    files: `b25044_5y_bg_<state>.parquet` and `b01003_5y_bg_<state>.parquet`.
+    Polygons: `hhvs polygons -l bg -s <state>`."""
+    for table, rows in [("b25044", b25044.vehicles), ("b01003", b25044.population)]:
+        df, _ = _web_frame(rows(year, state, Path(cache_dir)))
+        _write_parquet(df, Path(out_dir) / f"{table}_5y_bg_{state}.parquet")
 
 
 def _write_parquet(df: DataFrame, out: Path) -> None:
@@ -443,7 +460,7 @@ def places_cmd(state, county, data_dir):
 
 
 @cli.command("polygons")
-@opt("-l", "--level", type=Choice(["state", "county", "cousub", "place", "tract", "cd", "sldu"]),
+@opt("-l", "--level", type=Choice(["state", "county", "cousub", "place", "tract", "bg", "cd", "sldu"]),
      default="county", show_default=True, help="Geo level to ingest")
 @opt("-y", "--year", type=int, default=2024, show_default=True, help="TIGER vintage year")
 @opt("-s", "--state", multiple=True, help="State FIPS (required for sub-state levels). "
@@ -468,7 +485,7 @@ def polygons_cmd(level, year, state, pct, out_dir, force, water_state):
     """
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    needs_state = level in ("cousub", "place", "tract", "cd", "sldu")
+    needs_state = level in ("cousub", "place", "tract", "bg", "cd", "sldu")
     if needs_state:
         states = state or ALL_STATE_FIPS
     else:

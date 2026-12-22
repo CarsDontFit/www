@@ -47,15 +47,15 @@ export const mapColorParam = codeParam<MapColor>('cf', [
 // tracts (too many) so tract is a map-only option, as are NJ's legislative and
 // congressional districts (the default on those districts' own pages).
 export type DistrictLevel = 'ld' | 'cd'
-export type MapLevel = 'state' | 'county' | 'cousub' | 'place' | 'tract' | DistrictLevel
+export type MapLevel = 'state' | 'county' | 'cousub' | 'place' | 'tract' | 'bg' | DistrictLevel
 export const mapLevelParam: Param<MapLevel | undefined> = {
   encode: (v) => {
     if (!v) return undefined
-    return ({ state: 's', county: 'c', cousub: 'cs', place: 'p', tract: 't', ld: 'ld', cd: 'cd' } as const)[v]
+    return ({ state: 's', county: 'c', cousub: 'cs', place: 'p', tract: 't', bg: 'bg', ld: 'ld', cd: 'cd' } as const)[v]
   },
   decode: (e) => {
     if (!e) return undefined
-    return ({ s: 'state', c: 'county', cs: 'cousub', p: 'place', t: 'tract', ld: 'ld', cd: 'cd' } as const)[e]
+    return ({ s: 'state', c: 'county', cs: 'cousub', p: 'place', t: 'tract', bg: 'bg', ld: 'ld', cd: 'cd' } as const)[e]
   },
 }
 

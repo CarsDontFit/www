@@ -44,6 +44,7 @@ _LEVEL_SPEC: dict[str, tuple[str, bool, str]] = {
     "cousub": ("COUSUB", True,  "cousub_{state}_{year}.json"),
     "place":  ("PLACE",  True,  "place_{state}_{year}.json"),
     "tract":  ("TRACT",  True,  "tract_{state}_{year}.json"),
+    "bg":     ("BG",     True,  "bg_{state}_{year}.json"),
     # 119th Congress districts; state legislative districts (upper chamber —
     # NJ's Senate and Assembly share one set of 40 districts).
     "cd":     ("CD",     True,  "cd_{state}_{year}.json"),
@@ -54,7 +55,7 @@ _LEVEL_SPEC: dict[str, tuple[str, bool, str]] = {
 _FILE_TOKEN = {"cd": "cd119"}
 
 # Levels whose TIGER files lack `NAME`; mapshaper copies it from this field.
-_NAME_FIELD = {"cd": "NAMELSAD", "sldu": "NAMELSAD"}
+_NAME_FIELD = {"cd": "NAMELSAD", "sldu": "NAMELSAD", "bg": "NAMELSAD"}
 
 
 def tiger_zip_url(level: str, year: int, state_fips: str | None) -> str:

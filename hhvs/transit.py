@@ -20,6 +20,7 @@ Outputs, in `www/public/data/`:
 
 - `transit_<state>.json`: `regions` by `juris_<state>.json` key or tract GEOID,
   as rows of `cols`.
+- `transit_bg_<state>.json`: the same, by block-group GEOID.
 - `transit_routes_<state>.json`: bus routes by region, and every route's name,
   trips and riders.
 - `rail_<state>.json`: stations and line shapes, for the map.
@@ -315,6 +316,7 @@ def build(state: str, bus_zip: Path, rail_zip: Path, riders_json: Path, day: dat
         "state": pd.Series(f"state:{state}", index=blocks.index),
         "county": "county:" + blocks.GEOID20.str[:5],
         "tract": blocks.GEOID20.str[:11],
+        "bg": blocks.GEOID20.str[:12],
     }
     for kind, by_block in region_of.items():
         ids = blocks.GEOID20.map(lambda b: by_block.get(b, (0, ""))[1])
@@ -326,12 +328,15 @@ def build(state: str, bus_zip: Path, rail_zip: Path, riders_json: Path, day: dat
         return float(v[o][np.searchsorted(np.cumsum(w[o]), w.sum() / 2)])
 
     regions: dict[str, list] = {}
+    bgs: dict[str, list] = {}
     for kind, key in keys.items():
         for k, g in blocks.groupby(key):
             w = hu[g.index]
             r, b = g.rail_m.to_numpy(), g.best.to_numpy()
             total = w.sum()
-            regions[k] = [
+            if not total:
+                continue
+            (bgs if kind == "bg" else regions)[k] = [
                 round(float(w[r <= RAIL_M].sum() / total), 3),
                 round(weighted_median(r, w) / MILE_M, 2),
                 round(float(w[b >= 0].sum() / total), 3),
@@ -348,6 +353,10 @@ def build(state: str, bus_zip: Path, rail_zip: Path, riders_json: Path, day: dat
     dump = partial(json.dumps, separators=(",", ":"))
     out.write_text(dump({**meta, "cols": COLS, "regions": regions}) + "\n")
     err(f"wrote {out}: {len(regions)} regions, {out.stat().st_size:,} bytes")
+    # Block groups: only the block-group map wants them.
+    out_bg = Path(out_dir) / f"transit_bg_{state}.json"
+    out_bg.write_text(dump({**meta, "cols": COLS, "regions": bgs}) + "\n")
+    err(f"wrote {out_bg}: {len(bgs)} block groups, {out_bg.stat().st_size:,} bytes")
     err(f"state: {dict(zip(COLS, regions[f'state:{state}']))}")
 
     # ── Stations and lines ──

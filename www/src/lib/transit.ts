@@ -23,12 +23,15 @@ interface TransitFile {
 }
 
 /** Look up a region's transit by jurisdiction key (`ld:34018`) or tract GEOID. NJ only. */
-export function useTransit(enabled = true): (key: string) => Transit | undefined {
+/** `bgs`: also block groups (12-digit GEOIDs), from their own file. */
+export function useTransit(enabled = true, bgs = false): (key: string) => Transit | undefined {
   const file = useJson<TransitFile>(enabled ? '/data/transit_34.json' : '')
+  const bgFile = useJson<TransitFile>(enabled && bgs ? '/data/transit_bg_34.json' : '')
   return useCallback((key) => {
-    const row = file?.regions[key]
-    return row && Object.fromEntries(file.cols.map((c, i) => [c, row[i]])) as unknown as Transit
-  }, [file])
+    const f = /^\d{12}$/.test(key) ? bgFile : file
+    const row = f?.regions[key]
+    return row && Object.fromEntries(f.cols.map((c, i) => [c, row[i]])) as unknown as Transit
+  }, [file, bgFile])
 }
 
 export type RailKind = 'rail' | 'light' | 'metro'
