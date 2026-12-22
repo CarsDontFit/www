@@ -51,7 +51,7 @@ test.describe('mouse', () => {
     expect(await settled(page)).toEqual({ ...zoomed, focused: false })
   })
 
-  test('a second click opens the district, with its map still focused', async ({ page }) => {
+  test('a second click opens the district under it, with its map still focused', async ({ page }) => {
     const { start } = await openMap(page)
     await page.mouse.wheel(0, 100)
     await settled(page)
@@ -64,9 +64,11 @@ test.describe('mouse', () => {
     expect(opened).toEqual({ path: '/nj/ld-17', llz: opened.llz, scrollY: 100, focused: true })
     expect(opened.llz).not.toBe(start.llz)
 
-    // Clicking the open district changes nothing.
+    // Inside the open district the map shows tracts: a click opens the town there.
     await page.mouse.click(...await labelAt(page, 'LD-17'))
-    expect(await settled(page)).toEqual(opened)
+    await expect(page.locator('h2').first()).toHaveText('Franklin')
+    const town = await settled(page)
+    expect(town).toEqual({ path: '/nj/somerset/franklin', llz: town.llz, scrollY: 100, focused: true })
   })
 })
 

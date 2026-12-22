@@ -939,6 +939,14 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
     // A district's page, from any map.
     const page = isDistrict(mapLevel) && juris?.[`${mapLevel}:${f.id}`]?.path
     if (page) return openFromMap(withMapSettings(page))
+    // On a district's page, outside the district, the map shows its neighbors' labels: open the one clicked in.
+    if (focus && sel && isDistrict(selKind) && info.coordinate) {
+      const [lon, lat] = info.coordinate
+      const polys = selKind === 'ld' ? ldPolys : selKind === 'cd' ? cdPolys : cocomPolys
+      const there = !containsPoint(sel, lon, lat) && findContaining(polys, lon, lat)
+      const next = there && juris?.[`${selKind}:${there.id}`]?.path
+      if (next) return openFromMap(withMapSettings(next))
+    }
     if (onRegionClick) {
       onRegionClick(f, mapLevel, hover?.f.id === f.id ? hoverCtx : null)
       return
@@ -948,7 +956,7 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
     setCountyFips(carriesCounty ? f.id.slice(2, 5) : '')
     // MCD/place clicks select that municipality (scopes the counters).
     setMuni(mapLevel === 'cousub' || mapLevel === 'place' ? f.id : '')
-  }, [setStateFips, setCountyFips, setMuni, countyFips, muni, mapLevel, onRegionClick, hover, hoverCtx, juris, justFocused])
+  }, [setStateFips, setCountyFips, setMuni, countyFips, muni, mapLevel, onRegionClick, hover, hoverCtx, juris, justFocused, focus, sel, selKind, ldPolys, cdPolys, cocomPolys])
 
   const tooltipMetric = hover ? metricByGeoid?.get(hover.f.id) : undefined
 

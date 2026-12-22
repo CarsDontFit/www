@@ -8,10 +8,23 @@ const PATH_EVENT = 'hhvs:path'
  *  page, unless `keepScroll`. */
 export function navigate(href: string, { keepScroll = false } = {}) {
   if (href === location.pathname + location.search) return
+  if (keepScroll) holdHeight()
   history.pushState(null, '', href)
   notifyLocationChange()
   window.dispatchEvent(new Event(PATH_EVENT))
   if (!keepScroll) window.scrollTo(0, 0)
+}
+
+let holding: ReturnType<typeof setTimeout> | undefined
+
+/** Keep the page at least as tall as it is for a moment: the new page's first
+ *  layout, before its sections have data, is short, and the browser would cut
+ *  the scroll position to fit it. */
+function holdHeight(ms = 1500) {
+  const html = document.documentElement
+  html.style.minHeight = `${html.scrollHeight}px`
+  clearTimeout(holding)
+  holding = setTimeout(() => { html.style.minHeight = '' }, ms)
 }
 
 /** Map settings that carry over from one region's page to another's (not the
