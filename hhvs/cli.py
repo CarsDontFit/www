@@ -554,6 +554,17 @@ def rail_times_cmd(day, out_dir, rail, state):
     transit.build_rail_times(state, rail, {"weekday": wd, "saturday": sat, "sunday": sat + timedelta(days=1)}, Path(out_dir))
 
 
+@cli.command("rail-map")
+@opt("-d", "--day", type=click.DateTime(["%Y-%m-%d"]), default="2027-01-12", show_default=True, help="Service day: an ordinary Tuesday-Thursday")
+@opt("-o", "--out-dir", default=WWW_DATA, show_default=True, help="Output directory")
+@opt("-r", "--rail", default=Path(RAW) / "gtfs" / "njt-rail-20261218.zip", show_default=True, type=click.Path(exists=True, path_type=Path), help="NJ TRANSIT rail schedule (public GTFS zip)")
+@arg("state", default="34")
+def rail_map_cmd(day, out_dir, rail, state):
+    """Rail stations and lines (named, with trains a day), for the map: `rail_<state>.json`.
+    `hhvs transit` writes it too."""
+    transit.build_rail_map(state, rail, day.date(), Path(out_dir))
+
+
 @cli.command("bus-map")
 @opt("-b", "--bus", default=Path(RAW) / "gtfs" / "njt-bus-g2-20261218.zip", show_default=True, type=click.Path(exists=True, path_type=Path), help="NJ TRANSIT bus schedule (developer \"G2\" GTFS zip)")
 @opt("-d", "--day", type=click.DateTime(["%Y-%m-%d"]), default="2027-01-12", show_default=True, help="Service day: an ordinary Tuesday-Thursday")

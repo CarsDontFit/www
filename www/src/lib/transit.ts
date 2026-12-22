@@ -47,7 +47,8 @@ export interface Station {
 export interface RailFile {
   day: string
   stations: Station[]
-  lines: { kind: RailKind; path: [number, number][] }[]
+  /** One shape per distinct run of stations. `trips`: the line's trains on the day, both directions (not PATH, PATCO). */
+  lines: { kind: RailKind; name: string; trips?: number; path: [number, number][] }[]
 }
 
 export function useRail(enabled = true): RailFile | null {
@@ -84,6 +85,11 @@ interface RoutesFile {
   routes: Record<string, Omit<BusRoute, 'id' | 'here'>>
   /** [route, trips stopping in the region], most first. */
   regions: Record<string, [string, number][]>
+}
+
+/** NJ TRANSIT bus routes by id: name, buses on the day, riders. */
+export function useRouteInfo(enabled = true): RoutesFile['routes'] | null {
+  return useJson<RoutesFile>(enabled ? '/data/transit_routes_34.json' : '')?.routes ?? null
 }
 
 /** NJ TRANSIT bus routes stopping in a region, busiest there first. */

@@ -12,7 +12,7 @@ import { usePolygons, type PolygonFeature } from '../lib/usePolygons'
 import { topLevelByGeoYear } from '../lib/transform'
 import { bboxOf, containsPoint, findContaining, inverseMask } from '../lib/geo'
 import { withMapSettings } from '../lib/route'
-import { useBus, useRail, useTransit, type BusFile, type RailKind, type Station, type Transit } from '../lib/transit'
+import { useBus, useRail, useRouteInfo, useTransit, type BusFile, type RailFile, type RailKind, type Station, type Transit } from '../lib/transit'
 import MapInfo, { containingBands, officialRows, type Band, type BandStats, type Hovered, type OfficialRows } from './MapInfo'
 import MapLabels, { type MapLabel } from './MapLabels'
 import MapLegend, { type LineKey, type Rgb } from './MapLegend'
@@ -142,6 +142,55 @@ const BUS_KEYS: LineKey[] = [
 ]
 type BusLine = BusFile['lines'][number]
 type BusStop = BusFile['stops'][number]
+type RailLine = RailFile['lines'][number]
+
+type Box = [w: number, s: number, e: number, n: number]
+const pathBox = (path: [number, number][]): Box => {
+  let [w, s, e, n] = [Infinity, Infinity, -Infinity, -Infinity]
+  for (const [x, y] of path) { w = Math.min(w, x); e = Math.max(e, x); s = Math.min(s, y); n = Math.max(n, y) }
+  return [w, s, e, n]
+}
+const overlaps = (a: Box, b: Box) => a[0] <= b[2] && b[0] <= a[2] && a[1] <= b[3] && b[1] <= a[3]
+
+/** Hovering (or tapping) a line or stop: what it is, by the cursor. */
+interface TransitTip { x: number; y: number; title: string; rows: string[] }
+const TRANSIT_LAYERS = new Set(['rail-lines', 'rail-stations', 'bus-lines', 'bus-stops'])
+const RAIL_KIND_NAME: Record<RailKind, string> = { rail: 'NJ TRANSIT commuter rail', light: 'NJ TRANSIT light rail', metro: 'Rapid transit' }
+const fmtN = (n: number) => n.toLocaleString('en-US')
+
+function transitTip(info: PickingInfo, routes: ReturnType<typeof useRouteInfo>, frequentPerHour: number): TransitTip | null {
+  const { x, y, object: o, layer } = info
+  if (!o || !layer) return null
+  switch (layer.id) {
+    case 'rail-lines': {
+      const l = o as RailLine
+      return { x, y, title: l.name, rows: [RAIL_KIND_NAME[l.kind], ...(l.trips ? [`${fmtN(l.trips)} trains a weekday, both ways`] : [])] }
+    }
+    case 'rail-stations': {
+      const st = o as Station
+      return { x, y, title: st.name, rows: [`${st.operator} station`, ...(st.trips ? [`${fmtN(st.trips)} trains a weekday`] : [])] }
+    }
+    case 'bus-lines': {
+      const l = o as BusLine
+      const r = routes?.[l.route]
+      return {
+        x, y, title: `Bus ${l.route}${r ? `: ${r.name}` : ''}`,
+        rows: r ? [
+          `${fmtN(r.trips)} buses a weekday, both ways`,
+          ...(r.riders ? [`≈${fmtN(Math.round(r.riders / 10) * 10)} riders a weekday (${r.year})`] : []),
+        ] : [],
+      }
+    }
+    case 'bus-stops': {
+      const [, , perHour, trips] = o as BusStop
+      return {
+        x, y, title: perHour >= frequentPerHour ? 'Frequent bus stop' : 'Bus stop',
+        rows: [`${fmtN(trips)} buses a weekday`, `${perHour % 1 ? perHour.toFixed(1) : perHour} an hour at midday`],
+      }
+    }
+  }
+  return null
+}
 
 /** One region at each level, for titles and hints. */
 const LEVEL_NOUN: Record<MapLevel, string> = {
@@ -504,19 +553,49 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
   const firstFit = useRef(true)
   // Sub-state maps only: framing a county on the nationwide states map is odd.
   const fitSel = mapLevel !== 'state'
+  // The last automatic framing: while the camera is still there, a resized canvas re-frames the same bounds.
+  const autoFit = useRef<{ b: readonly number[]; llz: string } | null>(null)
+  // Bumped when the canvas changes size, so a framing that found no canvas size can retry.
+  const [sizeTick, setSizeTick] = useState(0)
+  const llzOf = (v: { longitude: number; latitude: number; zoom: number }) => `${v.longitude.toFixed(4)} ${v.latitude.toFixed(4)} ${v.zoom.toFixed(2)}`
+  const frame = useCallback((b: readonly number[]) => {
+    if (!fitTo(b)) return false
+    autoFit.current = { b, llz: '' }
+    return true
+  }, [fitTo])
+  useEffect(() => {
+    // Note the camera the framing produced (it lands in `viewport` a render later).
+    if (autoFit.current && !autoFit.current.llz) autoFit.current.llz = llzOf(viewport)
+  }, [viewport])
+  useEffect(() => {
+    const el = canvasRef.current
+    if (!el) return
+    let size = `${el.offsetWidth}x${el.offsetHeight}`
+    const ro = new ResizeObserver(() => {
+      const now = `${el.offsetWidth}x${el.offsetHeight}`
+      if (now === size) return
+      size = now
+      setSizeTick((t) => t + 1)
+      const a = autoFit.current
+      if (a?.llz && a.llz === llzOf(viewportRef.current)) frame(a.b)
+    })
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [frame])
   useEffect(() => {
     if (!polys || !levelBBox || !canvasRef.current) return
     if (fittedUrls.current.has(urls.polygons)) return
     if (firstFit.current && fitSel && selPending) return
-    fittedUrls.current.add(urls.polygons)
     const first = firstFit.current
-    firstFit.current = false
     if (skipFirstFit.current) {
       skipFirstFit.current = false
+    } else if (!frame(first && fitSel && selBBox ? selBBox : levelBBox)) {
+      // The canvas has no size yet: `sizeTick` retries.
       return
     }
-    fitTo(first && fitSel && selBBox ? selBBox : levelBBox)
-  }, [polys, levelBBox, urls.polygons, fitTo, fitSel, selPending, selBBox])
+    fittedUrls.current.add(urls.polygons)
+    firstFit.current = false
+  }, [polys, levelBBox, urls.polygons, frame, fitSel, selPending, selBBox, sizeTick])
 
   /** Map of geoid → metric values for the current (year, release). */
   const acsByGeoid = useMemo(() => {
@@ -644,7 +723,15 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
   const peers = !!sel && FINENESS[mapLevel] <= FINENESS[selKind]
   const overSel = (f: PolygonFeature) => !!sel && f.id === sel.id && HOVER_KIND[mapLevel] === selKind
   const [hover, setHover] = useState<{ f: PolygonFeature; lon: number; lat: number; outside: boolean } | null>(null)
+  const [tip, setTip] = useState<TransitTip | null>(null)
+  const routeInfo = useRouteInfo(!!bus)
   const onHover = useCallback((info: PickingInfo) => {
+    // Over a line or stop: say what it is, and keep the region's details (it's still under the cursor).
+    if (info.layer && TRANSIT_LAYERS.has(info.layer.id)) {
+      setTip(transitTip(info, routeInfo, bus?.frequentPerHour ?? 4))
+      return
+    }
+    setTip(null)
     const f = info.object as PolygonFeature | undefined
     if (f && info.coordinate) {
       const [lon, lat] = info.coordinate
@@ -653,7 +740,7 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
     } else {
       setHover(null)
     }
-  }, [sel])
+  }, [sel, routeInfo, bus])
 
   // Ward ≈ Σ tract × (share of the tract's housing units inside the ward),
   // from 2020 blocks (`hhvs wards` → `ward_tracts_<st>.json`). ACS has no
@@ -826,8 +913,12 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
       bus && new PathLayer<BusLine>({
         id: 'bus-lines',
         data: bus.lines,
+        pickable: true,
+        autoHighlight: true,
+        highlightColor: [255, 255, 255, 230],
         getPath: (d) => d.path,
-        getColor: [...BUS_INK, 210],
+        // Opaque: overlapping translucent routes read as a second, brighter pink.
+        getColor: [...BUS_INK, 255],
         // 1px for a few buses a day, ~3.5px for 300+.
         getWidth: (d) => 0.8 + Math.log10(1 + d.trips) * 1.1,
         widthUnits: 'pixels',
@@ -837,6 +928,7 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
       bus && zoomStep >= 13 && new ScatterplotLayer<BusStop>({
         id: 'bus-stops',
         data: bus.stops,
+        pickable: true,
         getPosition: (d) => [d[0], d[1]],
         getFillColor: (d) => (d[2] >= bus.frequentPerHour ? [255, 255, 255, 255] : [...BUS_INK, 255]),
         getLineColor: [...BUS_INK, 255],
@@ -850,6 +942,9 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
       rail && new PathLayer<{ kind: RailKind; path: [number, number][] }>({
         id: 'rail-lines',
         data: rail.lines,
+        pickable: true,
+        autoHighlight: true,
+        highlightColor: [255, 255, 255, 230],
         getPath: (d) => d.path,
         getColor: (d) => [...RAIL_KEYS[d.kind].color, 255],
         getWidth: (d) => RAIL_KEYS[d.kind].width,
@@ -860,6 +955,7 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
       rail && zoomStep >= 9 && new ScatterplotLayer<Station>({
         id: 'rail-stations',
         data: rail.stations,
+        pickable: true,
         getPosition: (d) => d.at,
         getFillColor: [255, 255, 255, 255],
         getLineColor: (d) => [...RAIL_KEYS[d.kind].color, 255],
@@ -927,6 +1023,11 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
   // SSCCC; state and place GEOIDs don't, so clear county there).
   const onClick = useCallback((info: PickingInfo) => {
     if (justFocused()) return
+    // A tap on a line or stop says what it is (there's no hover on touch screens).
+    if (info.layer && TRANSIT_LAYERS.has(info.layer.id)) {
+      setTip(transitTip(info, routeInfo, bus?.frequentPerHour ?? 4))
+      return
+    }
     const f = info.object as PolygonFeature | undefined
     if (!f?.id) {
       // Empty map (off-state, water): unpin. Region pages own their focus.
@@ -956,7 +1057,7 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
     setCountyFips(carriesCounty ? f.id.slice(2, 5) : '')
     // MCD/place clicks select that municipality (scopes the counters).
     setMuni(mapLevel === 'cousub' || mapLevel === 'place' ? f.id : '')
-  }, [setStateFips, setCountyFips, setMuni, countyFips, muni, mapLevel, onRegionClick, hover, hoverCtx, juris, justFocused, focus, sel, selKind, ldPolys, cdPolys, cocomPolys])
+  }, [setStateFips, setCountyFips, setMuni, countyFips, muni, mapLevel, onRegionClick, hover, hoverCtx, juris, justFocused, focus, sel, selKind, ldPolys, cdPolys, cocomPolys, routeInfo, bus])
 
   const tooltipMetric = hover ? metricByGeoid?.get(hover.f.id) : undefined
 
@@ -1103,29 +1204,51 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
     return [...districts, ...named]
   }, [mapLevel, borders, ldPolys, cdPolys, polys, stateFips, electeds, distinct, metricByGeoid, metric])
 
+  // What's on screen, for the legend: lines with nothing in view get no key.
+  const inView = useMemo<Box | null>(() => {
+    const el = canvasRef.current
+    if (!el?.offsetWidth || !el.offsetHeight) return null
+    const { longitude, latitude, zoom } = viewport
+    return new WebMercatorViewport({ width: el.offsetWidth, height: el.offsetHeight, longitude, latitude, zoom }).getBounds() as Box
+  }, [viewport, sizeTick])
+  const railBoxes = useMemo(() => rail?.lines.map((l) => [l.kind, pathBox(l.path)] as const), [rail])
+  const busBoxes = useMemo(() => bus?.lines.map((l) => pathBox(l.path)), [bus])
+  const shown = useMemo(() => {
+    const any = (bs: Box[] | undefined) => !inView || !!bs?.some((b) => overlaps(b, inView))
+    return {
+      rail: new Set((railBoxes ?? []).filter(([, b]) => any([b])).map(([k]) => k)),
+      bus: any(busBoxes),
+      stops: !!bus && zoomStep >= 13 && (!inView || bus.stops.some(([x, y]) => overlaps([x, y, x, y], inView))),
+    }
+  }, [inView, railBoxes, busBoxes, bus, zoomStep])
+
   // What the lines are, in the order they're drawn, top first. Not the selection's outline, nor the edges of the
   // map's own regions: those explain themselves.
   const lineKeys = useMemo<LineKey[]>(() => {
     const on = (b: Border) => borders.includes(b)
     return [
-      ...(on('r') && rail ? Object.values(RAIL_KEYS) : []),
-      ...(on('u') && bus ? BUS_KEYS : []),
+      ...(on('r') && rail ? (Object.keys(RAIL_KEYS) as RailKind[]).filter((k) => shown.rail.has(k)).map((k) => RAIL_KEYS[k]) : []),
+      on('u') && shown.bus && BUS_KEYS[0],
+      on('u') && shown.stops && BUS_KEYS[1],
       on('l') && ldPolys && mapLevel !== 'ld' && { label: 'Legislative districts (LD)', color: LD_INK, width: 2.5 },
       on('d') && cdPolys && mapLevel !== 'cd' && { label: 'Congressional districts (CD)', color: CD_INK, width: 2.5 },
       on('c') && countyPolys && mapLevel !== 'county' && { label: 'Counties', color: ink, width: 2.5 },
       on('m') && muniPolys && mapLevel !== 'cousub' && { label: 'Towns and cities', color: ink, width: 1.2 },
       on('w') && wardPolys && { label: 'Wards', color: WARD_INK, width: 1.5 },
     ].filter((k): k is LineKey => !!k)
-  }, [borders, rail, bus, ldPolys, cdPolys, countyPolys, muniPolys, wardPolys, ink, mapLevel])
+  }, [borders, rail, ldPolys, cdPolys, countyPolys, muniPolys, wardPolys, ink, mapLevel, shown])
 
   if (error) return <div className="error">Error: {error}</div>
 
+  // A phone, or a map in half the page: details and the legend go under the map, and options fold away.
+  const cramped = (canvasRef.current?.offsetWidth ?? Infinity) < 700
+  const dock = narrow || cramped
   const noun = LEVEL_NOUN[mapLevel]
   const tap = noHover ? 'Tap' : 'Click'
   const opens = isDistrict(mapLevel) || onRegionClick ? 'open it' : 'select it'
   const legend = metricByGeoid && polys && (
     <MapLegend
-      docked={narrow}
+      docked={dock}
       title={distinct ? `Each ${noun}` : `${METRIC_LABEL[metric]}, by ${noun}`}
       ticks={distinct ? undefined : stops.map((v) => fmtMetric(metric, v))}
       gradient={rampCss(GREEN_IS_HIGH[metric])}
@@ -1147,6 +1270,7 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
           layers={layers}
           onHover={onHover}
           onClick={onClick}
+          pickingRadius={4}
           onViewStateChange={({ viewState }) => {
             if (isPitchingRef.current || scrollingPast()) return  // touch-pitch owns the camera mid-gesture
             const vs = viewState as { longitude: number; latitude: number; zoom: number; pitch?: number; bearing?: number }
@@ -1162,12 +1286,23 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
         {(dataLoading || polysLoading) && (
           <div className="map-loading">Loading…</div>
         )}
+        {tip && (
+          <div
+            className="map-tip"
+            style={tip.x > (canvasRef.current?.offsetWidth ?? 0) - 300
+              ? { right: (canvasRef.current?.offsetWidth ?? 0) - tip.x + 14, top: tip.y + 14 }
+              : { left: tip.x + 14, top: tip.y + 14 }}
+          >
+            <strong>{tip.title}</strong>
+            {tip.rows.map((r) => <div key={r}>{r}</div>)}
+          </div>
+        )}
         <MapLabels labels={labels} viewport={viewport} first={isDistrict(selKind) && sel ? `${selKind}:${sel.id}` : sel?.id} />
         <div className={`map-hint ${hint ? 'on' : ''}`} role="status">
           {hint === 'focus' && (noHover ? 'Tap the map to move it with one finger' : 'Click the map to zoom by scrolling')}
           {hint === 'open' && `${noHover ? '' : 'Scroll to zoom. '}${tap} a ${mapLevel === 'tract' && onRegionClick ? 'place' : noun} to ${opens}.`}
         </div>
-        {!narrow && (
+        {!dock && (
           <MapInfo
             {...info}
             hint={noHover ? 'Tap a region for details' : 'Hover a region for details'}
@@ -1178,10 +1313,10 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
           {' '}© <a href="https://openmaptiles.org/" target="_blank" rel="noreferrer">OpenMapTiles</a>
           {' '}© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a>
         </div>
-        {!narrow && legend}
+        {!dock && legend}
       </div>
-      {narrow && legend}
-      {narrow && (
+      {dock && legend}
+      {dock && (
         <MapInfo
           docked
           {...info}
@@ -1199,12 +1334,12 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
             setMapLevelOverride(v === defaultMapLevel(level, stateFips) ? undefined : v)
           }}
         />
-        {narrow && (
+        {dock && (
           <button className="reset-view opts-toggle" type="button" onClick={() => setShowOpts((o) => !o)}>
             {showOpts ? 'fewer options ▴' : 'more options ▾'}
           </button>
         )}
-        {(!narrow || showOpts) && <>
+        {(!dock || showOpts) && <>
         <Toggle
           prefix="color"
           options={MAP_COLOR_OPTIONS.map((o) => ({
@@ -1268,7 +1403,7 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
           onClick={() => {
             // Re-frame the selection, else the polygon set, else nationwide.
             const b = (fitSel && selBBox) || levelBBox
-            if (!(b && fitTo(b))) setViewport(DEFAULT_VIEWPORT)
+            if (!(b && frame(b))) setViewport(DEFAULT_VIEWPORT)
           }}
           title="Fit map to the selected region (or all of the current data)"
         >reset view</button>

@@ -338,6 +338,23 @@
 }
 
 // Region names over the map (`MapLabels`).
+.map-tip {
+  position: absolute;
+  z-index: 20;
+  pointer-events: none;
+  max-width: 260px;
+  padding: 6px 9px;
+  border-radius: 6px;
+  background: var(--bg-surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  line-height: 1.4;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  strong { display: block; font-size: 13px; }
+  div { opacity: 0.85; }
+}
+
 .map-labels {
   position: absolute;
   inset: 0;
@@ -871,4 +888,5 @@
     sup { font-size: .65em; color: var(--text-muted); }
   }
 }
+
 

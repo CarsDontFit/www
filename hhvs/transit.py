@@ -145,6 +145,9 @@ def rail(path: Path, day: date) -> tuple[pd.DataFrame, list[dict]]:
     shapes["shape_pt_sequence"] = shapes.shape_pt_sequence.astype(int)
     by_shape = {k: g.sort_values("shape_pt_sequence") for k, g in shapes[shapes.shape_id.isin(st.shape_id)].groupby("shape_id")}
     used = st.drop_duplicates("trip_id").groupby(["route_id", "shape_id"]).size().reset_index(name="n")
+    names = routes.set_index("route_id").route_long_name
+    # Trains a day by line name: some lines run under two route ids.
+    trips = st.assign(name=st.route_id.map(names)).groupby("name").trip_id.nunique()
     lines = []
     for rid, g in used.groupby("route_id"):
         # Every distinct run of stops (branches, short turns): keep shapes that add stops.
@@ -157,6 +160,8 @@ def rail(path: Path, day: date) -> tuple[pd.DataFrame, list[dict]]:
             p = by_shape[sid]
             lines.append({
                 "kind": "light" if rid in light else "rail",
+                "name": names[rid],
+                "trips": int(trips[names[rid]]),
                 "coords": list(zip(p.shape_pt_lon.astype(float), p.shape_pt_lat.astype(float))),
             })
     return s[["name", "lat", "lon", "trips", "kind", "operator"]], lines
@@ -168,7 +173,7 @@ def extra_stations() -> tuple[pd.DataFrame, list[dict]]:
     for sys_ in yaml.safe_load((Path(DATA) / "transit" / "stations.yml").read_text()).values():
         at = sys_["stations"]
         rows += [{"name": n, "lat": lat, "lon": lon, "trips": None, "kind": "metro", "operator": sys_["operator"]} for n, (lat, lon) in at.items()]
-        lines += [{"kind": "metro", "coords": [(at[n][1], at[n][0]) for n in line]} for line in sys_["lines"]]
+        lines += [{"kind": "metro", "name": sys_["operator"], "coords": [(at[n][1], at[n][0]) for n in line]} for line in sys_["lines"]]
     return pd.DataFrame(rows), lines
 
 
@@ -209,21 +214,61 @@ def point_regions(points: pd.DataFrame, layers: dict[str, Path], name: str) -> d
     return out
 
 
-def build(state: str, bus_zip: Path, rail_zip: Path, riders_json: Path, day: date, out_dir: Path) -> None:
-    layers = {
+def region_layers(state: str) -> dict[str, Path]:
+    return {
         "muni": tiger_geojson("cousub", state),
         "ward": Path(RAW) / "wards" / "tmp" / f"wards_{state}.geojson",
         "cd": tiger_geojson("cd", state),
         "ld": tiger_geojson("sldu", state),
         "cocom": cocom_geojson(state),
     }
-    joins = {"muni": "muni", "ward": "wards", "cd": "cd", "ld": "ld", "cocom": "cocom"}
 
+
+def all_rail(rail_zip: Path, day: date) -> tuple[pd.DataFrame, list[dict]]:
+    """NJ TRANSIT's stations and lines on `day`, with PATH's and PATCO's."""
     err(f"rail: {rail_zip.name}, {day}")
     stations, lines = rail(rail_zip, day)
     more, more_lines = extra_stations()
     stations = pd.concat([stations, more], ignore_index=True)
     stations["id"] = [f"s{i}" for i in range(len(stations))]
+    return stations, lines + more_lines
+
+
+def write_rail_map(state: str, stations: pd.DataFrame, lines: list[dict], layers: dict[str, Path], day: date, out_dir: Path) -> None:
+    """`rail_<state>.json`: stations (with the regions they're in) and line shapes, for the map."""
+    where = point_regions(stations, layers, "stations")
+    out = Path(out_dir) / f"rail_{state}.json"
+    out.write_text(json.dumps({
+        "day": day.isoformat(),
+        "stations": [
+            {"name": s.name_, "operator": s.operator, "kind": s.kind, "at": [round(s.lon, 5), round(s.lat, 5)],
+             **({"trips": int(s.trips)} if pd.notna(s.trips) else {}), "in": region_keys(where.get(s.id, {}))}
+            for s in stations.rename(columns={"name": "name_"}).itertuples()
+        ],
+        "lines": [
+            {"kind": ln["kind"], "name": ln["name"], **({"trips": ln["trips"]} if "trips" in ln else {}), "path": simplify(ln["coords"])}
+            for ln in lines
+        ],
+    }, separators=(",", ":")) + "\n")
+    err(f"wrote {out}: {len(stations)} stations, {len(lines)} lines, {out.stat().st_size:,} bytes")
+
+
+def build_rail_map(state: str, rail_zip: Path, day: date, out_dir: Path) -> None:
+    stations, lines = all_rail(rail_zip, day)
+    write_rail_map(state, stations, lines, region_layers(state), day, out_dir)
+
+
+def region_keys(ids: dict[str, str]) -> list[str]:
+    """A point's jurisdiction keys, from `point_regions`' ids: its county (from its muni) first."""
+    ks = [f"{k}:{g}" for k, g in ids.items()]
+    return ([f"county:{ids['muni'][:5]}"] if "muni" in ids else []) + ks
+
+
+def build(state: str, bus_zip: Path, rail_zip: Path, riders_json: Path, day: date, out_dir: Path) -> None:
+    layers = region_layers(state)
+    joins = {"muni": "muni", "ward": "wards", "cd": "cd", "ld": "ld", "cocom": "cocom"}
+
+    stations, lines = all_rail(rail_zip, day)
 
     err(f"bus: {bus_zip.name}, {day}")
     routes = read_gtfs(bus_zip, "routes.txt")
@@ -306,25 +351,11 @@ def build(state: str, bus_zip: Path, rail_zip: Path, riders_json: Path, day: dat
     err(f"state: {dict(zip(COLS, regions[f'state:{state}']))}")
 
     # ── Stations and lines ──
-    where = point_regions(stations, layers, "stations")
-    def keys_at(ids: dict[str, str]) -> list[str]:
-        ks = [f"{k}:{g}" for k, g in ids.items()]
-        return ([f"county:{ids['muni'][:5]}"] if "muni" in ids else []) + ks
-    out = Path(out_dir) / f"rail_{state}.json"
-    out.write_text(dump({
-        "day": day.isoformat(),
-        "stations": [
-            {"name": s.name_, "operator": s.operator, "kind": s.kind, "at": [round(s.lon, 5), round(s.lat, 5)],
-             **({"trips": int(s.trips)} if pd.notna(s.trips) else {}), "in": keys_at(where.get(s.id, {}))}
-            for s in stations.rename(columns={"name": "name_"}).itertuples()
-        ],
-        "lines": [{"kind": ln["kind"], "path": simplify(ln["coords"])} for ln in lines + more_lines],
-    }) + "\n")
-    err(f"wrote {out}: {len(stations)} stations, {len(lines) + len(more_lines)} lines, {out.stat().st_size:,} bytes")
+    write_rail_map(state, stations, lines, layers, day, out_dir)
 
     # ── Routes by region ──
     stop_where = point_regions(stops, layers, "bus_stops")
-    sk = pd.DataFrame([(s, k) for s, ids in stop_where.items() for k in keys_at(ids)], columns=["stop_id", "key"])
+    sk = pd.DataFrame([(s, k) for s, ids in stop_where.items() for k in region_keys(ids)], columns=["stop_id", "key"])
     visits = st[["trip_id", "route_id", "stop_id"]].merge(sk, on="stop_id").drop_duplicates(["trip_id", "key"])
     in_region = visits.groupby(["key", "route_id"]).trip_id.nunique().reset_index(name="trips")
     riders = json.loads(Path(riders_json).read_text())["routes"]
