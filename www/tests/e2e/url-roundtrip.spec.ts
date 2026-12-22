@@ -7,7 +7,7 @@ test('URL params survive reload and select Hudson, NJ', async ({ page }) => {
 
   // Title should reference Hudson County, NJ.
   const title1 = await getChartTitle(page)
-  expect(title1).toBe('Hudson County, New Jersey — municipalities (top 30) — households by vehicle count, ACS 5Y 2024')
+  expect(title1).toBe('Hudson County, New Jersey — municipalities — households by vehicle count, ACS 5Y 2024')
 
   // County dropdown should have Hudson selected.
   const countySelect = page.locator('label.select-row', {

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { gotoExplorer, waitForBars, getChartTitle } from './helpers'
+import { gotoExplorer, waitForBars, barsPerTrace, getChartTitle } from './helpers'
 
 // Number of vehicle-bucket stacks rendered for stacked-bar views (% / #).
 // Matches VEHICLE_BUCKETS in Explorer.tsx: 0, 1, 2, 3, 4+.
@@ -27,9 +27,8 @@ test.describe('Chart renders for each (level, view) combo', () => {
   test('place, car-free sort', async ({ page }) => {
     // Place + state=CA (06): no MCDs, places are the natural sub-county unit.
     await gotoExplorer(page, '?l=p&s=06&v=p&o=cf')
-    const points = await waitForBars(page)
-    // CA has many places; capped at TOP_N=30 across STACKS buckets.
-    expect(points).toBe(STACKS * TOP_N)
+    // Top 30 by car-free share: all have car-free households, but many are tiny places with none in some other buckets, and those bars aren't drawn.
+    expect(await barsPerTrace(page)).toEqual([30, 21, 16, 15, 11])
     const title = await getChartTitle(page)
     expect(title).toBe('California cities/places (top 30) — households by vehicle count, ACS 5Y 2024')
   })

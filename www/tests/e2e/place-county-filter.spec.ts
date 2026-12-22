@@ -1,12 +1,11 @@
 import { test, expect } from '@playwright/test'
-import { gotoExplorer, waitForBars, getChartTitle, getParam } from './helpers'
+import { gotoExplorer, barsPerTrace, getChartTitle, getParam } from './helpers'
 
 test('place + state=CA county dropdown filters bars', async ({ page }) => {
   // place level + California (06).
   await gotoExplorer(page, '?l=p&s=06')
-  const allCaPoints = await waitForBars(page)
-  // CA at place level is dense — should hit TOP_N=30 bars × 5 stacks.
-  expect(allCaPoints).toBe(150)
+  // Top 30 places by car-free share; tiny places with no households in some vehicle buckets have no bar there.
+  expect(await barsPerTrace(page)).toEqual([30, 21, 16, 15, 11])
 
   // Locate the per-state county dropdown (label has 'county' prefix).
   const countySelect = page.locator('label.select-row', {
@@ -27,18 +26,7 @@ test('place + state=CA county dropdown filters bars', async ({ page }) => {
   await countySelect.selectOption({ label: 'Alameda' })
   await expect.poll(() => getParam(page, 'c')).toBe('001')
 
-  // Bars should re-render. Alameda has fewer places than CA-wide, so the
-  // count should be strictly less than the cap of TOP_N × STACKS.
-  await waitForBars(page)
-  // Wait for plot to settle on filtered data.
-  await page.waitForTimeout(400)
-  const filteredPoints = await page.locator('.bars .point').count()
-  expect(filteredPoints).toBeGreaterThan(0)
-  expect(filteredPoints).toBeLessThan(allCaPoints)
-  // Filtered count should be a multiple of 5 stacks.
-  expect(filteredPoints % 5).toBe(0)
-
-  // Title should reflect Alameda County, California.
-  const title = await getChartTitle(page)
-  expect(title).toBe('Alameda County, California — places — households by vehicle count, ACS 5Y 2024')
+  // Alameda's 20 places, each with households in every bucket; under TOP_N, so the title has no "(top 30)".
+  await expect.poll(() => getChartTitle(page)).toBe('Alameda County, California — places — households by vehicle count, ACS 5Y 2024')
+  expect(await barsPerTrace(page)).toEqual([20, 20, 20, 20, 20])
 })

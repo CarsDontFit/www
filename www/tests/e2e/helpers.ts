@@ -18,6 +18,12 @@ export async function waitForBars(page: Page, opts: { timeout?: number } = {}): 
   return await barsLoc.count()
 }
 
+/** Bars drawn in each trace (vehicle bucket), in trace order. pltly doesn't draw zero-height bars, so a bucket with no households here has fewer. */
+export async function barsPerTrace(page: Page): Promise<number[]> {
+  await waitForBars(page)
+  return await page.locator('.pltly-svg .pltly-bars').evaluateAll(gs => gs.map(g => g.querySelectorAll('rect').length))
+}
+
 /** Read the chart's title (`.chart-title`, above the plot). */
 export async function getChartTitle(page: Page): Promise<string> {
   const title = page.locator('.chart-title').first()
