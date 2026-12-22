@@ -15,16 +15,27 @@ export function navigate(href: string, { keepScroll = false } = {}) {
   if (!keepScroll) window.scrollTo(0, 0)
 }
 
-let holding: ReturnType<typeof setTimeout> | undefined
+let release: (() => void) | undefined
 
-/** Keep the page at least as tall as it is for a moment: the new page's first
- *  layout, before its sections have data, is short, and the browser would cut
- *  the scroll position to fit it. */
-function holdHeight(ms = 1500) {
+/** Keep the page as tall as it is until the new page has grown enough to hold
+ *  the scroll position (or `maxMs` passes): its first layout, before its
+ *  sections have data, is short, and the browser would cut the scroll to fit. */
+function holdHeight(maxMs = 6000) {
+  release?.()
   const html = document.documentElement
+  const root = document.getElementById('root')
   html.style.minHeight = `${html.scrollHeight}px`
-  clearTimeout(holding)
-  holding = setTimeout(() => { html.style.minHeight = '' }, ms)
+  const tallEnough = () => !root || root.offsetHeight >= scrollY + innerHeight
+  const ro = new ResizeObserver(() => { if (tallEnough()) release?.() })
+  const timer = setTimeout(() => release?.(), maxMs)
+  release = () => {
+    ro.disconnect()
+    clearTimeout(timer)
+    html.style.minHeight = ''
+    release = undefined
+  }
+  // After this render: the old page is still in the DOM now.
+  requestAnimationFrame(() => root && ro.observe(root))
 }
 
 /** Map settings that carry over from one region's page to another's (not the
