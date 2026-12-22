@@ -49,6 +49,7 @@ import { STRONG_MCD_STATES } from '../lib/states'
 import { polygonsUrl, seatsFor, useElecteds, useJuris, type JurisKind } from '../lib/electeds'
 import { NARROW, NO_HOVER, useMediaQuery } from '../lib/useMediaQuery'
 import { openFromMap, useFocusToZoom } from '../lib/useFocusToZoom'
+import { COLOR_RAMP, colorFor } from '../lib/colors'
 
 /** Kinds of region, coarse → fine. Hovering lights up only what's finer than
  *  the selection: a district's counties and a town's county extend past it. */
@@ -71,11 +72,13 @@ const LEVEL_LINES: Record<MapLevel, Border[]> = {
 }
 
 /** Lines shown until the user picks: the level's, plus the page's own kind of
- *  district on finer maps, and rail when the colors are about transit. */
-function defaultLines(level: MapLevel, focus: JurisKind | undefined, color: MapColor): Border[] {
+ *  district on finer maps; rail when the colors are about transit; and on a
+ *  place's or district's own page (in NJ), its trains and buses. */
+function defaultLines(level: MapLevel, focus: JurisKind | undefined, color: MapColor, nj: boolean): Border[] {
   const out = [...LEVEL_LINES[level]]
   if (focus && isDistrict(focus) && FINENESS[level] > FINENESS[focus]) out.push(focus === 'ld' ? 'l' : 'd')
-  if (isTransit(color)) out.push('r')
+  if (isTransit(color) || (focus && nj)) out.push('r')
+  if (focus && nj) out.push('u')
   return out
 }
 
@@ -219,18 +222,6 @@ const COUNT_LABEL: Record<MapMetric, string> = {
   freq: 'households near a frequent bus',
 }
 
-// Red→green ramp (RdYlGn). Green is the project's "good" end — fewer
-// household vehicles — so high car-free maps green, while high 4+veh /
-// vehicles-per-person map red (see GREEN_IS_HIGH).
-const COLOR_RAMP: readonly [number, number, number][] = [
-  [215,  48,  39],  // red
-  [252, 141,  89],  // orange
-  [254, 224, 139],  // pale yellow
-  [217, 239, 139],  // pale yellow-green
-  [145, 207,  96],  // yellow-green
-  [ 26, 152,  80],  // green
-]
-
 /** Fills for `distinct`: told apart at map opacity, and none reads as good or bad. */
 const DISTINCT: readonly [number, number, number][] = [
   [92, 124, 196], [196, 138, 74], [78, 160, 150], [168, 104, 176], [150, 150, 92], [190, 104, 122],
@@ -279,34 +270,14 @@ function fmtMetric(metric: MapMetric, v: number): string {
   return metric === 'pcap' ? v.toFixed(2) : `${(v * 100).toFixed(v > 0 && v < 0.0995 ? 1 : 0)}%`
 }
 
-/** Map a value onto COLOR_RAMP → RGBA. `stops`: the (ascending) values its colors stand for. */
-function colorFor(value: number, stops: number[], greenHigh: boolean): [number, number, number, number] {
-  const n = stops.length - 1
-  let k = 0
-  while (k < n - 1 && value >= stops[k + 1]) k++
-  const within = (value - stops[k]) / (stops[k + 1] - stops[k])
-  let t = Math.max(0, Math.min(1, (k + within) / n))
-  if (!greenHigh) t = 1 - t
-  const seg = t * (COLOR_RAMP.length - 1)
-  const i = Math.min(COLOR_RAMP.length - 2, Math.floor(seg))
-  const f = seg - i
-  const [r1, g1, b1] = COLOR_RAMP[i]
-  const [r2, g2, b2] = COLOR_RAMP[i + 1]
-  return [
-    Math.round(r1 + (r2 - r1) * f),
-    Math.round(g1 + (g2 - g1) * f),
-    Math.round(b1 + (b2 - b1) * f),
-    255,
-  ]
-}
 
 /** Default map level when no `?ml=` override:
- *  - state selected → 'tract' (finest grain, the natural map default)
+ *  - state selected (or any place's or district's page) → 'tract' (finest
+ *    grain; on a page, the rest of the state is shaded, so the place's own
+ *    tracts stand out)
  *  - no state       → 'state'  (50-state national choropleth — the hook)
- *  - a legislative / congressional district's page → all of those districts
  */
-function defaultMapLevel(_level: GeoLevel, stateFips: string, focus?: JurisKind): MapLevel {
-  if (focus && isDistrict(focus)) return focus
+function defaultMapLevel(_level: GeoLevel, stateFips: string): MapLevel {
   return stateFips ? 'tract' : 'state'
 }
 
@@ -379,7 +350,7 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
 
   // Map level: explicit `?ml=` override, else follow bar's `?l=`.
   // Sub-state levels need a state; fall back to `state` (the national hook).
-  let mapLevel: MapLevel = mapLevelOverride ?? defaultMapLevel(level, stateFips, focus?.kind)
+  let mapLevel: MapLevel = mapLevelOverride ?? defaultMapLevel(level, stateFips)
   if (!stateFips && (mapLevel === 'cousub' || mapLevel === 'place' || mapLevel === 'tract')) {
     mapLevel = 'state'
   }
@@ -387,7 +358,7 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
   const distinct = colorBy === 'distinct' && isDistrict(mapLevel)
   const hasTransit = stateFips === '34' && mapLevel !== 'state' && mapLevel !== 'place'
   const metric: MapMetric = colorBy === 'distinct' || (isTransit(colorBy) && !hasTransit) ? 'cf' : colorBy
-  const defaultBorders = useMemo(() => defaultLines(mapLevel, focus?.kind, metric), [mapLevel, focus?.kind, metric])
+  const defaultBorders = useMemo(() => defaultLines(mapLevel, focus?.kind, metric, stateFips === '34'), [mapLevel, focus?.kind, metric, stateFips])
   const borders = bordersOverride ?? defaultBorders
 
   // 1Y has no MCD/tract coverage; force 5Y for sub-county levels.
@@ -799,7 +770,7 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
       filled: true,
       stroked: false,
       pickable: false,
-      getFillColor: [...shade, peers ? 45 : 110],
+      getFillColor: [...shade, peers ? 45 : 170],
     })
     const masks = [
       lights('county') && hoverCtx?.county,
@@ -1217,7 +1188,7 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
           onChange={(v) => {
             // Clear the override when picking the bar's current level, so
             // future bar-level changes propagate to the map automatically.
-            setMapLevelOverride(v === defaultMapLevel(level, stateFips, focus?.kind) ? undefined : v)
+            setMapLevelOverride(v === defaultMapLevel(level, stateFips) ? undefined : v)
           }}
         />
         {narrow && (

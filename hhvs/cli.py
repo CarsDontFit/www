@@ -564,6 +564,27 @@ def bus_map_cmd(bus, day, out_dir, state):
     transit.build_bus_map(state, bus, day.date(), Path(out_dir))
 
 
+@cli.command("tract-shares")
+@opt("-o", "--out-dir", default=WWW_DATA, show_default=True, help="Output directory")
+@arg("state", default="34")
+def tract_shares_cmd(out_dir, state):
+    """Each tract's households and car-free households, latest 5-year ACS
+    (`tract_cf_<state>.json`): small enough for the sketch map at the top of
+    a page, which can't wait for the full tract table."""
+    import json
+    import pandas as pd
+
+    src = Path(out_dir) / f"b08201_5y_tract_{state}.parquet"
+    df = pd.read_parquet(src, columns=["year", "geoid", "hh_size", "n_vehicles", "estimate"])
+    year = int(df.year.max())
+    df = df[(df.year == year) & (df.hh_size == -1) & df.n_vehicles.isin([-1, 0])]
+    wide = df.pivot(index="geoid", columns="n_vehicles", values="estimate").fillna(0).astype(int)
+    tracts = {g: [int(r[-1]), int(r[0])] for g, r in wide.iterrows()}
+    out = Path(out_dir) / f"tract_cf_{state}.json"
+    out.write_text(json.dumps({"year": year, "note": "geoid: [households, car-free households]", "tracts": tracts}, separators=(",", ":")) + "\n")
+    err(f"wrote {out}: {len(tracts)} tracts, ACS 5-year {year}; {out.stat().st_size:,} bytes")
+
+
 @cli.command("crash-damage")
 @opt("-f", "--first", type=int, default=2021, show_default=True, help="First year")
 @opt("-l", "--last", type=int, default=2023, show_default=True, help="Last year")
