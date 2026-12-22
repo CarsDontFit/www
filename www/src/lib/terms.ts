@@ -55,3 +55,16 @@ export function termShort(slug: string, r: Role): string {
     r.until ? `leaves ${fmtMonth(r.until)}` : next && `up ${fmtMonth(next)}`,
   ].filter(Boolean).join(' · ')
 }
+
+/** The general election in November of `year`: the Tuesday after the first Monday. */
+export function generalElection(year: number): string {
+  const nov1 = new Date(year, 10, 1).getDay()
+  const day = 2 + ((8 - nov1) % 7)
+  return `${year}-11-${String(day).padStart(2, '0')}`
+}
+
+/** When someone starting a regular term on `since` (in January or February) was elected. */
+export function electedOn(since: string): string | undefined {
+  const [y, m] = since.split('-').map(Number)
+  return m <= 2 ? generalElection(y - 1) : undefined
+}

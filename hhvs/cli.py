@@ -579,6 +579,16 @@ def electeds_snapshot_cmd(ref, repo, states):
         electeds.snapshot(st, repo, ref)
 
 
+@cli.command("pronouns")
+@arg("states", nargs=-1)
+def pronouns_cmd(states):
+    """Pronouns for the snapshot's people with Wikidata ids (one query to
+    Wikidata), to `data/officials/pronouns_<state>.json`; `hhvs electeds`
+    adds them to the index."""
+    for st in states or ("34",):
+        electeds.fetch_pronouns(st)
+
+
 @cli.command("electeds")
 @opt("-o", "--out-dir", default=WWW_DATA, show_default=True, help="Output directory")
 @arg("states", nargs=-1)

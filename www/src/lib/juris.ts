@@ -53,6 +53,8 @@ export interface Person {
   party?: string
   /** Only where it isn't the last word of `name` ("Van Drew"). */
   lastName?: string
+  /** From Wikidata's "sex or gender" (`hhvs pronouns`); absent = refer to them by name. */
+  pronoun?: 'he' | 'she' | 'they'
   /** A copy cropped to the face; `source` is the original's page. `licenseUrl` is absent for public domain. */
   photo?: { url: string; credit: string; license: string; licenseUrl?: string; source: string }
   roles: Role[]

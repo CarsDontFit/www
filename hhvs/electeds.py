@@ -56,6 +56,64 @@ def snapshot_path(state: str) -> Path:
     return Path(DATA) / "officials" / f"electeds_{state}.json"
 
 
+def pronouns_path(state: str) -> Path:
+    return Path(DATA) / "officials" / f"pronouns_{state}.json"
+
+
+WIKIDATA_SPARQL = "https://query.wikidata.org/sparql"
+USER_AGENT = "cars.dont.fit data build (https://cars.dont.fit)"
+# Wikidata's "sex or gender" (P21) values, and the pronoun the site uses for each.
+P21_PRONOUNS = {
+    "Q6581097": "he",    # male
+    "Q6581072": "she",   # female
+    "Q15145778": "he",   # cisgender man
+    "Q15145779": "she",  # cisgender woman
+    "Q2449503": "he",    # trans man
+    "Q1052281": "she",   # trans woman
+    "Q48270": "they",    # non-binary
+}
+
+
+def fetch_pronouns(state: str) -> Path:
+    """Look up the snapshot's people with Wikidata ids in one query, and write
+    each one's pronoun (from "sex or gender", P21) to
+    ``data/officials/pronouns_<state>.json``. People without a Wikidata id, or
+    whose P21 isn't in ``P21_PRONOUNS``, are left out, and the site names them
+    instead."""
+    import httpx
+
+    snap = json.loads(snapshot_path(state).read_text())
+    ids = {p["wikidata"]: pid for pid, p in snap["people"].items() if p.get("wikidata")}
+    values = " ".join(f"wd:{q}" for q in sorted(ids))
+    query = f"SELECT ?item ?gender WHERE {{ VALUES ?item {{ {values} }} ?item wdt:P21 ?gender }}"
+    res = httpx.post(
+        WIKIDATA_SPARQL,
+        data={"query": query},
+        headers={"Accept": "application/sparql-results+json", "User-Agent": USER_AGENT},
+        timeout=60,
+    )
+    res.raise_for_status()
+    found: dict[str, set[str]] = {}
+    for b in res.json()["results"]["bindings"]:
+        q = b["item"]["value"].rsplit("/", 1)[1]
+        found.setdefault(q, set()).add(b["gender"]["value"].rsplit("/", 1)[1])
+    people = {}
+    for q, pid in sorted(ids.items(), key=lambda kv: kv[1]):
+        pronouns = {P21_PRONOUNS.get(g) for g in found.get(q, ())}
+        if len(pronouns) == 1 and None not in pronouns:
+            people[pid] = {"pronoun": pronouns.pop(), "wikidata": q}
+        else:
+            err(f"{pid} ({q}): P21 {sorted(found.get(q, ()))}; left out")
+    path = pronouns_path(state)
+    path.write_text(json.dumps({
+        "source": "Wikidata, sex or gender (P21)",
+        "queried": str(date.today()),
+        "people": people,
+    }, indent=1) + "\n")
+    err(f"wrote {path}: {len(people)} of {len(snap['people'])} people ({len(ids)} with Wikidata ids)")
+    return path
+
+
 def snapshot(state: str, repo: Path, ref: str = "HEAD") -> Path:
     """Copy the electeds project's people and terms for ``state``, as of commit
     ``ref`` of the clone at ``repo``, to ``data/officials/electeds_<state>.json``.
@@ -134,6 +192,7 @@ def snapshot(state: str, repo: Path, ref: str = "HEAD") -> Path:
         p.id: compact({
             "name": p.name,
             "last_name": p.last_name,
+            "wikidata": p.wikidata,
             "photo_url": p.photo_url,
             "photo_source": p.photo_source,
             "photo_credit": p.photo_credit,
@@ -228,6 +287,11 @@ def build(state: str, out_dir: Path) -> Path:
     juris = json.loads((Path(WWW_DATA) / f"juris_{state}.json").read_text())["juris"]
     snap = json.loads(snapshot_path(state).read_text())
     people = people_index(snap, juris)
+    pronouns = pronouns_path(state)
+    if pronouns.exists():
+        for pid, p in json.loads(pronouns.read_text())["people"].items():
+            if pid in people:
+                people[pid]["pronoun"] = p["pronoun"]
 
     out = dict(sorted(people.items(), key=lambda kv: kv[1]["name"]))
     for p in out.values():

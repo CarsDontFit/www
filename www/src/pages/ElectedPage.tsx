@@ -2,13 +2,15 @@ import { useState } from 'react'
 import {
   FloatingPortal, flip, offset, safePolygon, shift, useClick, useDismiss, useFloating, useHover, useInteractions, useRole,
 } from '@floating-ui/react'
-import { CounterGrid, CounterRange, jan1, standardPresets, useCounterRange, type RangePreset } from '../components/CounterGrid'
+import {
+  CounterGrid, CounterRange, jan1, matchPreset, standardPresets, useCounterRange, type RangePreset,
+} from '../components/CounterGrid'
 import {
   jurisTitle, kindOf, roleLabel, roleStatus, sortRoles, useElecteds, useJuris,
   type ElectedsFile, type JurisFile, type Person,
 } from '../lib/electeds'
 import { Link } from '../lib/route'
-import { fmtDate } from '../lib/terms'
+import { electedOn, fmtDate, fmtMonth } from '../lib/terms'
 import { lastName } from '../components/Avatar'
 import DistrictBank from '../components/DistrictBank'
 import DistrictSketch from '../components/DistrictSketch'
@@ -74,6 +76,46 @@ function PhotoCredit({ photo }: { photo: NonNullable<Person['photo']> }) {
   )
 }
 
+/** "2016–2024", or "Jan–Sep 2026" within one year. */
+function yearSpan(since: string, until: string): string {
+  const [y0, y1] = [since.slice(0, 4), until.slice(0, 4)]
+  if (y0 !== y1) return `${y0}–${y1}`
+  const mon = (ymd: string) => fmtMonth(ymd).split(' ')[0]
+  return `${mon(since)}–${mon(until)} ${y0}`
+}
+
+/**
+ * The ranges an official's page offers, the default first: their time in
+ * office (or, before they start, since they were elected), then the
+ * standard ones. `phrase`s refer to them by pronoun where one is recorded,
+ * else by last name.
+ */
+function officialPresets(person: Person, since: string | undefined, until: string | undefined, today: string): RangePreset[] {
+  const who = person.pronoun ?? lastName(person)
+  const was = person.pronoun === 'they' ? 'were' : 'was'
+  const own: RangePreset[] = []
+  if (since && since <= today && until && until <= today) {
+    own.push(
+      {
+        key: 'tenure', label: `While in office (${fmtMonth(since)} – ${fmtMonth(until)})`, since, until,
+        phrase: ` while ${who} ${was} in office (${yearSpan(since, until)})`,
+      },
+      { key: 'after', label: `Since leaving office (${fmtDate(until)})`, since: until, phrase: ` since ${who} left office` },
+    )
+  } else if (since && since <= today) {
+    own.push({
+      key: 'term', label: `Since taking office (${fmtDate(since)})`, since,
+      phrase: ` since ${who} took office in ${since.slice(0, 4)}`,
+    })
+  } else if (since) {
+    const elected = electedOn(since)
+    if (elected && elected <= today) {
+      own.push({ key: 'elected', label: `Since elected (${fmtDate(elected)})`, since: elected, phrase: ` since ${who} ${was} elected` })
+    }
+  }
+  return [...own, ...standardPresets().filter((p) => !own.some((o) => o.since === p.since && o.until === p.until))]
+}
+
 /** A source note as a sentence: "resigned 2026-12-04" → "Resigned Dec 4, 2026.". */
 function sentence(note: string): string {
   const s = note.replace(/\b\d{4}-\d{2}-\d{2}\b/g, fmtDate)
@@ -88,12 +130,10 @@ function ElectedView({ slug, person, jf, el }: { slug: string; person: Person; j
   const j = juris[primary.juris]
   const kind = kindOf(primary.juris)
   const today = new Date().toISOString().slice(0, 10)
-  const started = primary.since && primary.since <= today ? primary.since : undefined
-  const range = useCounterRange(started ?? jan1())
-  const presets: RangePreset[] = [
-    ...(started ? [{ key: 'term', label: `Since taking office (${fmtDate(started)})`, since: started }] : []),
-    ...standardPresets().filter((p) => p.since !== started),
-  ]
+  const presets = officialPresets(person, primary.since, primary.until, today)
+  const own = presets[0].key === 'ytd' ? undefined : presets[0]
+  const range = useCounterRange(own ? { since: own.since, until: own.until } : jan1())
+  const shown = matchPreset(range, presets)
   const approx = j.tracts ? `apportioned from ${j.tracts} tracts by 2020 housing units` : undefined
   const status = roleStatus(primary)
   useDocTitle(`${person.name}: ${roleLabel(primary)} · ${jurisTitle(juris, primary.juris)}`)
@@ -128,23 +168,19 @@ function ElectedView({ slug, person, jf, el }: { slug: string; person: Person; j
         <div className="counters">
           <div className="counters-head">
             <strong>
-              {status === 'current'
-                ? `What ${person.name}’s constituents have spent on cars`
-                : `What cars cost ${jurisTitle(juris, primary.juris)}`}
-              {started && range.effectiveSince === started && !range.until
-                ? ` since ${lastName(person)} took office in ${started.slice(0, 4)}`
-                : ''}
+              What {person.name}’s {status === 'upcoming' ? 'future ' : ''}constituents
+              {range.effectiveUntil && range.effectiveUntil <= today ? ' spent' : ' have spent'} on cars
+              {shown?.phrase ?? (range.effectiveUntil
+                ? ` from ${fmtDate(range.effectiveSince)} to ${fmtDate(range.effectiveUntil)}`
+                : ` since ${fmtDate(range.effectiveSince)}`)}
             </strong>
             <CounterRange range={range} presets={presets} />
           </div>
-          {!started && (
-            <div className="muted">
-              {status === 'upcoming' && primary.since
-                ? `${person.name} takes office ${fmtDate(primary.since)}; showing this year so far.`
-                : status === 'past' && primary.until
-                  ? `${person.name} was in office until ${fmtDate(primary.until)}; showing this year so far.`
-                  : `${person.name}'s start date isn't recorded yet; showing this year so far.`}
-            </div>
+          {status === 'upcoming' && primary.since && (
+            <div className="muted">{person.name} takes office {fmtDate(primary.since)}.</div>
+          )}
+          {status === 'current' && !primary.since && (
+            <div className="muted">{person.name}’s start date isn’t recorded yet.</div>
           )}
           <CounterGrid stats={{ households: j.hh, vehicles: j.veh, carFree: j.cf, year: jf.year, approx }} range={range} />
         </div>
