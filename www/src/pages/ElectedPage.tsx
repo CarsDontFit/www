@@ -14,6 +14,7 @@ import { electedOn, fmtDate, fmtMonth } from '../lib/terms'
 import { lastName } from '../components/Avatar'
 import DistrictBank from '../components/DistrictBank'
 import DistrictSketch from '../components/DistrictSketch'
+import CrashSection from '../components/CrashSection'
 import TransitSection from '../components/TransitSection'
 import { useCrashShare } from '../lib/crashes'
 import {
@@ -188,6 +189,7 @@ function ElectedView({ slug, person, jf, el }: { slug: string; person: Person; j
         </div>
       </section>
       <TransitSection jkey={primary.juris} jf={jf} />
+      <CrashSection jkey={primary.juris} jf={jf} />
       {kind === 'ld' || kind === 'cd'
         ? (
           <DistrictBank kind={kind} jf={jf} el={el} district={primary.juris} person={slug}>

@@ -6,6 +6,7 @@ import {
 } from '../lib/electeds'
 import { Link } from '../lib/route'
 import DistrictBank from '../components/DistrictBank'
+import CrashSection from '../components/CrashSection'
 import TransitSection from '../components/TransitSection'
 import { useCrashShare } from '../lib/crashes'
 import { Crumbs, FocusMap, Loading, NotFound, SeatList, useDocTitle } from './shared'
@@ -78,6 +79,7 @@ function RegionView({ jkey, jf, el }: { jkey: string; jf: JurisFile; el: Elected
         <FocusMap jkey={jkey} jf={jf} />
       </section>
       <TransitSection jkey={jkey} jf={jf} />
+      <CrashSection jkey={jkey} jf={jf} />
       <section>
         <div className="counters">
           <div className="counters-head">

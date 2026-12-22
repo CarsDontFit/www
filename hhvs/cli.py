@@ -585,14 +585,15 @@ def tract_shares_cmd(out_dir, state):
     err(f"wrote {out}: {len(tracts)} tracts, ACS 5-year {year}; {out.stat().st_size:,} bytes")
 
 
-@cli.command("crash-damage")
+@cli.command("crash-stats")
 @opt("-f", "--first", type=int, default=2021, show_default=True, help="First year")
 @opt("-l", "--last", type=int, default=2023, show_default=True, help="Last year")
 @opt("-o", "--out-dir", default=WWW_DATA, show_default=True, help="Output directory")
 @arg("state", default="34")
-def crash_damage_cmd(first, last, out_dir, state):
-    """Vehicles disabled in crashes a year, per jurisdiction (`crash_damage_<state>.json`),
-    from the crashes project's NJDOT tables. Needs `hhvs juris` output."""
+def crash_stats_cmd(first, last, out_dir, state):
+    """Crashes, deaths, injuries and disabled vehicles a year, per jurisdiction
+    (`crashes_<state>.json`), from the crashes project's NJDOT tables. Needs
+    `hhvs juris` output."""
     crashes.build(state, first, last, Path(out_dir))
 
 
