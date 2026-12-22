@@ -6,12 +6,12 @@ import { fmt } from './CounterGrid'
 
 const { log2, max, round } = Math
 
-/** crashes.hccs.dev's map, framing `f` (its `llz`: lat, lon, zoom). */
-function crashMapUrl(bbox: [number, number, number, number] | undefined): string {
+/** crashes.hccs.dev's map, framing `bbox` in about `width` pixels (its `llz`: lat, lon, zoom). */
+export function crashMapUrl(bbox: [number, number, number, number] | undefined, width = 900): string {
   if (!bbox) return 'https://crashes.hccs.dev/map'
   const [x0, y0, x1, y1] = bbox
   const span = max(x1 - x0, (y1 - y0) * 1.3, 0.005)
-  const zoom = round(log2(900 * 360 / (256 * span)) * 10) / 10
+  const zoom = round(log2(width * 360 / (256 * span)) * 10) / 10
   return `https://crashes.hccs.dev/map?llz=${((y0 + y1) / 2).toFixed(4)}+${((x0 + x1) / 2).toFixed(4)}+${zoom}`
 }
 
@@ -19,7 +19,7 @@ function crashMapUrl(bbox: [number, number, number, number] | undefined): string
 const num = (v: number) => fmt(v, v > 0 && v < 10 ? 1 : 0)
 
 /** Crashes in a place a year, from police reports, with NJ's per-resident rates beside them. */
-export default function CrashSection({ jkey, jf }: { jkey: string; jf: JurisFile }) {
+export default function CrashSection({ jkey, jf, mapShown }: { jkey: string; jf: JurisFile; mapShown?: boolean }) {
   const file = useCrashes()
   const { feature } = useFocus(jkey)
   const here = file?.juris[jkey]
@@ -55,7 +55,7 @@ export default function CrashSection({ jkey, jf }: { jkey: string; jf: JurisFile
         Yearly averages, {y0}–{y1}, from police crash reports (NJDOT, cleaned by the
         {' '}<a href="https://crashes.hccs.dev" target="_blank" rel="noreferrer">NJ crashes project</a>). They count
         crashes inside the area, including on highways through it; towns split between districts are divided by where
-        people live. <a href={crashMapUrl(feature ? bboxOf(feature) : undefined)} target="_blank" rel="noreferrer">Map of every crash here</a>.
+        people live.{!mapShown && <> <a href={crashMapUrl(feature ? bboxOf(feature) : undefined)} target="_blank" rel="noreferrer">Map of every crash here</a>.</>}
       </p>
     </section>
   )

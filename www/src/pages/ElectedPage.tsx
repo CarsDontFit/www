@@ -16,6 +16,9 @@ import DistrictBank from '../components/DistrictBank'
 import DistrictSketch from '../components/DistrictSketch'
 import CrashSection from '../components/CrashSection'
 import TransitSection from '../components/TransitSection'
+import CrashMap from '../components/CrashMap'
+import LayoutPicker from '../components/LayoutPicker'
+import { usePageLayout } from '../lib/layout'
 import { useCrashShare } from '../lib/crashes'
 import {
   FocusMap, LinkGroups, Loading, NotFound, PartyTag, TermNote, useDocTitle, useSources,
@@ -140,8 +143,12 @@ function ElectedView({ slug, person, jf, el }: { slug: string; person: Person; j
   const approx = j.tracts ? `apportioned from ${j.tracts} tracts by 2020 housing units` : undefined
   const status = roleStatus(primary)
   useDocTitle(`${person.name}: ${roleLabel(primary)} · ${jurisTitle(juris, primary.juris)}`)
+  const [layout, setLayout] = usePageLayout()
+  const district = kind === 'ld' || kind === 'cd'
+  const map = <FocusMap jkey={primary.juris} jf={jf} />
   return (
     <>
+      <LayoutPicker layout={layout} onChange={setLayout} />
       <section className="page-head person-head">
         {person.photo && (
           <figure className="photo">
@@ -188,15 +195,42 @@ function ElectedView({ slug, person, jf, el }: { slug: string; person: Person; j
           <CounterGrid stats={{ households: j.hh, vehicles: j.veh, carFree: j.cf, year: jf.year, approx, crashes }} range={range} />
         </div>
       </section>
-      <TransitSection jkey={primary.juris} jf={jf} />
-      <CrashSection jkey={primary.juris} jf={jf} />
-      {kind === 'ld' || kind === 'cd'
-        ? (
-          <DistrictBank kind={kind} jf={jf} el={el} district={primary.juris} person={slug}>
-            <div id="map"><FocusMap jkey={primary.juris} jf={jf} /></div>
-          </DistrictBank>
-        )
-        : <section id="map"><FocusMap jkey={primary.juris} jf={jf} /></section>}
+      {layout === 'stack' && (
+        <>
+          <TransitSection jkey={primary.juris} jf={jf} />
+          <CrashSection jkey={primary.juris} jf={jf} />
+          {district
+            ? (
+              <DistrictBank kind={kind} jf={jf} el={el} district={primary.juris} person={slug}>
+                <div id="map">{map}</div>
+              </DistrictBank>
+            )
+            : <section id="map">{map}</section>}
+        </>
+      )}
+      {layout === 'stats' && (
+        <>
+          <CrashSection jkey={primary.juris} jf={jf} mapShown />
+          <section id="map">{map}</section>
+          <TransitSection jkey={primary.juris} jf={jf} />
+          <section><CrashMap jkey={primary.juris} /></section>
+          {district && <DistrictBank kind={kind} jf={jf} el={el} district={primary.juris} person={slug} />}
+        </>
+      )}
+      {layout === 'cols' && (
+        <>
+          <section className="two-maps" id="map">
+            <div>
+              <div className="two-maps-head"><strong>Households without a car</strong></div>
+              {map}
+            </div>
+            <CrashMap jkey={primary.juris} />
+          </section>
+          <CrashSection jkey={primary.juris} jf={jf} mapShown />
+          <TransitSection jkey={primary.juris} jf={jf} />
+          {district && <DistrictBank kind={kind} jf={jf} el={el} district={primary.juris} person={slug} />}
+        </>
+      )}
       <p className="muted coverage">
         Officials data as of {fmtDate(el.asOf)}. <Link href="/sources">Sources and methods</Link>.
         {' '}<a href={`https://electeds.hccs.dev/people/${slug}`} target="_blank" rel="noreferrer">This record on electeds.hccs.dev</a>.

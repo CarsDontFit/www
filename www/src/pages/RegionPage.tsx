@@ -9,6 +9,10 @@ import DistrictBank from '../components/DistrictBank'
 import CrashSection from '../components/CrashSection'
 import TransitSection from '../components/TransitSection'
 import { useCrashShare } from '../lib/crashes'
+import CrashMap from '../components/CrashMap'
+import LayoutPicker from '../components/LayoutPicker'
+import OfficialCards from '../components/OfficialCards'
+import { usePageLayout } from '../lib/layout'
 import { Crumbs, FocusMap, Loading, NotFound, SeatList, useDocTitle } from './shared'
 
 /** `/nj/…`: one jurisdiction (state, county, muni, ward, district). */
@@ -63,10 +67,14 @@ function RegionView({ jkey, jf, el }: { jkey: string; jf: JurisFile; el: Elected
   }, [juris, jkey])
 
   useDocTitle(`What cars cost ${jurisTitle(juris, jkey)}`)
+  const [layout, setLayout] = usePageLayout()
   const approx = j.tracts ? `apportioned from ${j.tracts} tracts by 2020 housing units` : undefined
-  return (
-    <>
-      <section className="page-head">
+  const district = kind === 'ld' || kind === 'cd'
+  const cardsUp = layout !== 'stack' && seats.length > 0
+
+  const head = (
+    <section className={`page-head ${cardsUp ? 'with-officials' : ''}`}>
+      <div>
         <Crumbs chain={chain} juris={juris} />
         <h2>{jurisTitle(juris, jkey)}</h2>
         <div className="page-sub">
@@ -74,44 +82,88 @@ function RegionView({ jkey, jf, el }: { jkey: string; jf: JurisFile; el: Elected
           {' · '}{fmt(j.pop)} people · {fmt(j.hh)} households · {fmt(j.veh)} household vehicles
           {' · '}{fmt(100 * j.cf / Math.max(1, j.hh), 1)}% of households car-free
         </div>
-      </section>
-      <section>
-        <FocusMap jkey={jkey} jf={jf} />
-      </section>
-      <TransitSection jkey={jkey} jf={jf} />
-      <CrashSection jkey={jkey} jf={jf} />
-      <section>
-        <div className="counters">
-          <div className="counters-head">
-            <strong>What cars cost {jurisTitle(juris, jkey)}</strong>
-            <CounterRange range={range} presets={standardPresets()} />
-          </div>
-          <CounterGrid stats={{ households: j.hh, vehicles: j.veh, carFree: j.cf, year: jf.year, approx, crashes }} range={range} />
+      </div>
+      {cardsUp && <OfficialCards seats={seats} />}
+    </section>
+  )
+  const costs = (
+    <section>
+      <div className="counters">
+        <div className="counters-head">
+          <strong>What cars cost {jurisTitle(juris, jkey)}</strong>
+          <CounterRange range={range} presets={standardPresets()} />
         </div>
-      </section>
-      {(kind === 'ld' || kind === 'cd') && <DistrictBank kind={kind} jf={jf} el={el} district={jkey} />}
-      <section className="officials">
-        <h2>Elected officials</h2>
-        {seats.length
-          ? <SeatList seats={seats} />
-          : <p className="muted">None recorded for this {KIND_LABEL[kind].toLowerCase()} yet.</p>}
-        {also.length > 0 && <h3>Also represented by</h3>}
-        {also.map(({ key, share, seats }) => (
-          <div key={key} className="also">
-            <div className="also-head">
-              <Link href={juris[key].path}>{jurisTitle(juris, key)}</Link>
-              {share !== undefined && share < 0.995 && (
-                <span className="muted"> · {fmt(100 * share, 0)}% of this {KIND_LABEL[kind].toLowerCase()}'s homes</span>
-              )}
-            </div>
-            <SeatList seats={seats} />
+        <CounterGrid stats={{ households: j.hh, vehicles: j.veh, carFree: j.cf, year: jf.year, approx, crashes }} range={range} />
+      </div>
+    </section>
+  )
+  const map = <FocusMap jkey={jkey} jf={jf} />
+  const crashStats = <CrashSection jkey={jkey} jf={jf} mapShown={layout !== 'stack'} />
+  const officials = (
+    <section className="officials">
+      {!cardsUp && (
+        <>
+          <h2>Elected officials</h2>
+          {seats.length
+            ? <SeatList seats={seats} />
+            : <p className="muted">None recorded for this {KIND_LABEL[kind].toLowerCase()} yet.</p>}
+        </>
+      )}
+      {also.length > 0 && (cardsUp ? <h2>Also represented by</h2> : <h3>Also represented by</h3>)}
+      {also.map(({ key, share, seats }) => (
+        <div key={key} className="also">
+          <div className="also-head">
+            <Link href={juris[key].path}>{jurisTitle(juris, key)}</Link>
+            {share !== undefined && share < 0.995 && (
+              <span className="muted"> · {fmt(100 * share, 0)}% of this {KIND_LABEL[kind].toLowerCase()}'s homes</span>
+            )}
           </div>
-        ))}
-        <p className="muted coverage">
-          Coverage so far: Congress, the governor and the state legislature; county commissioners, executives and
-          sheriffs statewide; mayors and councils in Hudson County only. <Link href="/sources">Sources</Link>.
-        </p>
-      </section>
+          <SeatList seats={seats} />
+        </div>
+      ))}
+      <p className="muted coverage">
+        Coverage so far: Congress, the governor and the state legislature; county commissioners, executives and
+        sheriffs statewide; mayors and councils in Hudson County only. <Link href="/sources">Sources</Link>.
+      </p>
+    </section>
+  )
+  return (
+    <>
+      <LayoutPicker layout={layout} onChange={setLayout} />
+      {head}
+      {layout === 'stack' && (
+        <>
+          <section>{map}</section>
+          <TransitSection jkey={jkey} jf={jf} />
+          {crashStats}
+          {costs}
+        </>
+      )}
+      {layout === 'stats' && (
+        <>
+          {costs}
+          {crashStats}
+          <section>{map}</section>
+          <TransitSection jkey={jkey} jf={jf} />
+          <section><CrashMap jkey={jkey} /></section>
+        </>
+      )}
+      {layout === 'cols' && (
+        <>
+          {costs}
+          <section className="two-maps">
+            <div>
+              <div className="two-maps-head"><strong>Households without a car</strong></div>
+              {map}
+            </div>
+            <CrashMap jkey={jkey} />
+          </section>
+          {crashStats}
+          <TransitSection jkey={jkey} jf={jf} />
+        </>
+      )}
+      {district && <DistrictBank kind={kind} jf={jf} el={el} district={jkey} />}
+      {officials}
       {Object.keys(subs).length > 0 && (
         <section className="subregions">
           {Object.entries(subs).map(([k, list]) => (

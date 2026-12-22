@@ -10,6 +10,11 @@ const state = (page: Page): Promise<MapState> => page.evaluate(() => ({
   focused: document.querySelector('.map-canvas')!.classList.contains('focused'),
 }))
 
+// These test the map, not the page's design: the stacked layout puts the map near the top.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('cdf-layout', 'stack'))
+})
+
 /** Where a district's label is on screen: inside the district. */
 async function labelAt(page: Page, name: string) {
   const label = page.locator('.map-label', { hasText: name })
