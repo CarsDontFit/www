@@ -7,6 +7,7 @@ import {
 import { Link } from '../lib/route'
 import DistrictBank from '../components/DistrictBank'
 import TransitSection from '../components/TransitSection'
+import { useCrashShare } from '../lib/crashes'
 import { Crumbs, FocusMap, Loading, NotFound, SeatList, useDocTitle } from './shared'
 
 /** `/nj/…`: one jurisdiction (state, county, muni, ward, district). */
@@ -35,6 +36,7 @@ function RegionView({ jkey, jf, el }: { jkey: string; jf: JurisFile; el: Elected
   const kind = kindOf(jkey)
   const chain = ancestors(juris, jkey).reverse()
   const range = useCounterRange(jan1())
+  const crashes = useCrashShare(jkey)
   const seats = seatsFor(el, jkey)
 
   // Who else represents this place: containing regions, then the districts
@@ -82,7 +84,7 @@ function RegionView({ jkey, jf, el }: { jkey: string; jf: JurisFile; el: Elected
             <strong>What cars cost {jurisTitle(juris, jkey)}</strong>
             <CounterRange range={range} presets={standardPresets()} />
           </div>
-          <CounterGrid stats={{ households: j.hh, vehicles: j.veh, carFree: j.cf, year: jf.year, approx }} range={range} />
+          <CounterGrid stats={{ households: j.hh, vehicles: j.veh, carFree: j.cf, year: jf.year, approx, crashes }} range={range} />
         </div>
       </section>
       {(kind === 'ld' || kind === 'cd') && <DistrictBank kind={kind} jf={jf} el={el} district={jkey} />}

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useUrlState } from 'use-prms'
 import { COUNTERS, dateMs, yearsBetween } from '../lib/counters'
 import { sinceParam, untilParam } from '../lib/params'
+import type { CrashShare } from '../lib/crashes'
 
 export interface CounterStats {
   households: number
@@ -11,6 +12,7 @@ export interface CounterStats {
   year: number
   /** e.g. "apportioned from 22 tracts by 2020 housing units". */
   approx?: string
+  crashes?: CrashShare
 }
 
 export function fmt(v: number, digits = 0): string {
@@ -140,14 +142,15 @@ export function CounterGrid({ stats, range }: { stats: CounterStats; range: Coun
     <>
       <div className="counter-grid">
         {COUNTERS.map((c) => {
-          const perYear = stats.vehicles * c.perVehicle
+          const local = c.local?.(stats)
+          const perYear = local?.perYear ?? stats.vehicles * c.perVehicle
           return (
             <div key={c.key} className="counter">
               <CounterValue value={perYear * years} perYear={perYear} live={!until} prefix={c.prefix} suffix={c.suffix} />
               <div className="label">{c.label}</div>
               <div className="rate">
-                ≈ {c.prefix}{fmtBig(perYear)}{c.suffix}/yr · {c.basis}
-                {c.sources.map((src) => (
+                ≈ {c.prefix}{fmtBig(perYear)}{c.suffix}/yr · {local?.basis ?? c.basis}
+                {(local?.sources ?? c.sources).map((src) => (
                   <span key={src.url}> · <a href={src.url} target="_blank" rel="noreferrer">{src.label}</a></span>
                 ))}
               </div>
@@ -159,8 +162,9 @@ export function CounterGrid({ stats, range }: { stats: CounterStats; range: Coun
         {fmt(stats.vehicles)} household vehicles across {fmt(stats.households)} households
         ({fmt(100 * stats.carFree / stats.households, 1)}% car-free) — ACS 5-year {stats.year}
         {stats.approx ? `, ${stats.approx}` : ''}.
-        Counters = vehicles × per-vehicle rate × {fmt(years, 2)} years elapsed (vehicle count held at
-        the {stats.year} estimate across the whole range).
+        Counters = annual figure × {fmt(years, 2)} years elapsed; annual figures are vehicles × a
+        per-vehicle rate (vehicle count held at the {stats.year} estimate across the whole range)
+        {stats.crashes ? ', except vehicles totaled, which uses crashes here' : ''}.
       </div>
     </>
   )

@@ -1,5 +1,6 @@
 import { STATES } from './states'
 import type { GeoLevel } from './types'
+import type { CrashShare } from './crashes'
 
 /**
  * Per-vehicle annual rates, derived from the NJ figures in the HCCS
@@ -15,9 +16,19 @@ export interface CounterSpec {
   perVehicle: number
   prefix?: string
   suffix?: string
+  /** How `perVehicle` was reached. */
   basis: string
   sources: { label: string; url: string }[]
+  /** A place's own annual figure, where there's data for one, replacing vehicles × `perVehicle`. */
+  local?: (s: { crashes?: CrashShare }) => { perYear: number; basis: string; sources: { label: string; url: string }[] } | undefined
 }
+
+const fmt0 = (v: number) => Math.round(v).toLocaleString('en-US')
+
+const LOAN_INTEREST = 3_000_000_000
+const GALLONS = 3_440_000_000
+const TOTALED = 85_000
+const ACV = 13_700
 
 export const COUNTERS: CounterSpec[] = [
   {
@@ -25,32 +36,45 @@ export const COUNTERS: CounterSpec[] = [
     label: 'Spent on car ownership',
     perVehicle: 12_000,
     prefix: '$',
-    basis: '$12K / vehicle / yr',
+    basis: '$12K per vehicle a year',
     sources: [{ label: 'AAA', url: 'https://www.aaa.com/autorepair/articles/breaking-down-the-cost-of-car-ownership' }],
   },
   {
     key: 'interest',
     label: 'Interest paid on car loans',
-    perVehicle: 3_000_000_000 / NJ_VEHICLES,
+    perVehicle: LOAN_INTEREST / NJ_VEHICLES,
     prefix: '$',
-    basis: 'NJ ≈$3B/yr (6.5% APR on $46.5B outstanding) ÷ 6.6M vehicles',
+    basis: `≈$${fmt0(LOAN_INTEREST / NJ_VEHICLES)} per vehicle a year: NJ’s ≈$3B (6.5% APR on $46.5B of car loans) over its 6.6M vehicles`,
     sources: [{ label: 'NY Fed', url: 'https://www.newyorkfed.org/microeconomics/hhdc' }],
   },
   {
     key: 'gas',
     label: 'Gallons of gasoline burned',
-    perVehicle: 3_440_000_000 / NJ_VEHICLES,
+    perVehicle: GALLONS / NJ_VEHICLES,
     suffix: ' gal',
-    basis: 'NJ 3.44B gal/yr ÷ 6.6M vehicles',
+    basis: `≈${fmt0(GALLONS / NJ_VEHICLES)} gal per vehicle a year: NJ’s 3.44B over its 6.6M vehicles`,
     sources: [{ label: 'NJ.com', url: 'https://www.nj.com/business/2026/02/the-real-reason-your-nj-gas-costs-keep-changing-its-not-just-the-price-per-gallon.html?gift=b6bf3872-a3b9-4237-b2c9-c24b308fa9c7' }],
   },
   {
     key: 'totaled',
     label: 'Value of vehicles totaled',
-    perVehicle: 1_164_500_000 / NJ_VEHICLES,
+    perVehicle: TOTALED * ACV / NJ_VEHICLES,
     prefix: '$',
-    basis: 'NJ ≈85K totaled × ≈$13.7K ACV ÷ 6.6M vehicles',
+    basis: `≈$${fmt0(TOTALED * ACV / NJ_VEHICLES)} per vehicle a year: NJ’s ≈85K total losses × ≈$13.7K each, over its 6.6M vehicles`,
     sources: [{ label: 'CCC', url: 'https://www.cccis.com/reports/crash-course-2025/q4' }],
+    local: ({ crashes }) => {
+      if (!crashes) return undefined
+      const n = TOTALED * crashes.dis / crashes.njDis
+      const [y0, y1] = crashes.years
+      return {
+        perYear: n * ACV,
+        basis: `≈${fmt0(n)} vehicles a year totaled in crashes here × ≈$13.7K each: NJ’s ≈85K total losses, divided by where vehicles were disabled in crashes (police reports, ${y0}–${y1})`,
+        sources: [
+          { label: 'CCC', url: 'https://www.cccis.com/reports/crash-course-2025/q4' },
+          { label: 'NJDOT via crashes.hccs.dev', url: 'https://crashes.hccs.dev' },
+        ],
+      }
+    },
   },
 ]
 

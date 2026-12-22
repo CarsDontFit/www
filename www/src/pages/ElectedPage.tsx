@@ -15,6 +15,7 @@ import { lastName } from '../components/Avatar'
 import DistrictBank from '../components/DistrictBank'
 import DistrictSketch from '../components/DistrictSketch'
 import TransitSection from '../components/TransitSection'
+import { useCrashShare } from '../lib/crashes'
 import {
   FocusMap, LinkGroups, Loading, NotFound, PartyTag, TermNote, useDocTitle, useSources,
   type SourceLink, type SourcesFile,
@@ -133,6 +134,7 @@ function ElectedView({ slug, person, jf, el }: { slug: string; person: Person; j
   const presets = officialPresets(person, primary.since, primary.until, today)
   const own = presets[0].key === 'ytd' ? undefined : presets[0]
   const range = useCounterRange(own ? { since: own.since, until: own.until } : jan1())
+  const crashes = useCrashShare(primary.juris)
   const shown = matchPreset(range, presets)
   const approx = j.tracts ? `apportioned from ${j.tracts} tracts by 2020 housing units` : undefined
   const status = roleStatus(primary)
@@ -182,7 +184,7 @@ function ElectedView({ slug, person, jf, el }: { slug: string; person: Person; j
           {status === 'current' && !primary.since && (
             <div className="muted">{person.name}’s start date isn’t recorded yet.</div>
           )}
-          <CounterGrid stats={{ households: j.hh, vehicles: j.veh, carFree: j.cf, year: jf.year, approx }} range={range} />
+          <CounterGrid stats={{ households: j.hh, vehicles: j.veh, carFree: j.cf, year: jf.year, approx, crashes }} range={range} />
         </div>
       </section>
       <TransitSection jkey={primary.juris} jf={jf} />

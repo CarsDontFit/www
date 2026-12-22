@@ -14,7 +14,7 @@ from pandas import DataFrame, concat
 
 import json
 
-from hhvs import apportion, b01003, b08201, electeds, juris, places, polygons, sources, transit
+from hhvs import apportion, b01003, b08201, crashes, electeds, juris, places, polygons, sources, transit
 from hhvs.b08201 import fetch_release
 from hhvs.census import ALL_STATE_FIPS, Geo, FIPS_STATE, state_counties
 from hhvs.paths import DATA, PROCESSED, RAW, WWW_DATA
@@ -562,6 +562,17 @@ def rail_times_cmd(day, out_dir, rail, state):
 def bus_map_cmd(bus, day, out_dir, state):
     """NJ TRANSIT bus routes and stops, for the map: `bus_<state>.json`."""
     transit.build_bus_map(state, bus, day.date(), Path(out_dir))
+
+
+@cli.command("crash-damage")
+@opt("-f", "--first", type=int, default=2021, show_default=True, help="First year")
+@opt("-l", "--last", type=int, default=2023, show_default=True, help="Last year")
+@opt("-o", "--out-dir", default=WWW_DATA, show_default=True, help="Output directory")
+@arg("state", default="34")
+def crash_damage_cmd(first, last, out_dir, state):
+    """Vehicles disabled in crashes a year, per jurisdiction (`crash_damage_<state>.json`),
+    from the crashes project's NJDOT tables. Needs `hhvs juris` output."""
+    crashes.build(state, first, last, Path(out_dir))
 
 
 @cli.command("electeds-snapshot")
