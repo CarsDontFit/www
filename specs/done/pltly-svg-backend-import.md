@@ -45,3 +45,9 @@ These only matter if the explorer's chart looks or behaves differently:
 - A date x axis no longer shifts by the time zone's offset while a legend item is hovered. The explorer's x axis is categorical, so it never had this bug.
 
 [gh]: https://github.com/runsascoded/pltly
+
+## Done (2026-12-22)
+
+- pltly is at the GitHub dist `d6a8b77`; `plotly.js` and `@types/plotly.js` are gone (`pnpm why plotly.js` prints nothing). `.pds.json` (untracked) points at GitHub and at `../../../js/pltly`.
+- `Explorer.tsx` renders `<SvgBackend>` with `pltly/svg`'s `Trace` and `Layout`, as above; it typechecked with no other changes.
+- The e2e's bar counts assumed 5 × 30 bars, but pltly doesn't draw zero-height bars (in `cf53bb7` too), and many of California's top car-free places have no households in some buckets. The tests now assert bars per trace (`barsPerTrace`).

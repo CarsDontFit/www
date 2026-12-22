@@ -1,7 +1,7 @@
 import { useMemo, useCallback } from 'react'
-import { Plot, useTheme } from 'pltly/react'
+import { SvgBackend, useTheme } from 'pltly/react/svg'
 import { NARROW, useMediaQuery } from '../lib/useMediaQuery'
-import type { Layout, PlotData } from 'plotly.js'
+import type { Layout, Trace } from 'pltly/svg'
 import { useUrlState } from 'use-prms'
 import { useActions } from 'use-kbd'
 import Toggle, { type ToggleOption } from './Toggle'
@@ -152,7 +152,7 @@ export default function Explorer() {
     : availableYears[availableYears.length - 1]
 
   const { traces, munis, title } = useMemo(() => {
-    if (!data) return { traces: [] as Partial<PlotData>[], munis: [] as string[], title: '' }
+    if (!data) return { traces: [] as Trace[], munis: [] as string[], title: '' }
     let rows = data.filter((r) => r.year === effectiveYear)
     if (level !== 'state' && stateFips) {
       rows = rows.filter((r) => r.geoid.startsWith(stateFips))
@@ -190,7 +190,7 @@ export default function Explorer() {
         .sort((a, b) => b.perCapita - a.perCapita)
         .slice(0, TOP_N)
       const munis = ranked.map((p) => prettifyName(p.name, level, stateFips))
-      const traces: Partial<PlotData>[] = [
+      const traces: Trace[] = [
         {
           type: 'bar',
           name: 'Vehicles per capita',
@@ -210,7 +210,7 @@ export default function Explorer() {
       .slice(0, TOP_N)
 
     const munis = pivoted.map((p) => prettifyName(p.name, level, stateFips))
-    const traces: Partial<PlotData>[] = VEHICLE_BUCKETS.map((nVeh) => {
+    const traces: Trace[] = VEHICLE_BUCKETS.map((nVeh) => {
       const yVals = pivoted.map((p) => {
         const cnt = p.byVehicleCount[nVeh] ?? 0
         return view === 'pct' ? cnt / p.total : cnt
@@ -234,7 +234,7 @@ export default function Explorer() {
 
   const { theme } = useTheme()
   const narrow = useMediaQuery(NARROW)
-  const layout = useMemo<Partial<Layout>>(
+  const layout = useMemo<Layout>(
     () => ({
       barmode: view === 'pcap' ? 'group' : 'stack',
       showlegend: view !== 'pcap',
@@ -339,8 +339,7 @@ export default function Explorer() {
       )}
       {!needsStatePick && data && munis.length > 0 && <div className="chart-title">{title}</div>}
       {!needsStatePick && data && munis.length > 0 && (
-        <Plot
-          backend="svg"
+        <SvgBackend
           data={traces}
           layout={layout}
           config={{ displayModeBar: false, responsive: true }}
