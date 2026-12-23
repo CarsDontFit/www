@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import DeckGL from '@deck.gl/react'
-import { type BitmapLayerProps, BitmapLayer, GeoJsonLayer, PathLayer, ScatterplotLayer, TextLayer } from '@deck.gl/layers'
-import { TileLayer } from '@deck.gl/geo-layers'
+import { GeoJsonLayer, PathLayer, ScatterplotLayer, TextLayer } from '@deck.gl/layers'
 import { WebMercatorViewport, type PickingInfo } from '@deck.gl/core'
-import { stadiaTileUrl, useTouchPitch } from '@rdub/deck-map'
+import { useTouchPitch } from '@rdub/deck-map'
+import { basemapLayer, isDarkTheme, MapAttribution } from '../lib/basemap'
 import { useUrlState } from 'use-prms'
 import Toggle, { ToggleSet, type ToggleOption } from './Toggle'
 import { useJson } from '../lib/useJson'
@@ -722,14 +722,7 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
   }, [extruded, viewport, setViewport])
 
   // Theme detection for the basemap: re-read on render. (Cheap.)
-  const isDark = (() => {
-    const t = document.documentElement.getAttribute('data-theme')
-    if (t === 'light') return false
-    if (t === 'dark') return true
-    return window.matchMedia('(prefers-color-scheme: dark)').matches
-  })()
-  const stadiaKey = (import.meta.env.VITE_STADIA_KEY as string | undefined) ?? ''
-  const tileUrl = stadiaTileUrl(isDark ? 'dark' : 'light', { apiKey: stadiaKey || undefined })
+  const isDark = isDarkTheme()
 
   /** The selection, where the map frames it (not on the nationwide map). */
   const sel = fitSel ? selFeature : undefined
@@ -809,22 +802,7 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
   // Outline-only overlays are light on the dark basemap and dark on light.
   const ink = useMemo<Rgb>(() => (isDark ? [235, 238, 245] : [20, 24, 36]), [isDark])
   const layers = useMemo(() => {
-    const basemap = new TileLayer<string>({
-      id: `basemap-${isDark ? 'dark' : 'light'}`,
-      data: tileUrl,
-      minZoom: 0,
-      maxZoom: 19,
-      tileSize: 256,
-      renderSubLayers: (props) => {
-        const { boundingBox } = props.tile
-        // The sub-layer props carry the tile's URL as `data`; `image` takes it.
-        return new BitmapLayer(props as unknown as Partial<BitmapLayerProps>, {
-          data: undefined,
-          image: props.data,
-          bounds: [boundingBox[0][0], boundingBox[0][1], boundingBox[1][0], boundingBox[1][1]],
-        })
-      },
-    })
+    const basemap = basemapLayer(isDark)
     // Borders fade/thin out as you zoom out: at state scale hundreds of muni
     // outlines would otherwise swamp the fill. 0 at z≤7, 1 at z≥11.
     const zf = Math.max(0, Math.min(1, (zoomStep - 7) / 4))
@@ -1030,7 +1008,7 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
       }),
       ...overlays,
     ]
-  }, [polys, metricByGeoid, metric, valueOf, stops, extruded, elevationOf, densityHi, opacity, mapLevel, isDark, ink, tileUrl, borders, rail, bus, countyBorders, muniBorders, wardBorders, wardLabels, ldPolys, cdPolys, distinctById, sel, selKind, peers, viewport.zoom >= 12, zoomStep, hover, hoverCtx])
+  }, [polys, metricByGeoid, metric, valueOf, stops, extruded, elevationOf, densityHi, opacity, mapLevel, isDark, ink, borders, rail, bus, countyBorders, muniBorders, wardBorders, wardLabels, ldPolys, cdPolys, distinctById, sel, selKind, peers, viewport.zoom >= 12, zoomStep, hover, hoverCtx])
 
 
   // Click a region to drive the detail chart below: set the shared state,
@@ -1323,11 +1301,7 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
             hint={noHover ? 'Tap a region for details' : 'Hover a region for details'}
           />
         )}
-        <div className="map-attribution">
-          © <a href="https://stadiamaps.com/" target="_blank" rel="noreferrer">Stadia Maps</a>
-          {' '}© <a href="https://openmaptiles.org/" target="_blank" rel="noreferrer">OpenMapTiles</a>
-          {' '}© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a>
-        </div>
+        <MapAttribution />
         {!dock && legend}
       </div>
       {dock && legend}

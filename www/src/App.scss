@@ -940,17 +940,44 @@
   a { font-size: .85rem; color: var(--link); }
 }
 .crash-map {
-  iframe, .crash-map-frame {
-    display: block;
-    width: 100%;
-    height: min(64vh, 760px);
-    min-height: 320px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    background: var(--bg);
+  .crash-canvas { height: min(64vh, 760px); }
+  .crash-map-head { flex-wrap: wrap; > strong { white-space: nowrap; } }
+  .crash-years {
+    margin-right: auto;
+    white-space: nowrap;
+    font-size: .85rem;
+    select { font: inherit; padding: 0 .15rem; background: var(--bg-surface); color: var(--text); border: 1px solid var(--border); border-radius: 4px; }
   }
+  .crash-updating {
+    position: absolute;
+    top: .5rem;
+    right: .5rem;
+    z-index: 5;
+    padding: .1rem .5rem;
+    border-radius: 999px;
+    font-size: .75rem;
+    color: var(--text-muted);
+    background: color-mix(in srgb, var(--bg) 80%, transparent);
+    pointer-events: none;
+  }
+  .crash-legend { margin-top: .5rem; pointer-events: auto; a { color: var(--link); } }
+  .crash-error {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 6;
+    padding: .5rem .8rem;
+    border-radius: 6px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    font-size: .85rem;
+    button { margin-left: .3rem; font: inherit; }
+  }
+  .map-tip .tip-fatal { color: rgb(235, 70, 70); opacity: 1; }
+  .map-tip .tip-injury { color: rgb(240, 160, 40); opacity: 1; }
 }
-section > .crash-map iframe { height: min(72vh, 1100px); }
+section:not(.two-maps) > .crash-map .crash-canvas { height: min(72vh, 1100px); }
 @media (max-width: 900px) {
   .page-head.with-officials { grid-template-columns: 1fr; }
   .official-cards { justify-content: flex-start; }
