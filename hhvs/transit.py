@@ -61,7 +61,7 @@ err = partial(print, file=sys.stderr)
 NJT = "https://njt.hccs.dev"
 #: The njt schedule build these figures describe. `hhvs transit -b latest`
 #: uses the newest and prints its id, to pin here.
-NJT_BUILD = "20261218-1523-B_20261203T192509Z-6b11c215-317771"
+NJT_BUILD = "20261218-1523-B_20261203T192509Z-6b11c215-317771_r2"
 PRODUCTS = ("rail-stations", "rail-times", "bus-map", "bus-stops")
 
 MILE_M = 1609.344
