@@ -5,7 +5,7 @@
 To pick up changes:
 
 ```bash
-cdf electeds-snapshot ../electeds  # a clone of hudcostreets/electeds; `-r` picks a commit
+cdf electeds-snapshot <clone>      # a clone of hudcostreets/electeds; `-r` picks a commit
 cdf electeds                       # → www/public/data/electeds_34.json
 cdf sources                        # → www/public/data/sources.json
 ```

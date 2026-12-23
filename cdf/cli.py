@@ -603,7 +603,7 @@ def electeds_snapshot_cmd(ref, repo, states):
     commit, to `data/officials/electeds_<state>.json`.
 
     \b
-      cdf electeds-snapshot ../electeds && cdf electeds && cdf sources
+      cdf electeds-snapshot <clone> && cdf electeds && cdf sources
     """
     for st in states or ("34",):
         electeds.snapshot(st, repo, ref)
