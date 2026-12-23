@@ -545,51 +545,20 @@ def juris_cmd(pct, out_dir, year, force, states):
 
 
 @cli.command("transit")
-@opt("-b", "--bus", default=Path(RAW) / "gtfs" / "njt-bus-g2-20261218.zip", show_default=True, type=click.Path(exists=True, path_type=Path), help="NJ TRANSIT bus schedule (developer \"G2\" GTFS zip)")
-@opt("-d", "--day", type=click.DateTime(["%Y-%m-%d"]), default="2027-01-12", show_default=True, help="Service day to describe: an ordinary Tuesday-Thursday")
-@opt("-o", "--out-dir", default=WWW_DATA, show_default=True, help="Output directory")
-@opt("-r", "--rail", default=Path(RAW) / "gtfs" / "njt-rail-20261218.zip", show_default=True, type=click.Path(exists=True, path_type=Path), help="NJ TRANSIT rail schedule (public GTFS zip)")
-@opt("-R", "--riders", default=Path(DATA) / "transit" / "bus_riders.json", show_default=True, type=click.Path(exists=True, path_type=Path), help="Average riders by bus route and year")
-@arg("state", default="34")
-def transit_cmd(bus, day, out_dir, rail, riders, state):
-    """Homes near rail and (frequent) buses, by region: `transit_<state>.json`,
-    with `transit_routes_<state>.json` and `rail_<state>.json`."""
-    transit.build(state, bus, rail, riders, day.date(), Path(out_dir))
-
-
-@cli.command("rail-times")
-@opt("-d", "--day", type=click.DateTime(["%Y-%m-%d"]), default="2027-01-12", show_default=True, help="A weekday to describe; the Saturday and Sunday after it come too")
-@opt("-o", "--out-dir", default=WWW_DATA, show_default=True, help="Output directory")
-@opt("-r", "--rail", default=Path(RAW) / "gtfs" / "njt-rail-20261218.zip", show_default=True, type=click.Path(exists=True, path_type=Path), help="NJ TRANSIT rail schedule (public GTFS zip)")
-@arg("state", default="34")
-def rail_times_cmd(day, out_dir, rail, state):
-    """Each NJ TRANSIT station's departures by direction, on a weekday, Saturday
-    and Sunday: `rail_times_<state>.json`."""
-    from datetime import timedelta
-    wd = day.date()
-    sat = wd + timedelta(days=(5 - wd.weekday()) % 7)
-    transit.build_rail_times(state, rail, {"weekday": wd, "saturday": sat, "sunday": sat + timedelta(days=1)}, Path(out_dir))
-
-
-@cli.command("rail-map")
-@opt("-d", "--day", type=click.DateTime(["%Y-%m-%d"]), default="2027-01-12", show_default=True, help="Service day: an ordinary Tuesday-Thursday")
-@opt("-o", "--out-dir", default=WWW_DATA, show_default=True, help="Output directory")
-@opt("-r", "--rail", default=Path(RAW) / "gtfs" / "njt-rail-20261218.zip", show_default=True, type=click.Path(exists=True, path_type=Path), help="NJ TRANSIT rail schedule (public GTFS zip)")
-@arg("state", default="34")
-def rail_map_cmd(day, out_dir, rail, state):
-    """Rail stations and lines (named, with trains a day), for the map: `rail_<state>.json`.
-    `hhvs transit` writes it too."""
-    transit.build_rail_map(state, rail, day.date(), Path(out_dir))
-
-
-@cli.command("bus-map")
-@opt("-b", "--bus", default=Path(RAW) / "gtfs" / "njt-bus-g2-20261218.zip", show_default=True, type=click.Path(exists=True, path_type=Path), help="NJ TRANSIT bus schedule (developer \"G2\" GTFS zip)")
-@opt("-d", "--day", type=click.DateTime(["%Y-%m-%d"]), default="2027-01-12", show_default=True, help="Service day: an ordinary Tuesday-Thursday")
+@opt("-b", "--build", default=transit.NJT_BUILD, show_default=True, help="njt.hccs.dev schedule build; \"latest\" for the newest (prints its id, to pin in `transit.NJT_BUILD`)")
+@opt("-c", "--cache-dir", default=Path(RAW) / "njt", show_default=True, type=click.Path(file_okay=False, path_type=Path), help="Where njt's files are downloaded, once")
 @opt("-o", "--out-dir", default=WWW_DATA, show_default=True, help="Output directory")
 @arg("state", default="34")
-def bus_map_cmd(bus, day, out_dir, state):
-    """NJ TRANSIT bus routes and stops, for the map: `bus_<state>.json`."""
-    transit.build_bus_map(state, bus, day.date(), Path(out_dir))
+def transit_cmd(build, cache_dir, out_dir, state):
+    """Homes near rail and (frequent) buses, by region (`transit_<state>.json`,
+    `transit_bg_<state>.json`), bus routes by region (`transit_routes_<state>.json`),
+    and the map's rail, rail times and buses (`rail_<state>.json`,
+    `rail_times_<state>.json`, `bus_<state>.json`), from njt.hccs.dev's
+    statewide schedule files."""
+    if build == "latest":
+        build = transit.latest_build()
+        err(f"latest njt build: {build}")
+    transit.build(state, build, transit.njt_files(build, cache_dir), Path(out_dir))
 
 
 @cli.command("tract-shares")

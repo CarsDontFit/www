@@ -75,7 +75,7 @@ export function useBus(enabled = true): BusFile | null {
 export interface BusRoute {
   id: string
   name: string
-  /** Buses on the service day, both directions: on the whole route, and in the region. */
+  /** Buses on the service day, both directions: on the whole route, and picking people up in the region. */
   trips: number
   here: number
   /** Average weekday riders on the whole route, and in which year. */
@@ -86,7 +86,7 @@ export interface BusRoute {
 interface RoutesFile {
   day: string
   routes: Record<string, Omit<BusRoute, 'id' | 'here'>>
-  /** [route, trips stopping in the region], most first. */
+  /** [route, trips that pick people up in the region], most first. */
   regions: Record<string, [string, number][]>
 }
 

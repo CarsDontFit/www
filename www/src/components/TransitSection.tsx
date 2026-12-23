@@ -51,6 +51,7 @@ export default function TransitSection({ jkey, jf }: { jkey: string; jf: JurisFi
   ]
   const shown = all ? bus?.routes : bus?.routes.slice(0, TOP)
   const riderYears = [...new Set(bus?.routes.flatMap((r) => r.year ?? []))].sort()
+  const day = rail?.day ?? bus?.day
   return (
     <section className="transit">
       <h2>Getting around without a car</h2>
@@ -115,8 +116,8 @@ export default function TransitSection({ jkey, jf }: { jkey: string; jf: JurisFi
       ))}
       <p className="muted coverage">
         "Frequent" means a stop where 4 or more buses an hour leave at midday. Distances are straight lines from 2020
-        homes. Scheduled service on {fmtDate(rail?.day ?? bus?.day ?? '2027-01-12')}, NJ TRANSIT plus PATH and PATCO
-        stations; other private buses, jitneys and ferries aren't counted.
+        homes. {day && `Scheduled service on ${fmtDate(day)}, `}NJ TRANSIT plus PATH and
+        PATCO stations; other private buses, jitneys and ferries aren't counted. Each route's count is the buses that pick people up here.
         {riderYears.length > 0 && ` Riders are ${riderYears.at(-1)} averages for each whole route, not just the part here.`}
         {' '}<Link href="/sources">Sources and methods</Link>.
       </p>

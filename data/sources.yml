@@ -146,8 +146,8 @@ sources:
     url: https://developer.njtransit.com/
     terms: NJ TRANSIT developer terms; data from NJ TRANSIT, which doesn't endorse this site
     terms_url: https://developer.njtransit.com/terms/
-    used_for: Bus stops, routes and how often buses come, on an ordinary weekday (January 12, 2027). Includes routes that private companies run for NJ TRANSIT; other private buses, jitneys and ferries aren't in it.
-    automated: manual
+    used_for: Bus stops, routes and how often buses come, on an ordinary weekday (January 5, 2027). Includes routes that private companies run for NJ TRANSIT; other private buses, jitneys and ferries aren't in it. Read through njt.hccs.dev's statewide files.
+    automated: ok
   njt-rail-schedule:
     category: transit
     label: Rail and light rail schedule (GTFS, December 2026)
@@ -156,15 +156,24 @@ sources:
     data: https://www.njtransit.com/rail_data.zip
     terms: NJ TRANSIT developer terms; data from NJ TRANSIT, which doesn't endorse this site
     terms_url: https://developer.njtransit.com/terms/
-    used_for: Stations, train counts and line shapes, on the same weekday.
-    automated: manual
+    used_for: Stations, train counts and line shapes on the same weekday, and each station's departures that week. Read through njt.hccs.dev's statewide files.
+    automated: ok
   njt-bus-riders:
     category: transit
     label: NJT Bus Ridership 2018-2023
     publisher: NJ TRANSIT, released under New Jersey's Open Public Records Act
     terms: Public record
-    used_for: Average weekday riders on each whole bus route (2023, the latest year). Riders by stop aren't available statewide.
-    automated: manual
+    url: https://njt.hccs.dev/data/routes.json
+    used_for: Average weekday riders on each whole bus route (2023, the latest year), as tidied by njt.hccs.dev. Riders by stop aren't available statewide.
+    automated: ok
+  njt-hccs-schedule:
+    category: transit
+    label: NJ TRANSIT schedule archive and statewide files
+    publisher: Hudson County Complete Streets (njt.hccs.dev)
+    url: https://njt.hccs.dev/api/schedule
+    terms: Open source (https://github.com/hudcostreets/njt); NJ TRANSIT's data, which NJ TRANSIT doesn't endorse
+    used_for: Archives each NJ TRANSIT schedule release and picks an ordinary week it covers. Its station, stop, route and departure files are where this site's transit figures start; this site adds PATH and PATCO, and the distances from homes.
+    automated: ok
   path-stations:
     category: transit
     label: PATH station locations

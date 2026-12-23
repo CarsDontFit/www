@@ -17,19 +17,14 @@ approximation).
 
 from __future__ import annotations
 
-import sys
-from functools import partial
-from math import sqrt
 from pathlib import Path
 
-import httpx
 import pandas as pd
 from pandas import DataFrame
 
-err = partial(print, file=sys.stderr)
+from hhvs.httpfile import download
 
 SF_URL = "https://www2.census.gov/programs-surveys/acs/summary_file/{year}/table-based-SF/data/5YRData/acsdt5y{year}-{table}.dat"
-UA = "cars.dont.fit data build (https://cars.dont.fit)"
 
 # n_vehicles (-1 = all households) → B25044 cells summed: 003-008 owners, 010-015 renters.
 BUCKETS: dict[int, list[int]] = {
@@ -44,19 +39,7 @@ BUCKETS: dict[int, list[int]] = {
 
 def summary_file(table: str, year: int, cache_dir: Path) -> Path:
     """The table's 5-year summary file, downloaded once into `cache_dir`."""
-    path = cache_dir / f"acsdt5y{year}-{table}.dat"
-    if not path.exists():
-        url = SF_URL.format(year=year, table=table)
-        err(f"downloading {url}")
-        cache_dir.mkdir(parents=True, exist_ok=True)
-        tmp = path.with_suffix(".part")
-        with httpx.stream("GET", url, headers={"User-Agent": UA}, timeout=600) as r:
-            r.raise_for_status()
-            with tmp.open("wb") as f:
-                for chunk in r.iter_bytes():
-                    f.write(chunk)
-        tmp.rename(path)
-    return path
+    return download(SF_URL.format(year=year, table=table), cache_dir / f"acsdt5y{year}-{table}.dat")
 
 
 def _block_groups(path: Path, state: str) -> DataFrame:

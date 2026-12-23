@@ -1,13 +1,32 @@
-"""A read-only, seekable file over HTTP range requests, so pyarrow can read
-just the footer and the column chunks it needs from a remote Parquet file."""
+"""Downloads, and a read-only, seekable file over HTTP range requests (so
+pyarrow can read just the footer and the column chunks it needs from a remote
+Parquet file)."""
 
 from __future__ import annotations
 
 import io
+import sys
+from pathlib import Path
 
 import httpx
 
 USER_AGENT = "cars.dont.fit data build (https://cars.dont.fit)"
+
+
+def download(url: str, path: Path) -> Path:
+    """`url` to `path`, once: an existing `path` is kept. Streams to `.part`, then renames."""
+    if path.exists():
+        return path
+    print(f"downloading {url}", file=sys.stderr)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".part")
+    with httpx.stream("GET", url, headers={"User-Agent": USER_AGENT}, timeout=600, follow_redirects=True) as r:
+        r.raise_for_status()
+        with tmp.open("wb") as f:
+            for chunk in r.iter_bytes():
+                f.write(chunk)
+    tmp.rename(path)
+    return path
 
 
 class HttpFile(io.RawIOBase):
