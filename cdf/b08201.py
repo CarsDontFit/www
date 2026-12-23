@@ -28,7 +28,7 @@ from pathlib import Path
 import pandas as pd
 from pandas import DataFrame
 
-from hhvs.census import Geo, fetch
+from cdf.census import Geo, fetch
 
 # (column_id, hh_size, n_vehicles)
 # hh_size: None=any, 1, 2, 3, 4=4-or-more

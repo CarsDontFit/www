@@ -50,16 +50,16 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from hhvs.apportion import block_regions, blocks_csv
-from hhvs.httpfile import USER_AGENT, download
-from hhvs.juris import cocom_geojson, tiger_geojson
-from hhvs.paths import DATA, RAW
-from hhvs.polygons import _mapshaper
+from cdf.apportion import block_regions, blocks_csv
+from cdf.httpfile import USER_AGENT, download
+from cdf.juris import cocom_geojson, tiger_geojson
+from cdf.paths import DATA, RAW
+from cdf.polygons import _mapshaper
 
 err = partial(print, file=sys.stderr)
 
 NJT = "https://njt.hccs.dev"
-#: The njt schedule build these figures describe. `hhvs transit -b latest`
+#: The njt schedule build these figures describe. `cdf transit -b latest`
 #: uses the newest and prints its id, to pin here.
 NJT_BUILD = "20261218-1523-B_20261203T192509Z-6b11c215-317771_r2"
 PRODUCTS = ("rail-stations", "rail-times", "bus-map", "bus-stops")

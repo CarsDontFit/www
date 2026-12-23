@@ -1,11 +1,11 @@
 # Every source this project uses (or considered and set aside): what it is,
 # a link a person can check by hand, its terms of use, and whether automated
-# fetches work. `hhvs sources` merges it with each place's
+# fetches work. `cdf sources` merges it with each place's
 # officials sources (`officials/electeds_34.json`) into
 # `www/public/data/sources.json`, rendered at `/sources`.
 #
 # `automated`:
-#   ok        — fetched by the pipeline (`hhvs …`), with its default client
+#   ok        — fetched by the pipeline (`cdf …`), with its default client
 #   refused   — the site refuses automated fetches (HTTP 403); verify by hand
 #   link-only — not fetched automatically, by our choice; link for humans
 #   manual    — transcribed by hand / by research agents from the linked page

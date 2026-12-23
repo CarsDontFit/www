@@ -23,8 +23,8 @@ from pathlib import Path
 import httpx
 import pandas as pd
 
-from hhvs.census import ALL_STATE_FIPS, FIPS_STATE
-from hhvs.paths import PROCESSED, RAW
+from cdf.census import ALL_STATE_FIPS, FIPS_STATE
+from cdf.paths import PROCESSED, RAW
 
 err = partial(print, file=sys.stderr)
 
@@ -107,7 +107,7 @@ def _county_fips_lookup(state_fips: str) -> dict[str, str]:
     against the existing 5Y county parquet. Returns empty dict if no parquet."""
     pq = Path(PROCESSED) / "b08201_5y_county.parquet"
     if not pq.exists():
-        err(f"  ! {pq} missing — run `hhvs build` first to populate county FIPS lookup")
+        err(f"  ! {pq} missing — run `cdf build` first to populate county FIPS lookup")
         return {}
     df = pd.read_parquet(pq, columns=["geoid", "name"])
     df = df[df["geoid"].str.startswith(state_fips)].drop_duplicates("geoid")

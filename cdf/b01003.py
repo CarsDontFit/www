@@ -14,8 +14,8 @@ from pathlib import Path
 
 from pandas import DataFrame
 
-from hhvs.census import Geo, fetch
-from hhvs.b08201 import _build_geoid, _parse_int
+from cdf.census import Geo, fetch
+from cdf.b08201 import _build_geoid, _parse_int
 
 VARS = ["B01003_001E", "B01003_001M"]
 

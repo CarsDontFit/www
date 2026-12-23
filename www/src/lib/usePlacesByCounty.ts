@@ -24,7 +24,7 @@ export type PlacesByCounty = Record<string, { name: string; places: PlaceEntry[]
  * Loads the per-state places-by-county index. Returns an array of CountyEntry
  * sorted by county name.
  *
- * Data file: `/data/places_by_county_<state>.json`. See `hhvs places-by-county`.
+ * Data file: `/data/places_by_county_<state>.json`. See `cdf places-by-county`.
  */
 export function usePlacesByCounty(stateFips: string): {
   counties: CountyEntry[]

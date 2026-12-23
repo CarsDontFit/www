@@ -67,7 +67,7 @@ const isDistrict = (k: string): k is DistrictLevel => k === 'ld' || k === 'cd'
 /** Census tracts and block groups: below towns, without pages of their own. */
 const isFine = (l: MapLevel) => l === 'tract' || l === 'bg'
 
-/** B25044 by block group: only the latest 5-year release is built (`hhvs block-groups`). */
+/** B25044 by block group: only the latest 5-year release is built (`cdf block-groups`). */
 const BG_YEARS = [2024]
 
 const isTransit = (m: MapColor): m is 'rail' | 'freq' => m === 'rail' || m === 'freq'
@@ -90,7 +90,7 @@ function defaultLines(level: MapLevel, focus: JurisKind | undefined, color: MapC
 
 const sameSet = <T,>(a: T[], b: T[]) => a.length === b.length && a.every((x) => b.includes(x))
 
-// States with ward polygons (`hhvs wards`), from 2020 Census voting districts.
+// States with ward polygons (`cdf wards`), from 2020 Census voting districts.
 const WARD_STATES: ReadonlySet<string> = new Set(['34'])
 
 /** Label anchor for a ward: vertex mean of its largest outer ring. */
@@ -751,7 +751,7 @@ export default function MapExplorer({ focus, onRegionClick }: MapExplorerProps =
   }, [sel, routeInfo, bus])
 
   // Ward ≈ Σ tract × (share of the tract's housing units inside the ward),
-  // from 2020 blocks (`hhvs wards` → `ward_tracts_<st>.json`). ACS has no
+  // from 2020 blocks (`cdf wards` → `ward_tracts_<st>.json`). ACS has no
   // ward-level tables, and tracts don't nest in wards.
   const wardTracts = useJson<Record<string, [string, number][]>>(
     isFine(mapLevel) && hasWards ? `/data/ward_tracts_${stateFips}.json` : '',

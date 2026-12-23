@@ -5,9 +5,9 @@
 To pick up changes:
 
 ```bash
-hhvs electeds-snapshot ../electeds  # a clone of hudcostreets/electeds; `-r` picks a commit
-hhvs electeds                       # → www/public/data/electeds_34.json
-hhvs sources                        # → www/public/data/sources.json
+cdf electeds-snapshot ../electeds  # a clone of hudcostreets/electeds; `-r` picks a commit
+cdf electeds                       # → www/public/data/electeds_34.json
+cdf sources                        # → www/public/data/sources.json
 ```
 
 ## Districted counties

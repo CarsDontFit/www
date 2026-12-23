@@ -28,7 +28,7 @@ from pathlib import Path
 
 import yaml
 
-from hhvs.paths import DATA, WWW_DATA
+from cdf.paths import DATA, WWW_DATA
 
 err = partial(print, file=sys.stderr)
 

@@ -22,8 +22,8 @@ from collections import defaultdict
 from functools import partial
 from pathlib import Path
 
-from hhvs.paths import RAW
-from hhvs.polygons import TIGER_BASE, _cached_get, _mapshaper
+from cdf.paths import RAW
+from cdf.polygons import TIGER_BASE, _cached_get, _mapshaper
 
 err = partial(print, file=sys.stderr)
 

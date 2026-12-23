@@ -7,7 +7,7 @@ import { usePolygons, type PolygonFeature } from '../lib/usePolygons'
 import { useJson } from '../lib/useJson'
 import { useFocus } from '../pages/shared'
 
-/** `tract_cf_<state>.json` (`hhvs tract-shares`). */
+/** `tract_cf_<state>.json` (`cdf tract-shares`). */
 interface TractCf {
   year: number
   /** geoid → [households, car-free households]. */

@@ -1,7 +1,7 @@
 """Sources registry → ``www/public/data/sources.json`` (rendered at ``/sources``).
 
 ``data/sources.yml`` (hand-maintained) plus each place's officials sources from
-the electeds snapshot (``hhvs electeds-snapshot``), with every URL whose host
+the electeds snapshot (``cdf electeds-snapshot``), with every URL whose host
 refuses automated fetches flagged for checking by hand.
 """
 
@@ -15,8 +15,8 @@ from urllib.parse import urlparse
 
 import yaml
 
-from hhvs import electeds
-from hhvs.paths import DATA, WWW_DATA
+from cdf import electeds
+from cdf.paths import DATA, WWW_DATA
 
 err = partial(print, file=sys.stderr)
 

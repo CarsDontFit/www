@@ -1,7 +1,7 @@
 import { useEffect, useState, type AnchorHTMLAttributes, type MouseEvent } from 'react'
 import { notifyLocationChange } from 'use-prms'
 
-const PATH_EVENT = 'hhvs:path'
+const PATH_EVENT = 'cdf:path'
 
 /** Client-side navigation: push `href`, tell `use-prms` hooks the query
  *  changed, and re-render `usePath` subscribers. Starts at the top of the new

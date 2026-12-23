@@ -1,7 +1,7 @@
 import { useCallback, useMemo } from 'react'
 import { useJson } from './useJson'
 
-/** Transit near a region's homes (`hhvs transit`). Shares are 0..1. */
+/** Transit near a region's homes (`cdf transit`). Shares are 0..1. */
 export interface Transit {
   /** Homes within ½ mile of a rail station. */
   rail: number

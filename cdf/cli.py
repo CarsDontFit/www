@@ -1,4 +1,4 @@
-"""hhvs CLI: fetch + build + export ACS B08201 data."""
+"""cdf CLI: fetch + build + export ACS B08201 data."""
 
 from __future__ import annotations
 
@@ -14,10 +14,10 @@ from pandas import DataFrame, concat
 
 import json
 
-from hhvs import apportion, b01003, b08201, b25044, crashes, electeds, juris, places, polygons, sources, transit
-from hhvs.b08201 import fetch_release
-from hhvs.census import ALL_STATE_FIPS, Geo, FIPS_STATE, state_counties
-from hhvs.paths import DATA, PROCESSED, RAW, WWW_DATA
+from cdf import apportion, b01003, b08201, b25044, crashes, electeds, juris, places, polygons, sources, transit
+from cdf.b08201 import fetch_release
+from cdf.census import ALL_STATE_FIPS, Geo, FIPS_STATE, state_counties
+from cdf.paths import DATA, PROCESSED, RAW, WWW_DATA
 
 err = partial(print, file=sys.stderr)
 
@@ -239,7 +239,7 @@ def block_groups_cmd(cache_dir, out_dir, year, state):
     """Households by vehicles available (B25044, as B08201-shaped rows) and
     population (B01003) by block group, ACS 5-year, from the Census summary
     files: `b25044_5y_bg_<state>.parquet` and `b01003_5y_bg_<state>.parquet`.
-    Polygons: `hhvs polygons -l bg -s <state>`."""
+    Polygons: `cdf polygons -l bg -s <state>`."""
     for table, rows in [("b25044", b25044.vehicles), ("b01003", b25044.population)]:
         df, _ = _web_frame(rows(year, state, Path(cache_dir)))
         _write_parquet(df, Path(out_dir) / f"{table}_5y_bg_{state}.parquet")
@@ -405,10 +405,10 @@ def pq_cmd(column, head, where, select, path):
     """Inspect a parquet file: schema, row count, head, or a column's distribution.
 
     Examples:
-      hhvs pq data/processed/b08201_5y_state.parquet
-      hhvs pq -c year data/processed/b08201_5y_county.parquet
-      hhvs pq -c name -w 'geoid.str.startswith("35")' data/processed/b08201_5y_county.parquet
-      hhvs pq -s geoid,name www/public/data/b08201_5y_state.parquet
+      cdf pq data/processed/b08201_5y_state.parquet
+      cdf pq -c year data/processed/b08201_5y_county.parquet
+      cdf pq -c name -w 'geoid.str.startswith("35")' data/processed/b08201_5y_county.parquet
+      cdf pq -s geoid,name www/public/data/b08201_5y_state.parquet
     """
     cols = select.split(",") if select else None
     df = pd.read_parquet(path, columns=cols)
@@ -437,12 +437,12 @@ def places_cmd(state, county, data_dir):
     """Show places-by-county JSON for one state, optionally filtered to one county.
 
     Examples:
-      hhvs places -s 34
-      hhvs places -s 34 -c 017
+      cdf places -s 34
+      cdf places -s 34 -c 017
     """
     path = Path(data_dir) / f"places_by_county_{state}.json"
     if not path.exists():
-        err(f"{path} missing — run `hhvs places-by-county` first")
+        err(f"{path} missing — run `cdf places-by-county` first")
         return
     by_county = json.loads(path.read_text())
     if county:
@@ -476,12 +476,12 @@ def polygons_cmd(level, year, state, pct, out_dir, force, water_state):
     """Download TIGER shapefiles and emit simplified TopoJSON.
 
     Examples:
-      hhvs polygons -l county                  # nationwide counties → county_2024.json
-      hhvs polygons -l cousub -s 34            # NJ MCDs → cousub_34_2024.json
-      hhvs polygons -l place  -s 06            # CA places → place_06_2024.json
-      hhvs polygons -l tract  -s 34            # NJ tracts → tract_34_2024.json
-      hhvs polygons -l cd     -s 34            # NJ congressional districts → cd_34_2024.json
-      hhvs polygons -l sldu   -s 34            # NJ legislative districts → sldu_34_2024.json
+      cdf polygons -l county                  # nationwide counties → county_2024.json
+      cdf polygons -l cousub -s 34            # NJ MCDs → cousub_34_2024.json
+      cdf polygons -l place  -s 06            # CA places → place_06_2024.json
+      cdf polygons -l tract  -s 34            # NJ tracts → tract_34_2024.json
+      cdf polygons -l cd     -s 34            # NJ congressional districts → cd_34_2024.json
+      cdf polygons -l sldu   -s 34            # NJ legislative districts → sldu_34_2024.json
     """
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -514,7 +514,7 @@ def polygons_cmd(level, year, state, pct, out_dir, force, water_state):
 def wards_cmd(pct, out_dir, force, states):
     """Build municipal-ward TopoJSON + tract→ward crosswalk weights.
 
-    Example: `hhvs wards 34` → `wards_34.json`, `ward_tracts_34.json`
+    Example: `cdf wards 34` → `wards_34.json`, `ward_tracts_34.json`
     (requires `munis.json`).
     """
     munis = json.loads((Path(WWW_DATA) / "munis.json").read_text())
@@ -536,7 +536,7 @@ def juris_cmd(pct, out_dir, year, force, states):
     `cocom_<state>.json` polygons and `outlines_<state>.json` (county / state
     outlines for OG cards).
 
-    Needs `hhvs wards` (ward polygons) and `hhvs polygons -l cd|sldu` inputs.
+    Needs `cdf wards` (ward polygons) and `cdf polygons -l cd|sldu` inputs.
     """
     for st in states or ("34",):
         juris.build_cocom_topojson(st, Path(out_dir), pct=pct, force=force)
@@ -590,7 +590,7 @@ def tract_shares_cmd(out_dir, state):
 def crash_stats_cmd(first, last, out_dir, state):
     """Crashes, deaths, injuries and disabled vehicles a year, per jurisdiction
     (`crashes_<state>.json`), from the crashes project's NJDOT tables. Needs
-    `hhvs juris` output."""
+    `cdf juris` output."""
     crashes.build(state, first, last, Path(out_dir))
 
 
@@ -603,7 +603,7 @@ def electeds_snapshot_cmd(ref, repo, states):
     commit, to `data/officials/electeds_<state>.json`.
 
     \b
-      hhvs electeds-snapshot ../electeds && hhvs electeds && hhvs sources
+      cdf electeds-snapshot ../electeds && cdf electeds && cdf sources
     """
     for st in states or ("34",):
         electeds.snapshot(st, repo, ref)
@@ -613,7 +613,7 @@ def electeds_snapshot_cmd(ref, repo, states):
 @arg("states", nargs=-1)
 def pronouns_cmd(states):
     """Pronouns for the snapshot's people with Wikidata ids (one query to
-    Wikidata), to `data/officials/pronouns_<state>.json`; `hhvs electeds`
+    Wikidata), to `data/officials/pronouns_<state>.json`; `cdf electeds`
     adds them to the index."""
     for st in states or ("34",):
         electeds.fetch_pronouns(st)
@@ -624,9 +624,9 @@ def pronouns_cmd(states):
 @arg("states", nargs=-1)
 def electeds_cmd(out_dir, states):
     """Elected officials index (`electeds_<state>.json`), from the electeds
-    project's snapshot (refresh it with `hhvs electeds-snapshot`).
+    project's snapshot (refresh it with `cdf electeds-snapshot`).
 
-    Needs `hhvs juris` output.
+    Needs `cdf juris` output.
     """
     for st in states or ("34",):
         electeds.build(st, Path(out_dir))

@@ -35,7 +35,7 @@ from pathlib import Path
 import httpx
 import pyarrow.parquet as pq
 
-from hhvs.httpfile import USER_AGENT, HttpFile
+from cdf.httpfile import USER_AGENT, HttpFile
 
 err = partial(print, file=sys.stderr)
 

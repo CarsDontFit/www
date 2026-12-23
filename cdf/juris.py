@@ -5,7 +5,7 @@ Kinds (keys are ``<kind>:<id>``):
 
 - ``state:34``, ``county:34017``, ``muni:3401732250`` (county subdivision):
   ACS publishes these directly.
-- ``ward:3401736000-E`` (``hhvs wards``), ``cd:3408`` (TIGER CD119),
+- ``ward:3401736000-E`` (``cdf wards``), ``cd:3408`` (TIGER CD119),
   ``ld:34033`` (TIGER SLDU), ``cocom:34017-5`` (county commissioner
   districts): ACS has no tables for them, so their totals are apportioned
   from tracts by 2020-block housing units (`apportion.tract_weights`).
@@ -25,9 +25,9 @@ from pathlib import Path
 
 import pandas as pd
 
-from hhvs.apportion import block_regions, tract_weights
-from hhvs.paths import PROCESSED, RAW, WWW_DATA
-from hhvs.polygons import (
+from cdf.apportion import block_regions, tract_weights
+from cdf.paths import PROCESSED, RAW, WWW_DATA
+from cdf.polygons import (
     _cached_get,
     _erase_water_args,
     _mapshaper,
@@ -252,7 +252,7 @@ def build(state: str, year: int, out_dir: Path, force: bool = False) -> Path:
             **(_stats(cs.loc[geoid]) if geoid in cs.index else {}),
         }
 
-    # Wards (`hhvs wards` must have run: its unsimplified output feeds this).
+    # Wards (`cdf wards` must have run: its unsimplified output feeds this).
     wards_src = Path(RAW) / "wards" / "tmp" / f"wards_{state}.geojson"
     ward_names = {f["properties"]["GEOID"]: f["properties"] for f in json.loads(wards_src.read_text())["features"]}
     for wid, st_ in apportioned(tr, tract_weights(state, wards_src, "wards")).items():

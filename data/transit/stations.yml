@@ -1,4 +1,4 @@
-# Rail stations that aren't in NJ TRANSIT's schedule. `hhvs transit` adds them
+# Rail stations that aren't in NJ TRANSIT's schedule. `cdf transit` adds them
 # to its stations; `lines` list stations in order, drawn as straight lines.
 path:
   operator: PATH

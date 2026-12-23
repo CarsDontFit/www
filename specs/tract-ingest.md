@@ -65,7 +65,7 @@ options:
 - (b) Hardcode a 50-state county map. Wasteful given (a).
 
 Use (a). Add a small helper `state_counties(state_fips, year)` in
-`hhvs.census` that reads the cached county-level response.
+`cdf.census` that reads the cached county-level response.
 
 ## Output sizes
 
@@ -120,12 +120,12 @@ So polygons go on R2 sooner than the parquet does.
 ## CLI shape
 
 ```
-hhvs fetch -l tract                  # add tract to existing levels (heaviest)
-hhvs fetch -l tract -s 34            # one-state ingest (cheap; for dev)
-hhvs build -l tract                  # parquet build from cached responses
-hhvs export                          # already finds new files via glob
-hhvs tracts-geom -s 34               # download + simplify TIGER tract zip
-hhvs tracts-geom                     # all states
+cdf fetch -l tract                  # add tract to existing levels (heaviest)
+cdf fetch -l tract -s 34            # one-state ingest (cheap; for dev)
+cdf build -l tract                  # parquet build from cached responses
+cdf export                          # already finds new files via glob
+cdf tracts-geom -s 34               # download + simplify TIGER tract zip
+cdf tracts-geom                     # all states
 ```
 
 ## Phasing

@@ -20,7 +20,7 @@ export function useDocTitle(title: string | null) {
   }, [title])
 }
 
-/** `sources.json` (`hhvs sources`). */
+/** `sources.json` (`cdf sources`). */
 export interface SourceEntry {
   category: string
   label: string

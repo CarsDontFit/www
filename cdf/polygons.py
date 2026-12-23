@@ -31,7 +31,7 @@ from pathlib import Path
 
 import httpx
 
-from hhvs.paths import RAW, WWW_DATA
+from cdf.paths import RAW, WWW_DATA
 
 err = partial(print, file=sys.stderr)
 
@@ -276,7 +276,7 @@ def build_wards(
 
     Each ward is keyed `<cousubGeoid>-<ward>`, joined to `munis`
     (`munis.json` rows) by name within its county. Needs the state's tract
-    polygons (`hhvs polygons -l tract`), whose shoreline the wards share.
+    polygons (`cdf polygons -l tract`), whose shoreline the wards share.
     """
     import json
 

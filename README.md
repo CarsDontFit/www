@@ -14,25 +14,25 @@ state / county / place / county-subdivision granularity.
 ## Pipeline
 
 ```bash
-# One-time setup (creates .venv, installs hhvs, installs www deps)
+# One-time setup (creates .venv, installs cdf, installs www deps)
 spd
 cd www && pnpm install && cd ..
 
 # Fetch raw Census Data API responses (cached as gzipped JSON under data/raw/)
-hhvs fetch                      # everything: 1Y + 5Y, all geo levels, all years
-hhvs fetch -r 5Y -l cousub      # subsets are cheap to re-target
+cdf fetch                      # everything: 1Y + 5Y, all geo levels, all years
+cdf fetch -r 5Y -l cousub      # subsets are cheap to re-target
 
 # Compose long-format parquet under data/processed/
-hhvs build
+cdf build
 
 # Export per-state-split parquet to www/public/data/ (snappy-compressed,
 # narrow int dtypes — hyparquet on the front-end loads them column-by-column)
-hhvs export
+cdf export
 
 # Homes near rail and frequent buses, by NJ region, and the map's rail, rail
 # times and buses, from njt.hccs.dev's statewide files for NJ TRANSIT's
 # schedules (one pinned build; `-b latest` for the newest)
-hhvs transit
+cdf transit
 
 # Run the dev server
 cd www && pnpm dev              # http://localhost:5592
@@ -74,7 +74,7 @@ pnpm deploy:apex    # dont.fit and www.dont.fit, which redirect to cars.dont.fit
 | B08201 | Household Size × Vehicles Available (30 cells) | ACS 1Y + 5Y | 2009-2024 (1Y skips 2020); state / county / place / cousub |
 | B01003 | Total Population                           | ACS 1Y + 5Y  | Same as B08201; used for per-capita views   |
 
-Long-format schema (post-`hhvs build`):
+Long-format schema (post-`cdf build`):
 
 ```
 release    1Y | 5Y          (constant per file post-export)

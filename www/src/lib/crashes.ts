@@ -1,7 +1,7 @@
 import { useJson } from './useJson'
 import { STATE_FIPS } from './juris'
 
-/** Per year, averaged over `years` (`hhvs crash-stats`). */
+/** Per year, averaged over `years` (`cdf crash-stats`). */
 export interface CrashStats {
   /** Crashes reported to police. */
   n: number

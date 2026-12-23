@@ -258,7 +258,7 @@ def state_counties(
     """Return sorted list of 3-char county FIPS within `state_fips`.
 
     Reads from the cached `b08201_5y_county.parquet`, which is built by
-    `hhvs build -l county` and covers every (year, state, county) tuple
+    `cdf build -l county` and covers every (year, state, county) tuple
     we have ACS data for. If `year` is given, only counties present that
     year are returned; otherwise the union across all years.
 
@@ -266,7 +266,7 @@ def state_counties(
     iterate over for the API's `in=state:XX county:YYY` clause.
     """
     if parquet_path is None:
-        from hhvs.paths import PROCESSED
+        from cdf.paths import PROCESSED
         parquet_path = Path(PROCESSED) / "b08201_5y_county.parquet"
     parquet_path = Path(parquet_path)
     key = (str(parquet_path), year)
