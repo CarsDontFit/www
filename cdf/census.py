@@ -77,10 +77,13 @@ def _build_url(dataset: str, year: int, vars: list[str], geo: Geo) -> str:
     parts = [f"{API_BASE}/{year}/{dataset}?get={get}", f"for={geo.for_clause}"]
     if geo.in_clause:
         parts.append(f"in={geo.in_clause}")
-    key = _api_key()
-    if key:
-        parts.append(f"key={key}")
     return "&".join(parts)
+
+
+def _keyed(url: str) -> str:
+    """`url` with the API key, if any. Only for the request itself: log and raise with `url`."""
+    key = _api_key()
+    return f"{url}&key={key}" if key else url
 
 
 _TABLE_RGX = re.compile(r"^([A-Z]\d+)")
@@ -169,14 +172,18 @@ def fetch(
                     return []
                 url = _build_url(dataset, year, batch_vars, geo)
                 err(f"GET {url}")
-                resp = client.get(url)
+                resp = client.get(_keyed(url))
                 if 400 <= resp.status_code < 500:
                     # 400 = bad params (e.g. dataset/year/geo combo unsupported),
                     # 404 = not found. Either way: no data — cache an empty list.
                     err(f"  {resp.status_code}: skipping (no data for this combo)")
                     _write_cache(cache_file, [])
                     return []
-                resp.raise_for_status()
+                if resp.status_code != 200:
+                    # Not `raise_for_status()`: its message has the full URL, key included.
+                    where = resp.headers.get("location", "")
+                    hint = " (CENSUS_API_KEY missing, wrong, or not yet activated)" if "key" in where else ""
+                    raise RuntimeError(f"{resp.status_code} for GET {url}{' → ' + where if where else ''}{hint}")
                 raw = resp.json()
                 _write_cache(cache_file, raw)
             rows_by_batch.append(raw)

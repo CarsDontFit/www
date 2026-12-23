@@ -27,7 +27,7 @@ err = partial(print, file=sys.stderr)
 # ACS 1Y was annual from 2005; missing year 2020 (replaced by experimental
 # supplemental release). Since 2010 is when B08201 stabilized in its current
 # form across most geos, we default to 2010+.
-ACS1_YEARS = list(range(2010, 2025))  # 2010..2024 inclusive
+ACS1_YEARS = list(range(2010, 2026))  # 2010..2025 inclusive
 ACS1_SKIP_YEARS = {2020}
 
 # ACS 5Y: end-year 2009..2024 (released Dec 2010..Dec 2025)
@@ -36,7 +36,7 @@ ACS5_YEARS = list(range(2009, 2025))
 
 @group()
 def cli():
-    """Household-vehicles data pipeline (ACS B08201)."""
+    """Data pipeline for cars.dont.fit: builds www/public/data/."""
 
 
 # ── fetch ─────────────────────────────────────────────────────────────────────
