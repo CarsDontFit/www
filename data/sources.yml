@@ -22,6 +22,8 @@ categories:
     label: Elected officials
   - id: transit
     label: Transit
+  - id: crashes
+    label: Crashes
   - id: rates
     label: Counter rates
   - id: basemap
@@ -189,6 +191,22 @@ sources:
     terms: CC BY-SA 4.0 (Wikipedia), CC0 (Wikidata)
     terms_url: https://creativecommons.org/licenses/by-sa/4.0/
     used_for: Distances to the nearest station. Lines between PATCO stations are drawn straight.
+    automated: ok
+
+  njdot-crashes:
+    category: crashes
+    label: NJDOT crash records (police reports), via crashes.hccs.dev
+    publisher: New Jersey Department of Transportation, from police crash reports (NJTR-1); cleaned and served by Hudson County Complete Streets' crashes project
+    url: https://crashes.hccs.dev
+    data: https://crashes-data.hccs.dev/raw/njdot/processed/
+    used_for: Crashes, deaths, injuries and disabled vehicles in each place (2021–2023), behind the "vehicles totaled" counter, which divides NJ's statewide total losses by each place's share of disabled vehicles. NJDOT publishes the coded reports through 2023; later years are only in its dashboard.
+    automated: ok
+  crash-cells:
+    category: crashes
+    label: crashes.hccs.dev crash-cells service
+    publisher: Hudson County Complete Streets' crashes project, from the same NJDOT records
+    url: https://crashes-cells.hccs.dev/v1/manifest
+    used_for: The crash maps on place and official pages. Each dot counts the crashes in a square about 0.3 miles wide, colored by the worst injury, for the years picked above the map.
     automated: ok
 
   aaa-ownership:
