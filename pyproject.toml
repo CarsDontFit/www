@@ -25,7 +25,5 @@ packages = ["cdf"]
 
 [dependency-groups]
 dev = [
-    "ipython",
-    "jupyter",
     "pytest>=7.0",
 ]
