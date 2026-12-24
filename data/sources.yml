@@ -114,6 +114,14 @@ sources:
     data: https://github.com/hudcostreets/electeds/tree/main/data
     used_for: The governor and lieutenant governor, the state legislature and members of Congress; county commissioners, executives and sheriffs in all 21 counties; mayors and councils in Hudson County's 12 towns. Includes people elected 2026-11-03 who take office in January 2027. Also their photos where one has a reusable license (mostly public domain, some Creative Commons), as cropped copies the electeds site serves; each official's page credits its photo and license.
     automated: manual
+  official-portraits:
+    category: officials
+    label: Official portraits from officials' own governments
+    publisher: The New Jersey Legislature (its roster), Hudson County, and the websites of nine of Hudson's towns
+    url: https://www.njleg.state.nj.us/legislative-roster
+    terms: The Legislature and most towns reserve all rights; Jersey City, Hudson County and Hoboken state no terms
+    used_for: Photos of the officials who have no openly licensed photo in the electeds project, cut down to small thumbnails, each credited and linked to the page it comes from, and used under fair use to identify them (see Methods, below). Listed in this site's data/officials/portraits_34.yml.
+    automated: ok
   congress-legislators:
     category: officials
     label: "@unitedstates/congress-legislators: current members of Congress"

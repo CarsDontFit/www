@@ -296,9 +296,9 @@ export function personCard(jf: JurisFile, p: Person, today = new Date()): { key:
     }
 }
 
-/** Fetch a portrait into a data URI (resvg can't fetch). */
-export async function photoDataUri(url: string): Promise<string | null> {
-    const res = await fetch(url)
+/** Fetch a portrait into a data URI (resvg can't fetch). A `/…` path is one of this site's assets. */
+export async function photoDataUri(src: Source, url: string): Promise<string | null> {
+    const res = url.startsWith('/') ? await src.asset(url) : await fetch(url)
     if (!res.ok) return null
     const type = res.headers.get('content-type') ?? 'image/jpeg'
     const bytes = new Uint8Array(await res.arrayBuffer())

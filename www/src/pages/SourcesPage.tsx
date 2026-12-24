@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { useJuris } from '../lib/electeds'
 import { Link } from '../lib/route'
 import { fmtDate } from '../lib/terms'
@@ -15,6 +16,10 @@ export default function SourcesPage() {
   const src = useSources()
   const jf = useJuris()
   useDocTitle('Sources and methods')
+  // In-page links (e.g. `/sources#photos`) arrive before the sources have loaded.
+  useEffect(() => {
+    if (src && location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView()
+  }, [src])
   if (!src) return <Loading />
   return (
     <>
@@ -105,6 +110,13 @@ export default function SourcesPage() {
           <li>
             <strong>Shorelines</strong>: Census boundaries extend into rivers and bays; NJ maps erase water bodies of
             1 km² or more.
+          </li>
+          <li id="photos">
+            <strong>Photos</strong>: openly licensed ones come from the electeds project, and each is credited on the
+            photo. Where there is none, the photo is the official's portrait from their own government's website (the
+            Legislature, the county or the town), cut down to a small thumbnail, credited and linked to the page it
+            comes from. Those are used under fair use, to identify public officials. To have one taken down, email{' '}
+            <a href="mailto:electeds@runsascoded.com">electeds@runsascoded.com</a>.
           </li>
           <li>
             <strong>Fetching</strong>: one request per page with an honest client; refusals are recorded here, not

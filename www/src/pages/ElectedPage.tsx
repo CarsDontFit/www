@@ -71,9 +71,13 @@ function PhotoCredit({ photo }: { photo: NonNullable<Person['photo']> }) {
         <FloatingPortal>
           <div ref={refs.setFloating} className="toggle-tooltip photo-credit" style={floatingStyles} {...getFloatingProps()}>
             Photo: <a href={photo.source} target="_blank" rel="noreferrer">{photo.credit}</a>
-            {' '}({photo.licenseUrl
-              ? <a href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.license}</a>
-              : photo.license}), cropped
+            {photo.basis
+              ? <>, official portrait, cropped; used under fair use (<Link href="/sources#photos">removal</Link>)</>
+              : <>
+                {' '}({photo.licenseUrl
+                  ? <a href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.license}</a>
+                  : photo.license}), cropped
+              </>}
           </div>
         </FloatingPortal>
       )}

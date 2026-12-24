@@ -292,6 +292,17 @@ def build(state: str, out_dir: Path) -> Path:
         for pid, p in json.loads(pronouns.read_text())["people"].items():
             if pid in people:
                 people[pid]["pronoun"] = p["pronoun"]
+    # Official portraits (fair use), where electeds has no openly licensed photo.
+    from cdf import portraits
+    for pid, e in portraits.load(state).items():
+        if pid not in people:
+            err(f"{portraits.path(state).name}: {pid} isn't in the snapshot; skipped")
+            continue
+        if "photo" in people[pid]:
+            continue
+        if not (portraits.PHOTOS / f"{pid}.jpg").exists():
+            raise FileNotFoundError(f"{pid}: no crop; run `cdf portraits` (or `dvx pull`)")
+        people[pid]["photo"] = {"url": portraits.url(pid), "credit": e["photo_credit"], "source": e["photo_source"], "basis": "fair use"}
 
     out = dict(sorted(people.items(), key=lambda kv: kv[1]["name"]))
     for p in out.values():

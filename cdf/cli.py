@@ -14,7 +14,7 @@ from pandas import DataFrame, concat
 
 import json
 
-from cdf import apportion, b01003, b08201, b25044, crashes, electeds, juris, places, polygons, sources, transit
+from cdf import apportion, b01003, b08201, b25044, crashes, electeds, juris, places, polygons, portraits, sources, transit
 from cdf.b08201 import fetch_release
 from cdf.census import ALL_STATE_FIPS, Geo, FIPS_STATE, state_counties
 from cdf.paths import DATA, PROCESSED, RAW, WWW_DATA
@@ -617,6 +617,52 @@ def pronouns_cmd(states):
     adds them to the index."""
     for st in states or ("34",):
         electeds.fetch_pronouns(st)
+
+
+@cli.command("portraits-njleg")
+@arg("states", nargs=-1)
+def portraits_njleg_cmd(states):
+    """Add the Legislature's roster portrait for each legislator without a
+    photo in the electeds snapshot, to `data/officials/portraits_<state>.yml`.
+
+    \b
+      cdf portraits-njleg && cdf portraits && cdf electeds
+    """
+    for st in states or ("34",):
+        portraits.njleg(st)
+
+
+@cli.command("portraits-alphadog")
+@arg("states", nargs=-1)
+def portraits_alphadog_cmd(states):
+    """Add the town's portrait for each official without a photo in the
+    electeds snapshot, in the Hudson towns whose sites run AlphaDog's CMS
+    (Bayonne, East Newark, Guttenberg, North Bergen, Union City), to
+    `data/officials/portraits_<state>.yml`.
+
+    \b
+      cdf portraits-alphadog && cdf portraits && cdf electeds
+    """
+    for st in states or ("34",):
+        portraits.alphadog(st)
+
+
+@cli.command("portraits")
+@opt("-o", "--only", multiple=True, help="With -s: only person ids containing this (repeatable)")
+@opt("-s", "--sheet", type=Path, help="Also write a labeled contact sheet of the crops here, to check them by eye")
+@arg("states", nargs=-1)
+def portraits_cmd(only, sheet, states):
+    """Crop each official portrait listed in `data/officials/portraits_<state>.yml`
+    to `www/public/data/photos/<person>.jpg` (320×400), fetching each original once.
+
+    These are for people electeds has no openly licensed photo of, used under
+    fair use; `cdf electeds` adds them to the index. Then `dvx add
+    www/public/data/photos` and `dvx push`.
+    """
+    for st in states or ("34",):
+        portraits.crop(st)
+        if sheet:
+            portraits.sheet(st, sheet, list(only) or None)
 
 
 @cli.command("electeds")

@@ -1,0 +1,508 @@
+# Official portraits from officials' own government sites, for people electeds has no openly
+# licensed photo of; used on cars.dont.fit under fair use (see `cdf/portraits.py`).
+# `photo_crop`: [left, top, width, height] in pixels of `photo_url`, 4 wide to 5 high; without it,
+# the widest 4:5 box, centered, from the top. `cdf portraits` writes the crops.
+
+adam-w-parkinson:
+  photo_url: https://www.westnewyorknj.org/wp-content/uploads/2023/11/Parkinson-768x1152.jpg
+  photo_source: https://www.westnewyorknj.org/officials/commissioner-adam-w-parkinson/
+  photo_credit: Town of West New York
+al-abdelaziz:
+  photo_url: https://pub.njleg.gov/publications/members/abdelaziz_al_2025.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/498/assemblyman-abdelaziz
+  photo_credit: New Jersey Legislature
+al-barlas:
+  photo_url: https://pub.njleg.gov/publications/members/barlas_al_2024.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/494/assemblyman-barlas
+  photo_credit: New Jersey Legislature
+albert-j-cifelli:
+  photo_url: https://www.hcnj.us/countycommissioners/wp-content/uploads/sites/14/2021/02/cifelli.png
+  photo_source: https://www.hcnj.us/countycommissioners/bio-albert-j-cifelli/
+  photo_credit: Hudson County
+alixon-collazos-gill:
+  photo_url: https://pub.njleg.gov/publications/members/collazos-gill_alixon_2024.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/480/assemblywoman-collazos-gill
+  photo_credit: New Jersey Legislature
+allen-pascual:
+  photo_url: https://www.northbergen.org/_Content/img/officials/pascual-isolated-hires.png
+  photo_source: https://www.northbergen.org/Officials/Bio/commissioner-allen-pascual
+  photo_credit: Township of North Bergen
+andrew-macurdy:
+  photo_url: https://pub.njleg.gov/publications/members/macurdy_andrew_2026.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/505/assemblyman-macurdy
+  photo_credit: New Jersey Legislature
+anthony-l-romano:
+  photo_url: https://www.hcnj.us/countycommissioners/wp-content/uploads/sites/14/2021/02/romano.png
+  photo_source: https://www.hcnj.us/countycommissioners/bio-anthony-l-romano-jr/
+  photo_credit: Hudson County
+anthony-p-vainieri-jr:
+  photo_url: https://www.northbergen.org/_Content/img/officials/vainieri.png
+  photo_source: https://www.northbergen.org/Officials/Bio/commissioner-anthony-p-vainieri-jr
+  photo_credit: Township of North Bergen
+bob-smith:
+  photo_url: https://pub.njleg.gov/publications/members/smith_bob_2021_250.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/53/senator-smith
+  photo_credit: New Jersey Legislature
+brian-bergen:
+  photo_url: https://pub.njleg.gov/publications/members/bergen_brian_2022_250.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/423/assemblyman-bergen
+  photo_credit: New Jersey Legislature
+britnee-n-timberlake:
+  photo_url: https://pub.njleg.gov/publications/members/timberlake_britnee_2018_250.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/490/senator-timberlake
+  photo_credit: New Jersey Legislature
+caitlin-layson:
+  photo_url: https://cdn.prod.website-files.com/58407e2ebca0e34c30a2d39c/696a4c37c6e88b8e5978dc23_Caitlin%20Layson.jpg
+  photo_source: https://www.hobokennj.gov/members/caitlin-layson
+  photo_credit: City of Hoboken
+caridad-rodriguez:
+  photo_url: https://www.hcnj.us/countycommissioners/wp-content/uploads/sites/14/2021/02/rodriguez.png
+  photo_source: https://www.hcnj.us/countycommissioners/bio-caridad-rodriguez/
+  photo_credit: Hudson County
+carol-jean-doyle:
+  photo_url: https://www.kearnynj.org/wp-content/uploads/2026/11/Z9A_1383-scaled.jpg
+  photo_source: https://www.kearnynj.org/town-council/
+  photo_credit: Town of Kearny
+  photo_crop: [504, 536, 1040, 1300]
+celin-j-valdivia:
+  photo_url: https://www.ucnj.com/_Content/img/officials/Celin-Valdivia.jpg
+  photo_source: https://www.ucnj.com/Officials/Bio/commissioner-celin-j-valdivia
+  photo_credit: City of Union City
+chigozie-u-onyema:
+  photo_url: https://pub.njleg.gov/publications/members/onyema_chigozie_2026.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/507/assemblyman-onyema
+  photo_credit: New Jersey Legislature
+chris-tully:
+  photo_url: https://pub.njleg.gov/publications/members/tully_chris_2026.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/412/assemblyman-tully
+  photo_credit: New Jersey Legislature
+christopher-p-dephillips:
+  photo_url: https://pub.njleg.gov/publications/members/dephillips_christopher_2020_250.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/404/assemblyman-dephillips
+  photo_credit: New Jersey Legislature
+claudia-rodriguez:
+  photo_url: https://www.northbergen.org/_Content/img/officials/rodriguez.jpg
+  photo_source: https://www.northbergen.org/Officials/Bio/commissioner-claudia-rodriguez
+  photo_credit: Township of North Bergen
+craig-guy:
+  photo_url: https://www.hcnj.us/wp-content/uploads/2026/04/craig.png
+  photo_source: https://www.hcnj.us/county-executive/
+  photo_credit: Hudson County
+dan-hutchison:
+  photo_url: https://pub.njleg.gov/publications/members/hutchison_dan_2024.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/462/assemblyman-hutchison
+  photo_credit: New Jersey Legislature
+dawn-fantasia:
+  photo_url: https://pub.njleg.gov/publications/members/fantasia_dawn_2024.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/474/assemblywoman-fantasia
+  photo_credit: New Jersey Legislature
+declan-j-oscanlon-jr:
+  photo_url: https://pub.njleg.gov/publications/members/oscanlon_declan_2022_250.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/394/senator-o'scanlon
+  photo_credit: New Jersey Legislature
+denise-ridley:
+  photo_url: https://cdnsm5-hosted.civiclive.com/UserFiles/Servers/Server_6189660/Image/City%20Hall/City%20Council/Denise%20Ridley/20220101_Denise_Ridley_03.jpg
+  photo_source: https://www.jerseycitynj.gov/cityhall/CityCouncil/deniseridleywarda
+  photo_credit: City of Jersey City
+dennis-solano:
+  photo_url: https://www.kearnynj.org/wp-content/uploads/2023/08/Councilman_Solano.jpg
+  photo_source: https://www.kearnynj.org/town-council/
+  photo_credit: Town of Kearny
+dina-m-grilo:
+  photo_url: https://www.boroughofeastnewark.com/_Content/img/officials/Mayor-d-grilo.jpg
+  photo_source: https://www.boroughofeastnewark.com/Officials/Bio/mayor-dina-m-grilo
+  photo_credit: Borough of East Newark
+ed-rodriguez:
+  photo_url: https://pub.njleg.gov/publications/members/rodriguez_ed_2026.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/503/assemblyman-rodriguez
+  photo_credit: New Jersey Legislature
+eileen-eckel:
+  photo_url: https://www.kearnynj.org/wp-content/uploads/2023/07/Council-Woman-Eckel.jpg
+  photo_source: https://www.kearnynj.org/town-council/
+  photo_credit: Town of Kearny
+eleana-little:
+  photo_url: https://cdnsm5-hosted.civiclive.com/UserFiles/Servers/Server_6189660/Image/City%20Hall/City%20Council/2026%20Council/20260128_Elana_Little_WARD_E_Council_FINAL.jpg
+  photo_source: https://www.jerseycitynj.gov/cityhall/CityCouncil/eleana_little__ward_e
+  photo_credit: City of Jersey City
+eliana-pintor-marin:
+  photo_url: https://pub.njleg.gov/publications/members/pintor_marin_eliana_2026.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/362/assemblywoman-pintor-marin
+  photo_credit: New Jersey Legislature
+emily-b-jabbour:
+  photo_url: https://cdn.prod.website-files.com/58407e2ebca0e34c30a2d39c/69694eb754cf4d1da022e3e1_Emily%20Jabbour%20Headshot%20June%202025%20(1).jpg
+  photo_source: https://www.hobokennj.gov/departments/mayor-emily-b-jabbour
+  photo_credit: City of Hoboken
+  photo_crop: [507, 202, 1120, 1400]
+erik-k-simonsen:
+  photo_url: https://pub.njleg.gov/publications/members/simonsen_erik_2020_250.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/426/assemblyman-simonsen
+  photo_credit: New Jersey Legislature
+fanny-cedeno:
+  photo_url: https://www.hcnj.us/countycommissioners/wp-content/uploads/sites/14/2021/02/final-150x150-1-150x150.jpg
+  photo_source: https://www.hcnj.us/countycommissioners/bio-fanny-j-cedeno/
+  photo_credit: Hudson County
+frank-e-gilmore:
+  photo_url: https://cdnsm5-hosted.civiclive.com/UserFiles/Servers/Server_6189660/Image/City%20Hall/City%20Council/2026%20Council/20260128_Frank_Gilmore_WARD_F_Council_FINAL%20(1).jpg
+  photo_source: https://www.jerseycitynj.gov/cityhall/CityCouncil/frankegilmore
+  photo_credit: City of Jersey City
+fred-esteves:
+  photo_url: https://www.kearnynj.org/wp-content/uploads/2024/12/1000007383.jpg
+  photo_source: https://www.kearnynj.org/town-council/
+  photo_credit: Town of Kearny
+gene-perry:
+  photo_url: https://www.bayonnenj.org/_Content/img/officials/Perry.jpg
+  photo_source: https://www.bayonnenj.org/Officials/Bio/1st-ward-council-member-gene-perry
+  photo_credit: City of Bayonne
+george-a-zapata:
+  photo_url: https://www.kearnynj.org/wp-content/uploads/2023/01/George-Zapata-e1673965727898-300x300.png
+  photo_source: https://www.kearnynj.org/town-council/
+  photo_credit: Town of Kearny
+gerald-ficeto:
+  photo_url: https://www.kearnynj.org/wp-content/uploads/2025/05/IMG_0621.jpg.jpeg
+  photo_source: https://www.kearnynj.org/town-council/
+  photo_credit: Town of Kearny
+gregory-p-mcguckin:
+  photo_url: https://pub.njleg.gov/publications/members/mcguckin_gregory_2020_250.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/341/assemblyman-mcguckin
+  photo_credit: New Jersey Legislature
+hugo-cabrera:
+  photo_url: https://www.northbergen.org/_Content/img/officials/Mayor-cabrera.png
+  photo_source: https://www.northbergen.org/Officials/Bio/mayor-hugo-cabrera
+  photo_credit: Township of North Bergen
+jake-ephros:
+  photo_url: https://cdnsm5-hosted.civiclive.com/UserFiles/Servers/Server_6189660/Image/City%20Hall/City%20Council/2026%20Council/20260128_Jake_Ephros_Ward_D_FINAL.jpg
+  photo_source: https://www.jerseycitynj.gov/cityhall/CityCouncil/jake_ephros__ward_d
+  photo_credit: City of Jersey City
+james-beach:
+  photo_url: https://pub.njleg.gov/publications/members/beach_james_2022_250.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/310/senator-beach
+  photo_credit: New Jersey Legislature
+james-clancy:
+  photo_url: https://secaucusnj.gov/images/2019/11/26/james-clancy.jpg
+  photo_source: https://secaucusnj.gov/government/mayor
+  photo_credit: Town of Secaucus
+james-j-kennedy:
+  photo_url: https://pub.njleg.gov/publications/members/kennedy_james_2024.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/381/assemblyman-kennedy
+  photo_credit: New Jersey Legislature
+james-w-holzapfel:
+  photo_url: https://pub.njleg.gov/publications/members/holzapfel_james_2020_250.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/334/senator-holzapfel
+  photo_credit: New Jersey Legislature
+jay-webber:
+  photo_url: https://pub.njleg.gov/publications/members/webber_jay_2019_250.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/283/assemblyman-webber
+  photo_credit: New Jersey Legislature
+jeanne-zincavage:
+  photo_url: https://www.boroughofeastnewark.com/_Content/img/officials/Jeanne-Zincavage.jpg
+  photo_source: https://www.boroughofeastnewark.com/Officials/Bio/councilmember-jeanne-zincavage
+  photo_credit: Borough of East Newark
+jeffrey-pinto:
+  photo_url: https://www.boroughofeastnewark.com/_Content/img/officials/Jeffrey-Pinto.jpeg
+  photo_source: https://www.boroughofeastnewark.com/Officials/Bio/councilmember-jeffrey-pinto
+  photo_credit: Borough of East Newark
+joe-danielsen:
+  photo_url: https://pub.njleg.gov/publications/members/danielsen_joe_2026.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/370/assemblyman-danielsen
+  photo_credit: New Jersey Legislature
+  photo_crop: [95, 10, 760, 950]
+joel-a-brooks:
+  photo_url: https://cdnsm5-hosted.civiclive.com/UserFiles/Servers/Server_6189660/Image/City%20Hall/City%20Council/2026%20Council/20260128_Joel_Brooks_WARD_B_Council_FINAL.JPG
+  photo_source: https://www.jerseycitynj.gov/cityhall/CityCouncil/joel_a__brooks__ward_b
+  photo_credit: City of Jersey City
+john-d-habermann:
+  photo_url: https://www.guttenbergnj.org/_Content/img/officials/Councilman-Habermann.jpg
+  photo_source: https://www.guttenbergnj.org/Officials/Bio/councilman-john-d-habermann
+  photo_credit: Town of Guttenberg
+  photo_crop: [167, 0, 140, 175]
+john-dimaio:
+  photo_url: https://pub.njleg.gov/publications/members/dimaio_john_2020_250.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/313/assemblyman-dimaio
+  photo_credit: New Jersey Legislature
+john-f-mckeon:
+  photo_url: https://pub.njleg.gov/publications/members/mckeon_color.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/478/senator-mckeon
+  photo_credit: New Jersey Legislature
+john-gerbasio:
+  photo_url: https://secaucusnj.gov/images/2019/11/25/screen-shot-2019-11-25-at-11.37.24-am.jpg
+  photo_source: https://secaucusnj.gov/government/mayor
+  photo_credit: Town of Secaucus
+john-v-azzariti-jr:
+  photo_url: https://pub.njleg.gov/publications/members/azzariti_john_2024.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/493/assemblyman-azzariti-jr.
+  photo_credit: New Jersey Legislature
+jon-m-bramnick:
+  photo_url: https://pub.njleg.gov/publications/members/bramnick_jon_2020_250.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/433/senator-bramnick
+  photo_credit: New Jersey Legislature
+jose-rodrigues:
+  photo_url: https://www.kearnynj.org/wp-content/uploads/2025/01/c524edb3-a48e-4a03-ba55-727f2b08ce06.jpg
+  photo_source: https://www.kearnynj.org/town-council/
+  photo_credit: Town of Kearny
+joseph-a-lagana:
+  photo_url: https://pub.njleg.gov/publications/members/lagana_joseph_2020_250.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/411/senator-lagana
+  photo_credit: New Jersey Legislature
+joseph-pennacchio:
+  photo_url: https://pub.njleg.gov/publications/members/pennacchio_joseph_2022_250.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/305/senator-pennacchio
+  photo_credit: New Jersey Legislature
+joseph-quintero:
+  photo_url: https://cdn.prod.website-files.com/58407e2ebca0e34c30a2d39c/61d5a8516af12ba4e56fcb8e_joe2.jpg
+  photo_source: https://www.hobokennj.gov/members/joe-quintero
+  photo_credit: City of Hoboken
+juana-malave:
+  photo_url: https://www.guttenbergnj.org/_Content/img/officials/Juana-Malave.JPG
+  photo_source: https://www.guttenbergnj.org/Officials/Bio/councilwoman-juana-malave
+  photo_credit: Town of Guttenberg
+  photo_crop: [100, 19, 200, 250]
+katie-brennan:
+  photo_url: https://pub.njleg.gov/publications/members/brennan_katie_2026.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/510/assemblywoman-brennan
+  photo_credit: New Jersey Legislature
+kenneth-j-graham:
+  photo_url: https://www.boroughofeastnewark.com/_Content/img/officials/Kenneth-Graham.jpg
+  photo_source: https://www.boroughofeastnewark.com/Officials/Bio/councilmember-kenneth-j-graham
+  photo_credit: Borough of East Newark
+kenneth-kopacz:
+  photo_url: https://www.hcnj.us/countycommissioners/wp-content/uploads/sites/14/2021/02/kopacz.png
+  photo_source: https://www.hcnj.us/countycommissioners/bio-kenneth-kopacz/
+  photo_credit: Hudson County
+kenyatta-stewart:
+  photo_url: https://pub.njleg.gov/publications/members/stewart_kenyatta_2026-2027.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/512/assemblyman-stewart
+  photo_credit: New Jersey Legislature
+  photo_crop: [310, 175, 1200, 1500]
+kevin-p-egan:
+  photo_url: https://pub.njleg.gov/publications/members/egan_kevin_2024.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/495/assemblyman-egan
+  photo_credit: New Jersey Legislature
+larry-wainstein:
+  photo_url: https://pub.njleg.gov/publications/members/wainstein_larry_2026.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/511/assemblyman-wainstein
+  photo_credit: New Jersey Legislature
+linda-s-carter:
+  photo_url: https://pub.njleg.gov/publications/members/carter_linda_2024.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/414/assemblywoman-carter
+  photo_credit: New Jersey Legislature
+lisa-swain:
+  photo_url: https://pub.njleg.gov/publications/members/swain_lisa_2024.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/413/assemblywoman-swain
+  photo_credit: New Jersey Legislature
+louis-d-greenwald:
+  photo_url: https://pub.njleg.gov/publications/members/greenwald_louis_2024a.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/155/assemblyman-greenwald
+  photo_credit: New Jersey Legislature
+m-teresa-ruiz:
+  photo_url: https://pub.njleg.gov/publications/members/ruiz_teresa_2021_250.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/287/senator-ruiz
+  photo_credit: New Jersey Legislature
+mamta-singh:
+  photo_url: https://cdnsm5-hosted.civiclive.com/UserFiles/Servers/Server_6189660/Image/City%20Hall/City%20Council/2026%20Council/20260128_Mamta_Singh_Council_at_Large_FINAL.jpg
+  photo_source: https://www.jerseycitynj.gov/cityhall/CityCouncil/mamta_singh__council_at-large_
+  photo_credit: City of Jersey City
+marcos-a-arroyo:
+  photo_url: https://www.westnewyorknj.org/wp-content/uploads/2023/11/Arroyo-768x1152.jpg
+  photo_source: https://www.westnewyorknj.org/officials/commissioner-marcos-a-arroyo/
+  photo_credit: Town of West New York
+margie-donlon:
+  photo_url: https://pub.njleg.gov/publications/members/donlon_margie_2024.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/468/assemblywoman-donlon
+  photo_credit: New Jersey Legislature
+mariam-salama:
+  photo_url: https://www.bayonnenj.org/_Content/img/officials/Salama.jpg
+  photo_source: https://www.bayonnenj.org/Officials/Bio/council-member-at-large-mariam-salama
+  photo_credit: City of Bayonne
+marielka-a-diaz:
+  photo_url: https://www.westnewyorknj.org/wp-content/uploads/2023/11/Marielka-Diaz-768x1152.jpg
+  photo_source: https://www.westnewyorknj.org/officials/commissioner-marielka-a-diaz/
+  photo_credit: Town of West New York
+mark-bottino:
+  photo_url: https://www.bayonnenj.org/_Content/img/officials/Bottino.jpg
+  photo_source: https://www.bayonnenj.org/Officials/Bio/council-member-at-large-mark-bottino
+  photo_credit: City of Bayonne
+mark-dehnert:
+  photo_url: https://secaucusnj.gov/images/2019/11/26/mark-dehnert.jpg
+  photo_source: https://secaucusnj.gov/government/mayor
+  photo_credit: Town of Secaucus
+marytrine-de-castro:
+  photo_url: https://www.kearnynj.org/wp-content/uploads/2025/06/Council-Member-Marytrine-De-Castro-2025-photo.jpg
+  photo_source: https://www.kearnynj.org/town-council/
+  photo_credit: Town of Kearny
+maureen-rowan:
+  photo_url: https://pub.njleg.gov/publications/members/rowan_maureen_2026.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/501/assemblywoman-rowan
+  photo_credit: New Jersey Legislature
+melissa-godesky-rodriguez:
+  photo_url: https://www.bayonnenj.org/_Content/img/officials/Godesky-Rodriguez.jpg
+  photo_source: https://www.bayonnenj.org/Officials/Bio/city-council-president-and-2nd-ward-council-member-melissa-godesky-rodriguez
+  photo_credit: City of Bayonne
+michael-o-griffin:
+  photo_url: https://cdnsm5-hosted.civiclive.com/UserFiles/Servers/Server_6189660/Image/City%20Hall/City%20Council/2026%20Council/20260128_Michael_Griffin_Council_at_Large_FINAL.jpg
+  photo_source: https://www.jerseycitynj.gov/cityhall/CityCouncil/michael_o__griffin__council_at-large
+  photo_credit: City of Jersey City
+michael-russo:
+  photo_url: https://cdn.prod.website-files.com/58407e2ebca0e34c30a2d39c/58497b96bbf6618b5f9fe159_michael_russo-249x300.jpg
+  photo_source: https://www.hobokennj.gov/members/michael-russo
+  photo_credit: City of Hoboken
+michael-venezia:
+  photo_url: https://pub.njleg.gov/publications/members/venezia_michael_2024.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/492/assemblyman-venezia
+  photo_credit: New Jersey Legislature
+monica-fundora:
+  photo_url: https://www.guttenbergnj.org/_Content/img/officials/Monica-Fundora.jpg
+  photo_source: https://www.guttenbergnj.org/Officials/Bio/councilwoman-monica-fundora
+  photo_credit: Town of Guttenberg
+nicholas-p-scutari:
+  photo_url: https://pub.njleg.gov/publications/members/scutari_nicholas_2020_250.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/237/senator-scutari
+  photo_credit: New Jersey Legislature
+nick-sacco-jr:
+  photo_url: https://www.northbergen.org/_Content/img/officials/nick-jr-head-shot.jpg
+  photo_source: https://www.northbergen.org/Officials/Bio/commissioner-nick-sacco-jr
+  photo_credit: Township of North Bergen
+orietta-tringali:
+  photo_url: https://secaucusnj.gov/images/2019/11/26/orietta-tringali.jpg
+  photo_source: https://secaucusnj.gov/government/mayor
+  photo_credit: Town of Secaucus
+paul-d-moriarty:
+  photo_url: https://pub.njleg.gov/publications/members/moriarty_color.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/461/senator-moriarty
+  photo_credit: New Jersey Legislature
+paul-kanitra:
+  photo_url: https://pub.njleg.gov/publications/members/kanitra_paul_2024.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/467/assemblyman-kanitra
+  photo_credit: New Jersey Legislature
+paul-presinzano:
+  photo_url: https://cdn.prod.website-files.com/58407e2ebca0e34c30a2d39c/65983fad8d56e221b33c5136_Paul%20Presinzano%20profile%202.jpg
+  photo_source: https://www.hobokennj.gov/members/paul-presinzano
+  photo_credit: City of Hoboken
+phil-cohen:
+  photo_url: https://cdn.prod.website-files.com/58407e2ebca0e34c30a2d39c/656de651ba39fac31e014972_Phil%20Cohen%20Profile%202.jpg
+  photo_source: https://www.hobokennj.gov/members/phil-cohen
+  photo_credit: City of Hoboken
+raymond-graham:
+  photo_url: https://www.boroughofeastnewark.com/_Content/img/officials/Raymond-Graham.jpeg
+  photo_source: https://www.boroughofeastnewark.com/Officials/Bio/councilmember-raymond-graham
+  photo_credit: Borough of East Newark
+richard-delafuente:
+  photo_url: https://www.guttenbergnj.org/_Content/img/officials/Councilman-Delafuente.jpg
+  photo_source: https://www.guttenbergnj.org/Officials/Bio/councilman-richard-delafuente
+  photo_credit: Town of Guttenberg
+robert-baselice:
+  photo_url: https://www.hcnj.us/countycommissioners/wp-content/uploads/sites/14/2023/04/robp.png
+  photo_source: https://www.hcnj.us/countycommissioners/bio-robert-p-baselice/
+  photo_credit: Hudson County
+robert-costantino:
+  photo_url: https://secaucusnj.gov/images/2019/11/25/screen-shot-2019-11-25-at-11.39.57-am.jpg
+  photo_source: https://secaucusnj.gov/government/mayor
+  photo_credit: Town of Secaucus
+robert-w-singer:
+  photo_url: https://pub.njleg.gov/publications/members/singer_robert_2026.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/93/senator-singer
+  photo_credit: New Jersey Legislature
+rolando-r-lavarro-jr:
+  photo_url: https://cdnsm5-hosted.civiclive.com/UserFiles/Servers/Server_6189660/Image/City%20Hall/City%20Council/Rolando/20260311_Rolando_Lavarro_FINAL%20(1).jpg
+  photo_source: https://www.jerseycitynj.gov/cityhall/CityCouncil/rolando_r__lavarro_jr___city_council_at-large
+  photo_credit: City of Jersey City
+rose-m-evaristo:
+  photo_url: https://www.boroughofeastnewark.com/_Content/img/officials/Rose-Evaristo.jpg
+  photo_source: https://www.boroughofeastnewark.com/Officials/Bio/councilmember-rose-m-evaristo
+  photo_credit: Borough of East Newark
+ruben-ramos-jr:
+  photo_url: https://cdn.prod.website-files.com/58407e2ebca0e34c30a2d39c/58cc206a45f28dc95712d6fb_ph_rramos.jpg
+  photo_source: https://www.hobokennj.gov/members/ruben-ramos-jr
+  photo_credit: City of Hoboken
+  photo_crop: [38, 31, 112, 140]
+sean-t-kean:
+  photo_url: https://pub.njleg.gov/publications/members/kean_sean_2020_250.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/333/assemblyman-kean
+  photo_credit: New Jersey Legislature
+shanique-speight:
+  photo_url: https://pub.njleg.gov/publications/members/speight_shanique_2026.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/403/assemblywoman-speight
+  photo_credit: New Jersey Legislature
+  photo_crop: [1895, 100, 2600, 3250]
+sharon-ashe-nadrowski:
+  photo_url: https://www.bayonnenj.org/_Content/img/officials/Mayor-Nadrowski.jpg
+  photo_source: https://www.bayonnenj.org/Officials/Bio/mayor-sharon-ashe-nadrowski
+  photo_credit: City of Bayonne
+  photo_crop: [34, 0, 280, 350]
+shirley-k-turner:
+  photo_url: https://pub.njleg.gov/publications/members/turner_shirley_2022_250.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/47/senator-turner
+  photo_credit: New Jersey Legislature
+stathis-theodoropoulos:
+  photo_url: https://www.kearnynj.org/wp-content/uploads/2025/08/Stathis-Theo-Headshot.jpg
+  photo_source: https://www.kearnynj.org/town-council/
+  photo_credit: Town of Kearny
+sterley-s-stanley:
+  photo_url: https://pub.njleg.gov/publications/members/stanley_sterley_2024.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/429/assemblyman-stanley
+  photo_credit: New Jersey Legislature
+steve-firestone:
+  photo_url: https://cdn.prod.website-files.com/58407e2ebca0e34c30a2d39c/696a4b6c3a90d654ce198df4_Steve%20Firestone.jpg
+  photo_source: https://www.hobokennj.gov/members/steve-firestone
+  photo_credit: City of Hoboken
+  photo_crop: [530, 62, 920, 1150]
+thomas-zuppa-jr:
+  photo_url: https://cdnsm5-hosted.civiclive.com/UserFiles/Servers/Server_6189660/Image/City%20Hall/City%20Council/2026%20Council/20260128_Tom_Zuppa_WARD_C_Council_FINAL.JPG
+  photo_source: https://www.jerseycitynj.gov/cityhall/CityCouncil/thomas_zuppa_jr___ward_c
+  photo_credit: City of Jersey City
+tiffanie-fisher:
+  photo_url: https://cdn.prod.website-files.com/58407e2ebca0e34c30a2d39c/58497ca5c74e746a5f77c31b_Tiffanie_Fisher_2nd_ward_Council-300x295.jpg
+  photo_source: https://www.hobokennj.gov/members/tiffanie-fisher
+  photo_credit: City of Hoboken
+tommy-gillen:
+  photo_url: https://www.bayonnenj.org/_Content/img/officials/Gillen.jpg
+  photo_source: https://www.bayonnenj.org/Officials/Bio/3rd-ward-council-member-tommy-gillen
+  photo_credit: City of Bayonne
+verlina-reynolds-jackson:
+  photo_url: https://pub.njleg.gov/publications/members/reynolds-jackson_verlina_2018_250.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/409/assemblywoman-reynolds-jackson
+  photo_credit: New Jersey Legislature
+victor-m-barrera:
+  photo_url: https://www.westnewyorknj.org/wp-content/uploads/2023/11/Barrera-683x1024.jpg
+  photo_source: https://www.westnewyorknj.org/officials/commissioner-victor-m-barrera/
+  photo_credit: Town of West New York
+victoria-a-flynn:
+  photo_url: https://pub.njleg.gov/publications/members/flynn_victoria_2022_250.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/446/assemblywoman-flynn
+  photo_credit: New Jersey Legislature
+vincent-j-polistina:
+  photo_url: https://pub.njleg.gov/publications/members/polistina_vincent_2021_250.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/432/senator-polistina
+  photo_credit: New Jersey Legislature
+vincent-m-kearney:
+  photo_url: https://pub.njleg.gov/publications/members/kearney_vincent_2026.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/504/assemblyman-kearney
+  photo_credit: New Jersey Legislature
+wayne-zitt:
+  photo_url: https://www.guttenbergnj.org/_Content/img/officials/Mayor-Zitt.jpg
+  photo_source: https://www.guttenbergnj.org/Officials/Bio/mayor-wayne-zitt
+  photo_credit: Town of Guttenberg
+  photo_crop: [161, 0, 152, 190]
+wendy-a-grullon:
+  photo_url: https://www.ucnj.com/_Content/img/officials/Grullon.jpg
+  photo_source: https://www.ucnj.com/Officials/Bio/commissioner-wendy-a-grullon
+  photo_credit: City of Union City
+william-b-sampson-iv:
+  photo_url: https://pub.njleg.gov/publications/members/sampson_william_b_2022_250.jpg
+  photo_source: https://www.njleg.state.nj.us/legislative-roster/451/assemblyman-sampson
+  photo_credit: New Jersey Legislature
+william-hokien:
+  photo_url: https://www.guttenbergnj.org/_Content/img/officials/Councilman-Hokien.jpg
+  photo_source: https://www.guttenbergnj.org/Officials/Bio/councilman-william-hokien
+  photo_credit: Town of Guttenberg
+william-mckeever:
+  photo_url: https://secaucusnj.gov/images/2019/11/26/william-mckeever.jpg
+  photo_source: https://secaucusnj.gov/government/mayor
+  photo_credit: Town of Secaucus
+william-odea:
+  photo_url: https://www.hcnj.us/countycommissioners/wp-content/uploads/sites/14/2021/02/odea.png
+  photo_source: https://www.hcnj.us/countycommissioners/bio-william-odea/
+  photo_credit: Hudson County
+yraida-aponte-lipski:
+  photo_url: https://www.hcnj.us/countycommissioners/wp-content/uploads/sites/14/2021/02/HeadshotAponteLipski2020-225x300-1-150x150-1-150x150.jpg
+  photo_source: https://www.hcnj.us/countycommissioners/bio-yraida-aponte-lipski/
+  photo_credit: Hudson County

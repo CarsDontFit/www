@@ -55,8 +55,10 @@ export interface Person {
   lastName?: string
   /** From Wikidata's "sex or gender" (`cdf pronouns`); absent = refer to them by name. */
   pronoun?: 'he' | 'she' | 'they'
-  /** A copy cropped to the face; `source` is the original's page. `licenseUrl` is absent for public domain. */
-  photo?: { url: string; credit: string; license: string; licenseUrl?: string; source: string }
+  /** A copy cropped to the face; `source` is the original's page. Openly licensed ones (from electeds) have
+   *  `license` (`licenseUrl` is absent for public domain); official portraits from the official's own
+   *  government's site, used under fair use where there's no openly licensed one, have `basis` instead. */
+  photo?: { url: string; credit: string; source: string; license?: string; licenseUrl?: string; basis?: 'fair use' }
   roles: Role[]
 }
 

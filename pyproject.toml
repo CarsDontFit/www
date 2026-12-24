@@ -8,6 +8,7 @@ dependencies = [
     "click",
     "httpx",
     "pandas",
+    "pillow>=13.0.0",
     "pyarrow",
     "pyyaml",
     "utz",
