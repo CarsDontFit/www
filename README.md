@@ -144,7 +144,7 @@ Hotkeys: `r` toggle 1Y/5Y, `l` cycle level, `v` toggle %/#, `Shift+T` cycle them
 - Elected officials: [hudcostreets/electeds] ([electeds.hccs.dev]), read here through `cdf electeds-snapshot`.
 - NJ Transit schedules: [njt.hccs.dev]. Crashes: [crashes.hccs.dev].
 - Planned: auto debt ([`specs/auto-debt.md`]) and total cost of ownership ([`specs/tco.md`]).
-- The original exploratory notebooks (Hudson County, NJ counties) are in [`nbs/done/`](nbs/done/), superseded by the pipeline and site but kept for provenance.
+- The original exploratory notebooks (Hudson County, NJ counties), superseded by the pipeline and site, are in Git history: [`nbs/done/` as of 9fa91d4][nbs].
 
 [hudcostreets/electeds]: https://github.com/hudcostreets/electeds
 [electeds.hccs.dev]: https://electeds.hccs.dev
@@ -152,3 +152,4 @@ Hotkeys: `r` toggle 1Y/5Y, `l` cycle level, `v` toggle %/#, `Shift+T` cycle them
 [crashes.hccs.dev]: https://crashes.hccs.dev
 [`specs/auto-debt.md`]: specs/auto-debt.md
 [`specs/tco.md`]: specs/tco.md
+[nbs]: https://github.com/CarsDontFit/www/tree/9fa91d4/nbs/done
