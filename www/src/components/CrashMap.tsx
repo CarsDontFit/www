@@ -40,20 +40,25 @@ function street(s: string): string {
   return s.split(/\s+/).map((w) => /\d|\.|^(US|NJ|CR|SR|I|II|III|IV|V|VI)$/.test(w) ? w : w[0] + w.slice(1).toLowerCase()).join(' ')
 }
 
-/** The service's years, from its manifest. */
-function useCrashYears(): [number, number] | null {
+/** The service's years, from its manifest. Years after `finalThrough` are
+ *  preliminary: NJDOT still revises them (late reports, reclassified deaths). */
+function useCrashYears(): { span: [number, number]; finalThrough: number } | null {
   const { data } = useQuery({
     queryKey: ['crash-cells-manifest'],
     queryFn: async ({ signal }) => {
       const r = await fetch('https://crashes-cells.hccs.dev/v1/manifest', { signal })
       if (!r.ok) throw new Error(`crash manifest: HTTP ${r.status}`)
-      return (await r.json() as { year_range: [number, number] }).year_range
+      const m = await r.json() as { year_range: [number, number]; final_through: number }
+      return { span: m.year_range, finalThrough: m.final_through }
     },
     staleTime: Infinity,
     retry: 2,
   })
   return data ?? null
 }
+
+/** "2021–2025", "2023". */
+const yearSpan = ([y0, y1]: [number, number]) => y0 === y1 ? `${y0}` : `${y0}–${y1}`
 
 function CellTip({ c, years }: { c: CrashCell; years: [number, number] }) {
   const inj = c.pedInj + c.otherInj
@@ -81,7 +86,7 @@ function CellTip({ c, years }: { c: CrashCell; years: [number, number] }) {
 export default function CrashMap({ jkey }: { jkey: string }) {
   const { feature } = useFocus(jkey)
   const stats = useCrashes()
-  const span = useCrashYears()
+  const manifest = useCrashYears()
   const [picked, setPicked] = useState<[number, number] | null>(null)
   const years = picked ?? (stats?.years as [number, number] | undefined) ?? null
   const isDark = isDarkTheme()
@@ -168,7 +173,13 @@ export default function CrashMap({ jkey }: { jkey: string }) {
   }, [isDark, feature, cells, edge, ref])
 
   const shownYears = data?.years ?? years
+  const span = manifest?.span
+  const finalThrough = manifest?.finalThrough
   const yearOptions = span ? Array.from({ length: span[1] - span[0] + 1 }, (_, i) => span[0] + i) : []
+  const yearLabel = (y: number) => finalThrough !== undefined && y > finalThrough ? `${y} (prelim.)` : `${y}`
+  const prelim: [number, number] | null = shownYears && finalThrough !== undefined && shownYears[1] > finalThrough
+    ? [max(shownYears[0], finalThrough + 1), shownYears[1]]
+    : null
   const link = crashMapUrl(feature ? bboxOf(feature) : undefined, size?.[0])
   return (
     <div className="crash-map">
@@ -177,11 +188,11 @@ export default function CrashMap({ jkey }: { jkey: string }) {
         {years && yearOptions.length > 0 && (
           <span className="crash-years">
             <select aria-label="From" value={years[0]} onChange={(e) => setPicked([+e.target.value, max(+e.target.value, years[1])])}>
-              {yearOptions.map((y) => <option key={y} value={y}>{y}</option>)}
+              {yearOptions.map((y) => <option key={y} value={y}>{yearLabel(y)}</option>)}
             </select>
             –
             <select aria-label="To" value={years[1]} onChange={(e) => setPicked([Math.min(years[0], +e.target.value), +e.target.value])}>
-              {yearOptions.map((y) => <option key={y} value={y}>{y}</option>)}
+              {yearOptions.map((y) => <option key={y} value={y}>{yearLabel(y)}</option>)}
             </select>
           </span>
         )}
@@ -231,7 +242,9 @@ export default function CrashMap({ jkey }: { jkey: string }) {
       </div>
       {shownYears && (
         <div className="map-legend docked crash-legend">
-          <div className="lg-title">Crashes, {shownYears[0] === shownYears[1] ? shownYears[0] : `${shownYears[0]}–${shownYears[1]}`}, with…</div>
+          <div className="lg-title">
+            Crashes, {yearSpan(shownYears)}{prelim && (prelim[0] === shownYears[0] ? ' (preliminary)' : ` (${yearSpan(prelim)} preliminary)`)}, with…
+          </div>
           <ul className="lg-lines">
             {(['fatal', 'injury', 'pdo'] as Tier[]).map((t) => (
               <li key={t}>

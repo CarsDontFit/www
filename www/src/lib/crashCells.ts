@@ -4,11 +4,9 @@ import { S2CellId, S2LatLng } from 'nodes2ts'
 const { cos, floor, ceil, log2, max, min, PI, pow, round, sqrt } = Math
 
 /** crashes.hccs.dev's crash-cells service: NJ crashes counted by S2 cell, for
- *  a level, years and an area. Its response format is what this module (and
- *  `specs/` in the crashes repo) agree on. */
+ *  a level, years and an area. Its interface is documented in the nj-crashes
+ *  README ("Crash counts for maps"); breaking changes would come as `/v2`. */
 const CELLS_API = 'https://crashes-cells.hccs.dev/v1/cells'
-/** The level-4 S2 cells New Jersey spans: the service reads one file per shard. */
-const NJ_SHARDS = '89b,89d'
 /** Past this many cells, the service rolls up to a coarser level (and says which). */
 const MAX_CELLS = 12_000
 
@@ -100,12 +98,10 @@ function center(token: string): [number, number] {
 }
 
 async function fetchCells(level: number, years: [number, number], rect: Rect, signal: AbortSignal): Promise<CrashCells> {
-  const [w, s, e, n] = rect
   const params = new URLSearchParams({
-    cells: NJ_SHARDS,
     res: String(level),
     years: `${years[0]}-${years[1]}`,
-    polygon: [w, s, e, s, e, n, w, n].map((x) => +x.toFixed(5)).join(','),
+    bbox: rect.map((x) => +x.toFixed(5)).join(','),
     maxCells: String(MAX_CELLS),
     labels: 'full',
   })
@@ -146,7 +142,6 @@ export function useCrashCells(level: number, years: [number, number], rect: Rect
     enabled: !!rect,
     staleTime: Infinity,
     placeholderData: keepPreviousData,
-    // The service sometimes answers 500 for a minute or two.
     retry: 2,
   })
 }
