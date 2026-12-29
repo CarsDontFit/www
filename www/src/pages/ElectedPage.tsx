@@ -167,8 +167,9 @@ function ElectedView({ slug, person, jf, el }: { slug: string; person: Person; j
             {roles.map((r) => (
               <li key={`${r.office}:${r.juris}:${r.since ?? ''}`} className={`role-${roleStatus(r)}`}>
                 <strong>{roleLabel(r)}</strong>
-                {' · '}<Link href={juris[r.juris].path}>{jurisTitle(juris, r.juris)}</Link>
+                {' · '}{r.area ?? <Link href={juris[r.juris].path}>{jurisTitle(juris, r.juris)}</Link>}
                 {' '}<TermNote slug={slug} role={r} />
+                {r.earlier && <div className="role-note">Before today’s district map: {r.earlier}.</div>}
                 {r.note && <div className="role-note">{sentence(r.note)}</div>}
                 {r.basis === 'secondary' && (
                   <div className="role-note">From election results and news; not confirmed on an official page yet.</div>

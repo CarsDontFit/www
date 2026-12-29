@@ -1,6 +1,6 @@
 {
  "repo": "https://github.com/hudcostreets/electeds",
- "sha": "4274f56d8e156f09b4be409ee29955d7c65361da",
+ "sha": "d97c4b9944bb751a73ef9af49752357b5fb776dd",
  "committed": "2026-12-28",
  "files": {
   "34": {
@@ -520,6 +520,9 @@
   },
   "albio-sires": {
    "name": "Albio Sires",
+   "wikidata": "Q527509",
+   "wikipedia": "Albio Sires",
+   "ballotpedia": "Albio_Sires",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Albio_Sires_113th_Congress.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Albio_Sires_113th_Congress.jpg",
    "photo_credit": "U.S. Congress",
@@ -654,7 +657,9 @@
    "name": "Anthony Cureton"
   },
   "anthony-l-romano": {
-   "name": "Anthony L. Romano"
+   "name": "Anthony L. Romano",
+   "wikidata": "Q102494898",
+   "ballotpedia": "Anthony_Romano"
   },
   "anthony-m-bucco": {
    "name": "Anthony M. Bucco",
@@ -729,6 +734,33 @@
    "photo_source": "https://commons.wikimedia.org/wiki/File:Benjie_Wimberly_(cropped).jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
    "photo_license": "public domain"
+  },
+  "bernard-j-dwyer": {
+   "name": "Bernard J. Dwyer",
+   "wikidata": "Q594335",
+   "wikipedia": "Bernard J. Dwyer"
+  },
+  "bill-bradley": {
+   "name": "Bill Bradley",
+   "wikidata": "Q504025",
+   "wikipedia": "Bill Bradley"
+  },
+  "bill-pascrell-jr": {
+   "name": "Bill Pascrell Jr.",
+   "wikidata": "Q529090",
+   "wikipedia": "Bill Pascrell",
+   "ballotpedia": "Bill_Pascrell"
+  },
+  "bob-franks": {
+   "name": "Bob Franks",
+   "wikidata": "Q887929",
+   "wikipedia": "Bob Franks"
+  },
+  "bob-menendez": {
+   "name": "Bob Menendez",
+   "wikidata": "Q888132",
+   "wikipedia": "Bob Menendez",
+   "ballotpedia": "Bob_Menendez"
   },
   "bob-smith": {
    "name": "Bob Smith",
@@ -806,6 +838,8 @@
   },
   "carmen-f-amato-jr": {
    "name": "Carmen F. Amato Jr.",
+   "wikidata": "Q124362521",
+   "wikipedia": "Carmen Amato (politician)",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Carmen_Amato_%28March_5%2C_2025%29.jpg/960px-Carmen_Amato_%28March_5%2C_2025%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Carmen_Amato_(March_5,_2025).jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -863,6 +897,11 @@
   },
   "charles-m-miller-iii": {
    "name": "Charles M. \"Chuck\" Miller III"
+  },
+  "charles-w-sandman-jr": {
+   "name": "Charles W. Sandman Jr.",
+   "wikidata": "Q1066364",
+   "wikipedia": "Charles W. Sandman Jr."
   },
   "chelsey-tanner": {
    "name": "Chelsey Tanner"
@@ -927,6 +966,11 @@
    "photo_source": "https://commons.wikimedia.org/wiki/File:Cleopatra_Tucker.jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
    "photo_license": "public domain"
+  },
+  "clifford-p-case": {
+   "name": "Clifford P. Case",
+   "wikidata": "Q1101305",
+   "wikipedia": "Clifford P. Case"
   },
   "clinton-calabrese": {
    "name": "Clinton Calabrese",
@@ -995,7 +1039,10 @@
    "ballotpedia": "Dan_Hutchison"
   },
   "daniel-r-benson": {
-   "name": "Daniel R. Benson"
+   "name": "Daniel R. Benson",
+   "wikidata": "Q5218512",
+   "wikipedia": "Daniel R. Benson",
+   "ballotpedia": "Daniel_Benson"
   },
   "daniel-s-timmerman": {
    "name": "Daniel S. Timmerman"
@@ -1023,6 +1070,11 @@
    "wikidata": "Q124248995",
    "wikipedia": "Dawn Fantasia"
   },
+  "dean-a-gallo": {
+   "name": "Dean A. Gallo",
+   "wikidata": "Q1181077",
+   "wikipedia": "Dean Gallo"
+  },
   "deborah-engel": {
    "name": "Deborah Engel"
   },
@@ -1042,7 +1094,8 @@
    "name": "Denise Ridley"
   },
   "dennis-levinson": {
-   "name": "Dennis Levinson"
+   "name": "Dennis Levinson",
+   "wikidata": "Q5258646"
   },
   "dennis-solano": {
    "name": "Dennis Solano"
@@ -1057,6 +1110,11 @@
   "dominick-dirocco": {
    "name": "Dominick \"Nick\" DiRocco"
   },
+  "dominick-v-daniels": {
+   "name": "Dominick V. Daniels",
+   "wikidata": "Q1237700",
+   "wikipedia": "Dominick V. Daniels"
+  },
   "donald-a-guardian": {
    "name": "Donald A. Guardian",
    "wikidata": "Q16185367",
@@ -1066,6 +1124,17 @@
    "photo_source": "https://commons.wikimedia.org/wiki/File:Don_Guardian_(cropped).jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
    "photo_license": "public domain"
+  },
+  "donald-m-payne": {
+   "name": "Donald M. Payne",
+   "wikidata": "Q1240103",
+   "wikipedia": "Donald M. Payne"
+  },
+  "donald-m-payne-jr": {
+   "name": "Donald M. Payne Jr.",
+   "wikidata": "Q1240224",
+   "wikipedia": "Donald Payne Jr.",
+   "ballotpedia": "Donald_Payne_Jr."
   },
   "donald-norcross": {
    "name": "Donald Norcross",
@@ -1097,8 +1166,18 @@
   "edward-a-ramsay": {
    "name": "Edward A. \"Ed\" Ramsay"
   },
+  "edward-j-patten": {
+   "name": "Edward J. Patten",
+   "wikidata": "Q268677",
+   "wikipedia": "Edward J. Patten"
+  },
   "edward-t-mcdonnell": {
    "name": "Edward T. McDonnell"
+  },
+  "edwin-b-forsythe": {
+   "name": "Edwin B. Forsythe",
+   "wikidata": "Q928043",
+   "wikipedia": "Edwin B. Forsythe"
   },
   "eileen-eckel": {
    "name": "Eileen Eckel"
@@ -1159,11 +1238,22 @@
   "felicia-hopson": {
    "name": "Felicia Hopson"
   },
+  "frank-a-lobiondo": {
+   "name": "Frank A. LoBiondo",
+   "wikidata": "Q616850",
+   "wikipedia": "Frank LoBiondo",
+   "ballotpedia": "Frank_LoBiondo"
+  },
   "frank-e-gilmore": {
    "name": "Frank E. Gilmore"
   },
   "frank-j-dimarco": {
    "name": "Frank J. DiMarco"
+  },
+  "frank-j-guarini-jr": {
+   "name": "Frank J. Guarini Jr.",
+   "wikidata": "Q1306225",
+   "wikipedia": "Frank J. Guarini"
   },
   "frank-pallone-jr": {
    "name": "Frank Pallone Jr.",
@@ -1175,8 +1265,18 @@
    "photo_credit": "U.S. House of Representatives",
    "photo_license": "public domain"
   },
+  "frank-r-lautenberg": {
+   "name": "Frank R. Lautenberg",
+   "wikidata": "Q508752",
+   "wikipedia": "Frank Lautenberg"
+  },
   "frank-sadeghi": {
    "name": "Frank Sadeghi"
+  },
+  "frank-thompson-jr": {
+   "name": "Frank Thompson Jr.",
+   "wikidata": "Q913444",
+   "wikipedia": "Frank Thompson"
   },
   "fred-esteves": {
    "name": "Fred Esteves"
@@ -1203,11 +1303,22 @@
    "photo_credit": "New Jersey National Guard",
    "photo_license": "public domain"
   },
+  "gene-a-maguire": {
+   "name": "Gene A. Maguire",
+   "wikidata": "Q506125",
+   "wikipedia": "Andrew Maguire (politician)"
+  },
   "gene-perry": {
    "name": "Gene Perry"
   },
   "george-a-zapata": {
    "name": "George A. Zapata"
+  },
+  "george-s-helmy": {
+   "name": "George S. Helmy",
+   "wikidata": "Q129127964",
+   "wikipedia": "George Helmy",
+   "ballotpedia": "George_Helmy"
   },
   "gerald-ficeto": {
    "name": "Gerald Ficeto"
@@ -1250,6 +1361,16 @@
    "wikipedia": "Gregory P. McGuckin",
    "ballotpedia": "Gregory_McGuckin"
   },
+  "harold-c-hollenbeck": {
+   "name": "Harold C. Hollenbeck",
+   "wikidata": "Q1585779",
+   "wikipedia": "Harold C. Hollenbeck"
+  },
+  "harrison-a-williams-jr": {
+   "name": "Harrison A. Williams Jr.",
+   "wikidata": "Q1586255",
+   "wikipedia": "Harrison A. Williams"
+  },
   "heather-simmons": {
    "name": "Heather Simmons",
    "wikidata": "Q124166790",
@@ -1258,6 +1379,16 @@
    "photo_source": "https://commons.wikimedia.org/wiki/File:Brig._Gen._Mays_meets_with_legislators_Heather_Simmons_(cropped).jpg",
    "photo_credit": "New Jersey National Guard",
    "photo_license": "public domain"
+  },
+  "helen-s-meyner": {
+   "name": "Helen S. Meyner",
+   "wikidata": "Q1601865",
+   "wikipedia": "Helen Stevenson Meyner"
+  },
+  "henry-helstoski": {
+   "name": "Henry Helstoski",
+   "wikidata": "Q1606845",
+   "wikipedia": "Henry Helstoski"
   },
   "herbert-c-conaway-jr": {
    "name": "Herbert C. Conaway Jr.",
@@ -1268,6 +1399,11 @@
    "photo_source": "https://commons.wikimedia.org/wiki/File:Conaway_Herb_119th_Congress.jpg",
    "photo_credit": "Ike Hayman, House Creative Services",
    "photo_license": "public domain"
+  },
+  "herbert-c-klein": {
+   "name": "Herbert C. Klein",
+   "wikidata": "Q1608617",
+   "wikipedia": "Herb Klein (politician)"
   },
   "holly-t-schepisi": {
    "name": "Holly T. Schepisi",
@@ -1294,6 +1430,11 @@
   "james-a-bertino": {
    "name": "James A. Bertino"
   },
+  "james-a-courter": {
+   "name": "James A. Courter",
+   "wikidata": "Q1621829",
+   "wikipedia": "Jim Courter"
+  },
   "james-a-fife": {
    "name": "James A. Fife",
    "wikidata": "Q131674942"
@@ -1313,6 +1454,16 @@
   "james-h-kostoplis": {
    "name": "James H. Kostoplis"
   },
+  "james-j-florio": {
+   "name": "James J. Florio",
+   "wikidata": "Q885569",
+   "wikipedia": "James Florio"
+  },
+  "james-j-howard": {
+   "name": "James J. Howard",
+   "wikidata": "Q1680620",
+   "wikipedia": "James J. Howard"
+  },
   "james-j-kennedy": {
    "name": "James J. Kennedy",
    "wikidata": "Q16185415",
@@ -1321,6 +1472,7 @@
   },
   "james-j-tedesco-iii": {
    "name": "James J. Tedesco III",
+   "wikidata": "Q17029713",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/JimTedesco.jpg/960px-JimTedesco.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:JimTedesco.jpg",
    "photo_credit": "Erik Topp",
@@ -1348,6 +1500,8 @@
   },
   "james-s-solomon": {
    "name": "James S. Solomon",
+   "wikidata": "Q137427286",
+   "wikipedia": "James Solomon (politician)",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/James-Solomon-2025-01_%28cropped%29.jpg/960px-James-Solomon-2025-01_%28cropped%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:James-Solomon-2025-01_(cropped).jpg",
    "photo_credit": "DutchTreat",
@@ -1374,6 +1528,12 @@
   },
   "jeanne-zincavage": {
    "name": "Jeanne Zincavage"
+  },
+  "jeff-chiesa": {
+   "name": "Jeff Chiesa",
+   "wikidata": "Q13420124",
+   "wikipedia": "Jeffrey Chiesa",
+   "ballotpedia": "Jeffrey_Chiesa"
   },
   "jeff-kuhl": {
    "name": "Jeff Kuhl"
@@ -1419,8 +1579,15 @@
   "jim-jefferson": {
    "name": "Jim Jefferson"
   },
+  "jim-saxton": {
+   "name": "Jim Saxton",
+   "wikidata": "Q1335684",
+   "wikipedia": "Jim Saxton"
+  },
   "joan-m-voss": {
    "name": "Joan M. Voss",
+   "wikidata": "Q6205524",
+   "wikipedia": "Joan Voss",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/JoanVoss.jpg/960px-JoanVoss.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:JoanVoss.jpg",
    "photo_credit": "Erik Topp",
@@ -1428,7 +1595,8 @@
    "photo_license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   "joann-gattinelli": {
-   "name": "Joann Gattinelli"
+   "name": "Joann Gattinelli",
+   "wikidata": "Q111585810"
   },
   "joe-danielsen": {
    "name": "Joe Danielsen",
@@ -1463,6 +1631,11 @@
    "wikipedia": "John DiMaio",
    "ballotpedia": "John_DiMaio"
   },
+  "john-e-hunt": {
+   "name": "John E. Hunt",
+   "wikidata": "Q1699887",
+   "wikipedia": "John E. Hunt"
+  },
   "john-e-lanza": {
    "name": "John E. Lanza"
   },
@@ -1474,6 +1647,11 @@
   },
   "john-gerbasio": {
    "name": "John Gerbasio"
+  },
+  "john-h-adler": {
+   "name": "John H. Adler",
+   "wikidata": "Q976160",
+   "wikipedia": "John Adler"
   },
   "john-j-burzichelli": {
    "name": "John J. Burzichelli",
@@ -1503,6 +1681,17 @@
    "wikipedia": "Jon Bramnick",
    "ballotpedia": "Jon_Bramnick"
   },
+  "jon-runyan": {
+   "name": "Jon Runyan",
+   "wikidata": "Q1702841",
+   "wikipedia": "Jon Runyan"
+  },
+  "jon-s-corzine": {
+   "name": "Jon S. Corzine",
+   "wikidata": "Q380570",
+   "wikipedia": "Jon Corzine",
+   "ballotpedia": "Jon_Corzine"
+  },
   "jonathan-chebra": {
    "name": "Jonathan Chebra"
   },
@@ -1521,6 +1710,11 @@
    "wikipedia": "Joseph Lagana",
    "ballotpedia": "Joseph_Lagana"
   },
+  "joseph-a-lefante": {
+   "name": "Joseph A. LeFante",
+   "wikidata": "Q960792",
+   "wikipedia": "Joseph A. LeFante"
+  },
   "joseph-c-bodek": {
    "name": "Joseph C. Bodek"
   },
@@ -1537,8 +1731,20 @@
    "photo_credit": "New Jersey Department of Veterans Affairs",
    "photo_license": "public domain"
   },
+  "joseph-g-minish": {
+   "name": "Joseph G. Minish",
+   "wikidata": "Q1707644",
+   "wikipedia": "Joseph Minish"
+  },
+  "joseph-j-maraziti": {
+   "name": "Joseph J. Maraziti",
+   "wikidata": "Q1398461",
+   "wikipedia": "Joseph J. Maraziti"
+  },
   "joseph-n-divincenzo-jr": {
-   "name": "Joseph N. DiVincenzo Jr."
+   "name": "Joseph N. DiVincenzo Jr.",
+   "wikidata": "Q16934968",
+   "wikipedia": "Joseph N. DiVincenzo Jr."
   },
   "joseph-p-cryan": {
    "name": "Joseph P. Cryan",
@@ -1563,7 +1769,8 @@
    "name": "Joseph Quintero"
   },
   "joseph-signorello-iii": {
-   "name": "Joseph Signorello III"
+   "name": "Joseph Signorello III",
+   "wikidata": "Q131675278"
   },
   "josh-gottheimer": {
    "name": "Josh Gottheimer",
@@ -1664,6 +1871,11 @@
   "leonard-c-desiderio": {
    "name": "Leonard C. Desiderio"
   },
+  "leonard-lance": {
+   "name": "Leonard Lance",
+   "wikidata": "Q1819021",
+   "wikipedia": "Leonard Lance"
+  },
   "leonard-m-luciano": {
    "name": "Leonard M. Luciano"
   },
@@ -1741,6 +1953,11 @@
   "marcos-a-arroyo": {
    "name": "Marcos A. Arroyo"
   },
+  "marge-roukema": {
+   "name": "Marge Roukema",
+   "wikidata": "Q509273",
+   "wikipedia": "Marge Roukema"
+  },
   "margie-donlon": {
    "name": "Margie Donlon",
    "wikidata": "Q123480211",
@@ -1780,6 +1997,7 @@
   },
   "maryury-a-martinetti": {
    "name": "Maryury A. Martinetti",
+   "wikidata": "Q111575433",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/5.18.10MaryuryMartinettiByLuigiNovi1.jpg/960px-5.18.10MaryuryMartinettiByLuigiNovi1.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:5.18.10MaryuryMartinettiByLuigiNovi1.jpg",
    "photo_credit": "Luigi Novi",
@@ -1788,6 +2006,11 @@
   },
   "matt-weng": {
    "name": "Matt Weng"
+  },
+  "matthew-j-rinaldo": {
+   "name": "Matthew J. Rinaldo",
+   "wikidata": "Q1544099",
+   "wikipedia": "Matthew J. Rinaldo"
   },
   "maureen-kern": {
    "name": "Maureen Kern"
@@ -1838,6 +2061,12 @@
    "photo_credit": "Alex Cadavid, U.S. Air National Guard",
    "photo_license": "public domain"
   },
+  "michael-j-pappas": {
+   "name": "Michael J. Pappas",
+   "wikidata": "Q1927997",
+   "wikipedia": "Mike Pappas",
+   "ballotpedia": "Mike_Pappas"
+  },
   "michael-l-testa-jr": {
    "name": "Michael L. Testa Jr.",
    "wikidata": "Q73807624",
@@ -1871,6 +2100,11 @@
   "michele-s-delisfort": {
    "name": "Michèle S. Delisfort"
   },
+  "mike-ferguson": {
+   "name": "Mike Ferguson",
+   "wikidata": "Q543078",
+   "wikipedia": "Michael Ferguson (New Jersey politician)"
+  },
   "mikie-sherrill": {
    "name": "Mikie Sherrill",
    "wikidata": "Q47087146",
@@ -1884,6 +2118,11 @@
   },
   "mildred-s-scott": {
    "name": "Mildred S. Scott"
+  },
+  "millicent-h-fenwick": {
+   "name": "Millicent H. Fenwick",
+   "wikidata": "Q529663",
+   "wikipedia": "Millicent Fenwick"
   },
   "mitchelle-drulis": {
    "name": "Mitchelle Drulis",
@@ -1912,6 +2151,11 @@
   },
   "nicholas-desilvio": {
    "name": "Nicholas DeSilvio"
+  },
+  "nicholas-f-brady": {
+   "name": "Nicholas F. Brady",
+   "wikidata": "Q723444",
+   "wikipedia": "Nicholas F. Brady"
   },
   "nicholas-p-scutari": {
    "name": "Nicholas P. Scutari",
@@ -2018,6 +2262,16 @@
   "peter-corvelli": {
    "name": "Peter Corvelli"
   },
+  "peter-h-b-frelinghuysen-jr": {
+   "name": "Peter H. B. Frelinghuysen Jr.",
+   "wikidata": "Q612300",
+   "wikipedia": "Peter Frelinghuysen Jr."
+  },
+  "peter-w-rodino-jr": {
+   "name": "Peter W. Rodino Jr.",
+   "wikidata": "Q2078864",
+   "wikipedia": "Peter W. Rodino"
+  },
   "phil-cohen": {
    "name": "Phil Cohen"
   },
@@ -2088,6 +2342,16 @@
   "richard-r-dase": {
    "name": "Richard R. Dase"
   },
+  "richard-zimmer": {
+   "name": "Richard Zimmer",
+   "wikidata": "Q1209858",
+   "wikipedia": "Dick Zimmer"
+  },
+  "rob-andrews": {
+   "name": "Rob Andrews",
+   "wikidata": "Q980649",
+   "wikipedia": "Rob Andrews"
+  },
   "rob-menendez": {
    "name": "Rob Menendez",
    "wikidata": "Q115137457",
@@ -2103,6 +2367,11 @@
   },
   "robert-a-nolan": {
    "name": "Robert A. \"Bob\" Nolan"
+  },
+  "robert-a-roe": {
+   "name": "Robert A. Roe",
+   "wikidata": "Q540874",
+   "wikipedia": "Robert A. Roe"
   },
   "robert-auth": {
    "name": "Robert Auth",
@@ -2151,7 +2420,13 @@
    "name": "Robert Mercado"
   },
   "robert-s-arace": {
-   "name": "Robert S. Arace"
+   "name": "Robert S. Arace",
+   "wikidata": "Q131453395"
+  },
+  "robert-torricelli": {
+   "name": "Robert Torricelli",
+   "wikidata": "Q326316",
+   "wikipedia": "Robert Torricelli"
   },
   "robert-w-singer": {
    "name": "Robert W. Singer",
@@ -2161,6 +2436,11 @@
   },
   "rodney-devore": {
    "name": "Rodney DeVore"
+  },
+  "rodney-p-frelinghuysen": {
+   "name": "Rodney P. Frelinghuysen",
+   "wikidata": "Q338190",
+   "wikipedia": "Rodney Frelinghuysen"
   },
   "rolando-r-lavarro-jr": {
    "name": "Rolando R. Lavarro Jr."
@@ -2207,6 +2487,11 @@
    "wikidata": "Q7375976",
    "wikipedia": "Ruben Ramos (politician)"
   },
+  "rush-holt": {
+   "name": "Rush Holt",
+   "wikidata": "Q528359",
+   "wikipedia": "Rush Holt Jr."
+  },
   "sam-shmuel-ellenbogen": {
    "name": "Sam (Shmuel) Ellenbogen"
   },
@@ -2221,6 +2506,12 @@
   },
   "sarah-bonilla": {
    "name": "Sarah Bonilla"
+  },
+  "scott-garrett": {
+   "name": "Scott Garrett",
+   "wikidata": "Q981424",
+   "wikipedia": "Scott Garrett",
+   "ballotpedia": "Scott_Garrett"
   },
   "sean-riggin": {
    "name": "Sean Riggin"
@@ -2303,6 +2594,11 @@
   "steven-a-tanelli": {
    "name": "Steven A. Tanelli"
   },
+  "steven-r-rothman": {
+   "name": "Steven R. Rothman",
+   "wikidata": "Q1286695",
+   "wikipedia": "Steve Rothman"
+  },
   "susan-m-kiley": {
    "name": "Susan M. Kiley"
   },
@@ -2352,11 +2648,22 @@
   "thomas-j-sullivan": {
    "name": "Thomas J. Sullivan"
   },
+  "thomas-macarthur": {
+   "name": "Thomas MacArthur",
+   "wikidata": "Q18631218",
+   "wikipedia": "Tom MacArthur"
+  },
   "thomas-zuppa-jr": {
    "name": "Thomas Zuppa Jr."
   },
   "tiffanie-fisher": {
    "name": "Tiffanie Fisher"
+  },
+  "tom-malinowski": {
+   "name": "Tom Malinowski",
+   "wikidata": "Q23772336",
+   "wikipedia": "Tom Malinowski",
+   "ballotpedia": "Tom_Malinowski"
   },
   "tom-pullion": {
    "name": "Tom Pullion",
@@ -2445,7 +2752,8 @@
    "photo_license": "public domain"
   },
   "wayne-zitt": {
-   "name": "Wayne Zitt"
+   "name": "Wayne Zitt",
+   "wikidata": "Q131696730"
   },
   "wendy-a-grullon": {
    "name": "Wendy A. Grullon"
@@ -2458,6 +2766,11 @@
    "wikidata": "Q110552309",
    "wikipedia": "William Sampson (politician)",
    "ballotpedia": "William_Sampson"
+  },
+  "william-b-widnall": {
+   "name": "William B. Widnall",
+   "wikidata": "Q2577938",
+   "wikipedia": "William B. Widnall"
   },
   "william-f-moen-jr": {
    "name": "William F. Moen Jr.",
@@ -2472,11 +2785,23 @@
   "william-hokien": {
    "name": "William Hokien"
   },
+  "william-j-hughes": {
+   "name": "William J. Hughes",
+   "wikidata": "Q1230827",
+   "wikipedia": "William J. Hughes"
+  },
+  "william-j-martini": {
+   "name": "William J. Martini",
+   "wikidata": "Q1416536",
+   "wikipedia": "Bill Martini"
+  },
   "william-mckeever": {
    "name": "William McKeever"
   },
   "william-odea": {
-   "name": "William \"Bill\" O'Dea"
+   "name": "William \"Bill\" O'Dea",
+   "wikidata": "Q8016236",
+   "ballotpedia": "William_O’Dea"
   },
   "william-w-spearman": {
    "name": "William W. Spearman",
@@ -4487,12 +4812,28 @@
    "area": "34-cd-1",
    "seat": "District 1",
    "party": "D",
-   "start": "2014-11-12",
+   "start": "2023-01-03",
+   "since": "2014-11-12",
    "basis": "official",
    "sources": [
     "https://bioguide.congress.gov/search/bio/N000188",
     "https://norcross.house.gov",
     "https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house-district1.pdf"
+   ]
+  },
+  {
+   "person": "donald-m-payne-jr",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-10",
+   "seat": "District 10",
+   "party": "D",
+   "start": "2023-01-03",
+   "since": "2012-11-15",
+   "end": "2024-04-24",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/P000604"
    ]
   },
   {
@@ -4511,6 +4852,123 @@
    ]
   },
   {
+   "person": "peter-w-rodino-jr",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-10@1972",
+   "seat": "District 10, 1972 map",
+   "party": "D",
+   "start": "1973-01-03",
+   "end": "1983-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/R000374"
+   ]
+  },
+  {
+   "person": "peter-w-rodino-jr",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-10@1982",
+   "seat": "District 10, 1982 map",
+   "party": "D",
+   "start": "1983-01-03",
+   "since": "1973-01-03",
+   "end": "1985-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/R000374"
+   ]
+  },
+  {
+   "person": "donald-m-payne",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-10@1984",
+   "seat": "District 10, 1984 map",
+   "party": "D",
+   "start": "1989-01-03",
+   "end": "1993-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/P000149"
+   ]
+  },
+  {
+   "person": "peter-w-rodino-jr",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-10@1984",
+   "seat": "District 10, 1984 map",
+   "party": "D",
+   "start": "1985-01-03",
+   "since": "1973-01-03",
+   "end": "1989-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/R000374"
+   ]
+  },
+  {
+   "person": "donald-m-payne",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-10@1992",
+   "seat": "District 10, 1992 map",
+   "party": "D",
+   "start": "1993-01-05",
+   "since": "1989-01-03",
+   "end": "2003-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/P000149"
+   ]
+  },
+  {
+   "person": "donald-m-payne",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-10@2002",
+   "seat": "District 10, 2002 map",
+   "party": "D",
+   "start": "2003-01-07",
+   "since": "1989-01-03",
+   "end": "2012-03-06",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/P000149"
+   ]
+  },
+  {
+   "person": "donald-m-payne-jr",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-10@2002",
+   "seat": "District 10, 2002 map",
+   "party": "D",
+   "start": "2012-11-15",
+   "end": "2013-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/P000604"
+   ]
+  },
+  {
+   "person": "donald-m-payne-jr",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-10@2012",
+   "seat": "District 10, 2012 map",
+   "party": "D",
+   "start": "2013-01-03",
+   "since": "2012-11-15",
+   "end": "2023-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/P000604"
+   ]
+  },
+  {
    "person": "analilia-mejia",
    "office": "us_house",
    "jurisdiction": "34",
@@ -4523,6 +4981,137 @@
     "https://bioguide.congress.gov/search/bio/M001246",
     "https://mejia.house.gov",
     "https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house-district11.pdf"
+   ]
+  },
+  {
+   "person": "mikie-sherrill",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-11",
+   "seat": "District 11",
+   "party": "D",
+   "start": "2023-01-03",
+   "since": "2019-01-03",
+   "end": "2025-11-20",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/S001207"
+   ]
+  },
+  {
+   "person": "joseph-g-minish",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-11@1972",
+   "seat": "District 11, 1972 map",
+   "party": "D",
+   "start": "1973-01-03",
+   "end": "1983-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/M000796"
+   ]
+  },
+  {
+   "person": "joseph-g-minish",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-11@1982",
+   "seat": "District 11, 1982 map",
+   "party": "D",
+   "start": "1983-01-03",
+   "since": "1973-01-03",
+   "end": "1985-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/M000796"
+   ]
+  },
+  {
+   "person": "dean-a-gallo",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-11@1984",
+   "seat": "District 11, 1984 map",
+   "party": "R",
+   "start": "1985-01-03",
+   "end": "1993-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/G000025"
+   ]
+  },
+  {
+   "person": "dean-a-gallo",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-11@1992",
+   "seat": "District 11, 1992 map",
+   "party": "R",
+   "start": "1993-01-05",
+   "since": "1985-01-03",
+   "end": "1994-11-06",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/G000025"
+   ]
+  },
+  {
+   "person": "rodney-p-frelinghuysen",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-11@1992",
+   "seat": "District 11, 1992 map",
+   "party": "R",
+   "start": "1995-01-04",
+   "end": "2003-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/F000372"
+   ]
+  },
+  {
+   "person": "rodney-p-frelinghuysen",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-11@2002",
+   "seat": "District 11, 2002 map",
+   "party": "R",
+   "start": "2003-01-07",
+   "since": "1995-01-04",
+   "end": "2013-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/F000372"
+   ]
+  },
+  {
+   "person": "mikie-sherrill",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-11@2012",
+   "seat": "District 11, 2012 map",
+   "party": "D",
+   "start": "2019-01-03",
+   "end": "2023-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/S001207"
+   ]
+  },
+  {
+   "person": "rodney-p-frelinghuysen",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-11@2012",
+   "seat": "District 11, 2012 map",
+   "party": "R",
+   "start": "2013-01-03",
+   "since": "1995-01-04",
+   "end": "2019-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/F000372"
    ]
   },
   {
@@ -4545,7 +5134,8 @@
    "area": "34-cd-12",
    "seat": "District 12",
    "party": "D",
-   "start": "2015-01-06",
+   "start": "2023-01-03",
+   "since": "2015-01-06",
    "end": "2027-01-03",
    "basis": "official",
    "sources": [
@@ -4555,13 +5145,519 @@
    ]
   },
   {
+   "person": "matthew-j-rinaldo",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-12@1972",
+   "seat": "District 12, 1972 map",
+   "party": "R",
+   "start": "1973-01-03",
+   "end": "1983-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/R000262"
+   ]
+  },
+  {
+   "person": "james-a-courter",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-12@1982",
+   "seat": "District 12, 1982 map",
+   "party": "R",
+   "start": "1983-01-03",
+   "since": "1979-01-15",
+   "end": "1985-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/C000809"
+   ]
+  },
+  {
+   "person": "james-a-courter",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-12@1984",
+   "seat": "District 12, 1984 map",
+   "party": "R",
+   "start": "1985-01-03",
+   "since": "1979-01-15",
+   "end": "1991-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/C000809"
+   ]
+  },
+  {
+   "person": "richard-zimmer",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-12@1984",
+   "seat": "District 12, 1984 map",
+   "party": "R",
+   "start": "1991-01-03",
+   "end": "1993-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/Z000008"
+   ]
+  },
+  {
+   "person": "michael-j-pappas",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-12@1992",
+   "seat": "District 12, 1992 map",
+   "party": "R",
+   "start": "1997-01-07",
+   "end": "1999-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/P000049"
+   ]
+  },
+  {
+   "person": "richard-zimmer",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-12@1992",
+   "seat": "District 12, 1992 map",
+   "party": "R",
+   "start": "1993-01-05",
+   "since": "1991-01-03",
+   "end": "1997-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/Z000008"
+   ]
+  },
+  {
+   "person": "rush-holt",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-12@1992",
+   "seat": "District 12, 1992 map",
+   "party": "D",
+   "start": "1999-01-06",
+   "end": "2003-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/H001032"
+   ]
+  },
+  {
+   "person": "rush-holt",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-12@2002",
+   "seat": "District 12, 2002 map",
+   "party": "D",
+   "start": "2003-01-07",
+   "since": "1999-01-06",
+   "end": "2013-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/H001032"
+   ]
+  },
+  {
+   "person": "bonnie-watson-coleman",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-12@2012",
+   "seat": "District 12, 2012 map",
+   "party": "D",
+   "start": "2015-01-06",
+   "end": "2023-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/W000822"
+   ]
+  },
+  {
+   "person": "rush-holt",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-12@2012",
+   "seat": "District 12, 2012 map",
+   "party": "D",
+   "start": "2013-01-03",
+   "since": "1999-01-06",
+   "end": "2015-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/H001032"
+   ]
+  },
+  {
+   "person": "helen-s-meyner",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-13@1972",
+   "seat": "District 13, 1972 map",
+   "party": "D",
+   "start": "1975-01-14",
+   "end": "1979-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/M000685"
+   ]
+  },
+  {
+   "person": "james-a-courter",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-13@1972",
+   "seat": "District 13, 1972 map",
+   "party": "R",
+   "start": "1979-01-15",
+   "end": "1983-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/C000809"
+   ]
+  },
+  {
+   "person": "joseph-j-maraziti",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-13@1972",
+   "seat": "District 13, 1972 map",
+   "party": "R",
+   "start": "1973-01-03",
+   "end": "1975-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/M000121"
+   ]
+  },
+  {
+   "person": "edwin-b-forsythe",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-13@1982",
+   "seat": "District 13, 1982 map",
+   "party": "R",
+   "start": "1983-01-03",
+   "since": "1973-01-03",
+   "end": "1984-03-29",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/F000286"
+   ]
+  },
+  {
+   "person": "jim-saxton",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-13@1982",
+   "seat": "District 13, 1982 map",
+   "party": "R",
+   "start": "1984-11-06",
+   "end": "1985-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/S000097"
+   ]
+  },
+  {
+   "person": "jim-saxton",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-13@1984",
+   "seat": "District 13, 1984 map",
+   "party": "R",
+   "start": "1985-01-03",
+   "since": "1984-11-06",
+   "end": "1993-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/S000097"
+   ]
+  },
+  {
+   "person": "bob-menendez",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-13@1992",
+   "seat": "District 13, 1992 map",
+   "party": "D",
+   "start": "1993-01-05",
+   "end": "2003-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/M000639"
+   ]
+  },
+  {
+   "person": "albio-sires",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-13@2002",
+   "seat": "District 13, 2002 map",
+   "party": "D",
+   "start": "2006-11-13",
+   "end": "2013-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/S001165"
+   ]
+  },
+  {
+   "person": "bob-menendez",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-13@2002",
+   "seat": "District 13, 2002 map",
+   "party": "D",
+   "start": "2003-01-07",
+   "since": "1993-01-05",
+   "end": "2006-01-16",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/M000639"
+   ]
+  },
+  {
+   "person": "dominick-v-daniels",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-14@1972",
+   "seat": "District 14, 1972 map",
+   "party": "D",
+   "start": "1973-01-03",
+   "end": "1977-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/D000041"
+   ]
+  },
+  {
+   "person": "frank-j-guarini-jr",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-14@1972",
+   "seat": "District 14, 1972 map",
+   "party": "D",
+   "start": "1979-01-15",
+   "end": "1983-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/G000511"
+   ]
+  },
+  {
+   "person": "joseph-a-lefante",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-14@1972",
+   "seat": "District 14, 1972 map",
+   "party": "D",
+   "start": "1977-01-04",
+   "end": "1979-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/L000561"
+   ]
+  },
+  {
+   "person": "frank-j-guarini-jr",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-14@1982",
+   "seat": "District 14, 1982 map",
+   "party": "D",
+   "start": "1983-01-03",
+   "since": "1979-01-15",
+   "end": "1985-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/G000511"
+   ]
+  },
+  {
+   "person": "frank-j-guarini-jr",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-14@1984",
+   "seat": "District 14, 1984 map",
+   "party": "D",
+   "start": "1985-01-03",
+   "since": "1979-01-15",
+   "end": "1993-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/G000511"
+   ]
+  },
+  {
+   "person": "bernard-j-dwyer",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-15@1972",
+   "seat": "District 15, 1972 map",
+   "party": "D",
+   "start": "1981-01-05",
+   "end": "1983-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/D000586"
+   ]
+  },
+  {
+   "person": "edward-j-patten",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-15@1972",
+   "seat": "District 15, 1972 map",
+   "party": "D",
+   "start": "1973-01-03",
+   "end": "1981-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/P000106"
+   ]
+  },
+  {
+   "person": "james-j-florio",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-1@1972",
+   "seat": "District 1, 1972 map",
+   "party": "D",
+   "start": "1975-01-14",
+   "end": "1983-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/F000215"
+   ]
+  },
+  {
+   "person": "john-e-hunt",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-1@1972",
+   "seat": "District 1, 1972 map",
+   "party": "R",
+   "start": "1973-01-03",
+   "end": "1975-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/H000972"
+   ]
+  },
+  {
+   "person": "james-j-florio",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-1@1982",
+   "seat": "District 1, 1982 map",
+   "party": "D",
+   "start": "1983-01-03",
+   "since": "1975-01-14",
+   "end": "1985-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/F000215"
+   ]
+  },
+  {
+   "person": "james-j-florio",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-1@1984",
+   "seat": "District 1, 1984 map",
+   "party": "D",
+   "start": "1985-01-03",
+   "since": "1975-01-14",
+   "end": "1990-01-16",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/F000215"
+   ]
+  },
+  {
+   "person": "rob-andrews",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-1@1984",
+   "seat": "District 1, 1984 map",
+   "party": "D",
+   "start": "1990-11-06",
+   "end": "1993-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/A000210"
+   ]
+  },
+  {
+   "person": "rob-andrews",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-1@1992",
+   "seat": "District 1, 1992 map",
+   "party": "D",
+   "start": "1993-01-05",
+   "since": "1990-11-06",
+   "end": "2003-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/A000210"
+   ]
+  },
+  {
+   "person": "rob-andrews",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-1@2002",
+   "seat": "District 1, 2002 map",
+   "party": "D",
+   "start": "2003-01-07",
+   "since": "1990-11-06",
+   "end": "2013-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/A000210"
+   ]
+  },
+  {
+   "person": "donald-norcross",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-1@2012",
+   "seat": "District 1, 2012 map",
+   "party": "D",
+   "start": "2014-11-12",
+   "end": "2023-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/N000188"
+   ]
+  },
+  {
+   "person": "rob-andrews",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-1@2012",
+   "seat": "District 1, 2012 map",
+   "party": "D",
+   "start": "2013-01-03",
+   "since": "1990-11-06",
+   "end": "2014-02-18",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/A000210"
+   ]
+  },
+  {
    "person": "jefferson-van-drew",
    "office": "us_house",
    "jurisdiction": "34",
    "area": "34-cd-2",
    "seat": "District 2",
    "party": "R",
-   "start": "2019-01-03",
+   "start": "2023-01-03",
+   "since": "2019-01-03",
    "end": "2027-01-03",
    "basis": "official",
    "notes": "Elected in 2018 as a Democrat; became a Republican on December 19, 2019.",
@@ -4585,6 +5681,167 @@
    ]
   },
   {
+   "person": "charles-w-sandman-jr",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-2@1972",
+   "seat": "District 2, 1972 map",
+   "party": "R",
+   "start": "1973-01-03",
+   "end": "1975-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/S000045"
+   ]
+  },
+  {
+   "person": "william-j-hughes",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-2@1972",
+   "seat": "District 2, 1972 map",
+   "party": "D",
+   "start": "1975-01-14",
+   "end": "1983-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/H000930"
+   ]
+  },
+  {
+   "person": "william-j-hughes",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-2@1982",
+   "seat": "District 2, 1982 map",
+   "party": "D",
+   "start": "1983-01-03",
+   "since": "1975-01-14",
+   "end": "1985-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/H000930"
+   ]
+  },
+  {
+   "person": "william-j-hughes",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-2@1984",
+   "seat": "District 2, 1984 map",
+   "party": "D",
+   "start": "1985-01-03",
+   "since": "1975-01-14",
+   "end": "1993-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/H000930"
+   ]
+  },
+  {
+   "person": "frank-a-lobiondo",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-2@1992",
+   "seat": "District 2, 1992 map",
+   "party": "R",
+   "start": "1995-01-04",
+   "end": "2003-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/L000554"
+   ]
+  },
+  {
+   "person": "william-j-hughes",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-2@1992",
+   "seat": "District 2, 1992 map",
+   "party": "D",
+   "start": "1993-01-05",
+   "since": "1975-01-14",
+   "end": "1995-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/H000930"
+   ]
+  },
+  {
+   "person": "frank-a-lobiondo",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-2@2002",
+   "seat": "District 2, 2002 map",
+   "party": "R",
+   "start": "2003-01-07",
+   "since": "1995-01-04",
+   "end": "2013-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/L000554"
+   ]
+  },
+  {
+   "person": "frank-a-lobiondo",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-2@2012",
+   "seat": "District 2, 2012 map",
+   "party": "R",
+   "start": "2013-01-03",
+   "since": "1995-01-04",
+   "end": "2019-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/L000554"
+   ]
+  },
+  {
+   "person": "jefferson-van-drew",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-2@2012",
+   "seat": "District 2, 2012 map",
+   "party": "D",
+   "start": "2019-01-03",
+   "end": "2019-12-18",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/V000133"
+   ]
+  },
+  {
+   "person": "jefferson-van-drew",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-2@2012",
+   "seat": "District 2, 2012 map",
+   "party": "R",
+   "start": "2019-12-19",
+   "since": "2019-01-03",
+   "end": "2023-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/V000133"
+   ]
+  },
+  {
+   "person": "andy-kim",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-3",
+   "seat": "District 3",
+   "party": "D",
+   "start": "2023-01-03",
+   "since": "2019-01-03",
+   "end": "2024-12-08",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/K000394"
+   ]
+  },
+  {
    "person": "herbert-c-conaway-jr",
    "office": "us_house",
    "jurisdiction": "34",
@@ -4600,18 +5857,281 @@
    ]
   },
   {
+   "person": "james-j-howard",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-3@1972",
+   "seat": "District 3, 1972 map",
+   "party": "D",
+   "start": "1973-01-03",
+   "end": "1983-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/H000840"
+   ]
+  },
+  {
+   "person": "james-j-howard",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-3@1982",
+   "seat": "District 3, 1982 map",
+   "party": "D",
+   "start": "1983-01-03",
+   "since": "1973-01-03",
+   "end": "1985-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/H000840"
+   ]
+  },
+  {
+   "person": "frank-pallone-jr",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-3@1984",
+   "seat": "District 3, 1984 map",
+   "party": "D",
+   "start": "1988-11-08",
+   "end": "1993-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/P000034"
+   ]
+  },
+  {
+   "person": "james-j-howard",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-3@1984",
+   "seat": "District 3, 1984 map",
+   "party": "D",
+   "start": "1985-01-03",
+   "since": "1973-01-03",
+   "end": "1988-03-25",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/H000840"
+   ]
+  },
+  {
+   "person": "jim-saxton",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-3@1992",
+   "seat": "District 3, 1992 map",
+   "party": "R",
+   "start": "1993-01-05",
+   "since": "1984-11-06",
+   "end": "2003-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/S000097"
+   ]
+  },
+  {
+   "person": "jim-saxton",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-3@2002",
+   "seat": "District 3, 2002 map",
+   "party": "R",
+   "start": "2003-01-07",
+   "since": "1984-11-06",
+   "end": "2009-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/S000097"
+   ]
+  },
+  {
+   "person": "john-h-adler",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-3@2002",
+   "seat": "District 3, 2002 map",
+   "party": "D",
+   "start": "2009-01-06",
+   "end": "2011-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/A000364"
+   ]
+  },
+  {
+   "person": "jon-runyan",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-3@2002",
+   "seat": "District 3, 2002 map",
+   "party": "R",
+   "start": "2011-01-05",
+   "end": "2013-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/R000594"
+   ]
+  },
+  {
+   "person": "andy-kim",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-3@2012",
+   "seat": "District 3, 2012 map",
+   "party": "D",
+   "start": "2019-01-03",
+   "end": "2023-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/K000394"
+   ]
+  },
+  {
+   "person": "jon-runyan",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-3@2012",
+   "seat": "District 3, 2012 map",
+   "party": "R",
+   "start": "2013-01-03",
+   "since": "2011-01-05",
+   "end": "2015-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/R000594"
+   ]
+  },
+  {
+   "person": "thomas-macarthur",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-3@2012",
+   "seat": "District 3, 2012 map",
+   "party": "R",
+   "start": "2015-01-06",
+   "end": "2019-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/M001193"
+   ]
+  },
+  {
    "person": "christopher-h-smith",
    "office": "us_house",
    "jurisdiction": "34",
    "area": "34-cd-4",
    "seat": "District 4",
    "party": "R",
-   "start": "1981-01-05",
+   "start": "2023-01-03",
+   "since": "1981-01-05",
    "basis": "official",
    "sources": [
     "https://bioguide.congress.gov/search/bio/S000522",
     "https://chrissmith.house.gov",
     "https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house-district4.pdf"
+   ]
+  },
+  {
+   "person": "christopher-h-smith",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-4@1972",
+   "seat": "District 4, 1972 map",
+   "party": "R",
+   "start": "1981-01-05",
+   "end": "1983-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/S000522"
+   ]
+  },
+  {
+   "person": "frank-thompson-jr",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-4@1972",
+   "seat": "District 4, 1972 map",
+   "party": "D",
+   "start": "1973-01-03",
+   "end": "1981-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/T000200"
+   ]
+  },
+  {
+   "person": "christopher-h-smith",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-4@1982",
+   "seat": "District 4, 1982 map",
+   "party": "R",
+   "start": "1983-01-03",
+   "since": "1981-01-05",
+   "end": "1985-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/S000522"
+   ]
+  },
+  {
+   "person": "christopher-h-smith",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-4@1984",
+   "seat": "District 4, 1984 map",
+   "party": "R",
+   "start": "1985-01-03",
+   "since": "1981-01-05",
+   "end": "1993-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/S000522"
+   ]
+  },
+  {
+   "person": "christopher-h-smith",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-4@1992",
+   "seat": "District 4, 1992 map",
+   "party": "R",
+   "start": "1993-01-05",
+   "since": "1981-01-05",
+   "end": "2003-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/S000522"
+   ]
+  },
+  {
+   "person": "christopher-h-smith",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-4@2002",
+   "seat": "District 4, 2002 map",
+   "party": "R",
+   "start": "2003-01-07",
+   "since": "1981-01-05",
+   "end": "2013-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/S000522"
+   ]
+  },
+  {
+   "person": "christopher-h-smith",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-4@2012",
+   "seat": "District 4, 2012 map",
+   "party": "R",
+   "start": "2013-01-03",
+   "since": "1981-01-05",
+   "end": "2023-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/S000522"
    ]
   },
   {
@@ -4621,12 +6141,129 @@
    "area": "34-cd-5",
    "seat": "District 5",
    "party": "D",
-   "start": "2017-01-03",
+   "start": "2023-01-03",
+   "since": "2017-01-03",
    "basis": "official",
    "sources": [
     "https://bioguide.congress.gov/search/bio/G000583",
     "https://gottheimer.house.gov",
     "https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house-district5.pdf"
+   ]
+  },
+  {
+   "person": "millicent-h-fenwick",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-5@1972",
+   "seat": "District 5, 1972 map",
+   "party": "R",
+   "start": "1975-01-14",
+   "end": "1983-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/F000078"
+   ]
+  },
+  {
+   "person": "peter-h-b-frelinghuysen-jr",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-5@1972",
+   "seat": "District 5, 1972 map",
+   "party": "R",
+   "start": "1973-01-03",
+   "end": "1975-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/F000371"
+   ]
+  },
+  {
+   "person": "marge-roukema",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-5@1982",
+   "seat": "District 5, 1982 map",
+   "party": "R",
+   "start": "1983-01-03",
+   "since": "1981-01-05",
+   "end": "1985-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/R000465"
+   ]
+  },
+  {
+   "person": "marge-roukema",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-5@1984",
+   "seat": "District 5, 1984 map",
+   "party": "R",
+   "start": "1985-01-03",
+   "since": "1981-01-05",
+   "end": "1993-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/R000465"
+   ]
+  },
+  {
+   "person": "marge-roukema",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-5@1992",
+   "seat": "District 5, 1992 map",
+   "party": "R",
+   "start": "1993-01-05",
+   "since": "1981-01-05",
+   "end": "2003-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/R000465"
+   ]
+  },
+  {
+   "person": "scott-garrett",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-5@2002",
+   "seat": "District 5, 2002 map",
+   "party": "R",
+   "start": "2003-01-07",
+   "end": "2013-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/G000548"
+   ]
+  },
+  {
+   "person": "josh-gottheimer",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-5@2012",
+   "seat": "District 5, 2012 map",
+   "party": "D",
+   "start": "2017-01-03",
+   "end": "2023-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/G000583"
+   ]
+  },
+  {
+   "person": "scott-garrett",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-5@2012",
+   "seat": "District 5, 2012 map",
+   "party": "R",
+   "start": "2013-01-03",
+   "since": "2003-01-07",
+   "end": "2017-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/G000548"
    ]
   },
   {
@@ -4636,13 +6273,102 @@
    "area": "34-cd-6",
    "seat": "District 6",
    "party": "D",
-   "start": "1993-01-05",
+   "start": "2023-01-03",
+   "since": "1988-11-08",
    "basis": "official",
-   "notes": "In the House since November 8, 1988, from District 3 until District 6 in January 1993.",
    "sources": [
     "https://bioguide.congress.gov/search/bio/P000034",
     "https://pallone.house.gov",
     "https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house-district6.pdf"
+   ]
+  },
+  {
+   "person": "edwin-b-forsythe",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-6@1972",
+   "seat": "District 6, 1972 map",
+   "party": "R",
+   "start": "1973-01-03",
+   "end": "1983-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/F000286"
+   ]
+  },
+  {
+   "person": "bernard-j-dwyer",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-6@1982",
+   "seat": "District 6, 1982 map",
+   "party": "D",
+   "start": "1983-01-03",
+   "since": "1981-01-05",
+   "end": "1985-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/D000586"
+   ]
+  },
+  {
+   "person": "bernard-j-dwyer",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-6@1984",
+   "seat": "District 6, 1984 map",
+   "party": "D",
+   "start": "1985-01-03",
+   "since": "1981-01-05",
+   "end": "1993-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/D000586"
+   ]
+  },
+  {
+   "person": "frank-pallone-jr",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-6@1992",
+   "seat": "District 6, 1992 map",
+   "party": "D",
+   "start": "1993-01-05",
+   "since": "1988-11-08",
+   "end": "2003-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/P000034"
+   ]
+  },
+  {
+   "person": "frank-pallone-jr",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-6@2002",
+   "seat": "District 6, 2002 map",
+   "party": "D",
+   "start": "2003-01-07",
+   "since": "1988-11-08",
+   "end": "2013-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/P000034"
+   ]
+  },
+  {
+   "person": "frank-pallone-jr",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-6@2012",
+   "seat": "District 6, 2012 map",
+   "party": "D",
+   "start": "2013-01-03",
+   "since": "1988-11-08",
+   "end": "2023-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/P000034"
    ]
   },
   {
@@ -4675,6 +6401,164 @@
    ]
   },
   {
+   "person": "gene-a-maguire",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-7@1972",
+   "seat": "District 7, 1972 map",
+   "party": "D",
+   "start": "1975-01-14",
+   "end": "1981-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/M000058"
+   ]
+  },
+  {
+   "person": "marge-roukema",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-7@1972",
+   "seat": "District 7, 1972 map",
+   "party": "R",
+   "start": "1981-01-05",
+   "end": "1983-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/R000465"
+   ]
+  },
+  {
+   "person": "william-b-widnall",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-7@1972",
+   "seat": "District 7, 1972 map",
+   "party": "R",
+   "start": "1973-01-03",
+   "end": "1975-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/W000445"
+   ]
+  },
+  {
+   "person": "matthew-j-rinaldo",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-7@1982",
+   "seat": "District 7, 1982 map",
+   "party": "R",
+   "start": "1983-01-03",
+   "since": "1973-01-03",
+   "end": "1985-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/R000262"
+   ]
+  },
+  {
+   "person": "matthew-j-rinaldo",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-7@1984",
+   "seat": "District 7, 1984 map",
+   "party": "R",
+   "start": "1985-01-03",
+   "since": "1973-01-03",
+   "end": "1993-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/R000262"
+   ]
+  },
+  {
+   "person": "bob-franks",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-7@1992",
+   "seat": "District 7, 1992 map",
+   "party": "R",
+   "start": "1993-01-05",
+   "end": "2001-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/F000349"
+   ]
+  },
+  {
+   "person": "mike-ferguson",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-7@1992",
+   "seat": "District 7, 1992 map",
+   "party": "R",
+   "start": "2001-01-03",
+   "end": "2003-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/F000443"
+   ]
+  },
+  {
+   "person": "leonard-lance",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-7@2002",
+   "seat": "District 7, 2002 map",
+   "party": "R",
+   "start": "2009-01-06",
+   "end": "2013-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/L000567"
+   ]
+  },
+  {
+   "person": "mike-ferguson",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-7@2002",
+   "seat": "District 7, 2002 map",
+   "party": "R",
+   "start": "2003-01-07",
+   "since": "2001-01-03",
+   "end": "2009-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/F000443"
+   ]
+  },
+  {
+   "person": "leonard-lance",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-7@2012",
+   "seat": "District 7, 2012 map",
+   "party": "R",
+   "start": "2013-01-03",
+   "since": "2009-01-06",
+   "end": "2019-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/L000567"
+   ]
+  },
+  {
+   "person": "tom-malinowski",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-7@2012",
+   "seat": "District 7, 2012 map",
+   "party": "D",
+   "start": "2019-01-03",
+   "end": "2023-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/M001203"
+   ]
+  },
+  {
    "person": "rob-menendez",
    "office": "us_house",
    "jurisdiction": "34",
@@ -4687,6 +6571,137 @@
     "https://bioguide.congress.gov/search/bio/M001226",
     "https://menendez.house.gov",
     "https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-house-district8.pdf"
+   ]
+  },
+  {
+   "person": "robert-a-roe",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-8@1972",
+   "seat": "District 8, 1972 map",
+   "party": "D",
+   "start": "1973-01-03",
+   "end": "1983-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/R000383"
+   ]
+  },
+  {
+   "person": "robert-a-roe",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-8@1982",
+   "seat": "District 8, 1982 map",
+   "party": "D",
+   "start": "1983-01-03",
+   "since": "1973-01-03",
+   "end": "1985-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/R000383"
+   ]
+  },
+  {
+   "person": "robert-a-roe",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-8@1984",
+   "seat": "District 8, 1984 map",
+   "party": "D",
+   "start": "1985-01-03",
+   "since": "1973-01-03",
+   "end": "1993-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/R000383"
+   ]
+  },
+  {
+   "person": "bill-pascrell-jr",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-8@1992",
+   "seat": "District 8, 1992 map",
+   "party": "D",
+   "start": "1997-01-07",
+   "end": "2003-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/P000096"
+   ]
+  },
+  {
+   "person": "herbert-c-klein",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-8@1992",
+   "seat": "District 8, 1992 map",
+   "party": "D",
+   "start": "1993-01-05",
+   "end": "1995-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/K000262"
+   ]
+  },
+  {
+   "person": "william-j-martini",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-8@1992",
+   "seat": "District 8, 1992 map",
+   "party": "R",
+   "start": "1995-01-04",
+   "end": "1997-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/M000207"
+   ]
+  },
+  {
+   "person": "bill-pascrell-jr",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-8@2002",
+   "seat": "District 8, 2002 map",
+   "party": "D",
+   "start": "2003-01-07",
+   "since": "1997-01-07",
+   "end": "2013-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/P000096"
+   ]
+  },
+  {
+   "person": "albio-sires",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-8@2012",
+   "seat": "District 8, 2012 map",
+   "party": "D",
+   "start": "2013-01-03",
+   "since": "2006-11-13",
+   "end": "2023-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/S001165"
+   ]
+  },
+  {
+   "person": "bill-pascrell-jr",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-9",
+   "seat": "District 9",
+   "party": "D",
+   "start": "2023-01-03",
+   "since": "1997-01-07",
+   "end": "2024-08-21",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/P000096"
    ]
   },
   {
@@ -4705,6 +6720,122 @@
    ]
   },
   {
+   "person": "harold-c-hollenbeck",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-9@1972",
+   "seat": "District 9, 1972 map",
+   "party": "R",
+   "start": "1977-01-04",
+   "end": "1983-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/H000722"
+   ]
+  },
+  {
+   "person": "henry-helstoski",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-9@1972",
+   "seat": "District 9, 1972 map",
+   "party": "D",
+   "start": "1973-01-03",
+   "end": "1977-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/H000465"
+   ]
+  },
+  {
+   "person": "robert-torricelli",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-9@1982",
+   "seat": "District 9, 1982 map",
+   "party": "D",
+   "start": "1983-01-03",
+   "end": "1985-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/T000317"
+   ]
+  },
+  {
+   "person": "robert-torricelli",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-9@1984",
+   "seat": "District 9, 1984 map",
+   "party": "D",
+   "start": "1985-01-03",
+   "since": "1983-01-03",
+   "end": "1993-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/T000317"
+   ]
+  },
+  {
+   "person": "robert-torricelli",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-9@1992",
+   "seat": "District 9, 1992 map",
+   "party": "D",
+   "start": "1993-01-05",
+   "since": "1983-01-03",
+   "end": "1997-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/T000317"
+   ]
+  },
+  {
+   "person": "steven-r-rothman",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-9@1992",
+   "seat": "District 9, 1992 map",
+   "party": "D",
+   "start": "1997-01-07",
+   "end": "2003-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/R000462"
+   ]
+  },
+  {
+   "person": "steven-r-rothman",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-9@2002",
+   "seat": "District 9, 2002 map",
+   "party": "D",
+   "start": "2003-01-07",
+   "since": "1997-01-07",
+   "end": "2013-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/R000462"
+   ]
+  },
+  {
+   "person": "bill-pascrell-jr",
+   "office": "us_house",
+   "jurisdiction": "34",
+   "area": "34-cd-9@2012",
+   "seat": "District 9, 2012 map",
+   "party": "D",
+   "start": "2013-01-03",
+   "since": "1997-01-07",
+   "end": "2023-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/P000096"
+   ]
+  },
+  {
    "person": "andy-kim",
    "office": "us_senate",
    "jurisdiction": "34",
@@ -4712,10 +6843,48 @@
    "party": "D",
    "start": "2024-12-09",
    "basis": "official",
-   "notes": "Represented House District 3 from January 3, 2019, to December 8, 2024.",
    "sources": [
     "https://bioguide.congress.gov/search/bio/K000394",
     "https://www.kim.senate.gov"
+   ]
+  },
+  {
+   "person": "bill-bradley",
+   "office": "us_senate",
+   "jurisdiction": "34",
+   "area": "34",
+   "party": "D",
+   "start": "1979-01-15",
+   "end": "1997-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/B001225"
+   ]
+  },
+  {
+   "person": "bob-menendez",
+   "office": "us_senate",
+   "jurisdiction": "34",
+   "area": "34",
+   "party": "D",
+   "start": "2006-01-18",
+   "end": "2024-08-20",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/M000639"
+   ]
+  },
+  {
+   "person": "clifford-p-case",
+   "office": "us_senate",
+   "jurisdiction": "34",
+   "area": "34",
+   "party": "R",
+   "start": "1973-01-03",
+   "end": "1979-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/C000220"
    ]
   },
   {
@@ -4731,6 +6900,110 @@
     "https://bioguide.congress.gov/search/bio/B001288",
     "https://www.booker.senate.gov",
     "https://www.nj.gov/state/elections/assets/pdf/election-results/2026/2026-official-general-results-us-senate.pdf"
+   ]
+  },
+  {
+   "person": "frank-r-lautenberg",
+   "office": "us_senate",
+   "jurisdiction": "34",
+   "area": "34",
+   "party": "D",
+   "start": "1982-12-27",
+   "end": "2001-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/L000123"
+   ]
+  },
+  {
+   "person": "frank-r-lautenberg",
+   "office": "us_senate",
+   "jurisdiction": "34",
+   "area": "34",
+   "party": "D",
+   "start": "2003-01-07",
+   "end": "2013-06-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/L000123"
+   ]
+  },
+  {
+   "person": "george-s-helmy",
+   "office": "us_senate",
+   "jurisdiction": "34",
+   "area": "34",
+   "party": "D",
+   "start": "2024-09-09",
+   "end": "2024-12-08",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/H001097"
+   ]
+  },
+  {
+   "person": "harrison-a-williams-jr",
+   "office": "us_senate",
+   "jurisdiction": "34",
+   "area": "34",
+   "party": "D",
+   "start": "1971-01-21",
+   "end": "1982-03-11",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/W000502"
+   ]
+  },
+  {
+   "person": "jeff-chiesa",
+   "office": "us_senate",
+   "jurisdiction": "34",
+   "area": "34",
+   "party": "R",
+   "start": "2013-06-10",
+   "end": "2013-10-31",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/C001100"
+   ]
+  },
+  {
+   "person": "jon-s-corzine",
+   "office": "us_senate",
+   "jurisdiction": "34",
+   "area": "34",
+   "party": "D",
+   "start": "2001-01-03",
+   "end": "2006-01-17",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/C001042"
+   ]
+  },
+  {
+   "person": "nicholas-f-brady",
+   "office": "us_senate",
+   "jurisdiction": "34",
+   "area": "34",
+   "party": "R",
+   "start": "1982-04-12",
+   "end": "1982-12-27",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/B000756"
+   ]
+  },
+  {
+   "person": "robert-torricelli",
+   "office": "us_senate",
+   "jurisdiction": "34",
+   "area": "34",
+   "party": "D",
+   "start": "1997-01-07",
+   "end": "2003-01-03",
+   "basis": "official",
+   "sources": [
+    "https://bioguide.congress.gov/search/bio/T000317"
    ]
   },
   {

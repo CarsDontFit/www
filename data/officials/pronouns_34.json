@@ -18,6 +18,10 @@
    "pronoun": "he",
    "wikidata": "Q102496863"
   },
+  "albio-sires": {
+   "pronoun": "he",
+   "wikidata": "Q527509"
+  },
   "alex-sauickie": {
    "pronoun": "he",
    "wikidata": "Q114284651"
@@ -62,6 +66,10 @@
    "pronoun": "he",
    "wikidata": "Q136719580"
   },
+  "anthony-l-romano": {
+   "pronoun": "he",
+   "wikidata": "Q102494898"
+  },
   "anthony-m-bucco": {
    "pronoun": "he",
    "wikidata": "Q7821974"
@@ -85,6 +93,26 @@
   "benjie-e-wimberly": {
    "pronoun": "he",
    "wikidata": "Q16195868"
+  },
+  "bernard-j-dwyer": {
+   "pronoun": "he",
+   "wikidata": "Q594335"
+  },
+  "bill-bradley": {
+   "pronoun": "he",
+   "wikidata": "Q504025"
+  },
+  "bill-pascrell-jr": {
+   "pronoun": "he",
+   "wikidata": "Q529090"
+  },
+  "bob-franks": {
+   "pronoun": "he",
+   "wikidata": "Q887929"
+  },
+  "bob-menendez": {
+   "pronoun": "he",
+   "wikidata": "Q888132"
   },
   "bob-smith": {
    "pronoun": "he",
@@ -114,6 +142,10 @@
    "pronoun": "she",
    "wikidata": "Q5039538"
   },
+  "carmen-f-amato-jr": {
+   "pronoun": "he",
+   "wikidata": "Q124362521"
+  },
   "carmen-theresa-morales": {
    "pronoun": "she",
    "wikidata": "Q124288511"
@@ -125,6 +157,10 @@
   "carol-jean-doyle": {
    "pronoun": "she",
    "wikidata": "Q131459777"
+  },
+  "charles-w-sandman-jr": {
+   "pronoun": "he",
+   "wikidata": "Q1066364"
   },
   "chigozie-u-onyema": {
    "pronoun": "he",
@@ -145,6 +181,10 @@
   "cleopatra-g-tucker": {
    "pronoun": "she",
    "wikidata": "Q5131741"
+  },
+  "clifford-p-case": {
+   "pronoun": "he",
+   "wikidata": "Q1101305"
   },
   "clinton-calabrese": {
    "pronoun": "he",
@@ -174,6 +214,10 @@
    "pronoun": "he",
    "wikidata": "Q124001884"
   },
+  "daniel-r-benson": {
+   "pronoun": "he",
+   "wikidata": "Q5218512"
+  },
   "david-bailey-jr": {
    "pronoun": "he",
    "wikidata": "Q124166426"
@@ -182,17 +226,37 @@
    "pronoun": "she",
    "wikidata": "Q124248995"
   },
+  "dean-a-gallo": {
+   "pronoun": "he",
+   "wikidata": "Q1181077"
+  },
   "declan-j-oscanlon-jr": {
    "pronoun": "he",
    "wikidata": "Q5249386"
+  },
+  "dennis-levinson": {
+   "pronoun": "he",
+   "wikidata": "Q5258646"
   },
   "dina-m-grilo": {
    "pronoun": "she",
    "wikidata": "Q131673266"
   },
+  "dominick-v-daniels": {
+   "pronoun": "he",
+   "wikidata": "Q1237700"
+  },
   "donald-a-guardian": {
    "pronoun": "he",
    "wikidata": "Q16185367"
+  },
+  "donald-m-payne": {
+   "pronoun": "he",
+   "wikidata": "Q1240103"
+  },
+  "donald-m-payne-jr": {
+   "pronoun": "he",
+   "wikidata": "Q1240224"
   },
   "donald-norcross": {
    "pronoun": "he",
@@ -205,6 +269,14 @@
   "ed-rodriguez": {
    "pronoun": "he",
    "wikidata": "Q136892471"
+  },
+  "edward-j-patten": {
+   "pronoun": "he",
+   "wikidata": "Q268677"
+  },
+  "edwin-b-forsythe": {
+   "pronoun": "he",
+   "wikidata": "Q928043"
   },
   "eliana-pintor-marin": {
    "pronoun": "she",
@@ -226,9 +298,25 @@
    "pronoun": "he",
    "wikidata": "Q5388774"
   },
+  "frank-a-lobiondo": {
+   "pronoun": "he",
+   "wikidata": "Q616850"
+  },
+  "frank-j-guarini-jr": {
+   "pronoun": "he",
+   "wikidata": "Q1306225"
+  },
   "frank-pallone-jr": {
    "pronoun": "he",
    "wikidata": "Q965289"
+  },
+  "frank-r-lautenberg": {
+   "pronoun": "he",
+   "wikidata": "Q508752"
+  },
+  "frank-thompson-jr": {
+   "pronoun": "he",
+   "wikidata": "Q913444"
   },
   "gabriel-rodriguez": {
    "pronoun": "he",
@@ -237,6 +325,14 @@
   "gary-s-schaer": {
    "pronoun": "he",
    "wikidata": "Q5525888"
+  },
+  "gene-a-maguire": {
+   "pronoun": "he",
+   "wikidata": "Q506125"
+  },
+  "george-s-helmy": {
+   "pronoun": "he",
+   "wikidata": "Q129127964"
   },
   "gerry-scharfenberger": {
    "pronoun": "he",
@@ -254,13 +350,33 @@
    "pronoun": "he",
    "wikidata": "Q5607098"
   },
+  "harold-c-hollenbeck": {
+   "pronoun": "he",
+   "wikidata": "Q1585779"
+  },
+  "harrison-a-williams-jr": {
+   "pronoun": "he",
+   "wikidata": "Q1586255"
+  },
   "heather-simmons": {
    "pronoun": "she",
    "wikidata": "Q124166790"
   },
+  "helen-s-meyner": {
+   "pronoun": "she",
+   "wikidata": "Q1601865"
+  },
+  "henry-helstoski": {
+   "pronoun": "he",
+   "wikidata": "Q1606845"
+  },
   "herbert-c-conaway-jr": {
    "pronoun": "he",
    "wikidata": "Q14596151"
+  },
+  "herbert-c-klein": {
+   "pronoun": "he",
+   "wikidata": "Q1608617"
   },
   "holly-t-schepisi": {
    "pronoun": "she",
@@ -270,6 +386,10 @@
    "pronoun": "he",
    "wikidata": "Q138079444"
   },
+  "james-a-courter": {
+   "pronoun": "he",
+   "wikidata": "Q1621829"
+  },
   "james-a-fife": {
    "pronoun": "he",
    "wikidata": "Q131674942"
@@ -278,13 +398,29 @@
    "pronoun": "he",
    "wikidata": "Q6129513"
   },
+  "james-j-florio": {
+   "pronoun": "he",
+   "wikidata": "Q885569"
+  },
+  "james-j-howard": {
+   "pronoun": "he",
+   "wikidata": "Q1680620"
+  },
   "james-j-kennedy": {
    "pronoun": "he",
    "wikidata": "Q16185415"
   },
+  "james-j-tedesco-iii": {
+   "pronoun": "he",
+   "wikidata": "Q17029713"
+  },
   "james-m-davis": {
    "pronoun": "he",
    "wikidata": "Q131426028"
+  },
+  "james-s-solomon": {
+   "pronoun": "he",
+   "wikidata": "Q137427286"
   },
   "james-w-holzapfel": {
    "pronoun": "he",
@@ -294,6 +430,10 @@
    "pronoun": "he",
    "wikidata": "Q6167317"
   },
+  "jeff-chiesa": {
+   "pronoun": "he",
+   "wikidata": "Q13420124"
+  },
   "jefferson-van-drew": {
    "pronoun": "he",
    "wikidata": "Q6175202"
@@ -301,6 +441,18 @@
   "jerry-walker": {
    "pronoun": "he",
    "wikidata": "Q62577225"
+  },
+  "jim-saxton": {
+   "pronoun": "he",
+   "wikidata": "Q1335684"
+  },
+  "joan-m-voss": {
+   "pronoun": "she",
+   "wikidata": "Q6205524"
+  },
+  "joann-gattinelli": {
+   "pronoun": "she",
+   "wikidata": "Q111585810"
   },
   "joe-danielsen": {
    "pronoun": "he",
@@ -310,9 +462,17 @@
    "pronoun": "he",
    "wikidata": "Q6229327"
   },
+  "john-e-hunt": {
+   "pronoun": "he",
+   "wikidata": "Q1699887"
+  },
   "john-f-mckeon": {
    "pronoun": "he",
    "wikidata": "Q6232458"
+  },
+  "john-h-adler": {
+   "pronoun": "he",
+   "wikidata": "Q976160"
   },
   "john-j-burzichelli": {
    "pronoun": "he",
@@ -326,13 +486,37 @@
    "pronoun": "he",
    "wikidata": "Q6270434"
   },
+  "jon-runyan": {
+   "pronoun": "he",
+   "wikidata": "Q1702841"
+  },
+  "jon-s-corzine": {
+   "pronoun": "he",
+   "wikidata": "Q380570"
+  },
   "joseph-a-lagana": {
    "pronoun": "he",
    "wikidata": "Q16203012"
   },
+  "joseph-a-lefante": {
+   "pronoun": "he",
+   "wikidata": "Q960792"
+  },
   "joseph-f-vitale": {
    "pronoun": "he",
    "wikidata": "Q6287620"
+  },
+  "joseph-g-minish": {
+   "pronoun": "he",
+   "wikidata": "Q1707644"
+  },
+  "joseph-j-maraziti": {
+   "pronoun": "he",
+   "wikidata": "Q1398461"
+  },
+  "joseph-n-divincenzo-jr": {
+   "pronoun": "he",
+   "wikidata": "Q16934968"
   },
   "joseph-p-cryan": {
    "pronoun": "he",
@@ -341,6 +525,10 @@
   "joseph-pennacchio": {
    "pronoun": "he",
    "wikidata": "Q6286171"
+  },
+  "joseph-signorello-iii": {
+   "pronoun": "he",
+   "wikidata": "Q131675278"
   },
   "josh-gottheimer": {
    "pronoun": "he",
@@ -378,6 +566,10 @@
    "pronoun": "he",
    "wikidata": "Q124257420"
   },
+  "leonard-lance": {
+   "pronoun": "he",
+   "wikidata": "Q1819021"
+  },
   "linda-r-greenstein": {
    "pronoun": "she",
    "wikidata": "Q6551906"
@@ -402,6 +594,10 @@
    "pronoun": "she",
    "wikidata": "Q7702213"
   },
+  "marge-roukema": {
+   "pronoun": "she",
+   "wikidata": "Q509273"
+  },
   "margie-donlon": {
    "pronoun": "she",
    "wikidata": "Q123480211"
@@ -409,6 +605,14 @@
   "marisa-sweeney": {
    "pronoun": "she",
    "wikidata": "Q136720544"
+  },
+  "maryury-a-martinetti": {
+   "pronoun": "she",
+   "wikidata": "Q111575433"
+  },
+  "matthew-j-rinaldo": {
+   "pronoun": "he",
+   "wikidata": "Q1544099"
   },
   "maureen-rowan": {
    "pronoun": "she",
@@ -426,6 +630,10 @@
    "pronoun": "he",
    "wikidata": "Q124252654"
   },
+  "michael-j-pappas": {
+   "pronoun": "he",
+   "wikidata": "Q1927997"
+  },
   "michael-l-testa-jr": {
    "pronoun": "he",
    "wikidata": "Q73807624"
@@ -434,9 +642,17 @@
    "pronoun": "he",
    "wikidata": "Q124286102"
   },
+  "mike-ferguson": {
+   "pronoun": "he",
+   "wikidata": "Q543078"
+  },
   "mikie-sherrill": {
    "pronoun": "she",
    "wikidata": "Q47087146"
+  },
+  "millicent-h-fenwick": {
+   "pronoun": "she",
+   "wikidata": "Q529663"
   },
   "mitchelle-drulis": {
    "pronoun": "she",
@@ -445,6 +661,10 @@
   "nellie-pou": {
    "pronoun": "she",
    "wikidata": "Q6990132"
+  },
+  "nicholas-f-brady": {
+   "pronoun": "he",
+   "wikidata": "Q723444"
   },
   "nicholas-p-scutari": {
    "pronoun": "he",
@@ -478,6 +698,14 @@
    "pronoun": "he",
    "wikidata": "Q124288617"
   },
+  "peter-h-b-frelinghuysen-jr": {
+   "pronoun": "he",
+   "wikidata": "Q612300"
+  },
+  "peter-w-rodino-jr": {
+   "pronoun": "he",
+   "wikidata": "Q2078864"
+  },
   "raj-mukherji": {
    "pronoun": "he",
    "wikidata": "Q7285326"
@@ -498,9 +726,21 @@
    "pronoun": "he",
    "wikidata": "Q131681375"
   },
+  "richard-zimmer": {
+   "pronoun": "he",
+   "wikidata": "Q1209858"
+  },
+  "rob-andrews": {
+   "pronoun": "he",
+   "wikidata": "Q980649"
+  },
   "rob-menendez": {
    "pronoun": "he",
    "wikidata": "Q115137457"
+  },
+  "robert-a-roe": {
+   "pronoun": "he",
+   "wikidata": "Q540874"
   },
   "robert-auth": {
    "pronoun": "he",
@@ -514,9 +754,21 @@
    "pronoun": "he",
    "wikidata": "Q25999484"
   },
+  "robert-s-arace": {
+   "pronoun": "he",
+   "wikidata": "Q131453395"
+  },
+  "robert-torricelli": {
+   "pronoun": "he",
+   "wikidata": "Q326316"
+  },
   "robert-w-singer": {
    "pronoun": "he",
    "wikidata": "Q7349815"
+  },
+  "rodney-p-frelinghuysen": {
+   "pronoun": "he",
+   "wikidata": "Q338190"
   },
   "rosaura-bagolie": {
    "pronoun": "she",
@@ -529,6 +781,14 @@
   "ruben-ramos-jr": {
    "pronoun": "he",
    "wikidata": "Q7375976"
+  },
+  "rush-holt": {
+   "pronoun": "he",
+   "wikidata": "Q528359"
+  },
+  "scott-garrett": {
+   "pronoun": "he",
+   "wikidata": "Q981424"
   },
   "sean-t-kean": {
    "pronoun": "he",
@@ -554,6 +814,10 @@
    "pronoun": "he",
    "wikidata": "Q106705009"
   },
+  "steven-r-rothman": {
+   "pronoun": "he",
+   "wikidata": "Q1286695"
+  },
   "tennille-r-mccoy": {
    "pronoun": "she",
    "wikidata": "Q124225195"
@@ -561,6 +825,14 @@
   "thomas-h-kean-jr": {
    "pronoun": "he",
    "wikidata": "Q7791445"
+  },
+  "thomas-macarthur": {
+   "pronoun": "he",
+   "wikidata": "Q18631218"
+  },
+  "tom-malinowski": {
+   "pronoun": "he",
+   "wikidata": "Q23772336"
   },
   "troy-singleton": {
    "pronoun": "he",
@@ -590,13 +862,33 @@
    "pronoun": "he",
    "wikidata": "Q7976176"
   },
+  "wayne-zitt": {
+   "pronoun": "he",
+   "wikidata": "Q131696730"
+  },
   "william-b-sampson-iv": {
    "pronoun": "he",
    "wikidata": "Q110552309"
   },
+  "william-b-widnall": {
+   "pronoun": "he",
+   "wikidata": "Q2577938"
+  },
   "william-f-moen-jr": {
    "pronoun": "he",
    "wikidata": "Q82094298"
+  },
+  "william-j-hughes": {
+   "pronoun": "he",
+   "wikidata": "Q1230827"
+  },
+  "william-j-martini": {
+   "pronoun": "he",
+   "wikidata": "Q1416536"
+  },
+  "william-odea": {
+   "pronoun": "he",
+   "wikidata": "Q8016236"
   },
   "william-w-spearman": {
    "pronoun": "he",

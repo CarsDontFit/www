@@ -21,7 +21,7 @@ import re
 import subprocess
 import sys
 from collections import Counter
-from datetime import date
+from datetime import date, timedelta
 from functools import partial
 from os.path import commonpath
 from pathlib import Path
@@ -49,6 +49,10 @@ OFFICES = {
 }
 # Portraits cropped to a person's face (about 320×400), served by the electeds site with CORS.
 HEADSHOTS = "https://electeds.hccs.dev/photos"
+
+# People out of office longer than this (former members of Congress back to 1973, say) aren't in the index;
+# earlier terms of those still in office show on their pages.
+RECENT = timedelta(days=365)
 
 ROLE_TITLES = {"director": "Director", "deputy_director": "Deputy Director", "mayor": "Mayor", "deputy_mayor": "Deputy Mayor"}
 
@@ -150,7 +154,8 @@ def snapshot(state: str, repo: Path, ref: str = "HEAD") -> Path:
         area_id: {
             "path": commonpath(by_path),
             "name": seeds.areas[area_id].name,
-            "as_of": min(str(doc["as_of"]) for doc in by_path.values()),
+            # Files of past terms (`history/`) have no `as_of`.
+            "as_of": min(str(doc["as_of"]) for doc in by_path.values() if "as_of" in doc),
             "sources": list(dict.fromkeys(u for doc in by_path.values() for u in doc.get("sources") or [])),
         }
         for area_id, by_path in docs.items()
@@ -177,6 +182,8 @@ def snapshot(state: str, repo: Path, ref: str = "HEAD") -> Path:
             "seat": seat.label if len(labels) > 1 else None,
             "party": t.party,
             "start": t.start,
+            # Start of unbroken service in the office, through earlier terms (on earlier maps, say); where it isn't `start`.
+            "since": t.since if t.since != t.start else None,
             "end": t.end,
             "observed": t.observed,
             "basis": t.basis,
@@ -242,13 +249,57 @@ def place_key(area_id: str) -> str:
     return f"{kinds[len(area_id)]}:{area_id}"
 
 
+def past_map(area_id: str) -> re.Match | None:
+    """A district on an earlier map: `34-cd-4@1992` → its number and map."""
+    return re.fullmatch(r"\d{2}-(?:ld|cd)-(\d+)@(\d{4})", area_id)
+
+
+def districts_label(terms: list[dict]) -> str:
+    """Earlier-map districts of `terms`, in order: "District 3 (1984 map), District 6 (1992, 2002 and 2012 maps)"."""
+    maps: dict[str, list[str]] = {}
+    for t in terms:
+        m = past_map(t["area"])
+        if m[2] not in maps.setdefault(m[1], []):
+            maps[m[1]].append(m[2])
+    def years(ys: list[str]) -> str:
+        return ys[0] if len(ys) == 1 else f"{', '.join(ys[:-1])} and {ys[-1]}"
+    return ", ".join(f"District {n} ({years(ys)} map{'s' if len(ys) > 1 else ''})" for n, ys in maps.items())
+
+
+def runs(terms: list[dict]) -> list[tuple[dict, list[dict]]]:
+    """`terms` as roles: each term on a current area, with the earlier-map terms in unbroken service just before it
+    (`since` chains them), and each run of earlier-map terms that no current one continues, as (its last, the run)."""
+    chains: dict[tuple, list[dict]] = {}
+    for i, t in enumerate(terms):
+        since = t.get("since", t.get("start"))
+        chains.setdefault((t["person"], t["office"], t["jurisdiction"], since or i), []).append(t)
+    out = []
+    for chain in chains.values():
+        run: list[dict] = []
+        for t in sorted(chain, key=lambda t: t.get("start") or t.get("end") or ""):
+            if past_map(t["area"]):
+                run.append(t)
+            else:
+                out.append((t, run))
+                run = []
+        if run:
+            out.append((run[-1], run))
+    return out
+
+
 def people_index(snap: dict, juris: dict) -> dict[str, dict]:
-    """The snapshot's people by id, each with a role per term."""
+    """The snapshot's people in office now, recently or soon, by id, each with a role per term. Earlier-map terms
+    join the role they continue into, or are one role per unbroken run."""
     today = str(date.today())
+    recent = str(date.today() - RECENT)
+    keep = {t["person"] for t in snap["terms"] if t.get("end", "9999") > recent}
+    # Each person's party in their latest term with one (Van Drew's switch, say).
+    party = {t["person"]: t["party"] for t in sorted(snap["terms"], key=lambda t: t.get("start") or "") if t.get("party")}
     people: dict[str, dict] = {}
-    for t in snap["terms"]:
-        key = place_key(t["area"])
+    for t, run in runs([t for t in snap["terms"] if t["person"] in keep]):
         home = place_key(t["jurisdiction"])
+        # Earlier maps' districts have no outline here: their roles map to the whole state.
+        key = home if past_map(t["area"]) else place_key(t["area"])
         # Titles turn over at each reorganization; the site drops one past its end.
         held = [r for r in t.get("roles", []) if today < r.get("end", "9999")]
         ends = {r.get("end") for r in held}
@@ -261,20 +312,22 @@ def people_index(snap: dict, juris: dict) -> dict[str, dict]:
             "title": ", ".join(r.get("title") or ROLE_TITLES[r["role"]] for r in held) or None,
             "titleUntil": held[0].get("end") if held else None,
             # "District 12" says nothing the congressional or legislative district doesn't.
-            "seat": t.get("seat") if key.split(":")[0] not in DISTRICT_DIGITS else None,
+            "seat": t.get("seat") if key.split(":")[0] not in DISTRICT_DIGITS and not run else None,
             # Districts without an outline here (Essex's, Atlantic's) map to the whole county.
             "juris": key if key in juris else home,
-            "since": t.get("start"),
+            "area": districts_label(run) if run and run[-1] is t else None,
+            "earlier": districts_label(run) if run and run[-1] is not t else None,
+            "since": run[0].get("start") if run else t.get("start"),
             "until": t.get("end"),
             "observed": t.get("observed") if not t.get("start") else None,
             "basis": "secondary" if t["basis"] == "secondary" else None,
             "note": t.get("notes"),
-            "src": t.get("sources") or [home],
+            "src": list(dict.fromkeys(u for x in [*run, t] for u in x.get("sources") or [home])),
         }
         src = snap["people"][t["person"]]
         p = people.setdefault(t["person"], {"name": src["name"], "roles": []})
-        if t.get("party"):
-            p["party"] = t["party"]
+        if t["person"] in party:
+            p["party"] = party[t["person"]]
         if src.get("last_name"):
             p["lastName"] = src["last_name"]
         if src.get("wikipedia"):

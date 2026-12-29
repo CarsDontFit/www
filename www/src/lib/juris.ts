@@ -36,6 +36,11 @@ export interface Role {
   titleUntil?: string
   seat?: string
   juris: string
+  /** Districts on earlier maps, which have no outline here ("District 13 (2002 map), District 8 (2012 map)");
+   *  `juris` is then the state. */
+  area?: string
+  /** Districts on earlier maps served in unbroken service up to this role's; `since` is when that began. */
+  earlier?: string
   since?: string
   /** First day out of office. */
   until?: string
