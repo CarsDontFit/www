@@ -179,6 +179,8 @@ export interface CardText {
     subtitle: string
     /** "Since Jan 3, 2023": running total of ownership spending over the range. */
     since?: { label: string; ymd: string }
+    /** Where the figures are from, when it isn't what the subtitle names: "in New Jersey". */
+    scope?: string
 }
 
 export interface CardOpts {
@@ -242,7 +244,7 @@ export async function regionCardSvg(src: Source, jf: JurisFile, key: string, t: 
         y += 52
     } else {
         parts.push(text(X, y + 52, `${fmtBig(perYear, '$')} / yr`, 64, { fill: ACCENT, weight: 600 }))
-        parts.push(text(X, y + 88, 'spent on car ownership', 22))
+        parts.push(text(X, y + 88, clip(`spent on car ownership${t.scope ? ` ${t.scope}` : ''}`, RW, 22), 22))
         y += 136
     }
     const cfPct = (100 * j.cf / Math.max(1, j.hh)).toFixed(1)
@@ -293,6 +295,8 @@ export function personCard(jf: JurisFile, p: Person, today = new Date()): { key:
             title: p.name,
             subtitle,
             since: started ? { label: `in ${where} since ${fmtDate(started)}`, ymd: started } : undefined,
+            // A district on an earlier map has no outline: the figures are its state's.
+            scope: role.area ? `in ${jurisTitle(jf.juris, role.juris)}` : undefined,
         },
     }
 }
