@@ -1,6 +1,6 @@
 {
  "source": "Wikidata, sex or gender (P21)",
- "queried": "2026-12-21",
+ "queried": "2026-12-28",
  "people": {
   "adam-hamawy": {
    "pronoun": "he",
@@ -13,6 +13,10 @@
   "al-barlas": {
    "pronoun": "he",
    "wikidata": "Q124254920"
+  },
+  "albert-j-cifelli": {
+   "pronoun": "he",
+   "wikidata": "Q102496863"
   },
   "alex-sauickie": {
    "pronoun": "he",
@@ -106,6 +110,10 @@
    "pronoun": "she",
    "wikidata": "Q47517332"
   },
+  "caridad-rodriguez": {
+   "pronoun": "she",
+   "wikidata": "Q5039538"
+  },
   "carmen-theresa-morales": {
    "pronoun": "she",
    "wikidata": "Q124288511"
@@ -113,6 +121,10 @@
   "carol-a-murphy": {
    "pronoun": "she",
    "wikidata": "Q47230362"
+  },
+  "carol-jean-doyle": {
+   "pronoun": "she",
+   "wikidata": "Q131459777"
   },
   "chigozie-u-onyema": {
    "pronoun": "he",
@@ -146,6 +158,10 @@
    "pronoun": "he",
    "wikidata": "Q1135767"
   },
+  "craig-guy": {
+   "pronoun": "he",
+   "wikidata": "Q136746418"
+  },
   "craig-j-coughlin": {
    "pronoun": "he",
    "wikidata": "Q5180849"
@@ -170,6 +186,10 @@
    "pronoun": "he",
    "wikidata": "Q5249386"
   },
+  "dina-m-grilo": {
+   "pronoun": "she",
+   "wikidata": "Q131673266"
+  },
   "donald-a-guardian": {
    "pronoun": "he",
    "wikidata": "Q16185367"
@@ -193,6 +213,10 @@
   "ellen-j-park": {
    "pronoun": "she",
    "wikidata": "Q109580732"
+  },
+  "emily-b-jabbour": {
+   "pronoun": "she",
+   "wikidata": "Q137192517"
   },
   "erik-k-simonsen": {
    "pronoun": "he",
@@ -242,6 +266,14 @@
    "pronoun": "she",
    "wikidata": "Q5882249"
   },
+  "jake-ephros": {
+   "pronoun": "he",
+   "wikidata": "Q138079444"
+  },
+  "james-a-fife": {
+   "pronoun": "he",
+   "wikidata": "Q131674942"
+  },
   "james-beach": {
    "pronoun": "he",
    "wikidata": "Q6129513"
@@ -249,6 +281,10 @@
   "james-j-kennedy": {
    "pronoun": "he",
    "wikidata": "Q16185415"
+  },
+  "james-m-davis": {
+   "pronoun": "he",
+   "wikidata": "Q131426028"
   },
   "james-w-holzapfel": {
    "pronoun": "he",
@@ -314,6 +350,10 @@
    "pronoun": "she",
    "wikidata": "Q136913888"
   },
+  "kenneth-kopacz": {
+   "pronoun": "he",
+   "wikidata": "Q102490655"
+  },
   "kenyatta-stewart": {
    "pronoun": "he",
    "wikidata": "Q136735541"
@@ -377,6 +417,10 @@
   "melinda-kane": {
    "pronoun": "she",
    "wikidata": "Q132156574"
+  },
+  "michael-gonnelli": {
+   "pronoun": "he",
+   "wikidata": "Q131604289"
   },
   "michael-inganamort": {
    "pronoun": "he",
@@ -450,6 +494,10 @@
    "pronoun": "she",
    "wikidata": "Q114303516"
   },
+  "richard-f-turner": {
+   "pronoun": "he",
+   "wikidata": "Q131681375"
+  },
   "rob-menendez": {
    "pronoun": "he",
    "wikidata": "Q115137457"
@@ -477,6 +525,10 @@
   "roy-freiman": {
    "pronoun": "he",
    "wikidata": "Q47451034"
+  },
+  "ruben-ramos-jr": {
+   "pronoun": "he",
+   "wikidata": "Q7375976"
   },
   "sean-t-kean": {
    "pronoun": "he",

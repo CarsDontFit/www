@@ -177,6 +177,13 @@ function ElectedView({ slug, person, jf, el }: { slug: string; person: Person; j
               </li>
             ))}
           </ul>
+          {(person.wikipedia || person.ballotpedia) && (
+            <div className="person-links">
+              {person.wikipedia && <a href={person.wikipedia} target="_blank" rel="noreferrer">Wikipedia</a>}
+              {person.wikipedia && person.ballotpedia && ' · '}
+              {person.ballotpedia && <a href={person.ballotpedia} target="_blank" rel="noreferrer">Ballotpedia</a>}
+            </div>
+          )}
         </div>
         <DistrictSketch jkey={primary.juris} href="#map" />
         <div className="counters">

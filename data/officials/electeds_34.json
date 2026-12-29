@@ -1,7 +1,7 @@
 {
  "repo": "https://github.com/hudcostreets/electeds",
- "sha": "31c5c146e5526a3e74a05db1b726603f096970ef",
- "committed": "2026-12-20",
+ "sha": "4274f56d8e156f09b4be409ee29955d7c65361da",
+ "committed": "2026-12-28",
  "files": {
   "34": {
    "path": "data/34",
@@ -485,6 +485,7 @@
   "adam-hamawy": {
    "name": "Adam Hamawy",
    "wikidata": "Q138845735",
+   "wikipedia": "Adam Hamawy",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/1/11/Adam_Hamawy_in_2025.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Adam_Hamawy_in_2025.jpg",
    "photo_credit": "Office of Congresswoman Bonnie Watson Coleman",
@@ -498,17 +499,21 @@
   },
   "al-abdelaziz": {
    "name": "Al Abdelaziz",
-   "wikidata": "Q132175168"
+   "wikidata": "Q132175168",
+   "wikipedia": "Al Abdelaziz"
   },
   "al-barlas": {
    "name": "Al Barlas",
-   "wikidata": "Q124254920"
+   "wikidata": "Q124254920",
+   "wikipedia": "Al Barlas"
   },
   "alan-henderson": {
    "name": "Alan Henderson"
   },
   "albert-j-cifelli": {
-   "name": "Albert J. Cifelli"
+   "name": "Albert J. Cifelli",
+   "wikidata": "Q102496863",
+   "ballotpedia": "Albert_Cifelli"
   },
   "albert-jones": {
    "name": "Albert \"Al\" Jones"
@@ -526,6 +531,7 @@
   "alex-sauickie": {
    "name": "Alex Sauickie",
    "wikidata": "Q114284651",
+   "wikipedia": "Alex Sauickie",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Alex_Sauickie_%28cropped%29.jpg/960px-New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Alex_Sauickie_%28cropped%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Alex_Sauickie_(cropped).jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -540,6 +546,7 @@
   "alexander-schnall": {
    "name": "Alexander \"Avi\" Schnall",
    "wikidata": "Q124225259",
+   "wikipedia": "Avi Schnall",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Avi_Schnall_USDA.jpg/960px-Avi_Schnall_USDA.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Avi_Schnall_USDA.jpg",
    "photo_credit": "Paul Sale, U.S. Department of Agriculture",
@@ -547,7 +554,8 @@
   },
   "alixon-collazos-gill": {
    "name": "Alixon Collazos-Gill",
-   "wikidata": "Q124231931"
+   "wikidata": "Q124231931",
+   "wikipedia": "Alixon Collazos-Gill"
   },
   "allen-pascual": {
    "name": "Allen Pascual"
@@ -564,6 +572,8 @@
   "analilia-mejia": {
    "name": "Analilia Mejia",
    "wikidata": "Q138142530",
+   "wikipedia": "Analilia Mejia",
+   "ballotpedia": "Analilia_Mejia",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Analilia_Mejia_2026_Official_Portrait.jpg/960px-Analilia_Mejia_2026_Official_Portrait.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Analilia_Mejia_2026_Official_Portrait.jpg",
    "photo_credit": "Nate Payne",
@@ -572,6 +582,7 @@
   "andrea-katz": {
    "name": "Andrea Katz",
    "wikidata": "Q123943413",
+   "wikipedia": "Andrea Katz",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/NJDOMVA_Andrea_Katz_%28cropped%29.jpg/960px-NJDOMVA_Andrea_Katz_%28cropped%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:NJDOMVA_Andrea_Katz_(cropped).jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -582,7 +593,8 @@
   },
   "andrew-macurdy": {
    "name": "Andrew Macurdy",
-   "wikidata": "Q136721408"
+   "wikidata": "Q136721408",
+   "wikipedia": "Andrew Macurdy"
   },
   "andrew-w-parker-iii": {
    "name": "Andrew W. Parker III"
@@ -590,6 +602,8 @@
   "andrew-zwicker": {
    "name": "Andrew Zwicker",
    "wikidata": "Q16195886",
+   "wikipedia": "Andrew Zwicker",
+   "ballotpedia": "Andrew_Zwicker",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Andrew_Zwicker.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Andrew_Zwicker.jpg",
    "photo_credit": "New Jersey LCV",
@@ -599,6 +613,8 @@
   "andy-kim": {
    "name": "Andy Kim",
    "wikidata": "Q55639180",
+   "wikipedia": "Andy Kim",
+   "ballotpedia": "Andrew_Kim_(New_Jersey)",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Sen_Andy_Kim_118th_Congress_%28cropped3%29.jpg/960px-Sen_Andy_Kim_118th_Congress_%28cropped3%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Sen_Andy_Kim_118th_Congress_(cropped3).jpg",
    "photo_credit": "U.S. Senate Photographic Studio",
@@ -607,6 +623,8 @@
   "angela-v-mcknight": {
    "name": "Angela V. McKnight",
    "wikidata": "Q26704790",
+   "wikipedia": "Angela V. McKnight",
+   "ballotpedia": "Angela_McKnight",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Revitalized_Army_Reserve_center_opens_doors_in_northern_New_Jersey_-_Angela_McKnight_%28cropped%29.jpg/960px-Revitalized_Army_Reserve_center_opens_doors_in_northern_New_Jersey_-_Angela_McKnight_%28cropped%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Revitalized_Army_Reserve_center_opens_doors_in_northern_New_Jersey_-_Angela_McKnight_(cropped).jpg",
    "photo_credit": "Shawn Morris, U.S. Army",
@@ -615,6 +633,8 @@
   "annette-quijano": {
    "name": "Annette Quijano",
    "wikidata": "Q4769112",
+   "wikipedia": "Annette Quijano",
+   "ballotpedia": "Annette_Quijano",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/%284-12-25%29_Annette_Quijano.jpg/960px-%284-12-25%29_Annette_Quijano.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:(4-12-25)_Annette_Quijano.jpg",
    "photo_credit": "New Jersey National Guard",
@@ -623,6 +643,7 @@
   "anthony-angelozzi": {
    "name": "Anthony Angelozzi",
    "wikidata": "Q136719580",
+   "wikipedia": "Anthony Angelozzi",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Angelozzi_headshot.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Angelozzi_headshot.jpg",
    "photo_credit": "Aangelozzi8",
@@ -638,6 +659,8 @@
   "anthony-m-bucco": {
    "name": "Anthony M. Bucco",
    "wikidata": "Q7821974",
+   "wikipedia": "Anthony M. Bucco",
+   "ballotpedia": "Anthony_M._Bucco",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Veterdans_Day_2025_Anthony_M._Bucco_%28cropped%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Veterdans_Day_2025_Anthony_M._Bucco_(cropped).jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -649,6 +672,8 @@
   "anthony-s-verrelli": {
    "name": "Anthony S. Verrelli",
    "wikidata": "Q56091646",
+   "wikipedia": "Anthony Verrelli",
+   "ballotpedia": "Anthony_Verrelli",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Anthony_Verrelli.jpg/960px-Anthony_Verrelli.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Anthony_Verrelli.jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -660,6 +685,8 @@
   "antwan-l-mcclellan": {
    "name": "Antwan L. McClellan",
    "wikidata": "Q73841180",
+   "wikipedia": "Antwan McClellan",
+   "ballotpedia": "Antwan_McClellan",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Antwan_McClellan.jpg/960px-Antwan_McClellan.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Antwan_McClellan.jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -674,6 +701,8 @@
   "aura-k-dunn": {
    "name": "Aura K. Dunn",
    "wikidata": "Q76335269",
+   "wikipedia": "Aura K. Dunn",
+   "ballotpedia": "Aura_Kenny_Dunn",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Aura_K._Dunn_%28cropped%29.jpg/960px-Aura_K._Dunn_%28cropped%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Aura_K._Dunn_(cropped).jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -682,6 +711,7 @@
   "balvir-singh": {
    "name": "Balvir Singh",
    "wikidata": "Q44451354",
+   "wikipedia": "Balvir Singh",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/NJDOMVA_Balvir_Singh_%28cropped%29.jpg/960px-NJDOMVA_Balvir_Singh_%28cropped%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:NJDOMVA_Balvir_Singh_(cropped).jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -693,6 +723,8 @@
   "benjie-e-wimberly": {
    "name": "Benjie E. Wimberly",
    "wikidata": "Q16195868",
+   "wikipedia": "Benjie Wimberly",
+   "ballotpedia": "Benjie_Wimberly",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Benjie_Wimberly_%28cropped%29.jpg/960px-Benjie_Wimberly_%28cropped%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Benjie_Wimberly_(cropped).jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -700,12 +732,16 @@
   },
   "bob-smith": {
    "name": "Bob Smith",
-   "wikidata": "Q1173492"
+   "wikidata": "Q1173492",
+   "wikipedia": "Bob Smith (New Jersey politician)",
+   "ballotpedia": "Bob_Smith_(New_Jersey)"
   },
   "bonnie-watson-coleman": {
    "name": "Bonnie Watson Coleman",
    "last_name": "Watson Coleman",
    "wikidata": "Q4942457",
+   "wikipedia": "Bonnie Watson Coleman",
+   "ballotpedia": "Bonnie_Watson_Coleman",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Bonnie_Watson_Coleman.jpg/960px-Bonnie_Watson_Coleman.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Bonnie_Watson_Coleman.jpg",
    "photo_credit": "U.S. Congress",
@@ -716,11 +752,15 @@
   },
   "brian-bergen": {
    "name": "Brian Bergen",
-   "wikidata": "Q83689094"
+   "wikidata": "Q83689094",
+   "wikipedia": "Brian Bergen",
+   "ballotpedia": "Brian_Bergen"
   },
   "brian-e-rumpf": {
    "name": "Brian E. Rumpf",
    "wikidata": "Q4963648",
+   "wikipedia": "Brian E. Rumpf",
+   "ballotpedia": "Brian_Rumpf",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Brian_E._Rumpf_%28March_5%2C_2025%29.jpg/960px-Brian_E._Rumpf_%28March_5%2C_2025%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Brian_E._Rumpf_(March_5,_2025).jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -729,6 +769,8 @@
   "brian-p-stack": {
    "name": "Brian P. Stack",
    "wikidata": "Q4964974",
+   "wikipedia": "Brian P. Stack",
+   "ballotpedia": "Brian_Stack",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Brian_P._Stack.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Brian_P._Stack.jpg",
    "photo_credit": "Theornamentalist",
@@ -737,7 +779,9 @@
   },
   "britnee-n-timberlake": {
    "name": "Britnee N. Timberlake",
-   "wikidata": "Q47517332"
+   "wikidata": "Q47517332",
+   "wikipedia": "Britnee Timberlake",
+   "ballotpedia": "Britnee_Timberlake"
   },
   "bruce-james": {
    "name": "Bruce James"
@@ -746,7 +790,10 @@
    "name": "Caitlin Layson"
   },
   "caridad-rodriguez": {
-   "name": "Caridad Rodriguez"
+   "name": "Caridad Rodriguez",
+   "wikidata": "Q5039538",
+   "wikipedia": "Caridad Rodriguez",
+   "ballotpedia": "Caridad_Rodriguez"
   },
   "carlos-m-pomares": {
    "name": "Carlos M. Pomares"
@@ -767,6 +814,7 @@
   "carmen-theresa-morales": {
    "name": "Carmen Theresa Morales",
    "wikidata": "Q124288511",
+   "wikipedia": "Carmen Morales (New Jersey politician)",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/NJDOMVA_Carmen_Morales_%28cropped%29.jpg/960px-NJDOMVA_Carmen_Morales_%28cropped%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:NJDOMVA_Carmen_Morales_(cropped).jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -775,13 +823,16 @@
   "carol-a-murphy": {
    "name": "Carol A. Murphy",
    "wikidata": "Q47230362",
+   "wikipedia": "Carol A. Murphy",
+   "ballotpedia": "Carol_Murphy_(New_Jersey)",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Carol_A._Murphy_%28cropped%29.jpg/960px-Carol_A._Murphy_%28cropped%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Carol_A._Murphy_(cropped).jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
    "photo_license": "public domain"
   },
   "carol-jean-doyle": {
-   "name": "Carol Jean Doyle"
+   "name": "Carol Jean Doyle",
+   "wikidata": "Q131459777"
   },
   "cassandra-lazzara": {
    "name": "Cassandra \"Sandi\" Lazzara"
@@ -818,14 +869,17 @@
   },
   "chigozie-u-onyema": {
    "name": "Chigozie U. Onyema",
-   "wikidata": "Q136735547"
+   "wikidata": "Q136735547",
+   "wikipedia": "Chigozie Onyema"
   },
   "chris-carney": {
    "name": "Chris Carney"
   },
   "chris-tully": {
    "name": "Chris Tully",
-   "wikidata": "Q55183429"
+   "wikidata": "Q55183429",
+   "wikipedia": "Chris Tully",
+   "ballotpedia": "Chris_Tully"
   },
   "christina-schratz": {
    "name": "Christina Schratz"
@@ -839,6 +893,8 @@
   "christopher-h-smith": {
    "name": "Christopher H. Smith",
    "wikidata": "Q981167",
+   "wikipedia": "Chris Smith (New Jersey politician)",
+   "ballotpedia": "Chris_Smith_(New_Jersey)",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/0/09/Chris_Smith%2C_official_109th_Congress_photo.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Chris_Smith,_official_109th_Congress_photo.jpg",
    "photo_credit": "U.S. Congress",
@@ -849,7 +905,9 @@
   },
   "christopher-p-dephillips": {
    "name": "Christopher P. DePhillips",
-   "wikidata": "Q47484900"
+   "wikidata": "Q47484900",
+   "wikipedia": "Christopher DePhillips",
+   "ballotpedia": "Christopher_DePhillips"
   },
   "christopher-russo": {
    "name": "Christopher \"Chris\" Russo"
@@ -863,6 +921,8 @@
   "cleopatra-g-tucker": {
    "name": "Cleopatra G. Tucker",
    "wikidata": "Q5131741",
+   "wikipedia": "Cleopatra Tucker",
+   "ballotpedia": "Cleopatra_Tucker",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Cleopatra_Tucker.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Cleopatra_Tucker.jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -871,6 +931,8 @@
   "clinton-calabrese": {
    "name": "Clinton Calabrese",
    "wikidata": "Q48387785",
+   "wikipedia": "Clinton Calabrese",
+   "ballotpedia": "Clinton_Calabrese",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Brig._Gen._Mays_meets_with_legislators_Clinton_Calabrese_%28cropped%29.jpg/960px-Brig._Gen._Mays_meets_with_legislators_Clinton_Calabrese_%28cropped%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Brig._Gen._Mays_meets_with_legislators_Clinton_Calabrese_(cropped).jpg",
    "photo_credit": "New Jersey National Guard",
@@ -879,6 +941,7 @@
   "cody-d-miller": {
    "name": "Cody D. Miller",
    "wikidata": "Q124217233",
+   "wikipedia": "Cody Miller (politician)",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/240127-Z-AL508-1648_-_53496263751_%28crop%29.jpg/960px-240127-Z-AL508-1648_-_53496263751_%28crop%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:240127-Z-AL508-1648_-_53496263751_(crop).jpg",
    "photo_credit": "Mark C. Olsen, New Jersey National Guard",
@@ -894,17 +957,23 @@
   "cory-a-booker": {
    "name": "Cory A. Booker",
    "wikidata": "Q1135767",
+   "wikipedia": "Cory Booker",
+   "ballotpedia": "Cory_Booker",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Cory_Booker%2C_official_portrait_%28119th_Congress%29.jpg/960px-Cory_Booker%2C_official_portrait_%28119th_Congress%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Cory_Booker,_official_portrait_(119th_Congress).jpg",
    "photo_credit": "U.S. Senate",
    "photo_license": "public domain"
   },
   "craig-guy": {
-   "name": "Craig Guy"
+   "name": "Craig Guy",
+   "wikidata": "Q136746418",
+   "ballotpedia": "Craig_Guy"
   },
   "craig-j-coughlin": {
    "name": "Craig J. Coughlin",
    "wikidata": "Q5180849",
+   "wikipedia": "Craig Coughlin",
+   "ballotpedia": "Craig_Coughlin",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/ESGR_recognizes_N.J._Assembly_Speaker_%28cropped%29.jpg/960px-ESGR_recognizes_N.J._Assembly_Speaker_%28cropped%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:ESGR_recognizes_N.J._Assembly_Speaker_(cropped).jpg",
    "photo_credit": "Mark C. Olsen, New Jersey National Guard",
@@ -915,11 +984,15 @@
   },
   "dale-caldwell": {
    "name": "Dale Caldwell",
-   "wikidata": "Q127784729"
+   "wikidata": "Q127784729",
+   "wikipedia": "Dale Caldwell",
+   "ballotpedia": "Dale_Caldwell"
   },
   "dan-hutchison": {
    "name": "Dan Hutchison",
-   "wikidata": "Q124001884"
+   "wikidata": "Q124001884",
+   "wikipedia": "Dan Hutchison",
+   "ballotpedia": "Dan_Hutchison"
   },
   "daniel-r-benson": {
    "name": "Daniel R. Benson"
@@ -933,6 +1006,7 @@
   "david-bailey-jr": {
    "name": "David Bailey Jr.",
    "wikidata": "Q124166426",
+   "wikipedia": "David Bailey (New Jersey politician)",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Assemblymember_David_Bailey_%28cropped%29.jpg/960px-Assemblymember_David_Bailey_%28cropped%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Assemblymember_David_Bailey_(cropped).jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -946,7 +1020,8 @@
   },
   "dawn-fantasia": {
    "name": "Dawn Fantasia",
-   "wikidata": "Q124248995"
+   "wikidata": "Q124248995",
+   "wikipedia": "Dawn Fantasia"
   },
   "deborah-engel": {
    "name": "Deborah Engel"
@@ -956,7 +1031,9 @@
   },
   "declan-j-oscanlon-jr": {
    "name": "Declan J. O'Scanlon Jr.",
-   "wikidata": "Q5249386"
+   "wikidata": "Q5249386",
+   "wikipedia": "Declan O'Scanlon",
+   "ballotpedia": "Declan_O'Scanlon,_Jr."
   },
   "delfim-sarabando": {
    "name": "Delfim Sarabando"
@@ -974,7 +1051,8 @@
    "name": "Diane Imus"
   },
   "dina-m-grilo": {
-   "name": "Dina M. Grilo"
+   "name": "Dina M. Grilo",
+   "wikidata": "Q131673266"
   },
   "dominick-dirocco": {
    "name": "Dominick \"Nick\" DiRocco"
@@ -982,6 +1060,8 @@
   "donald-a-guardian": {
    "name": "Donald A. Guardian",
    "wikidata": "Q16185367",
+   "wikipedia": "Don Guardian",
+   "ballotpedia": "Don_Guardian",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Don_Guardian_%28cropped%29.jpg/960px-Don_Guardian_%28cropped%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Don_Guardian_(cropped).jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -990,6 +1070,8 @@
   "donald-norcross": {
    "name": "Donald Norcross",
    "wikidata": "Q5294942",
+   "wikipedia": "Donald Norcross",
+   "ballotpedia": "Donald_Norcross",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Donald_Norcross_official_photo.png/960px-Donald_Norcross_official_photo.png",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Donald_Norcross_official_photo.png",
    "photo_credit": "U.S. House of Representatives",
@@ -998,6 +1080,7 @@
   "douglas-j-steinhardt": {
    "name": "Douglas J. Steinhardt",
    "wikidata": "Q43866398",
+   "wikipedia": "Doug Steinhardt",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/9/96/Senator_Doug_Steinhardt_%28cropped%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Senator_Doug_Steinhardt_(cropped).jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -1008,7 +1091,8 @@
   },
   "ed-rodriguez": {
    "name": "Ed Rodriguez",
-   "wikidata": "Q136892471"
+   "wikidata": "Q136892471",
+   "wikipedia": "Ed Rodriguez (New Jersey politician)"
   },
   "edward-a-ramsay": {
    "name": "Edward A. \"Ed\" Ramsay"
@@ -1028,7 +1112,9 @@
   "eliana-pintor-marin": {
    "name": "Eliana Pintor Marin",
    "last_name": "Pintor Marin",
-   "wikidata": "Q16734560"
+   "wikidata": "Q16734560",
+   "wikipedia": "Eliana Pintor Marin",
+   "ballotpedia": "Eliana_Pintor_Marin"
   },
   "elizabeth-graner": {
    "name": "Elizabeth Graner"
@@ -1036,24 +1122,32 @@
   "ellen-j-park": {
    "name": "Ellen J. Park",
    "wikidata": "Q109580732",
+   "wikipedia": "Ellen Park",
+   "ballotpedia": "Ellen_Park",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/NJDOMVA_Ellen_Park_%28cropped%29.jpg/960px-NJDOMVA_Ellen_Park_%28cropped%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:NJDOMVA_Ellen_Park_(cropped).jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
    "photo_license": "public domain"
   },
   "emily-b-jabbour": {
-   "name": "Emily B. Jabbour"
+   "name": "Emily B. Jabbour",
+   "wikidata": "Q137192517",
+   "wikipedia": "Emily Jabbour"
   },
   "erik-anderson": {
    "name": "Erik Anderson"
   },
   "erik-k-simonsen": {
    "name": "Erik K. Simonsen",
-   "wikidata": "Q76434816"
+   "wikidata": "Q76434816",
+   "wikipedia": "Erik K. Simonsen",
+   "ballotpedia": "Erik_Simonsen"
   },
   "erik-peterson": {
    "name": "Erik Peterson",
    "wikidata": "Q5388774",
+   "wikipedia": "Erik Peterson (politician)",
+   "ballotpedia": "Erik_Peterson_(New_Jersey)",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/NJ_Assemblymember_Erik_Peterson.jpg/960px-NJ_Assemblymember_Erik_Peterson.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:NJ_Assemblymember_Erik_Peterson.jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -1074,6 +1168,8 @@
   "frank-pallone-jr": {
    "name": "Frank Pallone Jr.",
    "wikidata": "Q965289",
+   "wikipedia": "Frank Pallone",
+   "ballotpedia": "Frank_Pallone",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Frank_Pallone_Photo.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Frank_Pallone_Photo.jpg",
    "photo_credit": "U.S. House of Representatives",
@@ -1091,6 +1187,7 @@
   "gabriel-rodriguez": {
    "name": "Gabriel Rodriguez",
    "wikidata": "Q124249722",
+   "wikipedia": "Gabe Rodriguez",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Yvette_Mays_and_Gabe_Rodriguez_%28cropped%29.jpg/960px-Yvette_Mays_and_Gabe_Rodriguez_%28cropped%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Yvette_Mays_and_Gabe_Rodriguez_(cropped).jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -1099,6 +1196,8 @@
   "gary-s-schaer": {
    "name": "Gary S. Schaer",
    "wikidata": "Q5525888",
+   "wikipedia": "Gary Schaer",
+   "ballotpedia": "Gary_Schaer",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Gary_Schaer.jpg/960px-Gary_Schaer.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Gary_Schaer.jpg",
    "photo_credit": "New Jersey National Guard",
@@ -1119,6 +1218,8 @@
   "gerry-scharfenberger": {
    "name": "Gerry Scharfenberger",
    "wikidata": "Q73789620",
+   "wikipedia": "Gerard Scharfenberger",
+   "ballotpedia": "Gerard_Scharfenberger",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Gerry_Scharfenberger_%28cropped%29.jpg/960px-New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Gerry_Scharfenberger_%28cropped%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Gerry_Scharfenberger_(cropped).jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -1127,6 +1228,8 @@
   "gordon-m-johnson": {
    "name": "Gordon M. Johnson",
    "wikidata": "Q5585478",
+   "wikipedia": "Gordon M. Johnson",
+   "ballotpedia": "Gordon_Johnson",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/%2805-08-2025%29_Gordon_Johnson.jpg/960px-%2805-08-2025%29_Gordon_Johnson.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:(05-08-2025)_Gordon_Johnson.jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -1135,6 +1238,7 @@
   "gregory-e-myhre": {
    "name": "Gregory E. Myhre",
    "wikidata": "Q124218738",
+   "wikipedia": "Greg Myhre",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Greg_Myhre_%28March_5%2C_2025%29.jpg/960px-Greg_Myhre_%28March_5%2C_2025%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Greg_Myhre_(March_5,_2025).jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -1142,11 +1246,14 @@
   },
   "gregory-p-mcguckin": {
    "name": "Gregory P. McGuckin",
-   "wikidata": "Q5607098"
+   "wikidata": "Q5607098",
+   "wikipedia": "Gregory P. McGuckin",
+   "ballotpedia": "Gregory_McGuckin"
   },
   "heather-simmons": {
    "name": "Heather Simmons",
    "wikidata": "Q124166790",
+   "wikipedia": "Heather Simmons (politician)",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Brig._Gen._Mays_meets_with_legislators_Heather_Simmons_%28cropped%29.jpg/960px-Brig._Gen._Mays_meets_with_legislators_Heather_Simmons_%28cropped%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Brig._Gen._Mays_meets_with_legislators_Heather_Simmons_(cropped).jpg",
    "photo_credit": "New Jersey National Guard",
@@ -1155,6 +1262,8 @@
   "herbert-c-conaway-jr": {
    "name": "Herbert C. Conaway Jr.",
    "wikidata": "Q14596151",
+   "wikipedia": "Herb Conaway",
+   "ballotpedia": "Herbert_Conaway_Jr.",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/8/81/Conaway_Herb_119th_Congress.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Conaway_Herb_119th_Congress.jpg",
    "photo_credit": "Ike Hayman, House Creative Services",
@@ -1163,6 +1272,8 @@
   "holly-t-schepisi": {
    "name": "Holly T. Schepisi",
    "wikidata": "Q5882249",
+   "wikipedia": "Holly Schepisi",
+   "ballotpedia": "Holly_Schepisi",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Assemblywoman_Holly_Schepisi.jpg/960px-Assemblywoman_Holly_Schepisi.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Assemblywoman_Holly_Schepisi.jpg",
    "photo_credit": "Holly Schepisi",
@@ -1176,17 +1287,22 @@
    "name": "Jack DeGroot"
   },
   "jake-ephros": {
-   "name": "Jake Ephros"
+   "name": "Jake Ephros",
+   "wikidata": "Q138079444",
+   "ballotpedia": "Jake_Ephros"
   },
   "james-a-bertino": {
    "name": "James A. Bertino"
   },
   "james-a-fife": {
-   "name": "James A. Fife"
+   "name": "James A. Fife",
+   "wikidata": "Q131674942"
   },
   "james-beach": {
    "name": "James Beach",
-   "wikidata": "Q6129513"
+   "wikidata": "Q6129513",
+   "wikipedia": "James Beach",
+   "ballotpedia": "James_Beach"
   },
   "james-clancy": {
    "name": "James Clancy"
@@ -1199,7 +1315,9 @@
   },
   "james-j-kennedy": {
    "name": "James J. Kennedy",
-   "wikidata": "Q16185415"
+   "wikidata": "Q16185415",
+   "wikipedia": "James J. Kennedy",
+   "ballotpedia": "James_J._Kennedy"
   },
   "james-j-tedesco-iii": {
    "name": "James J. Tedesco III",
@@ -1210,7 +1328,8 @@
    "photo_license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
   },
   "james-m-davis": {
-   "name": "James M. Davis"
+   "name": "James M. Davis",
+   "wikidata": "Q131426028"
   },
   "james-m-gannon": {
    "name": "James M. Gannon"
@@ -1240,14 +1359,18 @@
   },
   "james-w-holzapfel": {
    "name": "James W. Holzapfel",
-   "wikidata": "Q6144804"
+   "wikidata": "Q6144804",
+   "wikipedia": "James W. Holzapfel",
+   "ballotpedia": "James_Holzapfel"
   },
   "jason-j-sarnoski": {
    "name": "Jason J. Sarnoski"
   },
   "jay-webber": {
    "name": "Jay Webber",
-   "wikidata": "Q6167317"
+   "wikidata": "Q6167317",
+   "wikipedia": "Jay Webber",
+   "ballotpedia": "Jay_Webber"
   },
   "jeanne-zincavage": {
    "name": "Jeanne Zincavage"
@@ -1259,6 +1382,8 @@
    "name": "Jefferson Van Drew",
    "last_name": "Van Drew",
    "wikidata": "Q6175202",
+   "wikipedia": "Jeff Van Drew",
+   "ballotpedia": "Jeff_Van_Drew",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Representative_Jeff_Van_Drew.jpg/960px-Representative_Jeff_Van_Drew.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Representative_Jeff_Van_Drew.jpg",
    "photo_credit": "Office of Congressman Jeff Van Drew",
@@ -1279,6 +1404,7 @@
   "jerry-walker": {
    "name": "Jerry Walker",
    "wikidata": "Q62577225",
+   "wikipedia": "Jerry Walker (politician)",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Veterans_Health_Fair_and_Luncheon_held_in_Jersey_City_Jerry_Walker_%28cropped%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Veterans_Health_Fair_and_Luncheon_held_in_Jersey_City_Jerry_Walker_(cropped).jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -1306,7 +1432,9 @@
   },
   "joe-danielsen": {
    "name": "Joe Danielsen",
-   "wikidata": "Q18392777"
+   "wikidata": "Q18392777",
+   "wikipedia": "Joseph Danielsen",
+   "ballotpedia": "Joseph_Danielsen"
   },
   "joe-odonoghue": {
    "name": "Joe O'Donoghue"
@@ -1331,14 +1459,18 @@
   },
   "john-dimaio": {
    "name": "John DiMaio",
-   "wikidata": "Q6229327"
+   "wikidata": "Q6229327",
+   "wikipedia": "John DiMaio",
+   "ballotpedia": "John_DiMaio"
   },
   "john-e-lanza": {
    "name": "John E. Lanza"
   },
   "john-f-mckeon": {
    "name": "John F. McKeon",
-   "wikidata": "Q6232458"
+   "wikidata": "Q6232458",
+   "wikipedia": "John F. McKeon",
+   "ballotpedia": "John_McKeon"
   },
   "john-gerbasio": {
    "name": "John Gerbasio"
@@ -1346,6 +1478,8 @@
   "john-j-burzichelli": {
    "name": "John J. Burzichelli",
    "wikidata": "Q6240965",
+   "wikipedia": "John Burzichelli",
+   "ballotpedia": "John_Burzichelli",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/John_Burzichelli.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:John_Burzichelli.jpg",
    "photo_credit": "Delaware River Basin Commission",
@@ -1357,14 +1491,17 @@
   },
   "john-v-azzariti-jr": {
    "name": "John V. Azzariti Jr.",
-   "wikidata": "Q124254632"
+   "wikidata": "Q124254632",
+   "wikipedia": "John V. Azzariti"
   },
   "john-w-risley-jr": {
    "name": "John W. Risley Jr."
   },
   "jon-m-bramnick": {
    "name": "Jon M. Bramnick",
-   "wikidata": "Q6270434"
+   "wikidata": "Q6270434",
+   "wikipedia": "Jon Bramnick",
+   "ballotpedia": "Jon_Bramnick"
   },
   "jonathan-chebra": {
    "name": "Jonathan Chebra"
@@ -1380,7 +1517,9 @@
   },
   "joseph-a-lagana": {
    "name": "Joseph A. Lagana",
-   "wikidata": "Q16203012"
+   "wikidata": "Q16203012",
+   "wikipedia": "Joseph Lagana",
+   "ballotpedia": "Joseph_Lagana"
   },
   "joseph-c-bodek": {
    "name": "Joseph C. Bodek"
@@ -1391,6 +1530,8 @@
   "joseph-f-vitale": {
    "name": "Joseph F. Vitale",
    "wikidata": "Q6287620",
+   "wikipedia": "Joe F. Vitale",
+   "ballotpedia": "Joseph_Vitale",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/New_Jersey_Department_of_Corrections%E2%80%99_Enhancing_Veterans_Reentry_Services_ceremonial_signing_Joseph_F._Vitale_%28cropped%29.jpg/960px-New_Jersey_Department_of_Corrections%E2%80%99_Enhancing_Veterans_Reentry_Services_ceremonial_signing_Joseph_F._Vitale_%28cropped%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:New_Jersey_Department_of_Corrections%E2%80%99_Enhancing_Veterans_Reentry_Services_ceremonial_signing_Joseph_F._Vitale_(cropped).jpg",
    "photo_credit": "New Jersey Department of Veterans Affairs",
@@ -1402,6 +1543,8 @@
   "joseph-p-cryan": {
    "name": "Joseph P. Cryan",
    "wikidata": "Q6282358",
+   "wikipedia": "Joseph Cryan",
+   "ballotpedia": "Joseph_Cryan",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Joe_Cryan_%28cropped%29.jpg/960px-Joe_Cryan_%28cropped%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Joe_Cryan_(cropped).jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -1409,7 +1552,9 @@
   },
   "joseph-pennacchio": {
    "name": "Joseph Pennacchio",
-   "wikidata": "Q6286171"
+   "wikidata": "Q6286171",
+   "wikipedia": "Joseph Pennacchio",
+   "ballotpedia": "Joseph_Pennacchio"
   },
   "joseph-pepitone": {
    "name": "Joseph Pepitone"
@@ -1423,6 +1568,8 @@
   "josh-gottheimer": {
    "name": "Josh Gottheimer",
    "wikidata": "Q6288908",
+   "wikipedia": "Josh Gottheimer",
+   "ballotpedia": "Josh_Gottheimer",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Josh_Gottheimer_Photo.jpg/960px-Josh_Gottheimer_Photo.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Josh_Gottheimer_Photo.jpg",
    "photo_credit": "Kristie Boyd; U.S. House Office of Photography",
@@ -1439,21 +1586,31 @@
   },
   "katie-brennan": {
    "name": "Katie Brennan",
-   "wikidata": "Q136913888"
+   "wikidata": "Q136913888",
+   "wikipedia": "Katie Brennan (politician)",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Katie_Brennan_at_No_Kings_Rally%2C_2025_%28cropped%29.jpg/960px-Katie_Brennan_at_No_Kings_Rally%2C_2025_%28cropped%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Katie_Brennan_at_No_Kings_Rally,_2025_(cropped).jpg",
+   "photo_credit": "MustardPizza",
+   "photo_license": "CC0",
+   "photo_license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
   },
   "kenneth-j-graham": {
    "name": "Kenneth J. Graham"
   },
   "kenneth-kopacz": {
-   "name": "Kenneth Kopacz"
+   "name": "Kenneth Kopacz",
+   "wikidata": "Q102490655",
+   "ballotpedia": "Kenneth_Kopacz"
   },
   "kenyatta-stewart": {
    "name": "Kenyatta Stewart",
-   "wikidata": "Q136735541"
+   "wikidata": "Q136735541",
+   "wikipedia": "Kenyatta Stewart"
   },
   "kevin-p-egan": {
    "name": "Kevin P. Egan",
-   "wikidata": "Q124353025"
+   "wikidata": "Q124353025",
+   "wikipedia": "Kevin Egan (politician)"
   },
   "kimberly-palmieri-mouded": {
    "name": "Kimberly Palmieri-Mouded"
@@ -1464,6 +1621,8 @@
   "kristin-m-corrado": {
    "name": "Kristin M. Corrado",
    "wikidata": "Q41750824",
+   "wikipedia": "Kristin Corrado",
+   "ballotpedia": "Kristin_Corrado",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Kristin_Corrado.jpg/960px-Kristin_Corrado.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Kristin_Corrado.jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -1475,6 +1634,8 @@
   "lamonica-mciver": {
    "name": "LaMonica McIver",
    "wikidata": "Q130323710",
+   "wikipedia": "LaMonica McIver",
+   "ballotpedia": "LaMonica_McIver",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Representative_LaMonica_McIver_119th_congress.jpg/960px-Representative_LaMonica_McIver_119th_congress.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Representative_LaMonica_McIver_119th_congress.jpg",
    "photo_credit": "Brian Thorpe",
@@ -1485,11 +1646,13 @@
   },
   "larry-wainstein": {
    "name": "Larry Wainstein",
-   "wikidata": "Q136888293"
+   "wikidata": "Q136888293",
+   "wikipedia": "Larry Wainstein"
   },
   "latham-tiver": {
    "name": "Latham Tiver",
    "wikidata": "Q124257420",
+   "wikipedia": "Latham Tiver",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Burlington_County_Veterans_honored_at_medal_ceremony_Latham_Tiver_%28cropped%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Burlington_County_Veterans_honored_at_medal_ceremony_Latham_Tiver_(cropped).jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -1510,6 +1673,8 @@
   "linda-r-greenstein": {
    "name": "Linda R. Greenstein",
    "wikidata": "Q6551906",
+   "wikipedia": "Linda R. Greenstein",
+   "ballotpedia": "Linda_Greenstein",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Linda_R._Greenstein.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Linda_R._Greenstein.jpg",
    "photo_credit": "slgckgc",
@@ -1518,11 +1683,15 @@
   },
   "linda-s-carter": {
    "name": "Linda S. Carter",
-   "wikidata": "Q55616884"
+   "wikidata": "Q55616884",
+   "wikipedia": "Linda S. Carter",
+   "ballotpedia": "Linda_Carter_(New_Jersey)"
   },
   "lisa-swain": {
    "name": "Lisa Swain",
-   "wikidata": "Q55183417"
+   "wikidata": "Q55183417",
+   "wikipedia": "Lisa Swain",
+   "ballotpedia": "Lisa_Swain"
   },
   "lori-ciesla": {
    "name": "Lori Ciesla"
@@ -1532,7 +1701,9 @@
   },
   "louis-d-greenwald": {
    "name": "Louis D. Greenwald",
-   "wikidata": "Q6687291"
+   "wikidata": "Q6687291",
+   "wikipedia": "Louis Greenwald",
+   "ballotpedia": "Louis_Greenwald"
   },
   "lourdes-m-leon": {
    "name": "Lourdes M. Leon"
@@ -1540,6 +1711,8 @@
   "luanne-m-peterpaul": {
    "name": "Luanne M. Peterpaul",
    "wikidata": "Q123459173",
+   "wikipedia": "Luanne Peterpaul",
+   "ballotpedia": "Luanne_Peterpaul",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Brig._Gen._Mays_meets_with_legislators_%2855166244535%29_%28Luanne_Peterpaul%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Brig._Gen._Mays_meets_with_legislators_(55166244535)_(Luanne_Peterpaul).jpg",
    "photo_credit": "New Jersey National Guard",
@@ -1558,7 +1731,9 @@
   },
   "m-teresa-ruiz": {
    "name": "M. Teresa Ruiz",
-   "wikidata": "Q7702213"
+   "wikidata": "Q7702213",
+   "wikipedia": "Teresa Ruiz (politician)",
+   "ballotpedia": "Teresa_Ruiz_(New_Jersey)"
   },
   "mamta-singh": {
    "name": "Mamta Singh"
@@ -1568,7 +1743,8 @@
   },
   "margie-donlon": {
    "name": "Margie Donlon",
-   "wikidata": "Q123480211"
+   "wikidata": "Q123480211",
+   "wikipedia": "Margie Donlon"
   },
   "maria-camano": {
    "name": "Maria Camano"
@@ -1582,6 +1758,7 @@
   "marisa-sweeney": {
    "name": "Marisa Sweeney",
    "wikidata": "Q136720544",
+   "wikipedia": "Marisa Sweeney",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Marisa_Sweeney_Headshot.png",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Marisa_Sweeney_Headshot.png",
    "photo_credit": "JerseyThroughandThrough",
@@ -1617,7 +1794,8 @@
   },
   "maureen-rowan": {
    "name": "Maureen Rowan",
-   "wikidata": "Q136800656"
+   "wikidata": "Q136800656",
+   "wikipedia": "Maureen Rowan"
   },
   "medinah-muhammad": {
    "name": "Medinah Muhammad"
@@ -1625,6 +1803,7 @@
   "melinda-kane": {
    "name": "Melinda Kane",
    "wikidata": "Q132156574",
+   "wikipedia": "Melinda Kane",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/%2804-13-2023%29_Melinda_Kane.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:(04-13-2023)_Melinda_Kane.jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -1647,11 +1826,13 @@
    "name": "Michael G. Mastronardy"
   },
   "michael-gonnelli": {
-   "name": "Michael Gonnelli"
+   "name": "Michael Gonnelli",
+   "wikidata": "Q131604289"
   },
   "michael-inganamort": {
    "name": "Michael Inganamort",
    "wikidata": "Q124252654",
+   "wikipedia": "Mike Inganamort",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/%2811-18-2024%29_Asm_Mike_Inganamort_%28cropped%29.jpg/960px-%2811-18-2024%29_Asm_Mike_Inganamort_%28cropped%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:(11-18-2024)_Asm_Mike_Inganamort_(cropped).jpg",
    "photo_credit": "Alex Cadavid, U.S. Air National Guard",
@@ -1660,6 +1841,8 @@
   "michael-l-testa-jr": {
    "name": "Michael L. Testa Jr.",
    "wikidata": "Q73807624",
+   "wikipedia": "Mike Testa",
+   "ballotpedia": "Mike_Testa_Jr.",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Michael_L._Testa_Jr.jpg/960px-Michael_L._Testa_Jr.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Michael_L._Testa_Jr.jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -1682,7 +1865,8 @@
   },
   "michael-venezia": {
    "name": "Michael Venezia",
-   "wikidata": "Q124286102"
+   "wikidata": "Q124286102",
+   "wikipedia": "Michael Venezia (politician)"
   },
   "michele-s-delisfort": {
    "name": "Michèle S. Delisfort"
@@ -1690,6 +1874,8 @@
   "mikie-sherrill": {
    "name": "Mikie Sherrill",
    "wikidata": "Q47087146",
+   "wikipedia": "Mikie Sherrill",
+   "ballotpedia": "Mikie_Sherrill",
    "photo_url": "https://www.nj.gov/governor/library/official/GovSherrill_hr.jpg",
    "photo_source": "https://www.nj.gov/governor/news/presskits/",
    "photo_credit": "Office of the Governor",
@@ -1702,6 +1888,7 @@
   "mitchelle-drulis": {
    "name": "Mitchelle Drulis",
    "wikidata": "Q124225151",
+   "wikipedia": "Mitchelle Drulis",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/NJDOMVA_Mitchelle_Drulis_%28cropped%29.jpg/960px-NJDOMVA_Mitchelle_Drulis_%28cropped%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:NJDOMVA_Mitchelle_Drulis_(cropped).jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -1716,6 +1903,8 @@
   "nellie-pou": {
    "name": "Nellie Pou",
    "wikidata": "Q6990132",
+   "wikipedia": "Nellie Pou",
+   "ballotpedia": "Nellie_Pou",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Representative_Nellie_Pou_Official_Portrait.jpg/960px-Representative_Nellie_Pou_Official_Portrait.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Representative_Nellie_Pou_Official_Portrait.jpg",
    "photo_credit": "Ike Hayman, House Creative Services",
@@ -1726,7 +1915,9 @@
   },
   "nicholas-p-scutari": {
    "name": "Nicholas P. Scutari",
-   "wikidata": "Q7026187"
+   "wikidata": "Q7026187",
+   "wikipedia": "Nicholas Scutari",
+   "ballotpedia": "Nicholas_Scutari"
   },
   "nick-sacco-jr": {
    "name": "Nick Sacco Jr."
@@ -1737,6 +1928,8 @@
   "nilsa-i-cruz-perez": {
    "name": "Nilsa I. Cruz-Perez",
    "wikidata": "Q7037445",
+   "wikipedia": "Nilsa Cruz-Perez",
+   "ballotpedia": "Nilsa_Cruz-Perez",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/2/28/%2804-13-2023%29_Nilsa_Cruz-Perez.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:(04-13-2023)_Nilsa_Cruz-Perez.jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -1757,6 +1950,7 @@
   "owen-henry": {
    "name": "Owen Henry",
    "wikidata": "Q124485031",
+   "wikipedia": "Owen Henry",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Senator_Owen_Henry_%28cropped%29.jpg/960px-Senator_Owen_Henry_%28cropped%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Senator_Owen_Henry_(cropped).jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -1768,6 +1962,8 @@
   "parker-space": {
    "name": "Parker Space",
    "wikidata": "Q16201358",
+   "wikipedia": "Parker Space",
+   "ballotpedia": "Parker_Space",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/ESGR_recognizes_N.J._Assembly_Speaker_-_Parker_Space.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:ESGR_recognizes_N.J._Assembly_Speaker_-_Parker_Space.jpg",
    "photo_credit": "Mark C. Olsen, New Jersey National Guard",
@@ -1779,6 +1975,8 @@
   "patrick-j-diegnan-jr": {
    "name": "Patrick J. Diegnan Jr.",
    "wikidata": "Q7146796",
+   "wikipedia": "Patrick J. Diegnan",
+   "ballotpedia": "Patrick_Diegnan_Jr.",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Patrick_Diegnan_%28cropped%29.jpg/960px-Patrick_Diegnan_%28cropped%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Patrick_Diegnan_(cropped).jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -1790,6 +1988,8 @@
   "paul-a-sarlo": {
    "name": "Paul A. Sarlo",
    "wikidata": "Q7153437",
+   "wikipedia": "Paul Sarlo",
+   "ballotpedia": "Paul_Sarlo",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/0/07/%2805-08-2025%29_Paul_Sarlo.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:(05-08-2025)_Paul_Sarlo.jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -1797,11 +1997,14 @@
   },
   "paul-d-moriarty": {
    "name": "Paul D. Moriarty",
-   "wikidata": "Q7152604"
+   "wikidata": "Q7152604",
+   "wikipedia": "Paul D. Moriarty",
+   "ballotpedia": "Paul_Moriarty_(New_Jersey)"
   },
   "paul-kanitra": {
    "name": "Paul Kanitra",
-   "wikidata": "Q124288617"
+   "wikidata": "Q124288617",
+   "wikipedia": "Paul Kanitra"
   },
   "paul-m-collier": {
    "name": "Paul M. Collier"
@@ -1824,6 +2027,8 @@
   "raj-mukherji": {
    "name": "Raj Mukherji",
    "wikidata": "Q7285326",
+   "wikipedia": "Raj Mukherji",
+   "ballotpedia": "Raj_Mukherji",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Ceremonial_check_presentation_at_Jersey_City_Armory_Raj_Mukherji_%28cropped%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Ceremonial_check_presentation_at_Jersey_City_Armory_Raj_Mukherji_(cropped).jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -1835,6 +2040,7 @@
   "ravi-s-bhalla": {
    "name": "Ravi S. Bhalla",
    "wikidata": "Q42839309",
+   "wikipedia": "Ravinder Bhalla",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/12.19.17RaviBhallaByLuigiNovi1.jpg/960px-12.19.17RaviBhallaByLuigiNovi1.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:12.19.17RaviBhallaByLuigiNovi1.jpg",
    "photo_credit": "Luigi Novi",
@@ -1850,6 +2056,8 @@
   "rebecca-bennett": {
    "name": "Rebecca Bennett",
    "wikidata": "Q141373045",
+   "wikipedia": "Rebecca Bennett (politician)",
+   "ballotpedia": "Rebecca_Bennett_(New_Jersey)",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Rebecca_Bennett_and_Andy_Kim_Nov_2026_%28cropped1%29.jpeg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Rebecca_Bennett_and_Andy_Kim_Nov_2026_(cropped1).jpeg",
    "photo_credit": "Office of Senator Andy Kim",
@@ -1861,6 +2069,7 @@
   "renee-c-burgess": {
    "name": "Renee C. Burgess",
    "wikidata": "Q114303516",
+   "wikipedia": "Renee Burgess",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/%2805-08-2025%29_Renee_Burgess.jpg/960px-%2805-08-2025%29_Renee_Burgess.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:(05-08-2025)_Renee_Burgess.jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -1870,7 +2079,8 @@
    "name": "Richard Delafuente"
   },
   "richard-f-turner": {
-   "name": "Richard F. Turner"
+   "name": "Richard F. Turner",
+   "wikidata": "Q131681375"
   },
   "richard-healey": {
    "name": "Richard Healey"
@@ -1881,6 +2091,8 @@
   "rob-menendez": {
    "name": "Rob Menendez",
    "wikidata": "Q115137457",
+   "wikipedia": "Rob Menendez",
+   "ballotpedia": "Rob_Menendez_(New_Jersey)",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/3/31/Rep._Rob_Menendez_Jr._-_118th_Congress.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Rep._Rob_Menendez_Jr._-_118th_Congress.jpg",
    "photo_credit": "U.S. House of Representatives",
@@ -1895,6 +2107,8 @@
   "robert-auth": {
    "name": "Robert Auth",
    "wikidata": "Q16146785",
+   "wikipedia": "Robert Auth",
+   "ballotpedia": "Robert_Auth",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Robert_Auth_by_Gage_Skidmore.jpg/960px-Robert_Auth_by_Gage_Skidmore.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Robert_Auth_by_Gage_Skidmore.jpg",
    "photo_credit": "Gage Skidmore",
@@ -1913,6 +2127,8 @@
   "robert-d-clifton": {
    "name": "Robert D. Clifton",
    "wikidata": "Q7343297",
+   "wikipedia": "Robert D. Clifton",
+   "ballotpedia": "Robert_Clifton",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/%2809-25-2017%29_Robert_Clifton.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:(09-25-2017)_Robert_Clifton.jpg",
    "photo_credit": "Sherwood T. Goodenough, U.S. Army National Guard",
@@ -1921,6 +2137,8 @@
   "robert-j-karabinchak": {
    "name": "Robert J. Karabinchak",
    "wikidata": "Q25999484",
+   "wikipedia": "Robert Karabinchak",
+   "ballotpedia": "Robert_Karabinchak",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/2025_NJ_Veterans_Memorial_Home_Menlo_Park_Volunteer_Appreciation_Luncheon_-_Robert_Karabinchak_%28cropped%29.jpg/960px-2025_NJ_Veterans_Memorial_Home_Menlo_Park_Volunteer_Appreciation_Luncheon_-_Robert_Karabinchak_%28cropped%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:2025_NJ_Veterans_Memorial_Home_Menlo_Park_Volunteer_Appreciation_Luncheon_-_Robert_Karabinchak_(cropped).jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -1937,7 +2155,9 @@
   },
   "robert-w-singer": {
    "name": "Robert W. Singer",
-   "wikidata": "Q7349815"
+   "wikidata": "Q7349815",
+   "wikipedia": "Robert Singer (American politician)",
+   "ballotpedia": "Robert_Singer"
   },
   "rodney-devore": {
    "name": "Rodney DeVore"
@@ -1960,6 +2180,7 @@
   "rosaura-bagolie": {
    "name": "Rosaura \"Rosy\" Bagolie",
    "wikidata": "Q124228428",
+   "wikipedia": "Rosy Bagolie",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/NJDOMVA_Rosy_Bagolie_%28cropped%29.jpg/960px-NJDOMVA_Rosy_Bagolie_%28cropped%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:NJDOMVA_Rosy_Bagolie_(cropped).jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -1974,13 +2195,17 @@
   "roy-freiman": {
    "name": "Roy Freiman",
    "wikidata": "Q47451034",
+   "wikipedia": "Roy Freiman",
+   "ballotpedia": "Roy_Freiman",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Roy_Freiman_%28cropped%29.jpg/960px-New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Roy_Freiman_%28cropped%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Roy_Freiman_(cropped).jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
    "photo_license": "public domain"
   },
   "ruben-ramos-jr": {
-   "name": "Ruben Ramos Jr."
+   "name": "Ruben Ramos Jr.",
+   "wikidata": "Q7375976",
+   "wikipedia": "Ruben Ramos (politician)"
   },
   "sam-shmuel-ellenbogen": {
    "name": "Sam (Shmuel) Ellenbogen"
@@ -2002,11 +2227,15 @@
   },
   "sean-t-kean": {
    "name": "Sean T. Kean",
-   "wikidata": "Q7441471"
+   "wikidata": "Q7441471",
+   "wikipedia": "Sean T. Kean",
+   "ballotpedia": "Sean_Kean"
   },
   "shama-a-haider": {
    "name": "Shama A. Haider",
    "wikidata": "Q109454121",
+   "wikipedia": "Shama Haider",
+   "ballotpedia": "Shama_Haider",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/NJDOMVA_Shama_Haider_%28cropped%29.jpg/960px-NJDOMVA_Shama_Haider_%28cropped%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:NJDOMVA_Shama_Haider_(cropped).jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -2017,7 +2246,9 @@
   },
   "shanique-speight": {
    "name": "Shanique Speight",
-   "wikidata": "Q47451446"
+   "wikidata": "Q47451446",
+   "wikipedia": "Shanique Speight",
+   "ballotpedia": "Shanique_Speight"
   },
   "shanti-narra": {
    "name": "Shanti Narra"
@@ -2034,11 +2265,14 @@
   },
   "shirley-k-turner": {
    "name": "Shirley K. Turner",
-   "wikidata": "Q7498870"
+   "wikidata": "Q7498870",
+   "wikipedia": "Shirley Turner",
+   "ballotpedia": "Shirley_Turner"
   },
   "shirley-u-emehelu": {
    "name": "Shirley U. Emehelu",
    "wikidata": "Q141591320",
+   "wikipedia": "Shirley Emehelu",
    "photo_url": "https://www.nj.gov/governor/library/official/ltGov_SEmehelu_300.jpg",
    "photo_source": "https://www.nj.gov/governor/news/presskits/",
    "photo_credit": "Office of the Governor",
@@ -2059,7 +2293,9 @@
   },
   "sterley-s-stanley": {
    "name": "Sterley S. Stanley",
-   "wikidata": "Q106705009"
+   "wikidata": "Q106705009",
+   "wikipedia": "Sterley Stanley",
+   "ballotpedia": "Sterley_Stanley"
   },
   "steve-firestone": {
    "name": "Steve Firestone"
@@ -2082,6 +2318,7 @@
   "tennille-r-mccoy": {
    "name": "Tennille R. McCoy",
    "wikidata": "Q124225195",
+   "wikipedia": "Tennille McCoy",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/NJ_Assemblymember_Tennille_McCoy_2024_%28cropped%29.jpg/960px-NJ_Assemblymember_Tennille_McCoy_2024_%28cropped%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:NJ_Assemblymember_Tennille_McCoy_2024_(cropped).jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -2102,6 +2339,8 @@
   "thomas-h-kean-jr": {
    "name": "Thomas H. Kean Jr.",
    "wikidata": "Q7791445",
+   "wikipedia": "Thomas Kean Jr.",
+   "ballotpedia": "Thomas_Kean_Jr.",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Rep._Tom_Kean_official_photo%2C_118th_Congress_%28cropped%29.jpg/960px-Rep._Tom_Kean_official_photo%2C_118th_Congress_%28cropped%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Rep._Tom_Kean_official_photo,_118th_Congress_(cropped).jpg",
    "photo_credit": "Office of Congressman Tom Kean",
@@ -2120,17 +2359,27 @@
    "name": "Tiffanie Fisher"
   },
   "tom-pullion": {
-   "name": "Tom Pullion"
+   "name": "Tom Pullion",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/211111-Z-AL508-1179_%2851673491588%29.jpg/960px-211111-Z-AL508-1179_%2851673491588%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:211111-Z-AL508-1179_(51673491588).jpg",
+   "photo_credit": "Mark C. Olsen, New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "tommy-gillen": {
    "name": "Tommy Gillen"
   },
   "tracy-silna-zur": {
-   "name": "Tracy Silna Zur"
+   "name": "Tracy Silna Zur",
+   "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Tracy_Silna_Zur_%2851672445692%29_%281%29.jpg/960px-Tracy_Silna_Zur_%2851672445692%29_%281%29.jpg",
+   "photo_source": "https://commons.wikimedia.org/wiki/File:Tracy_Silna_Zur_(51672445692)_(1).jpg",
+   "photo_credit": "Mark C. Olsen, New Jersey Department of Military and Veterans Affairs",
+   "photo_license": "public domain"
   },
   "troy-singleton": {
    "name": "Troy Singleton",
    "wikidata": "Q7846954",
+   "wikipedia": "Troy Singleton",
+   "ballotpedia": "Troy_Singleton",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Troy_Singleton.jpg/960px-Troy_Singleton.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Troy_Singleton.jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -2144,18 +2393,24 @@
   },
   "verlina-reynolds-jackson": {
    "name": "Verlina Reynolds-Jackson",
-   "wikidata": "Q48444389"
+   "wikidata": "Q48444389",
+   "wikipedia": "Verlina Reynolds-Jackson",
+   "ballotpedia": "Verlina_Reynolds-Jackson"
   },
   "victor-m-barrera": {
    "name": "Victor M. Barrera"
   },
   "victoria-a-flynn": {
    "name": "Victoria A. Flynn",
-   "wikidata": "Q109649143"
+   "wikidata": "Q109649143",
+   "wikipedia": "Vicky Flynn",
+   "ballotpedia": "Victoria_Flynn"
   },
   "vin-gopal": {
    "name": "Vin Gopal",
    "wikidata": "Q43906368",
+   "wikipedia": "Vin Gopal",
+   "ballotpedia": "Vin_Gopal",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Vin_Gopal.jpg/960px-Vin_Gopal.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Vin_Gopal.jpg",
    "photo_credit": "Mackintoshw",
@@ -2164,11 +2419,14 @@
   },
   "vincent-j-polistina": {
    "name": "Vincent J. Polistina",
-   "wikidata": "Q7931862"
+   "wikidata": "Q7931862",
+   "wikipedia": "Vincent J. Polistina",
+   "ballotpedia": "Vincent_Polistina"
   },
   "vincent-m-kearney": {
    "name": "Vincent M. \"Vinnie\" Kearney",
-   "wikidata": "Q136721410"
+   "wikidata": "Q136721410",
+   "wikipedia": "Vincent Kearney (politician)"
   },
   "virgil-c-taylor": {
    "name": "Virgil C. \"Cordy\" Taylor"
@@ -2179,6 +2437,8 @@
   "wayne-p-deangelo": {
    "name": "Wayne P. DeAngelo",
    "wikidata": "Q7976176",
+   "wikipedia": "Wayne DeAngelo",
+   "ballotpedia": "Wayne_DeAngelo",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/NJ_Assemblymember_Wayne_DeAngelo_2024_%28cropped%29.jpg/960px-NJ_Assemblymember_Wayne_DeAngelo_2024_%28cropped%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:NJ_Assemblymember_Wayne_DeAngelo_2024_(cropped).jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -2195,11 +2455,15 @@
   },
   "william-b-sampson-iv": {
    "name": "William B. Sampson IV",
-   "wikidata": "Q110552309"
+   "wikidata": "Q110552309",
+   "wikipedia": "William Sampson (politician)",
+   "ballotpedia": "William_Sampson"
   },
   "william-f-moen-jr": {
    "name": "William F. Moen Jr.",
    "wikidata": "Q82094298",
+   "wikipedia": "Bill Moen",
+   "ballotpedia": "William_Moen_Jr.",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Bill_Moen_%28cropped%29.jpg/960px-New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Bill_Moen_%28cropped%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:New_Jersey_Department_of_Military_and_Veteran_Affairs_Legislative_Meet_and_Greet_Bill_Moen_(cropped).jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -2217,6 +2481,8 @@
   "william-w-spearman": {
    "name": "William W. Spearman",
    "wikidata": "Q55356944",
+   "wikipedia": "William Spearman",
+   "ballotpedia": "William_Spearman",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/William_Spearman.jpg/960px-William_Spearman.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:William_Spearman.jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -2234,6 +2500,8 @@
   "yvonne-lopez": {
    "name": "Yvonne Lopez",
    "wikidata": "Q47211524",
+   "wikipedia": "Yvonne Lopez",
+   "ballotpedia": "Yvonne_Lopez",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Yvonne_Lopez_%28cropped%29.jpg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:Yvonne_Lopez_(cropped).jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
@@ -2245,6 +2513,7 @@
   "zack-mullock": {
    "name": "Zack Mullock",
    "wikidata": "Q131752057",
+   "wikipedia": "Zack Mullock",
    "photo_url": "https://upload.wikimedia.org/wikipedia/commons/4/4c/New_Jersey_House_Democrats_Nov_2026_%28Mullock-cropped%29.jpeg",
    "photo_source": "https://commons.wikimedia.org/wiki/File:New_Jersey_House_Democrats_Nov_2026_(Mullock-cropped).jpeg",
    "photo_credit": "Office of Congresswoman Nellie Pou",

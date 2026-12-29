@@ -25,6 +25,7 @@ from datetime import date
 from functools import partial
 from os.path import commonpath
 from pathlib import Path
+from urllib.parse import quote
 
 import yaml
 
@@ -193,6 +194,8 @@ def snapshot(state: str, repo: Path, ref: str = "HEAD") -> Path:
             "name": p.name,
             "last_name": p.last_name,
             "wikidata": p.wikidata,
+            "wikipedia": p.wikipedia,
+            "ballotpedia": p.ballotpedia,
             "photo_url": p.photo_url,
             "photo_source": p.photo_source,
             "photo_credit": p.photo_credit,
@@ -216,6 +219,11 @@ def snapshot(state: str, repo: Path, ref: str = "HEAD") -> Path:
 
 # Census GEOIDs: legislative districts are state + 3 digits, congressional + 2.
 DISTRICT_DIGITS = {"ld": 3, "cd": 2}
+
+
+def uri_component(s: str) -> str:
+    """JavaScript's `encodeURIComponent`, so links match the electeds API's `wikipedia_url` / `ballotpedia_url`."""
+    return quote(s, safe="!'()*")
 
 
 def place_key(area_id: str) -> str:
@@ -269,6 +277,10 @@ def people_index(snap: dict, juris: dict) -> dict[str, dict]:
             p["party"] = t["party"]
         if src.get("last_name"):
             p["lastName"] = src["last_name"]
+        if src.get("wikipedia"):
+            p["wikipedia"] = f"https://en.wikipedia.org/wiki/{uri_component(src['wikipedia'].replace(' ', '_'))}"
+        if src.get("ballotpedia"):
+            p["ballotpedia"] = f"https://ballotpedia.org/{uri_component(src['ballotpedia'])}"
         if src.get("photo_url"):
             # The electeds site's cropped copy, which it serves for this; `source` has the original.
             p["photo"] = {
@@ -299,6 +311,7 @@ def build(state: str, out_dir: Path) -> Path:
             err(f"{portraits.path(state).name}: {pid} isn't in the snapshot; skipped")
             continue
         if "photo" in people[pid]:
+            err(f"{portraits.path(state).name}: {pid} has an openly licensed photo in electeds now; drop their portrait")
             continue
         if not (portraits.PHOTOS / f"{pid}.jpg").exists():
             raise FileNotFoundError(f"{pid}: no crop; run `cdf portraits` (or `dvx pull`)")
