@@ -161,7 +161,7 @@ export function GeoOmnibar() {
       const roles = sortRoles(p.roles)
       const r = roles[0]
       const former = roleStatus(r) === 'past' ? 'former ' : ''
-      const where = jf?.juris[r.juris] ? jurisTitle(jf.juris, r.juris) : ''
+      const where = r.area ?? (jf?.juris[r.juris] ? jurisTitle(jf.juris, r.juris) : '')
       return {
         id: `person:${slug}`,
         label: p.name,

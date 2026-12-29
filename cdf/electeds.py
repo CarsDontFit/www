@@ -21,7 +21,7 @@ import re
 import subprocess
 import sys
 from collections import Counter
-from datetime import date, timedelta
+from datetime import date
 from functools import partial
 from os.path import commonpath
 from pathlib import Path
@@ -49,10 +49,6 @@ OFFICES = {
 }
 # Portraits cropped to a person's face (about 320×400), served by the electeds site with CORS.
 HEADSHOTS = "https://electeds.hccs.dev/photos"
-
-# People out of office longer than this (former members of Congress back to 1973, say) aren't in the index;
-# earlier terms of those still in office show on their pages.
-RECENT = timedelta(days=365)
 
 ROLE_TITLES = {"director": "Director", "deputy_director": "Deputy Director", "mayor": "Mayor", "deputy_mayor": "Deputy Mayor"}
 
@@ -288,15 +284,13 @@ def runs(terms: list[dict]) -> list[tuple[dict, list[dict]]]:
 
 
 def people_index(snap: dict, juris: dict) -> dict[str, dict]:
-    """The snapshot's people in office now, recently or soon, by id, each with a role per term. Earlier-map terms
+    """The snapshot's people, current, upcoming and former, by id, each with a role per term. Earlier-map terms
     join the role they continue into, or are one role per unbroken run."""
     today = str(date.today())
-    recent = str(date.today() - RECENT)
-    keep = {t["person"] for t in snap["terms"] if t.get("end", "9999") > recent}
     # Each person's party in their latest term with one (Van Drew's switch, say).
     party = {t["person"]: t["party"] for t in sorted(snap["terms"], key=lambda t: t.get("start") or "") if t.get("party")}
     people: dict[str, dict] = {}
-    for t, run in runs([t for t in snap["terms"] if t["person"] in keep]):
+    for t, run in runs(snap["terms"]):
         home = place_key(t["jurisdiction"])
         # Earlier maps' districts have no outline here: their roles map to the whole state.
         key = home if past_map(t["area"]) else place_key(t["area"])

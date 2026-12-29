@@ -280,11 +280,12 @@ export function fmtDate(ymd: string): string {
 /** The official's primary role, its jurisdiction, and the card text. */
 export function personCard(jf: JurisFile, p: Person, today = new Date()): { key: string; text: CardText } {
     const role = sortRoles(p.roles)[0]
-    const where = jf.juris[role.juris] ? jurisTitle(jf.juris, role.juris) : ''
+    const where = role.area ?? (jf.juris[role.juris] ? jurisTitle(jf.juris, role.juris) : '')
     const status = roleStatus(role, today.toISOString().slice(0, 10))
     const party = p.party ? ` (${p.party})` : ''
     const subtitle = [roleLabel(role), where].filter(Boolean).join(' · ') + party
         + (status === 'upcoming' && role.since ? ` · takes office ${fmtDate(role.since)}` : '')
+        + (status === 'past' && role.since && role.until ? ` · ${role.since.slice(0, 4)}–${role.until.slice(0, 4)}` : '')
     const started = status === 'current' && role.since ? role.since : undefined
     return {
         key: role.juris,

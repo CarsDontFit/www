@@ -155,9 +155,9 @@ export function SeatList({ seats, showJuris, juris }: { seats: Seat[]; showJuris
           <Link href={`/e/${slug}`} className="seat-name">{person.name}</Link>
           <PartyTag party={person.party} />
           <span className="seat-role">{roleLabel(role)}</span>
-          {showJuris && juris?.[role.juris] && (
-            <Link href={juris[role.juris].path} className="seat-juris">{jurisTitle(juris, role.juris)}</Link>
-          )}
+          {showJuris && (role.area
+            ? <span className="seat-juris">{role.area}</span>
+            : juris?.[role.juris] && <Link href={juris[role.juris].path} className="seat-juris">{jurisTitle(juris, role.juris)}</Link>)}
           <TermNote slug={slug} role={role} />
         </li>
       ))}

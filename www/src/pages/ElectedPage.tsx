@@ -146,7 +146,9 @@ function ElectedView({ slug, person, jf, el }: { slug: string; person: Person; j
   const shown = matchPreset(range, presets)
   const approx = j.tracts ? `apportioned from ${j.tracts} tracts by 2020 housing units` : undefined
   const status = roleStatus(primary)
-  useDocTitle(`${person.name}: ${roleLabel(primary)} · ${jurisTitle(juris, primary.juris)}`)
+  // A district on an earlier map has no outline here: its role maps to the state, and so do the figures.
+  const statewide = primary.area !== undefined
+  useDocTitle(`${person.name}: ${roleLabel(primary)} · ${primary.area ?? jurisTitle(juris, primary.juris)}`)
   const [layout, setLayout] = usePageLayout()
   const district = kind === 'ld' || kind === 'cd'
   const map = <FocusMap jkey={primary.juris} jf={jf} />
@@ -190,7 +192,9 @@ function ElectedView({ slug, person, jf, el }: { slug: string; person: Person; j
         <div className="counters">
           <div className="counters-head">
             <strong>
-              What {person.name}’s {status === 'upcoming' ? 'future ' : ''}constituents
+              What {statewide
+                ? `${jurisTitle(juris, primary.juris)} residents`
+                : `${person.name}’s ${status === 'upcoming' ? 'future ' : ''}constituents`}
               {range.effectiveUntil && range.effectiveUntil <= today ? ' spent' : ' have spent'} on cars
               {shown?.phrase ?? (range.effectiveUntil
                 ? ` from ${fmtDate(range.effectiveSince)} to ${fmtDate(range.effectiveUntil)}`
@@ -200,6 +204,9 @@ function ElectedView({ slug, person, jf, el }: { slug: string; person: Person; j
           </div>
           {status === 'upcoming' && primary.since && (
             <div className="muted">{person.name} takes office {fmtDate(primary.since)}.</div>
+          )}
+          {statewide && (
+            <div className="muted">Districts on earlier maps aren’t outlined here, so these figures are all of {jurisTitle(juris, primary.juris)}’s.</div>
           )}
           {status === 'current' && !primary.since && (
             <div className="muted">{person.name}’s start date isn’t recorded yet.</div>

@@ -185,5 +185,7 @@ export function jurisCrumb(juris: Record<string, Juris>, key: string): string {
 export function sortRoles(roles: Role[]): Role[] {
   const order = { current: 0, upcoming: 1, past: 2 } as const
   return [...roles].sort((a, b) =>
-    order[roleStatus(a)] - order[roleStatus(b)] || roleRank(a) - roleRank(b))
+    order[roleStatus(a)] - order[roleStatus(b)] || roleRank(a) - roleRank(b)
+    // Of one office held twice (Lautenberg's two Senate stints), the later first.
+    || (b.until ?? '9999').localeCompare(a.until ?? '9999'))
 }
