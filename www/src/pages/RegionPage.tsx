@@ -125,8 +125,8 @@ function RegionView({ jkey, jf, el }: { jkey: string; jf: JurisFile; el: Elected
         </div>
       ))}
       <p className="muted coverage">
-        Coverage so far: Congress, the governor and the state legislature; county commissioners, executives and
-        sheriffs statewide; mayors and councils in Hudson County only. <Link href="/sources">Sources</Link>.
+        Coverage so far: Congress, the governor and the state legislature; county commissioners, executives, sheriffs,
+        clerks and surrogates statewide; mayors and councils in Hudson County only. Appointed officials aren’t listed. <Link href="/sources">Sources</Link>.
       </p>
     </section>
   )

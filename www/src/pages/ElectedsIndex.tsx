@@ -77,8 +77,8 @@ export default function ElectedsIndex() {
         <h2>New Jersey elected officials</h2>
         <div className="page-sub">
           {index.nCurrent} people, as of {fmtDate(el.asOf)}. Congress, the governor and the state
-          legislature; county commissioners, executives and sheriffs in all 21 counties; mayors and councils in Hudson
-          County so far. Includes people elected Nov 3, 2026 who haven't taken office yet. <Link href="/sources">Sources</Link>.
+          legislature; county commissioners, executives, sheriffs, clerks and surrogates in all 21 counties (and Essex’s
+          and Hudson’s registers of deeds); mayors and councils in Hudson County so far. Appointed officials aren’t listed. Includes people elected Nov 3, 2026 who haven't taken office yet. <Link href="/sources">Sources</Link>.
         </div>
       </section>
       {index.current.map(([g, seats]) => {

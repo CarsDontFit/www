@@ -120,7 +120,8 @@ export const KIND_LABEL: Record<JurisKind, string> = {
 /** Display order of offices, broadest first. */
 const OFFICE_RANK = [
   'U.S. Senator', 'U.S. Representative', 'Governor', 'Lieutenant Governor', 'State Senator', 'Assembly Member',
-  'County Executive', 'County Commissioner', 'Sheriff', 'Mayor', 'Municipal Commissioner', 'Council Member',
+  'County Executive', 'County Commissioner', 'Sheriff', 'County Clerk', 'Surrogate', 'Register of Deeds',
+  'Mayor', 'Municipal Commissioner', 'Council Member',
 ]
 
 export function officeRank(office: string): number {

@@ -43,10 +43,16 @@ OFFICES = {
     "county_commissioner": "County Commissioner",
     "county_executive": "County Executive",
     "sheriff": "Sheriff",
+    "county_clerk": "County Clerk",
+    "county_surrogate": "Surrogate",
+    "county_register": "Register of Deeds",
     "mayor": "Mayor",
     "municipal_commission": "Municipal Commissioner",
     "municipal_council": "Council Member",
 }
+# Appointed, not elected: no constituents to tally for. Any other office not in `OFFICES` is an error, so a new
+# one in electeds gets a decision.
+APPOINTED = {"attorney_general", "state_cabinet", "county_prosecutor", "authority_board", "authority_executive"}
 # Portraits cropped to a person's face (about 320×400), served by the electeds site with CORS.
 HEADSHOTS = "https://electeds.hccs.dev/photos"
 
@@ -290,7 +296,7 @@ def people_index(snap: dict, juris: dict) -> dict[str, dict]:
     # Each person's party in their latest term with one (Van Drew's switch, say).
     party = {t["person"]: t["party"] for t in sorted(snap["terms"], key=lambda t: t.get("start") or "") if t.get("party")}
     people: dict[str, dict] = {}
-    for t, run in runs(snap["terms"]):
+    for t, run in runs([t for t in snap["terms"] if t["office"] not in APPOINTED]):
         home = place_key(t["jurisdiction"])
         # Earlier maps' districts have no outline here: their roles map to the whole state.
         key = home if past_map(t["area"]) else place_key(t["area"])

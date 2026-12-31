@@ -1,13 +1,17 @@
 {
  "repo": "https://github.com/hudcostreets/electeds",
- "sha": "d97c4b9944bb751a73ef9af49752357b5fb776dd",
- "committed": "2026-12-28",
+ "sha": "ac4a7724ed0dc324c47009edc52540d218eca1ec",
+ "committed": "2026-12-30",
  "files": {
   "34": {
    "path": "data/34",
    "name": "New Jersey",
    "as_of": "2026-12-20",
    "sources": [
+    "https://www.njtransit.com/board",
+    "https://www.njtransit.com/history-structure",
+    "https://www.njleg.state.nj.us/senate-nominations",
+    "https://www.njta.gov/about/leadership/",
     "https://github.com/unitedstates/congress-legislators",
     "https://www.nj.gov/state/elections/election-information-2026.shtml",
     "https://www.njleg.state.nj.us/legislative-roster",
@@ -294,8 +298,10 @@
   "3401777930": {
    "path": "data/34/munis/3401777930-weehawken.yml",
    "name": "Weehawken",
-   "as_of": "2026-12-19",
+   "as_of": "2026-12-29",
    "sources": [
+    "https://www.weehawken-nj.us/government/mayor-and-council",
+    "https://www.weehawken-nj.us/departments/township-clerk",
     "https://hudsontv.com/weehawken-holds-inauguration-ceremony/",
     "https://hudsontv.com/only-one-contested-race-in-may-12th-weehawken-municipal-election/",
     "https://newjerseyglobe.com/campaigns/turner-wins-again-in-weehawken-morales-jennings-snags-2nd-ward-seat/",
@@ -476,6 +482,12 @@
   }
  },
  "people": {
+  "aaron-binder": {
+   "name": "Aaron Binder"
+  },
+  "aaron-j-creuz": {
+   "name": "Aaron J. Creuz"
+  },
   "abdur-r-yasin": {
    "name": "Abdur R. Yasin"
   },
@@ -569,6 +581,9 @@
   "almar-dyer": {
    "name": "Almar \"Al\" Dyer"
   },
+  "alturrick-kenney": {
+   "name": "Alturrick Kenney"
+  },
   "amir-jones": {
    "name": "Amir Jones"
   },
@@ -590,6 +605,9 @@
    "photo_source": "https://commons.wikimedia.org/wiki/File:NJDOMVA_Andrea_Katz_(cropped).jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
    "photo_license": "public domain"
+  },
+  "andrew-b-johns": {
+   "name": "Andrew B. Johns"
   },
   "andrew-bulakowski": {
    "name": "Andrew Bulakowski"
@@ -633,6 +651,9 @@
    "photo_credit": "Shawn Morris, U.S. Army",
    "photo_license": "public domain"
   },
+  "ann-f-grossi": {
+   "name": "Ann F. Grossi"
+  },
   "annette-quijano": {
    "name": "Annette Quijano",
    "wikidata": "Q4769112",
@@ -656,6 +677,9 @@
   "anthony-cureton": {
    "name": "Anthony Cureton"
   },
+  "anthony-l-cherry": {
+   "name": "Anthony L. Cherry"
+  },
   "anthony-l-romano": {
    "name": "Anthony L. Romano",
    "wikidata": "Q102494898",
@@ -670,6 +694,9 @@
    "photo_source": "https://commons.wikimedia.org/wiki/File:Veterdans_Day_2025_Anthony_M._Bucco_(cropped).jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
    "photo_license": "public domain"
+  },
+  "anthony-n-abrantes": {
+   "name": "Anthony N. Abrantes"
   },
   "anthony-p-vainieri-jr": {
    "name": "Anthony P. Vainieri Jr."
@@ -740,6 +767,9 @@
    "wikidata": "Q594335",
    "wikipedia": "Bernard J. Dwyer"
   },
+  "bernice-jalloh": {
+   "name": "Bernice Jalloh"
+  },
   "bill-bradley": {
    "name": "Bill Bradley",
    "wikidata": "Q504025",
@@ -779,6 +809,9 @@
    "photo_credit": "U.S. Congress",
    "photo_license": "public domain"
   },
+  "bradley-d-billhimer": {
+   "name": "Bradley D. Billhimer"
+  },
   "brendan-w-gill": {
    "name": "Brendan W. Gill"
   },
@@ -797,6 +830,9 @@
    "photo_source": "https://commons.wikimedia.org/wiki/File:Brian_E._Rumpf_(March_5,_2025).jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
    "photo_license": "public domain"
+  },
+  "brian-j-carlin": {
+   "name": "Brian J. Carlin"
   },
   "brian-p-stack": {
    "name": "Brian P. Stack",
@@ -820,6 +856,9 @@
   },
   "caitlin-layson": {
    "name": "Caitlin Layson"
+  },
+  "camelia-m-valdes": {
+   "name": "Camelia M. Valdes"
   },
   "caridad-rodriguez": {
    "name": "Caridad Rodriguez",
@@ -874,6 +913,9 @@
   "cathleen-m-lewis": {
    "name": "Cathleen M. Lewis"
   },
+  "celeste-m-riley": {
+   "name": "Celeste M. Riley"
+  },
   "celeste-williams": {
    "name": "Celeste Williams"
   },
@@ -914,6 +956,9 @@
   "chris-carney": {
    "name": "Chris Carney"
   },
+  "chris-christie": {
+   "name": "Chris Christie"
+  },
   "chris-tully": {
    "name": "Chris Tully",
    "wikidata": "Q55183429",
@@ -923,11 +968,17 @@
   "christina-schratz": {
    "name": "Christina Schratz"
   },
+  "christine-giordano-hanlon": {
+   "name": "Christine Giordano Hanlon"
+  },
   "christine-mcgrath": {
    "name": "Christine McGrath"
   },
   "christine-myers": {
    "name": "Christine Myers"
+  },
+  "christopher-e-hudak": {
+   "name": "Christopher E. Hudak"
   },
   "christopher-h-smith": {
    "name": "Christopher H. Smith",
@@ -938,6 +989,9 @@
    "photo_source": "https://commons.wikimedia.org/wiki/File:Chris_Smith,_official_109th_Congress_photo.jpg",
    "photo_credit": "U.S. Congress",
    "photo_license": "public domain"
+  },
+  "christopher-j-durkin": {
+   "name": "Christopher J. Durkin"
   },
   "christopher-konawel-jr": {
    "name": "Christopher Konawel Jr."
@@ -953,6 +1007,9 @@
   },
   "claribel-a-azcona-barber": {
    "name": "Claribel A. \"Clary\" Azcona-Barber"
+  },
+  "claribel-cortes": {
+   "name": "Claribel Cortes"
   },
   "claudia-rodriguez": {
    "name": "Claudia Rodriguez"
@@ -1026,6 +1083,9 @@
   "curtis-bashaw": {
    "name": "Curtis Bashaw"
   },
+  "dale-a-cross": {
+   "name": "Dale A. Cross"
+  },
   "dale-caldwell": {
    "name": "Dale Caldwell",
    "wikidata": "Q127784729",
@@ -1038,6 +1098,9 @@
    "wikipedia": "Dan Hutchison",
    "ballotpedia": "Dan_Hutchison"
   },
+  "daniel-m-perez": {
+   "name": "Daniel M. Perez"
+  },
   "daniel-r-benson": {
    "name": "Daniel R. Benson",
    "wikidata": "Q5218512",
@@ -1046,6 +1109,9 @@
   },
   "daniel-s-timmerman": {
    "name": "Daniel S. Timmerman"
+  },
+  "danielle-ireland-imhof": {
+   "name": "Danielle Ireland-Imhof"
   },
   "darrin-russo": {
    "name": "Darrin Russo"
@@ -1099,6 +1165,9 @@
   },
   "dennis-solano": {
    "name": "Dennis Solano"
+  },
+  "diane-gerofsky": {
+   "name": "Diane Gerofsky"
   },
   "diane-imus": {
    "name": "Diane Imus"
@@ -1157,6 +1226,12 @@
   },
   "douglas-r-cabana": {
    "name": "Douglas R. Cabana"
+  },
+  "e-junior-maldonado": {
+   "name": "E. Junior Maldonado"
+  },
+  "e-marie-hayes": {
+   "name": "E. Marie Hayes"
   },
   "ed-rodriguez": {
    "name": "Ed Rodriguez",
@@ -1232,11 +1307,17 @@
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
    "photo_license": "public domain"
   },
+  "evan-s-weiss": {
+   "name": "Evan S. Weiss"
+  },
   "fanny-cedeno": {
    "name": "Fanny Cedeño"
   },
   "felicia-hopson": {
    "name": "Felicia Hopson"
+  },
+  "francisco-maldonado-ramirez": {
+   "name": "Francisco Maldonado-Ramírez"
   },
   "frank-a-lobiondo": {
    "name": "Frank A. LoBiondo",
@@ -1293,6 +1374,9 @@
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
    "photo_license": "public domain"
   },
+  "gary-r-chiusano": {
+   "name": "Gary R. Chiusano"
+  },
   "gary-s-schaer": {
    "name": "Gary S. Schaer",
    "wikidata": "Q5525888",
@@ -1336,6 +1420,12 @@
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
    "photo_license": "public domain"
   },
+  "giuseppe-chila": {
+   "name": "Giuseppe Chila"
+  },
+  "gordon-j-ostrum-jr": {
+   "name": "Gordon J. Ostrum Jr."
+  },
   "gordon-m-johnson": {
    "name": "Gordon M. Johnson",
    "wikidata": "Q5585478",
@@ -1345,6 +1435,9 @@
    "photo_source": "https://commons.wikimedia.org/wiki/File:(05-08-2025)_Gordon_Johnson.jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
    "photo_license": "public domain"
+  },
+  "grace-c-macaulay": {
+   "name": "Grace C. MacAulay"
   },
   "gregory-e-myhre": {
    "name": "Gregory E. Myhre",
@@ -1371,6 +1464,9 @@
    "wikidata": "Q1586255",
    "wikipedia": "Harrison A. Williams"
   },
+  "heather-j-darling": {
+   "name": "Heather J. Darling"
+  },
   "heather-simmons": {
    "name": "Heather Simmons",
    "wikidata": "Q124166790",
@@ -1379,6 +1475,9 @@
    "photo_source": "https://commons.wikimedia.org/wiki/File:Brig._Gen._Mays_meets_with_legislators_Heather_Simmons_(cropped).jpg",
    "photo_credit": "New Jersey National Guard",
    "photo_license": "public domain"
+  },
+  "heidi-rohrbach": {
+   "name": "Heidi Rohrbach"
   },
   "helen-s-meyner": {
    "name": "Helen S. Meyner",
@@ -1404,6 +1503,9 @@
    "name": "Herbert C. Klein",
    "wikidata": "Q1608617",
    "wikipedia": "Herb Klein (politician)"
+  },
+  "holly-mackey": {
+   "name": "Holly Mackey"
   },
   "holly-t-schepisi": {
    "name": "Holly T. Schepisi",
@@ -1448,6 +1550,12 @@
   "james-clancy": {
    "name": "James Clancy"
   },
+  "james-curcio": {
+   "name": "James Curcio"
+  },
+  "james-d-carone": {
+   "name": "James D. Carone"
+  },
   "james-e-baker-jr": {
    "name": "James E. Baker Jr."
   },
@@ -1489,6 +1597,9 @@
   "james-mcdonald-sr": {
    "name": "James McDonald Sr."
   },
+  "james-n-hogan": {
+   "name": "James N. Hogan"
+  },
   "james-p-doran": {
    "name": "James P. Doran"
   },
@@ -1516,6 +1627,9 @@
    "wikidata": "Q6144804",
    "wikipedia": "James W. Holzapfel",
    "ballotpedia": "James_Holzapfel"
+  },
+  "janetta-d-marbrey": {
+   "name": "Janetta D. Marbrey"
   },
   "jason-j-sarnoski": {
    "name": "Jason J. Sarnoski"
@@ -1549,17 +1663,35 @@
    "photo_credit": "Office of Congressman Jeff Van Drew",
    "photo_license": "public domain"
   },
+  "jeffrey-dublin": {
+   "name": "Jeffrey Dublin"
+  },
+  "jeffrey-h-sutherland": {
+   "name": "Jeffrey H. Sutherland"
+  },
   "jeffrey-l-nash": {
    "name": "Jeffrey L. Nash"
   },
+  "jeffrey-m-parrott": {
+   "name": "Jeffrey M. Parrott"
+  },
   "jeffrey-pinto": {
    "name": "Jeffrey Pinto"
+  },
+  "jeffrey-w-moran": {
+   "name": "Jeffrey W. Moran"
   },
   "jennifer-bacchione": {
    "name": "Jennifer Bacchione"
   },
   "jennifer-cooley-fleisher": {
    "name": "Jennifer Cooley Fleisher"
+  },
+  "jennifer-davenport": {
+   "name": "Jennifer Davenport"
+  },
+  "jennifer-webb-mcrae": {
+   "name": "Jennifer Webb-McRae"
   },
   "jerry-walker": {
    "name": "Jerry Walker",
@@ -1569,6 +1701,9 @@
    "photo_source": "https://commons.wikimedia.org/wiki/File:Veterans_Health_Fair_and_Luncheon_held_in_Jersey_City_Jerry_Walker_(cropped).jpg",
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
    "photo_license": "public domain"
+  },
+  "jessica-l-cardone": {
+   "name": "Jessica L. Cardone"
   },
   "jesus-huaranga": {
    "name": "Jesus Huaranga"
@@ -1597,6 +1732,12 @@
   "joann-gattinelli": {
    "name": "Joann Gattinelli",
    "wikidata": "Q111585810"
+  },
+  "joanne-rajoppi": {
+   "name": "Joanne Rajoppi"
+  },
+  "joanne-schwartz": {
+   "name": "Joanne Schwartz"
   },
   "joe-danielsen": {
    "name": "Joe Danielsen",
@@ -1667,6 +1808,18 @@
   "john-krickus": {
    "name": "John Krickus"
   },
+  "john-p-kelly": {
+   "name": "John P. Kelly"
+  },
+  "john-p-mcdonald": {
+   "name": "John P. McDonald"
+  },
+  "john-s-hogan": {
+   "name": "John S. Hogan"
+  },
+  "john-s-wisniewski": {
+   "name": "John S. Wisniewski"
+  },
   "john-v-azzariti-jr": {
    "name": "John V. Azzariti Jr.",
    "wikidata": "Q124254632",
@@ -1736,6 +1889,9 @@
    "wikidata": "Q1707644",
    "wikipedia": "Joseph Minish"
   },
+  "joseph-j-giralo": {
+   "name": "Joseph J. Giralo"
+  },
   "joseph-j-maraziti": {
    "name": "Joseph J. Maraziti",
    "wikidata": "Q1398461",
@@ -1782,6 +1938,9 @@
    "photo_credit": "Kristie Boyd; U.S. House Office of Photography",
    "photo_license": "public domain"
   },
+  "juan-m-rivera-jr": {
+   "name": "Juan M. Rivera Jr."
+  },
   "juana-malave": {
    "name": "Juana Malave"
   },
@@ -1790,6 +1949,9 @@
   },
   "june-byrnes": {
    "name": "June Byrnes"
+  },
+  "karen-thomas": {
+   "name": "Karen Thomas"
   },
   "katie-brennan": {
    "name": "Katie Brennan",
@@ -1819,8 +1981,17 @@
    "wikidata": "Q124353025",
    "wikipedia": "Kevin Egan (politician)"
   },
+  "kiabi-d-carson": {
+   "name": "Kiabi D. Carson"
+  },
   "kimberly-palmieri-mouded": {
    "name": "Kimberly Palmieri-Mouded"
+  },
+  "kris-kolluri": {
+   "name": "Kris Kolluri"
+  },
+  "kristin-j-telsey": {
+   "name": "Kristin J. Telsey"
   },
   "kristin-l-mclaughlin": {
    "name": "Kristin L. McLaughlin"
@@ -1837,6 +2008,9 @@
   },
   "kyle-gornick": {
    "name": "Kyle Gornick"
+  },
+  "lachia-l-bradshaw": {
+   "name": "LaChia L. Bradshaw"
   },
   "lamonica-mciver": {
    "name": "LaMonica McIver",
@@ -1882,6 +2056,12 @@
   "leslie-koppel": {
    "name": "Leslie Koppel"
   },
+  "linda-estremera": {
+   "name": "Linda Estremera"
+  },
+  "linda-h-schwager": {
+   "name": "Linda H. Schwager"
+  },
   "linda-r-greenstein": {
    "name": "Linda R. Greenstein",
    "wikidata": "Q6551906",
@@ -1898,6 +2078,9 @@
    "wikidata": "Q55616884",
    "wikipedia": "Linda S. Carter",
    "ballotpedia": "Linda_Carter_(New_Jersey)"
+  },
+  "lisa-bender": {
+   "name": "Lisa Bender"
   },
   "lisa-swain": {
    "name": "Lisa Swain",
@@ -1988,6 +2171,12 @@
   "mark-dehnert": {
    "name": "Mark Dehnert"
   },
+  "mark-musella": {
+   "name": "Mark Musella"
+  },
+  "mary-h-melfi": {
+   "name": "Mary H. Melfi"
+  },
   "mary-j-amoroso": {
    "name": "Mary J. Amoroso"
   },
@@ -2020,6 +2209,9 @@
    "wikidata": "Q136800656",
    "wikipedia": "Maureen Rowan"
   },
+  "maureen-t-raisch": {
+   "name": "Maureen T. Raisch"
+  },
   "medinah-muhammad": {
    "name": "Medinah Muhammad"
   },
@@ -2038,6 +2230,9 @@
   },
   "melonie-marano": {
    "name": "Melonie Marano"
+  },
+  "michael-beson": {
+   "name": "Michael Beson"
   },
   "michael-donato": {
    "name": "Michael Donato"
@@ -2061,6 +2256,9 @@
    "photo_credit": "Alex Cadavid, U.S. Air National Guard",
    "photo_license": "public domain"
   },
+  "michael-j-doherty": {
+   "name": "Michael J. Doherty"
+  },
   "michael-j-pappas": {
    "name": "Michael J. Pappas",
    "wikidata": "Q1927997",
@@ -2079,6 +2277,12 @@
   },
   "michael-o-griffin": {
    "name": "Michael O. Griffin"
+  },
+  "michael-r-dressler": {
+   "name": "Michael R. Dressler"
+  },
+  "michael-r-dupont": {
+   "name": "Michael R. DuPont"
   },
   "michael-ramaglia": {
    "name": "Michael Ramaglia"
@@ -2099,6 +2303,9 @@
   },
   "michele-s-delisfort": {
    "name": "Michèle S. Delisfort"
+  },
+  "michelle-a-gentek-mayer": {
+   "name": "Michelle A. Gentek-Mayer"
   },
   "mike-ferguson": {
    "name": "Mike Ferguson",
@@ -2136,8 +2343,14 @@
   "monica-fundora": {
    "name": "Monica Fundora"
   },
+  "munr-kazmir": {
+   "name": "Munr Kazmir"
+  },
   "nakia-white-barr": {
    "name": "Nakia White Barr"
+  },
+  "nancy-j-pinkin": {
+   "name": "Nancy J. Pinkin"
   },
   "nellie-pou": {
    "name": "Nellie Pou",
@@ -2203,6 +2416,9 @@
   "pam-johnson": {
    "name": "Pam Johnson"
   },
+  "pamela-r-lampitt": {
+   "name": "Pamela R. Lampitt"
+  },
   "parker-space": {
    "name": "Parker Space",
    "wikidata": "Q16201358",
@@ -2259,6 +2475,9 @@
   "paul-presinzano": {
    "name": "Paul Presinzano"
   },
+  "paula-sollami-covello": {
+   "name": "Paula Sollami-Covello"
+  },
   "peter-corvelli": {
    "name": "Peter Corvelli"
   },
@@ -2274,6 +2493,12 @@
   },
   "phil-cohen": {
    "name": "Phil Cohen"
+  },
+  "phil-murphy": {
+   "name": "Phil Murphy"
+  },
+  "priya-jain": {
+   "name": "Priya Jain"
   },
   "rafael-marte": {
    "name": "Rafael Marte"
@@ -2291,6 +2516,12 @@
   "randy-brolo": {
    "name": "Randy Brolo"
   },
+  "raphael-salermo": {
+   "name": "Raphael Salermo"
+  },
+  "rashonda-a-mccray": {
+   "name": "Rashonda A. McCray"
+  },
   "ravi-s-bhalla": {
    "name": "Ravi S. Bhalla",
    "wikidata": "Q42839309",
@@ -2306,6 +2537,9 @@
   },
   "raymond-graham": {
    "name": "Raymond Graham"
+  },
+  "raymond-s-santiago": {
+   "name": "Raymond S. Santiago"
   },
   "rebecca-bennett": {
    "name": "Rebecca Bennett",
@@ -2329,6 +2563,12 @@
    "photo_credit": "New Jersey Department of Military and Veterans Affairs",
    "photo_license": "public domain"
   },
+  "renee-m-robeson": {
+   "name": "Renée M. Robeson"
+  },
+  "richard-a-maroko": {
+   "name": "Richard A. Maroko"
+  },
   "richard-delafuente": {
    "name": "Richard Delafuente"
   },
@@ -2346,6 +2586,9 @@
    "name": "Richard Zimmer",
    "wikidata": "Q1209858",
    "wikipedia": "Dick Zimmer"
+  },
+  "rita-m-rothberg": {
+   "name": "Rita M. Rothberg"
   },
   "rob-andrews": {
    "name": "Rob Andrews",
@@ -2403,6 +2646,9 @@
    "photo_credit": "Sherwood T. Goodenough, U.S. Army National Guard",
    "photo_license": "public domain"
   },
+  "robert-j-carroll": {
+   "name": "Robert J. Carroll"
+  },
   "robert-j-karabinchak": {
    "name": "Robert J. Karabinchak",
    "wikidata": "Q25999484",
@@ -2454,6 +2700,9 @@
   "ronald-g-rios": {
    "name": "Ronald G. Rios"
   },
+  "ronald-gravino": {
+   "name": "Ronald Gravino"
+  },
   "ronald-j-franceschini-jr": {
    "name": "Ronald J. Franceschini Jr."
   },
@@ -2486,6 +2735,9 @@
    "name": "Ruben Ramos Jr.",
    "wikidata": "Q7375976",
    "wikipedia": "Ruben Ramos (politician)"
+  },
+  "rudolph-a-luisi": {
+   "name": "Rudolph A. Luisi"
   },
   "rush-holt": {
    "name": "Rush Holt",
@@ -2591,6 +2843,9 @@
   "steve-firestone": {
    "name": "Steve Firestone"
   },
+  "steve-peter": {
+   "name": "Steve Peter"
+  },
   "steven-a-tanelli": {
    "name": "Steven A. Tanelli"
   },
@@ -2608,6 +2863,9 @@
   "susan-soloway": {
    "name": "Susan Soloway"
   },
+  "tai-cooper": {
+   "name": "Tai Cooper"
+  },
   "tayfun-selen": {
    "name": "Tayfun Selen"
   },
@@ -2622,6 +2880,9 @@
   },
   "terrance-stokes": {
    "name": "Terrance Stokes"
+  },
+  "theodore-n-stephens-ii": {
+   "name": "Theodore N. Stephens II"
   },
   "thomas-a-arnone": {
    "name": "Thomas A. Arnone"
@@ -2658,6 +2919,9 @@
   },
   "tiffanie-fisher": {
    "name": "Tiffanie Fisher"
+  },
+  "tilo-e-rivas": {
+   "name": "Tilo E. Rivas"
   },
   "tom-malinowski": {
    "name": "Tom Malinowski",
@@ -2697,6 +2961,9 @@
   },
   "tyshammie-l-cooper": {
    "name": "Tyshammie L. Cooper"
+  },
+  "ulises-e-diaz": {
+   "name": "Ulises E. Diaz"
   },
   "verlina-reynolds-jackson": {
    "name": "Verlina Reynolds-Jackson",
@@ -2738,6 +3005,9 @@
   "virgil-c-taylor": {
    "name": "Virgil C. \"Cordy\" Taylor"
   },
+  "wayne-l-mello": {
+   "name": "Wayne L. Mello"
+  },
   "wayne-l-richardson": {
    "name": "Wayne L. Richardson"
   },
@@ -2761,6 +3031,9 @@
   "will-morey": {
    "name": "Will Morey"
   },
+  "william-a-daniel": {
+   "name": "William A. Daniel"
+  },
   "william-b-sampson-iv": {
    "name": "William B. Sampson IV",
    "wikidata": "Q110552309",
@@ -2771,6 +3044,9 @@
    "name": "William B. Widnall",
    "wikidata": "Q2577938",
    "wikipedia": "William B. Widnall"
+  },
+  "william-e-reynolds": {
+   "name": "William E. Reynolds"
   },
   "william-f-moen-jr": {
    "name": "William F. Moen Jr.",
@@ -2843,9 +3119,469 @@
    "photo_source": "https://commons.wikimedia.org/wiki/File:New_Jersey_House_Democrats_Nov_2026_(Mullock-cropped).jpeg",
    "photo_credit": "Office of Congresswoman Nellie Pou",
    "photo_license": "public domain"
+  },
+  "zoila-s-cassanova": {
+   "name": "Zoila S. Cassanova"
   }
  },
  "terms": [
+  {
+   "person": "jennifer-davenport",
+   "office": "attorney_general",
+   "jurisdiction": "34",
+   "area": "34",
+   "start": "2026-01-20",
+   "basis": "secondary",
+   "notes": "Named by Governor-elect Sherrill on December 16, 2025; acting attorney general from the inauguration until the Senate confirmed her, 38–0.",
+   "sources": [
+    "https://www.nj.gov/govelect/news/20251216a.shtml",
+    "https://newjerseyglobe.com/governor/state-senate-confirms-five-key-sherrill-nominees-in-virtual-session/",
+    "https://newjerseymonitor.com/2026/02/02/gov-sherrill-attorney-general-pick/",
+    "https://en.wikipedia.org/wiki/Jennifer_Davenport",
+    "https://www.njleg.state.nj.us/senate-nominations"
+   ]
+  },
+  {
+   "person": "aaron-binder",
+   "office": "authority_board",
+   "jurisdiction": "34",
+   "area": "34",
+   "seat": "State Treasurer (ex officio)",
+   "start": "2026-01-20",
+   "basis": "official",
+   "notes": "Attends through a designee, as the statute allows; Dennis Zeveloff, the Governor's chief policy advisor, from February to July 2026, then Erin Johnson.",
+   "sources": [
+    "https://www.njtransit.com/aaron-binder",
+    "https://content.njtransit.com/sites/default/files/board/meeting_minutes/2026_02_11_OpenSess.pdf"
+   ]
+  },
+  {
+   "person": "aaron-j-creuz",
+   "office": "authority_board",
+   "jurisdiction": "34",
+   "area": "34",
+   "seat": "Governor's representative",
+   "start": "2023-07-19",
+   "end": "2026-02-11",
+   "basis": "official",
+   "notes": "Governor Murphy's representative; the start is his first board meeting.",
+   "sources": [
+    "https://content.njtransit.com/sites/default/files/board/meeting_minutes/2023_07_19_OpenSess.pdf"
+   ]
+  },
+  {
+   "person": "aaron-j-creuz",
+   "office": "authority_board",
+   "jurisdiction": "34",
+   "area": "34",
+   "seat": "Governor's representative",
+   "start": "2026-02-11",
+   "since": "2023-07-19",
+   "basis": "official",
+   "notes": "Reappointed by Governor Sherrill, as the February 11, 2026 minutes record. Deputy chief counsel to the Governor for authorities.",
+   "sources": [
+    "https://content.njtransit.com/sites/default/files/board/meeting_minutes/2026_02_11_OpenSess.pdf",
+    "https://www.nj.gov/governor/news/2026/20260303b.shtml",
+    "https://www.njtransit.com/aaron-j-creuz"
+   ]
+  },
+  {
+   "person": "anthony-n-abrantes",
+   "office": "authority_board",
+   "jurisdiction": "34",
+   "area": "34",
+   "seat": "Recommended by the Senate President",
+   "start": "2024-02-13",
+   "basis": "official",
+   "notes": "Named by Senate President Nicholas Scutari to succeed Sangeeta Doshi, whose term ended January 14, 2024; no Senate vote is needed for this seat.",
+   "sources": [
+    "https://content.njtransit.com/sites/default/files/board/meeting_minutes/2024_02_13_OpenSess.pdf",
+    "https://content.njtransit.com/sites/default/files/board/meeting_minutes/2024_04_10_OpenSess.pdf",
+    "https://www.yahoo.com/news/more-turnover-nj-transit-board-204807498.html",
+    "https://www.njtransit.com/anthony-n-abrantes"
+   ]
+  },
+  {
+   "person": "evan-s-weiss",
+   "office": "authority_board",
+   "jurisdiction": "34",
+   "area": "34",
+   "seat": "Public member",
+   "start": "2023-02-08",
+   "end": "2026-01-29",
+   "basis": "official",
+   "notes": "Confirmed for the term ending December 6, 2025, and again on January 12, 2026 \"to succeed himself\"; left when he became chief executive of the New Jersey Economic Development Authority on January 29, 2026 (no resignation date is published). His last board meeting was January 27.",
+   "sources": [
+    "https://www.njleg.state.nj.us/senate-nominations",
+    "https://content.njtransit.com/sites/default/files/board/meeting_minutes/2026_02_11_OpenSess.pdf",
+    "https://www.njeda.gov/evan-weiss-named-new-njeda-ceo/"
+   ]
+  },
+  {
+   "person": "francisco-maldonado-ramirez",
+   "office": "authority_board",
+   "jurisdiction": "34",
+   "area": "34",
+   "seat": "Public member",
+   "start": "2023-03-28",
+   "basis": "official",
+   "notes": "Confirmed \"to replace Raymond Pocino\" (who resigned in 2021) for the term ending February 14, 2026; no successor has been nominated. The start is Maldonado-Ramírez's first board meeting.",
+   "sources": [
+    "https://www.njleg.state.nj.us/senate-nominations",
+    "https://dspace.njstatelib.org/items/82f81a54-99cd-44ab-b046-40583f2a0dc8"
+   ]
+  },
+  {
+   "person": "john-s-wisniewski",
+   "office": "authority_board",
+   "jurisdiction": "34",
+   "area": "34",
+   "seat": "Recommended by the Assembly Speaker",
+   "start": "2024-02-27",
+   "basis": "official",
+   "notes": "Appointed by Governor Murphy on Assembly Speaker Craig Coughlin's recommendation, which needs no Senate vote; succeeded John Minella. The start is Wisniewski's first board meeting; the appointment's date wasn't found. A former Assembly member.",
+   "sources": [
+    "https://www.njta.gov/document/board-meeting-minutes-2-27-2024/",
+    "https://dspace.njstatelib.org/items/afe30219-7126-4bb0-abfe-2d949949e663",
+    "https://newjerseyglobe.com/legislature/wisniewski-rejoins-government-as-turnpike-authority-commissioner/"
+   ]
+  },
+  {
+   "person": "karen-thomas",
+   "office": "authority_board",
+   "jurisdiction": "34",
+   "area": "34",
+   "seat": "Bus union (non-voting)",
+   "start": "2022-04-13",
+   "basis": "official",
+   "notes": "Represents the Amalgamated Transit Union, appointed by Governor Murphy. These members' terms are four years, so hers ran to about spring 2026; no reappointment is published.",
+   "sources": [
+    "https://content.njtransit.com/sites/default/files/board/meeting_minutes/2022_4_13_OpenSess.pdf",
+    "https://www.yahoo.com/news/gov-murphy-names-five-nj-180151380.html",
+    "https://www.njtransit.com/karen-thomas"
+   ]
+  },
+  {
+   "person": "kiabi-d-carson",
+   "office": "authority_board",
+   "jurisdiction": "34",
+   "area": "34",
+   "seat": "Public member",
+   "start": "2023-02-08",
+   "basis": "official",
+   "notes": "Confirmed \"to replace Myron Shevell\" for the term ending December 6, 2026; no successor has been nominated. Vice Chair, designated each year, most recently on May 13, 2026 for the year to June 30, 2027; the first minutes that call her vice chair are from June 14, 2023.",
+   "sources": [
+    "https://www.njleg.state.nj.us/senate-nominations",
+    "https://content.njtransit.com/sites/default/files/board/meeting_minutes/2023_02_08_OpenSess.pdf",
+    "https://content.njtransit.com/sites/default/files/board/meeting_minutes/2026_05_13_OpenSess.pdf",
+    "https://www.njtransit.com/kiabi-d-carson"
+   ],
+   "roles": [
+    {
+     "role": "deputy_director",
+     "title": "Vice Chair"
+    }
+   ]
+  },
+  {
+   "person": "michael-beson",
+   "office": "authority_board",
+   "jurisdiction": "34",
+   "area": "34",
+   "seat": "Public member",
+   "start": "2026-01-27",
+   "basis": "official",
+   "notes": "Confirmed \"to replace Carlos Medina\".",
+   "sources": [
+    "https://www.njleg.state.nj.us/senate-nominations",
+    "https://content.njtransit.com/sites/default/files/board/meeting_minutes/2026_01_27_OpenSess.pdf",
+    "https://www.njtransit.com/michael-beson"
+   ]
+  },
+  {
+   "person": "michael-r-dupont",
+   "office": "authority_board",
+   "jurisdiction": "34",
+   "area": "34",
+   "seat": "Public member",
+   "observed": "2009-05-04",
+   "basis": "official",
+   "notes": "On the board since about 2005 (first listed in the 2005 annual report; the date DuPont joined isn't published, so the date here is the 2009 reconfirmation). Reconfirmed again in 2023, \"to succeed himself ... currently set to expire Febuary 14, 2023\" [sic], so whether DuPont is a holdover depends on which term that meant. The authority's treasurer, elected by the board, since about 2006.",
+   "sources": [
+    "https://www.njleg.state.nj.us/senate-nominations",
+    "https://dspace.njstatelib.org/items/ecf2c95e-350e-4d21-b498-56b65490c391",
+    "https://dspace.njstatelib.org/items/0d33db4d-0093-443a-9cd7-e7bb06ad12fa",
+    "https://www.njta.gov/about/leadership/"
+   ],
+   "roles": [
+    {
+     "title": "Treasurer"
+    }
+   ]
+  },
+  {
+   "person": "munr-kazmir",
+   "office": "authority_board",
+   "jurisdiction": "34",
+   "area": "34",
+   "seat": "Public member",
+   "start": "2026-01-27",
+   "basis": "official",
+   "notes": "Confirmed \"to replace the Honorable Bob Gordon, for the term prescribed by law\". Gordon's term expired December 6, 2023, so this one likely runs to December 6, 2027.",
+   "sources": [
+    "https://www.njleg.state.nj.us/senate-nominations",
+    "https://content.njtransit.com/sites/default/files/board/meeting_minutes/2026_01_27_OpenSess.pdf",
+    "https://www.njtransit.com/munr-kazmir"
+   ]
+  },
+  {
+   "person": "priya-jain",
+   "office": "authority_board",
+   "jurisdiction": "34",
+   "area": "34",
+   "seat": "Transportation Commissioner (ex officio)",
+   "observed": "2026-02-11",
+   "basis": "official",
+   "notes": "Chairs the board by statute while she is commissioner; the minutes first record her as acting commissioner and chair on February 11, 2026. Joseph Bertoni, interim commissioner, was listed as chair on January 27; Francis K. O'Connor chaired from February 2024 to January 2026.",
+   "sources": [
+    "https://content.njtransit.com/sites/default/files/board/meeting_minutes/2026_02_11_OpenSess.pdf",
+    "https://content.njtransit.com/sites/default/files/board/meeting_minutes/2026_01_27_OpenSess.pdf",
+    "https://www.njtransit.com/priya-jain"
+   ],
+   "roles": [
+    {
+     "role": "director",
+     "title": "Chair"
+    }
+   ]
+  },
+  {
+   "person": "priya-jain",
+   "office": "authority_board",
+   "jurisdiction": "34",
+   "area": "34",
+   "seat": "Transportation Commissioner (ex officio)",
+   "observed": "2026-02-11",
+   "basis": "official",
+   "notes": "A member while she is commissioner (the date is when she is first recorded as acting commissioner); chair by the Governor's designation (N.J.S.A. 27:23-3(C)), not ex officio. Her first board meeting, as chair, was March 4, 2026. Joseph Bertoni, interim commissioner, presided in January 2026, after Francis O'Connor.",
+   "sources": [
+    "https://www.njta.gov/document/minutes-bm-3-4-2026/",
+    "https://www.njta.gov/document/minutes-bm-1-27-2026/",
+    "https://www.njta.gov/about/leadership/"
+   ],
+   "roles": [
+    {
+     "role": "director",
+     "title": "Chair"
+    }
+   ]
+  },
+  {
+   "person": "raphael-salermo",
+   "office": "authority_board",
+   "jurisdiction": "34",
+   "area": "34",
+   "seat": "Public member",
+   "start": "2017-07-25",
+   "basis": "official",
+   "notes": "First confirmed June 29, 2017; the start is Salermo's first board meeting. Reconfirmed in 2023 and, \"to succeed himself\", in December 2025, for a term to about February 2029.",
+   "sources": [
+    "https://www.njleg.state.nj.us/senate-nominations",
+    "https://dspace.njstatelib.org/items/bbb058b0-6297-4d25-90b3-6271bb76ae23"
+   ]
+  },
+  {
+   "person": "rashonda-a-mccray",
+   "office": "authority_board",
+   "jurisdiction": "34",
+   "area": "34",
+   "seat": "Rail union (non-voting)",
+   "start": "2022-04-13",
+   "basis": "official",
+   "notes": "A train conductor, appointed by Governor Murphy on a rail union's recommendation; the minutes called her Rashonda A. Brown until 2025. These members' terms are four years, so hers ran to about spring 2026; no reappointment is published.",
+   "sources": [
+    "https://content.njtransit.com/sites/default/files/board/meeting_minutes/2022_4_13_OpenSess.pdf",
+    "https://www.yahoo.com/news/gov-murphy-names-five-nj-180151380.html",
+    "https://www.njtransit.com/rashonda-a-mccray"
+   ]
+  },
+  {
+   "person": "richard-a-maroko",
+   "office": "authority_board",
+   "jurisdiction": "34",
+   "area": "34",
+   "seat": "Public member",
+   "observed": "2020-04-07",
+   "basis": "official",
+   "notes": "Confirmed to one of the seats the 2018 law created. His NJ TRANSIT biography says he has served since February 2020; the earliest posted minutes that list him are from April 7, 2020. His term's end isn't published; every initial term the law set has run out, so he presumably serves until a successor qualifies.",
+   "sources": [
+    "https://www.njleg.state.nj.us/senate-nominations",
+    "https://www.njtransit.com/richard-a-maroko",
+    "https://content.njtransit.com/sites/default/files/board/meeting_minutes/2020_04_07_OpenSess.pdf"
+   ]
+  },
+  {
+   "person": "ronald-gravino",
+   "office": "authority_board",
+   "jurisdiction": "34",
+   "area": "34",
+   "seat": "Public member",
+   "start": "2011-01-25",
+   "basis": "official",
+   "notes": "The start is the meeting that introduced Gravino as a new commissioner. Vice Chair from February 2011 to about December 2019. The 2017 term's end isn't stated; the next term in the seat runs to February 14, 2027 (per the nominations of a replacement), so this one ended February 14, 2022, and Gravino has served since until a successor qualifies. Governor Murphy nominated Gregory Lalevee (2022) and Michael Delamater (2025) as successors; the Senate voted on neither.",
+   "sources": [
+    "https://dspace.njstatelib.org/items/fa1085a3-9082-484a-86a6-42a14d0c03de",
+    "https://dspace.njstatelib.org/items/6cf3996d-bf7d-4554-a4db-90a639a9ac39",
+    "https://dspace.njstatelib.org/items/53bf4090-af87-4d5b-8890-99ba5dbb49b9",
+    "https://www.njleg.state.nj.us/senate-nominations"
+   ],
+   "roles": [
+    {
+     "role": "deputy_director",
+     "title": "Vice Chair",
+     "start": "2011-02-23",
+     "end": "2020-01-28"
+    }
+   ]
+  },
+  {
+   "person": "shanti-narra",
+   "office": "authority_board",
+   "jurisdiction": "34",
+   "area": "34",
+   "seat": "Recommended by the Assembly Speaker",
+   "start": "2020-07-15",
+   "basis": "official",
+   "notes": "Named by Assembly Speaker Craig Coughlin, for a term announced to run to June 2024; no reappointment is published, so she presumably serves until a successor qualifies.",
+   "sources": [
+    "https://content.njtransit.com/sites/default/files/board/meeting_minutes/2020_07_15_OpenSess.pdf",
+    "https://www.njtransit.com/shanti-narra"
+   ]
+  },
+  {
+   "person": "ulises-e-diaz",
+   "office": "authority_board",
+   "jurisdiction": "34",
+   "area": "34",
+   "seat": "Public member",
+   "start": "2009-03-31",
+   "end": "2016-06-23",
+   "basis": "official",
+   "notes": "Confirmed by the Senate March 16, 2009, \"to replace Joseph P. Miele, resigned\"; the start is the first meeting the minutes show Diaz at. The end is the date of Governor Christie's release moving Diaz to the Senate President's seat and nominating John Visceglia for this one.",
+   "sources": [
+    "https://www.njleg.state.nj.us/senate-nominations",
+    "https://dspace.njstatelib.org/items/c6ea31b6-ae9a-4657-8368-72bc0074526c",
+    "https://dspace.njstatelib.org/items/42abb725-0702-4df0-b5ce-bcd24d59a5ce"
+   ],
+   "roles": [
+    {
+     "role": "deputy_director",
+     "title": "Vice Chair"
+    }
+   ]
+  },
+  {
+   "person": "ulises-e-diaz",
+   "office": "authority_board",
+   "jurisdiction": "34",
+   "area": "34",
+   "seat": "Recommended by the Senate President",
+   "start": "2016-06-23",
+   "since": "2009-03-31",
+   "end": "2024-03-18",
+   "basis": "official",
+   "notes": "A direct appointment by Governor Christie upon the Senate President's recommendation. The end is the date the Senate confirmed Diaz to a Senate-confirmed seat; the day of the move isn't recorded.",
+   "sources": [
+    "https://dspace.njstatelib.org/items/42abb725-0702-4df0-b5ce-bcd24d59a5ce",
+    "https://www.njleg.state.nj.us/senate-nominations"
+   ],
+   "roles": [
+    {
+     "role": "deputy_director",
+     "title": "Vice Chair"
+    }
+   ]
+  },
+  {
+   "person": "ulises-e-diaz",
+   "office": "authority_board",
+   "jurisdiction": "34",
+   "area": "34",
+   "seat": "Public member",
+   "start": "2024-03-18",
+   "since": "2009-03-31",
+   "basis": "official",
+   "notes": "Confirmed March 18, 2024, for the term ending February 14, 2025, then renominated \"to succeed himself\" and confirmed again January 12, 2026; that term runs to about February 2030. Vice Chair since about January 2020 (the first minutes with that title).",
+   "sources": [
+    "https://www.njleg.state.nj.us/senate-nominations",
+    "https://dspace.njstatelib.org/items/5676c434-82d6-4a1f-ad67-709f40f90def",
+    "https://dspace.njstatelib.org/items/4dd40ce7-2471-4258-9471-7413120ccb6e",
+    "https://www.njta.gov/about/leadership/"
+   ],
+   "roles": [
+    {
+     "role": "deputy_director",
+     "title": "Vice Chair"
+    }
+   ]
+  },
+  {
+   "person": "james-d-carone",
+   "office": "authority_executive",
+   "jurisdiction": "34",
+   "area": "34",
+   "start": "2023-07-25",
+   "end": "2026-02-09",
+   "basis": "official",
+   "notes": "Acting executive director from spring 2023; the appointment was announced at the July 25, 2023 meeting. Retired.",
+   "sources": [
+    "https://dspace.njstatelib.org/items/c1d12945-596c-48d1-b4fb-ea300c4aef3e",
+    "https://www.njta.gov/document/minutes-bm-1-27-2026/"
+   ]
+  },
+  {
+   "person": "kris-kolluri",
+   "office": "authority_executive",
+   "jurisdiction": "34",
+   "area": "34",
+   "start": "2025-01-16",
+   "basis": "official",
+   "notes": "Appointed by the board on December 11, 2024 (item 2412-74), on Governor Murphy's nomination, effective January 16, 2025, succeeding Kevin Corbett; reappointed on January 27, 2026 (item 2601-01), after Governor Sherrill took office. The statute's title is executive director (N.J.S.A. 27:25-15). Also the Turnpike Authority's executive director since February 9, 2026.",
+   "sources": [
+    "https://www.njtransit.com/press-releases/governor-murphy-announces-kris-kolluri-president-and-ceo-nj-transit",
+    "https://content.njtransit.com/sites/default/files/board/meeting_minutes/2024_12_11_OpenSess.pdf",
+    "https://content.njtransit.com/sites/default/files/board/meeting_minutes/2026_01_27_OpenSess.pdf",
+    "https://www.nj.gov/governor/news/2026/20261218b.shtml"
+   ]
+  },
+  {
+   "person": "kris-kolluri",
+   "office": "authority_executive",
+   "jurisdiction": "34",
+   "area": "34",
+   "start": "2026-02-09",
+   "basis": "official",
+   "notes": "Appointed by the board on January 27, 2026 (Resolution 2026-01-034), on Governor Sherrill's recommendation, effective February 9, at a salary of one dollar. Also President and CEO of NJ TRANSIT.",
+   "sources": [
+    "https://www.njta.gov/document/minutes-bm-1-27-2026/",
+    "https://www.njta.gov/about/leadership/kris-kolluri-esq-executive-director/",
+    "https://www.nj.gov/govelect/news/20260108b.shtml"
+   ]
+  },
+  {
+   "person": "chris-christie",
+   "office": "governor",
+   "jurisdiction": "34",
+   "area": "34",
+   "party": "R",
+   "start": "2010-01-19",
+   "end": "2018-01-16",
+   "basis": "secondary",
+   "notes": "Two terms.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey"
+   ]
+  },
   {
    "person": "mikie-sherrill",
    "office": "governor",
@@ -2857,6 +3593,20 @@
    "sources": [
     "https://www.nj.gov/governor/admin/about/",
     "https://whyy.org/articles/mikie-sherrill-new-jersey-governor-sworn/"
+   ]
+  },
+  {
+   "person": "phil-murphy",
+   "office": "governor",
+   "jurisdiction": "34",
+   "area": "34",
+   "party": "D",
+   "start": "2018-01-16",
+   "end": "2026-01-20",
+   "basis": "secondary",
+   "notes": "Two terms.",
+   "sources": [
+    "https://en.wikipedia.org/wiki/List_of_governors_of_New_Jersey"
    ]
   },
   {
@@ -4184,6 +4934,34 @@
    ]
   },
   {
+   "person": "aaron-binder",
+   "office": "state_cabinet",
+   "jurisdiction": "34",
+   "area": "34",
+   "start": "2026-01-20",
+   "basis": "official",
+   "notes": "Acting treasurer from the inauguration; confirmed by the Senate \"to replace the Honorable Elizabeth Muoio\". Sits on NJ TRANSIT's board ex officio, usually through a designee.",
+   "sources": [
+    "https://www.njleg.state.nj.us/senate-nominations",
+    "https://www.njtransit.com/aaron-binder"
+   ]
+  },
+  {
+   "person": "priya-jain",
+   "office": "state_cabinet",
+   "jurisdiction": "34",
+   "area": "34",
+   "observed": "2026-02-11",
+   "basis": "official",
+   "notes": "Named by Governor-elect Sherrill on January 19, 2026. Joseph Bertoni, deputy commissioner, was interim commissioner from the inauguration through at least January 27; NJ TRANSIT's February 11 minutes call her acting commissioner, and the date she was named acting isn't published. Confirmed by the Senate \"to replace Francis K. O'Connor\", sworn in March 30. Chairs NJ TRANSIT's board ex officio, and the Turnpike Authority's by the Governor's designation.",
+   "sources": [
+    "https://www.njleg.state.nj.us/senate-nominations",
+    "https://content.njtransit.com/sites/default/files/board/meeting_minutes/2026_02_11_OpenSess.pdf",
+    "https://dspace.njstatelib.org/items/5ff83ad1-4f46-4c42-8813-e94d3ab00f45",
+    "https://wrnjradio.com/priya-jain-sworn-in-as-new-jersey-transportation-commissioner/"
+   ]
+  },
+  {
    "person": "michael-l-testa-jr",
    "office": "state_senate",
    "jurisdiction": "34",
@@ -4520,11 +5298,13 @@
    "start": "2008-01-08",
    "basis": "official",
    "sources": [
-    "https://www.njleg.state.nj.us/legislative-roster/287/senator-ruiz"
+    "https://www.njleg.state.nj.us/legislative-roster/287/senator-ruiz",
+    "https://en.wikipedia.org/wiki/Teresa_Ruiz_(politician)"
    ],
    "roles": [
     {
-     "title": "Senate Majority Leader"
+     "title": "Senate Majority Leader",
+     "start": "2022-01-11"
     }
    ]
   },
@@ -7007,6 +7787,37 @@
    ]
   },
   {
+   "person": "joseph-j-giralo",
+   "office": "county_clerk",
+   "jurisdiction": "34001",
+   "area": "34001",
+   "party": "R",
+   "start": "2022-01-01",
+   "end": "2027-01-01",
+   "basis": "official",
+   "notes": "Elected Nov 2021; lost re-election in Nov 2026. Start is the statutory date (N.J.S.A. 40A:9-63.1).",
+   "sources": [
+    "https://nj.gov/state/elections/vote-county-election-officials.shtml",
+    "https://newjerseyglobe.com/local/giralo-will-seek-2nd-term-as-atlantic-county-clerk/",
+    "https://newjerseyglobe.com/local/democratic-wave-sweeps-atlantic-county-ousting-republican-incumbents/"
+   ]
+  },
+  {
+   "person": "lisa-bender",
+   "office": "county_clerk",
+   "jurisdiction": "34001",
+   "area": "34001",
+   "party": "D",
+   "start": "2027-01-01",
+   "basis": "secondary",
+   "notes": "Elizabeth \"Lisa\" Bender. Won Nov 2026, 49,443 to 41,830 (unofficial). Start is the statutory date (N.J.S.A. 40A:9-63.1).",
+   "sources": [
+    "https://ocnjsentinel.com/somers-point-resident-lisa-bender-new-county-clerk/",
+    "https://newjerseyglobe.com/local/democratic-wave-sweeps-atlantic-county-ousting-republican-incumbents/",
+    "https://www.atlanticcityfocus.com/atlantic-county-clerk-copy/"
+   ]
+  },
+  {
    "person": "art-schenker",
    "office": "county_commissioner",
    "jurisdiction": "34001",
@@ -7146,6 +7957,34 @@
    "basis": "secondary"
   },
   {
+   "person": "william-e-reynolds",
+   "office": "county_prosecutor",
+   "jurisdiction": "34001",
+   "area": "34001",
+   "start": "2022-06-06",
+   "basis": "secondary",
+   "notes": "Acting prosecutor from June 6, 2022; sworn in for a five-year term after the Senate confirmed him, ending about August 2027.",
+   "sources": [
+    "https://www.njleg.state.nj.us/senate-nominations",
+    "https://breakingac.com/news/atlantic-county-swears-in-new-prosecutor-first-ass/",
+    "https://downbeach.com/news/2022/aug/10/will-reynolds-sworn-in-as-atlantic-county-prosecut"
+   ]
+  },
+  {
+   "person": "james-curcio",
+   "office": "county_surrogate",
+   "jurisdiction": "34001",
+   "area": "34001",
+   "party": "R",
+   "start": "2011-01-01",
+   "basis": "official",
+   "notes": "Elected 2010; re-elected 2015, 2020 and 2025 (49,346 to 46,508). Start is the statutory date (N.J.S.A. 2B:14-1).",
+   "sources": [
+    "https://www.atlanticcountyclerk.org/wp-content/uploads/2026/05/2025-General-Election-Results.pdf",
+    "https://downbeach.com/news/2025/feb/24/jim-curcio-announces-bid-for-re-election-as-atlantic-county-surrogate"
+   ]
+  },
+  {
    "person": "joe-odonoghue",
    "office": "sheriff",
    "jurisdiction": "34001",
@@ -7163,6 +8002,21 @@
    "party": "D",
    "start": "2027-01-01",
    "basis": "secondary"
+  },
+  {
+   "person": "john-s-hogan",
+   "office": "county_clerk",
+   "jurisdiction": "34003",
+   "area": "34003",
+   "party": "D",
+   "start": "2012-01-02",
+   "basis": "official",
+   "notes": "Elected Nov 2011; re-elected 2016, 2021 and Nov 2026 (197,163 to 112,488, unofficial). Start is the statutory date (N.J.S.A. 40A:9-63.1). Jan 1, 2012 was a Sunday.",
+   "sources": [
+    "https://www.bergencountyclerk.gov/About",
+    "https://nj.gov/state/elections/vote-county-election-officials.shtml",
+    "https://media.newjerseyglobe.com/wp-content/uploads/2026/11/17151831/Bergen-2026-Results-All-Contests-17Nov26.pdf"
+   ]
   },
   {
    "person": "germaine-m-ortiz",
@@ -7257,6 +8111,47 @@
    "basis": "official"
   },
   {
+   "person": "mark-musella",
+   "office": "county_prosecutor",
+   "jurisdiction": "34003",
+   "area": "34003",
+   "start": "2019-05-20",
+   "basis": "official",
+   "notes": "First nominated by Governor Murphy and confirmed May 13, 2019; renominated, and confirmed for a second five-year term in March 2024.",
+   "sources": [
+    "https://www.njleg.state.nj.us/senate-nominations",
+    "https://www.bcpo.net/meet-the-prosecutor/"
+   ]
+  },
+  {
+   "person": "linda-h-schwager",
+   "office": "county_surrogate",
+   "jurisdiction": "34003",
+   "area": "34003",
+   "party": "D",
+   "start": "2027-01-01",
+   "basis": "secondary",
+   "notes": "Former mayor of Oakland. Won the open seat in Nov 2026, 192,538 to 115,139 (unofficial). Start is the statutory date (N.J.S.A. 2B:14-1). She may have been sworn in once the result was certified, for the rest of 2026; not confirmed.",
+   "sources": [
+    "https://media.newjerseyglobe.com/wp-content/uploads/2026/11/17151831/Bergen-2026-Results-All-Contests-17Nov26.pdf",
+    "https://newjerseyglobe.com/local/ex-oakland-mayor-seeking-support-for-bergen-surrogate/"
+   ]
+  },
+  {
+   "person": "michael-r-dressler",
+   "office": "county_surrogate",
+   "jurisdiction": "34003",
+   "area": "34003",
+   "party": "D",
+   "start": "1997-01-01",
+   "end": "2025-12-04",
+   "basis": "secondary",
+   "notes": "First elected 1996; died in office. Deputy Surrogate Sharon A. Borys has acted since. Start is the statutory date (N.J.S.A. 2B:14-1).",
+   "sources": [
+    "https://newjerseyglobe.com/in-memoriam/michael-dressler-bergen-county-surrogate-dies/"
+   ]
+  },
+  {
    "person": "anthony-cureton",
    "office": "sheriff",
    "jurisdiction": "34003",
@@ -7264,6 +8159,21 @@
    "party": "D",
    "observed": "2026-12-16",
    "basis": "official"
+  },
+  {
+   "person": "joanne-schwartz",
+   "office": "county_clerk",
+   "jurisdiction": "34005",
+   "area": "34005",
+   "party": "D",
+   "start": "2019-01-01",
+   "basis": "official",
+   "notes": "Unseated Tim Tyler (R) in Nov 2018; re-elected 2023. Start is the statutory date (N.J.S.A. 40A:9-63.1).",
+   "sources": [
+    "https://nj.gov/state/elections/vote-county-election-officials.shtml",
+    "https://newjerseyglobe.com/local/burlington/schwartz-wins-burlington-clerk-race-by-wide-margin/amp/",
+    "https://newjerseyglobe.com/local/burlington-dems-hold-three-county-offices/"
+   ]
   },
   {
    "person": "allison-eckel",
@@ -7333,6 +8243,33 @@
    "basis": "official"
   },
   {
+   "person": "lachia-l-bradshaw",
+   "office": "county_prosecutor",
+   "jurisdiction": "34005",
+   "area": "34005",
+   "start": "2022-06-01",
+   "basis": "secondary",
+   "notes": "Acting prosecutor from June 1, 2022; sworn in for a five-year term on July 11, 2022, ending about July 2027.",
+   "sources": [
+    "https://www.njleg.state.nj.us/senate-nominations",
+    "https://patch.com/new-jersey/cinnaminson/woman-makes-history-burlington-county"
+   ]
+  },
+  {
+   "person": "brian-j-carlin",
+   "office": "county_surrogate",
+   "jurisdiction": "34005",
+   "area": "34005",
+   "party": "D",
+   "start": "2022-01-01",
+   "basis": "official",
+   "notes": "Former mayor of Burlington Township. Elected Nov 2021; re-elected Nov 2026, 111,752 to 54,843 (county summary report, 2026-11-18). Start is the statutory date (N.J.S.A. 2B:14-1).",
+   "sources": [
+    "https://www.burlingtoncountynj.gov/DocumentCenter/View/26254/2026-General-Election-Election-Summary-Report-PDF",
+    "https://newjerseyglobe.com/campaigns/democrats-complete-another-burlington-county-sweep-extending-control-of-county-government/"
+   ]
+  },
+  {
    "person": "james-h-kostoplis",
    "office": "sheriff",
    "jurisdiction": "34005",
@@ -7340,6 +8277,21 @@
    "party": "D",
    "observed": "2026-12-16",
    "basis": "official"
+  },
+  {
+   "person": "pamela-r-lampitt",
+   "office": "county_clerk",
+   "jurisdiction": "34007",
+   "area": "34007",
+   "party": "D",
+   "start": "2025-01-01",
+   "basis": "official",
+   "notes": "Former Assembly member (District 6). Elected Nov 2024, 149,690 to 84,229, succeeding Joseph Ripa. Start is the statutory date (N.J.S.A. 40A:9-63.1).",
+   "sources": [
+    "https://camdencounty.com/wp-content/elections/general2024/2024_General_Election_Canvasser.pdf",
+    "https://camdencounty.com/understanding-camden-county-government/about-camden-county-row-officers",
+    "https://nj.gov/state/elections/vote-county-election-officials.shtml"
+   ]
   },
   {
    "person": "almar-dyer",
@@ -7417,6 +8369,35 @@
    ]
   },
   {
+   "person": "grace-c-macaulay",
+   "office": "county_prosecutor",
+   "jurisdiction": "34007",
+   "area": "34007",
+   "start": "2022-01-06",
+   "basis": "official",
+   "notes": "Acting prosecutor from December 2021; sworn in January 6, 2022. Her five-year term ends about the turn of 2027. Governor Sherrill renominated her on November 30, 2026; the Senate hasn’t acted yet.",
+   "sources": [
+    "https://www.njleg.state.nj.us/senate-nominations",
+    "https://camdencounty.com/contact/prosecutor-jill-s-mayer",
+    "https://www.nj.gov/governor/news/2026/20261130a.shtml",
+    "https://patch.com/new-jersey/gloucestertownship/grace-macaulay-named-permanent-camden-county-prosecutor"
+   ]
+  },
+  {
+   "person": "michelle-a-gentek-mayer",
+   "office": "county_surrogate",
+   "jurisdiction": "34007",
+   "area": "34007",
+   "party": "D",
+   "start": "2016-01-01",
+   "basis": "official",
+   "notes": "Elected Nov 2015; re-elected 2020 and 2025. Sworn in January 2016 (the county); start is the statutory date (N.J.S.A. 2B:14-1).",
+   "sources": [
+    "https://camdencounty.com/contact/surrogate-michelle-gentek-mayer",
+    "https://newjerseyglobe.com/local/democrats-retain-camden-county-offices/"
+   ]
+  },
+  {
    "person": "charles-billingham",
    "office": "sheriff",
    "jurisdiction": "34007",
@@ -7424,6 +8405,21 @@
    "party": "D",
    "observed": "2026-12-16",
    "basis": "official"
+  },
+  {
+   "person": "rita-m-rothberg",
+   "office": "county_clerk",
+   "jurisdiction": "34009",
+   "area": "34009",
+   "party": "R",
+   "start": "2006-01-02",
+   "basis": "official",
+   "notes": "Elected Nov 2005 as Rita Fulginiti; re-elected 2010, 2015, 2020 and 2025 (unopposed). Start is the statutory date (N.J.S.A. 40A:9-63.1). Jan 1, 2006 was a Sunday.",
+   "sources": [
+    "https://nj.gov/state/elections/vote-county-election-officials.shtml",
+    "https://nj.gov/state/elections/assets/pdf/periodic-report/2025/2025-1117-capemay-periodic-report.pdf",
+    "https://capemaymac.org/?p=14093"
+   ]
   },
   {
    "person": "andrew-bulakowski",
@@ -7495,6 +8491,33 @@
    "basis": "official"
   },
   {
+   "person": "jeffrey-h-sutherland",
+   "office": "county_prosecutor",
+   "jurisdiction": "34009",
+   "area": "34009",
+   "start": "2017-12-21",
+   "basis": "official",
+   "notes": "First nominated by Governor Christie and confirmed December 7, 2017. He served about a year past that term before the Senate confirmed his renomination; the second term ends about December 2028.",
+   "sources": [
+    "https://www.njleg.state.nj.us/senate-nominations",
+    "https://njoag.gov/?p=48918"
+   ]
+  },
+  {
+   "person": "e-marie-hayes",
+   "office": "county_surrogate",
+   "jurisdiction": "34009",
+   "area": "34009",
+   "party": "R",
+   "start": "2023-07-06",
+   "basis": "official",
+   "notes": "Former county commissioner. Appointed by the Governor with the Senate’s consent after Dean Marcolongo became a judge; elected Nov 2023. Her term ends at the end of 2027 or 2028: sources differ.",
+   "sources": [
+    "https://capemaycountynj.gov/545/Surrogate",
+    "https://seaislenews.com/news/2023/jul/06/e-marie-hayes-is-new-cape-may-county-surrogate"
+   ]
+  },
+  {
    "person": "robert-a-nolan",
    "office": "sheriff",
    "jurisdiction": "34009",
@@ -7502,6 +8525,21 @@
    "party": "R",
    "observed": "2026-12-16",
    "basis": "official"
+  },
+  {
+   "person": "celeste-m-riley",
+   "office": "county_clerk",
+   "jurisdiction": "34011",
+   "area": "34011",
+   "party": "D",
+   "start": "2015-01-01",
+   "basis": "official",
+   "notes": "Former Assembly member (District 3). Unseated Gloria Noto (R) in Nov 2014; re-elected 2019 and 2024.",
+   "sources": [
+    "https://nj.gov/state/elections/vote-county-election-officials.shtml",
+    "https://en.wikipedia.org/wiki/Celeste_Riley",
+    "https://newjerseyglobe.com/local/cumberland/cumberland-democrats-retain-clerkship-flip-commissioner-seat/"
+   ]
   },
   {
    "person": "albert-jones",
@@ -7620,6 +8658,33 @@
    "basis": "official"
   },
   {
+   "person": "jennifer-webb-mcrae",
+   "office": "county_prosecutor",
+   "jurisdiction": "34011",
+   "area": "34011",
+   "start": "2010-01-11",
+   "basis": "official",
+   "notes": "Nominated by Governor Corzine and confirmed January 11, 2010 (the start here; her swearing-in date wasn’t found), the county’s first woman and first African American prosecutor. Reappointed by Governor Christie (confirmed December 19, 2016) and Governor Murphy; sworn in for her third term in January 2024. President of the National District Attorneys Association from July 2026.",
+   "sources": [
+    "https://www.njleg.state.nj.us/senate-nominations",
+    "https://www.ndaa.org/news/ndaa-elects-jennifer-webb-mcrae-as-next-president",
+    "https://frontrunnernewjersey.com/2024/01/25/cumberland-county-prosecutor-jennifer-webb-mcrae-named-to-historic-3rd-term/"
+   ]
+  },
+  {
+   "person": "rudolph-a-luisi",
+   "office": "county_surrogate",
+   "jurisdiction": "34011",
+   "area": "34011",
+   "party": "R",
+   "start": "2024-01-01",
+   "basis": "official",
+   "notes": "\"Skip\" Luisi. Elected Nov 2023, succeeding Douglas M. Rainear. Start is the statutory date (N.J.S.A. 2B:14-1).",
+   "sources": [
+    "https://cumberlandcountynj.gov/surrogate-history"
+   ]
+  },
+  {
    "person": "michael-donato",
    "office": "sheriff",
    "jurisdiction": "34011",
@@ -7637,6 +8702,20 @@
    "party": "D",
    "start": "2027-01-01",
    "basis": "official"
+  },
+  {
+   "person": "christopher-j-durkin",
+   "office": "county_clerk",
+   "jurisdiction": "34013",
+   "area": "34013",
+   "party": "D",
+   "start": "2006-01-01",
+   "basis": "official",
+   "notes": "Sworn in 2006-01-01 (the county); re-elected 2010, 2015, 2020 and 2025.",
+   "sources": [
+    "http://www.essexclerk.com/About",
+    "https://nj.gov/state/elections/vote-county-election-officials.shtml"
+   ]
   },
   {
    "person": "abdur-r-yasin",
@@ -7807,6 +8886,48 @@
    "basis": "official"
   },
   {
+   "person": "theodore-n-stephens-ii",
+   "office": "county_prosecutor",
+   "jurisdiction": "34013",
+   "area": "34013",
+   "start": "2018-09-04",
+   "basis": "official",
+   "notes": "Acting prosecutor from September 4, 2018. Governor Murphy sent his nomination to the Senate in 2018, 2020 and 2022 without a vote; it was confirmed in 2024, and he was sworn in for a five-year term on February 16, 2024.",
+   "sources": [
+    "https://www.njleg.state.nj.us/senate-nominations",
+    "https://njecpo.org/the-prosecutor/",
+    "https://njecpo.org/2024/02/20/"
+   ]
+  },
+  {
+   "person": "juan-m-rivera-jr",
+   "office": "county_register",
+   "jurisdiction": "34013",
+   "area": "34013",
+   "party": "D",
+   "start": "2020-01-01",
+   "basis": "official",
+   "notes": "Elected Nov 2019, succeeding Dana Rone; re-elected Nov 2024.",
+   "sources": [
+    "https://essexregisternj.gov/about-the-register/",
+    "https://newjerseyglobe.com/local/essex/democrats-win-in-essex-sheriff-and-register-of-deeds-races/"
+   ]
+  },
+  {
+   "person": "alturrick-kenney",
+   "office": "county_surrogate",
+   "jurisdiction": "34013",
+   "area": "34013",
+   "party": "D",
+   "start": "2019-01-02",
+   "basis": "official",
+   "notes": "Former Newark deputy mayor. Sworn in 2019-01-02; re-elected Nov 2023.",
+   "sources": [
+    "https://essexsurrogate.com/the-surrogate/",
+    "https://essexcountynj.org/?p=4088"
+   ]
+  },
+  {
    "person": "amir-jones",
    "office": "sheriff",
    "jurisdiction": "34013",
@@ -7814,6 +8935,23 @@
    "party": "D",
    "observed": "2026-12-16",
    "basis": "official"
+  },
+  {
+   "person": "james-n-hogan",
+   "office": "county_clerk",
+   "jurisdiction": "34015",
+   "area": "34015",
+   "party": "D",
+   "start": "1998-01-01",
+   "end": "2026-12-01",
+   "basis": "secondary",
+   "notes": "First elected Nov 1997, as a Republican; a Democrat since 2002. Retired 2026-11-30. Start is the statutory date (N.J.S.A. 40A:9-63.1). Deputy Clerk Heather L. Pool acted from 2026-12-01. The Senate confirmed Commissioner Director Frank J. DiMarco as clerk on 2026-12-18; his swearing-in has not been reported.",
+   "sources": [
+    "https://www.inquirer.com/south-jersey/james-hogan-gloucester-county-clerk-20261204.html",
+    "https://newjerseyglobe.com/local/dimarco-slated-to-become-new-gloucester-county-clerk/",
+    "https://newjerseyglobe.com/legislature/174126/",
+    "https://newjerseyglobe.com/local/hogan-still-mulling-re-election-bid-in-gloucester/"
+   ]
   },
   {
    "person": "christopher-konawel-jr",
@@ -7891,6 +9029,34 @@
    "basis": "official"
   },
   {
+   "person": "andrew-b-johns",
+   "office": "county_prosecutor",
+   "jurisdiction": "34015",
+   "area": "34015",
+   "start": "2025-06-05",
+   "basis": "secondary",
+   "notes": "Succeeded Acting Prosecutor Elizabeth Vogelsong-Parvin. His five-year term ends about June 2030.",
+   "sources": [
+    "https://www.njleg.state.nj.us/senate-nominations",
+    "https://thenjsentinel.com/andrew-b-johns-sworn-in-as-gloucester-county-prosecutor/",
+    "https://www.njoag.gov/ag-platkin-appoints-leader-of-dcjs-human-trafficking-unit-as-acting-gloucester-county-prosecutor/"
+   ]
+  },
+  {
+   "person": "giuseppe-chila",
+   "office": "county_surrogate",
+   "jurisdiction": "34015",
+   "area": "34015",
+   "party": "D",
+   "start": "2019-01-01",
+   "basis": "official",
+   "notes": "Joe Chila. Elected 2018; re-elected 2023. Start is the statutory date (N.J.S.A. 2B:14-1).",
+   "sources": [
+    "https://gloucestercountynj.gov/directory.aspx?EID=65",
+    "https://www.njcourts.gov/ht/node/976826"
+   ]
+  },
+  {
    "person": "carmel-morina",
    "office": "sheriff",
    "jurisdiction": "34015",
@@ -7898,6 +9064,20 @@
    "party": "D",
    "observed": "2026-12-16",
    "basis": "official"
+  },
+  {
+   "person": "e-junior-maldonado",
+   "office": "county_clerk",
+   "jurisdiction": "34017",
+   "area": "34017",
+   "party": "D",
+   "start": "2018-01-01",
+   "basis": "official",
+   "notes": "Elected Nov 2017, while a freeholder; re-elected 2022. Start is the statutory date (N.J.S.A. 40A:9-63.1).",
+   "sources": [
+    "https://nj.gov/state/elections/vote-county-election-officials.shtml",
+    "https://newjerseyglobe.com/local/section-2/murphy-swears-in-hudson-officials/"
+   ]
   },
   {
    "person": "kenneth-kopacz",
@@ -8051,6 +9231,48 @@
    "party": "D",
    "observed": "2026-12-16",
    "basis": "official"
+  },
+  {
+   "person": "wayne-l-mello",
+   "office": "county_prosecutor",
+   "jurisdiction": "34017",
+   "area": "34017",
+   "start": "2025-07-31",
+   "basis": "official",
+   "notes": "Named acting prosecutor by Attorney General Platkin when Esther Suarez retired; sworn in on January 14, 2026, after the Senate confirmed him. His five-year term ends about January 2031.",
+   "sources": [
+    "https://www.njleg.state.nj.us/senate-nominations",
+    "https://www.njoag.gov/attorney-general-platkin-announces-new-acting-prosecutor-to-lead-hudson-county-prosecutors-office/",
+    "https://pub.njleg.gov/publications/legislative-digest/011226.htm"
+   ]
+  },
+  {
+   "person": "jeffrey-dublin",
+   "office": "county_register",
+   "jurisdiction": "34017",
+   "area": "34017",
+   "party": "D",
+   "start": "2022-01-01",
+   "basis": "official",
+   "notes": "Freeholder 2004–2014. Elected Nov 2021; re-elected Nov 2026 over Qamar Raza (R). Start is the statutory date (N.J.S.A. 40A:9-83).",
+   "sources": [
+    "https://hudsoncountyregister.org/jeffrey-dublin/",
+    "https://newjerseyglobe.com/local/hudson-democrats-extend-states-longest-countywide-winning-strea/"
+   ]
+  },
+  {
+   "person": "tilo-e-rivas",
+   "office": "county_surrogate",
+   "jurisdiction": "34017",
+   "area": "34017",
+   "party": "D",
+   "start": "2020-01-01",
+   "basis": "official",
+   "notes": "Elected Nov 2019, while a freeholder; re-elected 2024. Start is the statutory date (N.J.S.A. 2B:14-1). Ballotpedia gives 2020-01-07, probably the oath.",
+   "sources": [
+    "https://www.hudsonsurrogate.org/",
+    "https://newjerseyglobe.com/local/hudson/hudson-reelects-rivas-as-surrogate/amp/"
+   ]
   },
   {
    "person": "james-m-davis",
@@ -9049,8 +10271,8 @@
    "jurisdiction": "3401777930",
    "area": "3401777930",
    "seat": "At-large",
-   "observed": "2026-12-19",
-   "basis": "secondary",
+   "observed": "2026-12-29",
+   "basis": "official",
    "notes": "mayor since July 1990",
    "roles": [
     {
@@ -9065,10 +10287,11 @@
    "jurisdiction": "3401777930",
    "area": "3401777930",
    "seat": "At-large",
-   "observed": "2026-12-19",
-   "basis": "secondary",
+   "observed": "2026-12-29",
+   "basis": "official",
    "notes": "held Ward 3 as of July 2022; date of the move to at-large not confirmed",
    "sources": [
+    "https://www.weehawken-nj.us/government/mayor-and-council",
     "https://hudsontv.com/weehawken-holds-inauguration-ceremony/",
     "https://hudsontv.com/only-one-contested-race-in-may-12th-weehawken-municipal-election/",
     "https://hudsontv.com/mayor-turner-weehawken-township-council-sworn-in-for-4-more-years/",
@@ -9081,10 +10304,11 @@
    "jurisdiction": "3401777930",
    "area": "3401777930-ward-1",
    "seat": "Ward 1",
-   "observed": "2026-12-19",
-   "basis": "secondary",
-   "notes": "Wikipedia gives the deputy mayor as Sosa; see the file's notes",
+   "observed": "2026-12-29",
+   "basis": "official",
+   "notes": "Wikipedia gives the deputy mayor as Sosa; the township's page says Silvestri-Ehret",
    "sources": [
+    "https://www.weehawken-nj.us/government/mayor-and-council",
     "https://hudsontv.com/weehawken-holds-inauguration-ceremony/",
     "https://hudsontv.com/only-one-contested-race-in-may-12th-weehawken-municipal-election/",
     "https://hudsontv.com/mayor-turner-weehawken-township-council-sworn-in-for-4-more-years/",
@@ -9104,7 +10328,7 @@
    "area": "3401777930-ward-2",
    "seat": "Ward 2",
    "start": "2026-07-01",
-   "basis": "secondary",
+   "basis": "official",
    "notes": "succeeded Rosemary Lavagnino, who didn't run; won the only contested race"
   },
   {
@@ -9113,10 +10337,11 @@
    "jurisdiction": "3401777930",
    "area": "3401777930-ward-3",
    "seat": "Ward 3",
-   "observed": "2026-12-19",
-   "basis": "secondary",
+   "observed": "2026-12-29",
+   "basis": "official",
    "notes": "held an at-large seat as of July 2022; date of the move to Ward 3 not confirmed",
    "sources": [
+    "https://www.weehawken-nj.us/government/mayor-and-council",
     "https://hudsontv.com/weehawken-holds-inauguration-ceremony/",
     "https://hudsontv.com/only-one-contested-race-in-may-12th-weehawken-municipal-election/",
     "https://hudsontv.com/mayor-turner-weehawken-township-council-sworn-in-for-4-more-years/",
@@ -9177,6 +10402,20 @@
    ]
   },
   {
+   "person": "mary-h-melfi",
+   "office": "county_clerk",
+   "jurisdiction": "34019",
+   "area": "34019",
+   "party": "R",
+   "start": "2007-01-01",
+   "basis": "official",
+   "notes": "Elected 2006; re-elected 2011, 2016, 2021 and Nov 2026 (33,636 to 28,016). Start is the statutory date (N.J.S.A. 40A:9-63.1).",
+   "sources": [
+    "https://nj.gov/state/elections/vote-county-election-officials.shtml",
+    "https://newjerseyglobe.com/local/how-mary-melfi-defied-democratic-wave-in-hunterdon-county/"
+   ]
+  },
+  {
    "person": "jeff-kuhl",
    "office": "county_commissioner",
    "jurisdiction": "34019",
@@ -9234,6 +10473,34 @@
    "basis": "official"
   },
   {
+   "person": "renee-m-robeson",
+   "office": "county_prosecutor",
+   "jurisdiction": "34019",
+   "area": "34019",
+   "start": "2021-07-01",
+   "basis": "official",
+   "notes": "Her five-year term ran out in mid-2026 (the date here counts from her swearing-in). Governor Sherrill renominated her on October 15, 2026, and the Judiciary Committee approved her on December 10; the full Senate hasn’t voted yet.",
+   "sources": [
+    "https://www.njleg.state.nj.us/senate-nominations",
+    "https://www.nj.gov/governor/news/2026/20261015c.shtml",
+    "https://pub.njleg.gov/publications/legislative-digest/121026.htm"
+   ]
+  },
+  {
+   "person": "heidi-rohrbach",
+   "office": "county_surrogate",
+   "jurisdiction": "34019",
+   "area": "34019",
+   "party": "R",
+   "start": "2024-01-01",
+   "basis": "official",
+   "notes": "Elected Nov 2023, succeeding Susan J. Hoffman. Start is the statutory date (N.J.S.A. 2B:14-1).",
+   "sources": [
+    "https://www.njcourts.gov/ht/node/976826",
+    "https://newjerseyglobe.com/local/gop-wins-county-offices-in-cape-may-hunterdon-monmouth-ocean-salem-sussex-warren-counties/"
+   ]
+  },
+  {
    "person": "fredrick-w-brown",
    "office": "sheriff",
    "jurisdiction": "34019",
@@ -9241,6 +10508,20 @@
    "party": "R",
    "observed": "2026-12-16",
    "basis": "official"
+  },
+  {
+   "person": "paula-sollami-covello",
+   "office": "county_clerk",
+   "jurisdiction": "34021",
+   "area": "34021",
+   "party": "D",
+   "start": "2006-01-02",
+   "basis": "official",
+   "notes": "Also written Sollami Covello. Elected Nov 2005; re-elected 2010, 2015, 2020 and 2025. Start is the statutory date (N.J.S.A. 40A:9-63.1). Jan 1, 2006 was a Sunday.",
+   "sources": [
+    "https://nj.gov/state/elections/vote-county-election-officials.shtml",
+    "https://newjerseyglobe.com/local/democrats-hold-mercer-clerkship-commission-seats/"
+   ]
   },
   {
    "person": "cathleen-m-lewis",
@@ -9339,6 +10620,33 @@
    "basis": "secondary"
   },
   {
+   "person": "janetta-d-marbrey",
+   "office": "county_prosecutor",
+   "jurisdiction": "34021",
+   "area": "34021",
+   "start": "2024-12-20",
+   "basis": "secondary",
+   "notes": "Succeeded Acting Prosecutor Theresa Hilton. Ceremonially sworn in January 23, 2025. Her five-year term ends about December 2029.",
+   "sources": [
+    "https://www.njleg.state.nj.us/senate-nominations",
+    "https://princetoninfo.com/?p=317683"
+   ]
+  },
+  {
+   "person": "diane-gerofsky",
+   "office": "county_surrogate",
+   "jurisdiction": "34021",
+   "area": "34021",
+   "party": "D",
+   "start": "1997-01-01",
+   "basis": "official",
+   "notes": "First elected 1996; re-elected to a seventh term in Nov 2026. Start is the statutory date (N.J.S.A. 2B:14-1).",
+   "sources": [
+    "https://www.njcourts.gov/ht/node/976826",
+    "https://newjerseyglobe.com/local/democrats-sweep-mercer-county/"
+   ]
+  },
+  {
    "person": "john-a-kemler",
    "office": "sheriff",
    "jurisdiction": "34021",
@@ -9346,6 +10654,21 @@
    "party": "D",
    "observed": "2026-12-16",
    "basis": "secondary"
+  },
+  {
+   "person": "nancy-j-pinkin",
+   "office": "county_clerk",
+   "jurisdiction": "34023",
+   "area": "34023",
+   "party": "D",
+   "start": "2021-01-01",
+   "basis": "official",
+   "notes": "Former Assembly member. Elected Nov 2020; re-elected 2025.",
+   "sources": [
+    "https://nj.gov/state/elections/vote-county-election-officials.shtml",
+    "https://newjerseyglobe.com/local/middlesex/pinkin-wins-middlesex-clerk/",
+    "https://newjerseyglobe.com/local/middlesex-democrats-sweep-county-races/"
+   ]
   },
   {
    "person": "chanelle-scott-mccullum",
@@ -9423,6 +10746,34 @@
    ]
   },
   {
+   "person": "linda-estremera",
+   "office": "county_prosecutor",
+   "jurisdiction": "34023",
+   "area": "34023",
+   "start": "2025-12-31",
+   "basis": "secondary",
+   "notes": "Succeeded Yolanda Ciccone, who retired at the end of 2025; the county’s first Latina prosecutor. Ceremonially sworn in February 20, 2026. Her five-year term ends about December 2030.",
+   "sources": [
+    "https://www.njleg.state.nj.us/senate-nominations",
+    "https://patch.com/new-jersey/eastbrunswick/middlesex-county-swears-its-1st-latina-prosecutor"
+   ]
+  },
+  {
+   "person": "claribel-cortes",
+   "office": "county_surrogate",
+   "jurisdiction": "34023",
+   "area": "34023",
+   "party": "D",
+   "start": "2021-03-26",
+   "basis": "official",
+   "notes": "Appointed by the Governor after Kevin Hoagland retired; confirmed 2021-03-25, sworn in the next day. Elected Nov 2021; re-elected Nov 2026.",
+   "sources": [
+    "https://www.njcourts.gov/ht/node/976826",
+    "https://newjerseyglobe.com/local/cortes-sworn-in-as-new-middlesex-surrogate/",
+    "https://newjerseyglobe.com/local/middlesex-democrats-sweep-county-elections-extending-35-year-winning-streak/"
+   ]
+  },
+  {
    "person": "mildred-s-scott",
    "office": "sheriff",
    "jurisdiction": "34023",
@@ -9430,6 +10781,22 @@
    "party": "D",
    "observed": "2026-12-16",
    "basis": "secondary"
+  },
+  {
+   "person": "christine-giordano-hanlon",
+   "office": "county_clerk",
+   "jurisdiction": "34025",
+   "area": "34025",
+   "party": "R",
+   "start": "2015-04-01",
+   "basis": "official",
+   "notes": "Acting clerk from 2015-04-01, after M. Claire French left; confirmed 2015-05-18 as the Governor’s nominee. Elected Nov 2015; re-elected 2020 and 2025.",
+   "sources": [
+    "https://nj.gov/state/elections/vote-county-election-officials.shtml",
+    "https://moremonmouthmusings.net/?p=27926",
+    "https://www.insidernj.com/press-release/christine-giordano-hanlon-sworn-second-term-monmouth-county-clerk",
+    "https://newjerseyglobe.com/local/monmouth-county-republicans-cruise-to-re-election/"
+   ]
   },
   {
    "person": "chelsey-tanner",
@@ -9509,6 +10876,48 @@
    ]
   },
   {
+   "person": "raymond-s-santiago",
+   "office": "county_prosecutor",
+   "jurisdiction": "34025",
+   "area": "34025",
+   "start": "2022-10-07",
+   "basis": "official",
+   "notes": "Sworn in as acting prosecutor October 7, 2022, then confirmed. His five-year term ends about November 2027.",
+   "sources": [
+    "https://www.njleg.state.nj.us/senate-nominations",
+    "https://www.visitmonmouth.com/PressDetail.aspx?ID=3596",
+    "https://mcponj.org/government/about_the_office/meet_the_prosecutor.php"
+   ]
+  },
+  {
+   "person": "anthony-l-cherry",
+   "office": "county_surrogate",
+   "jurisdiction": "34025",
+   "area": "34025",
+   "party": "D",
+   "start": "2027-01-01",
+   "basis": "secondary",
+   "notes": "Won Nov 2026, 121,239 to 113,638 (unofficial). Start is the statutory date (N.J.S.A. 2B:14-1).",
+   "sources": [
+    "https://newjerseyglobe.com/local/how-democrats-turned-monmouth-county-blue-for-the-first-time-in-18-years/"
+   ]
+  },
+  {
+   "person": "maureen-t-raisch",
+   "office": "county_surrogate",
+   "jurisdiction": "34025",
+   "area": "34025",
+   "party": "R",
+   "start": "2022-01-01",
+   "end": "2027-01-01",
+   "basis": "official",
+   "notes": "Elected Nov 2021; lost re-election in Nov 2026. Start is the statutory date (N.J.S.A. 2B:14-1).",
+   "sources": [
+    "https://www.visitmonmouth.com/Page.aspx?Id=5509",
+    "https://newjerseyglobe.com/local/raisch-will-run-for-monmouth-surrogate/"
+   ]
+  },
+  {
    "person": "shaun-golden",
    "office": "sheriff",
    "jurisdiction": "34025",
@@ -9516,6 +10925,20 @@
    "party": "R",
    "observed": "2026-12-16",
    "basis": "official"
+  },
+  {
+   "person": "ann-f-grossi",
+   "office": "county_clerk",
+   "jurisdiction": "34027",
+   "area": "34027",
+   "party": "R",
+   "start": "2014-01-01",
+   "basis": "official",
+   "notes": "Elected 2013, sworn in January 2014; re-elected 2018 and 2023.",
+   "sources": [
+    "https://morriscountyclerk.org/About/Ann-F.-Grossi-Esq",
+    "https://parsippanyfocus.com/ann-grossi-clinches-third-term-as-morris-county-clerk-with-decisive-victory/"
+   ]
   },
   {
    "person": "christine-myers",
@@ -9603,6 +11026,35 @@
    "basis": "official"
   },
   {
+   "person": "robert-j-carroll",
+   "office": "county_prosecutor",
+   "jurisdiction": "34027",
+   "area": "34027",
+   "start": "2020-10-14",
+   "basis": "official",
+   "notes": "Acting prosecutor from October 14, 2020; formally sworn in July 9, 2021. His five-year term ran out in mid-2026 (the date here counts from his swearing-in). Governor Sherrill renominated him on October 15, 2026; the Senate hasn’t acted yet.",
+   "sources": [
+    "https://www.njleg.state.nj.us/senate-nominations",
+    "https://www.morriscountynj.gov/Morris-County-News/Robert-J.-Carroll-of-Roseland-Appointed-Acting-Morris-County-Prosecutor",
+    "https://www.morriscountynj.gov/Morris-County-News/Robert-J.-Carroll-Formally-Sworn-In-As-Morris-County-Prosecutor",
+    "https://www.nj.gov/governor/news/2026/20261015c.shtml"
+   ]
+  },
+  {
+   "person": "heather-j-darling",
+   "office": "county_surrogate",
+   "jurisdiction": "34027",
+   "area": "34027",
+   "party": "R",
+   "start": "2020-01-01",
+   "basis": "official",
+   "notes": "Former freeholder. Elected 2019; re-elected 2024. Start is the statutory date (N.J.S.A. 2B:14-1).",
+   "sources": [
+    "https://www.morrissurrogate.com/Surrogate-News/Morris-County-Surrogate-Heather-Darling-Sworn-In-for-Second-Term",
+    "https://newjerseyglobe.com/local/morris-gop-holds-onto-four-countywide-offices/"
+   ]
+  },
+  {
    "person": "james-m-gannon",
    "office": "sheriff",
    "jurisdiction": "34027",
@@ -9610,6 +11062,21 @@
    "party": "R",
    "observed": "2026-12-16",
    "basis": "official"
+  },
+  {
+   "person": "john-p-kelly",
+   "office": "county_clerk",
+   "jurisdiction": "34029",
+   "area": "34029",
+   "party": "R",
+   "start": "2026-01-01",
+   "basis": "official",
+   "notes": "\"Jack\" Kelly, a county commissioner until he took this office. Elected Nov 2025, 180,224 to 81,582 (official canvass), to the seat Scott M. Colabella left at the end of 2024; Deputy Clerk John Catalano acted in 2025. Start is the statutory date (N.J.S.A. 40A:9-63.1). He took the oath 2026-01-08.",
+   "sources": [
+    "https://co.ocean.nj.us/GalleryWP/new-leadership-at-the-ocean-county-clerks-office/",
+    "http://www.co.ocean.nj.us//WebContentFiles//a06cd2f9-fa15-485d-ae91-44201ec7a7db.pdf",
+    "https://newjerseyglobe.com/local/colabella-will-retire-as-ocean-county-clerk/amp/"
+   ]
   },
   {
    "person": "frank-sadeghi",
@@ -9669,6 +11136,34 @@
    "basis": "official"
   },
   {
+   "person": "bradley-d-billhimer",
+   "office": "county_prosecutor",
+   "jurisdiction": "34029",
+   "area": "34029",
+   "start": "2018-10-09",
+   "basis": "official",
+   "notes": "First nominated by Governor Murphy and confirmed September 27, 2018; sworn in for a second term January 24, 2024, which ends about January 2029.",
+   "sources": [
+    "https://www.njleg.state.nj.us/senate-nominations",
+    "https://ocponj.gov/?p=293",
+    "https://ocponj.gov/media-links/"
+   ]
+  },
+  {
+   "person": "jeffrey-w-moran",
+   "office": "county_surrogate",
+   "jurisdiction": "34029",
+   "area": "34029",
+   "party": "R",
+   "start": "2003-06-17",
+   "basis": "official",
+   "notes": "Appointed by the Governor after Franklin V. Fischer died; elected Nov 2003; re-elected 2008, 2013, 2018 and 2023.",
+   "sources": [
+    "https://www.co.ocean.nj.us/Surrogate/frmAbout.aspx",
+    "https://newjerseyglobe.com/local/gop-wins-county-offices-in-cape-may-hunterdon-monmouth-ocean-salem-sussex-warren-counties/"
+   ]
+  },
+  {
    "person": "michael-g-mastronardy",
    "office": "sheriff",
    "jurisdiction": "34029",
@@ -9676,6 +11171,21 @@
    "party": "R",
    "observed": "2026-12-16",
    "basis": "official"
+  },
+  {
+   "person": "danielle-ireland-imhof",
+   "office": "county_clerk",
+   "jurisdiction": "34031",
+   "area": "34031",
+   "party": "D",
+   "start": "2019-01-01",
+   "basis": "official",
+   "notes": "Elected Nov 2018 to the seat Kristin Corrado left for the State Senate; re-elected 2023. Start is the statutory date (N.J.S.A. 40A:9-63.1).",
+   "sources": [
+    "https://nj.gov/state/elections/vote-county-election-officials.shtml",
+    "https://www.insidernj.com/ireland-imhof-beats-fava-passaic-clerk-dem-freeholders-re-elected",
+    "https://newjerseyglobe.com/legislature/corrado-republicans-can-keep-passaic-clerk-seat/"
+   ]
   },
   {
    "person": "aleksandra-tasic",
@@ -9777,6 +11287,34 @@
    "basis": "secondary"
   },
   {
+   "person": "camelia-m-valdes",
+   "office": "county_prosecutor",
+   "jurisdiction": "34031",
+   "area": "34031",
+   "start": "2009-06-25",
+   "basis": "official",
+   "notes": "Nominated by Governor Corzine and confirmed June 25, 2009 (the start here; her swearing-in date wasn’t found), and reappointed by Governor Christie in 2015. That term ran out in mid-2020 (the date here counts from her confirmation). Governor Murphy renominated her in 2021 and 2022, but the Senate never took the nominations up.",
+   "sources": [
+    "https://www.njleg.state.nj.us/senate-nominations",
+    "https://www.rlsmedia.com/article/orange-nj-man-charged-deadly-route-21-crash-near-passaic-school"
+   ]
+  },
+  {
+   "person": "zoila-s-cassanova",
+   "office": "county_surrogate",
+   "jurisdiction": "34031",
+   "area": "34031",
+   "party": "D",
+   "start": "2022-01-01",
+   "basis": "secondary",
+   "notes": "Elected Nov 2021 (52,345 to 50,689), succeeding Bernice Toledo; re-elected Nov 2026. Start is the statutory date (N.J.S.A. 2B:14-1).",
+   "sources": [
+    "https://newjerseyglobe.com/local/passaic-dems-pick-casanova-for-surrogate/",
+    "https://newjerseyglobe.com/local/bartlett-wins-in-passaic-gop-picks-up-one-county-commissioner-seat/",
+    "https://newjerseyglobe.com/local/passaic-democrats-win/"
+   ]
+  },
+  {
    "person": "thomas-adamo",
    "office": "sheriff",
    "jurisdiction": "34031",
@@ -9784,6 +11322,21 @@
    "party": "D",
    "observed": "2026-12-16",
    "basis": "secondary"
+  },
+  {
+   "person": "dale-a-cross",
+   "office": "county_clerk",
+   "jurisdiction": "34033",
+   "area": "34033",
+   "party": "R",
+   "start": "2020-01-01",
+   "basis": "official",
+   "notes": "Former freeholder. Elected Nov 2019, succeeding Gilda Gill; re-elected 2024. Start is the statutory date (N.J.S.A. 40A:9-63.1).",
+   "sources": [
+    "https://salemcountyclerk.org/about/",
+    "https://nj.gov/state/elections/vote-county-election-officials.shtml",
+    "https://newjerseyglobe.com/local/salem-gop-sweeps-again/"
+   ]
   },
   {
    "person": "benjamin-h-laury",
@@ -9866,6 +11419,35 @@
    ]
   },
   {
+   "person": "kristin-j-telsey",
+   "office": "county_prosecutor",
+   "jurisdiction": "34033",
+   "area": "34033",
+   "start": "2021-09-01",
+   "basis": "official",
+   "notes": "Acting prosecutor from September 1, 2021, then confirmed. Her five-year term ends about the turn of 2027. Governor Sherrill renominated her on November 30, 2026; the Senate hasn’t acted yet.",
+   "sources": [
+    "https://www.njleg.state.nj.us/senate-nominations",
+    "https://www.salemcountyprosecutor.org/wp-content/uploads/2025/12/2021-Annual-Report-min.pdf",
+    "https://www.salemcountyprosecutor.org/about-the-scpo/",
+    "https://www.nj.gov/governor/news/2026/20261130a.shtml"
+   ]
+  },
+  {
+   "person": "gordon-j-ostrum-jr",
+   "office": "county_surrogate",
+   "jurisdiction": "34033",
+   "area": "34033",
+   "party": "R",
+   "start": "2026-01-01",
+   "basis": "official",
+   "notes": "\"Mickey\" Ostrum, a county commissioner until he took this office. Elected Nov 2025, 12,500 to 9,558, succeeding Nicki Burke. Start is the statutory date (N.J.S.A. 2B:14-1). He took the oath 2026-01-07.",
+   "sources": [
+    "https://salemcountyclerk.org/wp-content/uploads/2025/11/Official-Election-Summary-Report-min.pdf",
+    "https://www.salemcountynj.gov/wp-content/uploads/2026/01/Minutes-1-7-26-Reorg-mtg-Approved_Optimized.pdf"
+   ]
+  },
+  {
    "person": "charles-m-miller-iii",
    "office": "sheriff",
    "jurisdiction": "34033",
@@ -9873,6 +11455,21 @@
    "party": "R",
    "observed": "2026-12-16",
    "basis": "official"
+  },
+  {
+   "person": "steve-peter",
+   "office": "county_clerk",
+   "jurisdiction": "34035",
+   "area": "34035",
+   "party": "D",
+   "start": "2018-01-01",
+   "basis": "official",
+   "notes": "Unseated Brett Radi (R) in Nov 2017; re-elected 2022. Start is the statutory date (N.J.S.A. 40A:9-63.1). He took the oath 2018-01-05.",
+   "sources": [
+    "https://nj.gov/state/elections/vote-county-election-officials.shtml",
+    "https://www.insidernj.com/bad-blood-lingers-somerset-day-murphy-swears-history-making-peter-office",
+    "https://patch.com/new-jersey/bridgewater/somerset-county-clerk-general-election-2022-steve-peter"
+   ]
   },
   {
    "person": "elizabeth-graner",
@@ -9932,6 +11529,34 @@
    ]
   },
   {
+   "person": "john-p-mcdonald",
+   "office": "county_prosecutor",
+   "jurisdiction": "34035",
+   "area": "34035",
+   "start": "2022-07-01",
+   "basis": "official",
+   "notes": "Succeeded Acting Prosecutor Annmarie Taggart. His five-year term ends about July 2027.",
+   "sources": [
+    "https://www.njleg.state.nj.us/senate-nominations",
+    "https://police.bridgewaternj.gov/departments/press/247-may-9-2026-police-standoff-results-in-bridgewater-arrest",
+    "https://patch.com/new-jersey/bridgewater/new-prosecutor-takes-helm-somerset-county"
+   ]
+  },
+  {
+   "person": "bernice-jalloh",
+   "office": "county_surrogate",
+   "jurisdiction": "34035",
+   "area": "34035",
+   "party": "D",
+   "start": "2021-01-01",
+   "basis": "secondary",
+   "notes": "\"Tina\" Jalloh. Unseated Frank Bruno (R) in Nov 2020; re-elected Nov 2025, 78,048 to 55,814 (certified). Start is the statutory date (N.J.S.A. 2B:14-1).",
+   "sources": [
+    "https://newjerseyglobe.com/local/somerset/democrats-projected-to-win-full-control-in-somerset/",
+    "https://patch.com/new-jersey/bridgewater/2025-election-results-certified-see-how-bridgewater-voted"
+   ]
+  },
+  {
    "person": "darrin-russo",
    "office": "sheriff",
    "jurisdiction": "34035",
@@ -9939,6 +11564,37 @@
    "party": "D",
    "observed": "2026-12-16",
    "basis": "secondary"
+  },
+  {
+   "person": "chris-carney",
+   "office": "county_clerk",
+   "jurisdiction": "34037",
+   "area": "34037",
+   "party": "R",
+   "start": "2027-01-01",
+   "basis": "official",
+   "notes": "County commissioner and former mayor of Frankford. Won Nov 2026, 30,436 to 26,216 (certified 2026-11-18). Start is the statutory date (N.J.S.A. 40A:9-63.1).",
+   "sources": [
+    "https://www.sussex.nj.us/DocumentCenter/View/4874/2026-NOV-3-GE---OFFICIAL-results---countywide-SUPP",
+    "https://newjerseyglobe.com/local/carney-joins-race-for-sussex-county-clerk/"
+   ]
+  },
+  {
+   "person": "jeffrey-m-parrott",
+   "office": "county_clerk",
+   "jurisdiction": "34037",
+   "area": "34037",
+   "party": "R",
+   "start": "2012-01-02",
+   "end": "2027-01-01",
+   "basis": "official",
+   "notes": "Former freeholder and mayor of Wantage. Elected Nov 2011; re-elected 2016 and 2021; retiring. Start is the statutory date (N.J.S.A. 40A:9-63.1). Jan 1, 2012 was a Sunday. Patch says he had been filling in since May 2011; NJ Globe doesn’t mention it.",
+   "sources": [
+    "https://www.sussexcountyclerk.org/",
+    "https://nj.gov/state/elections/vote-county-election-officials.shtml",
+    "https://newjerseyglobe.com/local/parrott-will-retire-after-15-years-as-sussex-county-clerk/",
+    "https://patch.com/new-jersey/hopatcong-sparta/county-clerk-parrot-wins-big"
+   ]
   },
   {
    "person": "alan-henderson",
@@ -9955,8 +11611,10 @@
    "jurisdiction": "34037",
    "area": "34037",
    "party": "R",
+   "end": "2027-01-01",
    "observed": "2026-12-16",
-   "basis": "official"
+   "basis": "official",
+   "notes": "leaves the board on taking office as County Clerk"
   },
   {
    "person": "david-silverthorne",
@@ -9998,6 +11656,35 @@
    ]
   },
   {
+   "person": "daniel-m-perez",
+   "office": "county_prosecutor",
+   "jurisdiction": "34037",
+   "area": "34037",
+   "start": "2026-02-02",
+   "basis": "secondary",
+   "notes": "Sworn in February 2, 2026 (possibly a ceremony after an earlier oath), succeeding Acting Prosecutor Sahil K. Kabse; the office had acting leadership from 2022. His five-year term ends about early 2031.",
+   "sources": [
+    "https://www.njleg.state.nj.us/senate-nominations",
+    "https://wrnjradio.com/daniel-m-perez-sworn-in-as-sussex-county-prosecutor/",
+    "https://njoag.gov/?p=149164"
+   ]
+  },
+  {
+   "person": "gary-r-chiusano",
+   "office": "county_surrogate",
+   "jurisdiction": "34037",
+   "area": "34037",
+   "party": "R",
+   "start": "2013-02-11",
+   "basis": "official",
+   "notes": "Assembly member 2008–2013. Appointed in Feb 2013 (the date is Wikipedia’s); elected Nov 2013; re-elected 2018 and 2023 (unopposed).",
+   "sources": [
+    "https://www.sussex.nj.us/DocumentCenter/View/3608/November-5-2013-General-Election-Winners-List-PDF",
+    "https://www.sussex.nj.us/DocumentCenter/View/3067/Nov-7-2023-GE-OFFICIAL-summary-rpt-with-write-ins-suppressed-PDF",
+    "https://en.wikipedia.org/wiki/Gary_R._Chiusano"
+   ]
+  },
+  {
    "person": "michael-f-strada",
    "office": "sheriff",
    "jurisdiction": "34037",
@@ -10005,6 +11692,35 @@
    "party": "R",
    "observed": "2026-12-16",
    "basis": "official"
+  },
+  {
+   "person": "joanne-rajoppi",
+   "office": "county_clerk",
+   "jurisdiction": "34039",
+   "area": "34039",
+   "party": "D",
+   "start": "1996-01-01",
+   "end": "2026-07-16",
+   "basis": "official",
+   "notes": "Elected Nov 1995, over Acting Clerk Paul O’Keefe; re-elected every five years through 2025. Died in office. Start is the statutory date (N.J.S.A. 40A:9-63.1). Deputy Clerk Clara C. Fernandez has signed for the office since.",
+   "sources": [
+    "https://ucnj.org/press-releases/public-info/2026/07/16/statement-from-union-county-on-the-passing-of-union-county-clerk-joanne-rajoppi/",
+    "https://newjerseyglobe.com/in-memoriam/joanne-rajoppi-legendary-union-county-clerk-dies-at-78/"
+   ]
+  },
+  {
+   "person": "tai-cooper",
+   "office": "county_clerk",
+   "jurisdiction": "34039",
+   "area": "34039",
+   "party": "D",
+   "start": "2027-01-01",
+   "basis": "official",
+   "notes": "Tahirah \"Tai\" Cooper. Won the vacancy election, for a full term, in Nov 2026: 123,229 to 48,471. Start is the statutory date (N.J.S.A. 40A:9-63.1). No report yet of her swearing-in.",
+   "sources": [
+    "https://results.enr.clarityelections.com/NJ/Union/127567/web.345435/#/summary",
+    "https://newjerseyglobe.com/local/tai-cooper-elected-union-county-clerk-in-democratic-landslide/"
+   ]
   },
   {
    "person": "alexander-mirabella",
@@ -10102,6 +11818,33 @@
    "basis": "official"
   },
   {
+   "person": "william-a-daniel",
+   "office": "county_prosecutor",
+   "jurisdiction": "34039",
+   "area": "34039",
+   "start": "2021-07-14",
+   "basis": "secondary",
+   "notes": "First nominated by Governor Murphy and confirmed June 21, 2021; sworn in July 14 or 15, 2021 (sources differ). Renominated and confirmed for a second five-year term in December 2025.",
+   "sources": [
+    "https://www.njleg.state.nj.us/senate-nominations",
+    "https://newjerseyglobe.com/fr/murphy-launches-final-nominations-push-as-time-dwindles/"
+   ]
+  },
+  {
+   "person": "christopher-e-hudak",
+   "office": "county_surrogate",
+   "jurisdiction": "34039",
+   "area": "34039",
+   "party": "D",
+   "start": "2022-12-01",
+   "basis": "official",
+   "notes": "Former county commissioner. Appointed by the Governor to finish James S. LaCorte’s term (LaCorte died in 2021); elected Nov 2022. Sworn in by 2022-12-01, the county’s release.",
+   "sources": [
+    "https://ucnj.org/press-releases/public-info/2022/12/01/christopher-hudak-sworn-in-as-new-union-county-surrogate/",
+    "https://newjerseyglobe.com/local/union-democrats-hold-four-countywide-offices/"
+   ]
+  },
+  {
    "person": "peter-corvelli",
    "office": "sheriff",
    "jurisdiction": "34039",
@@ -10109,6 +11852,20 @@
    "party": "D",
    "observed": "2026-12-16",
    "basis": "official"
+  },
+  {
+   "person": "holly-mackey",
+   "office": "county_clerk",
+   "jurisdiction": "34041",
+   "area": "34041",
+   "party": "R",
+   "start": "2018-01-01",
+   "basis": "official",
+   "notes": "Elected Nov 2017, succeeding Patricia J. Kolb; re-elected 2022, unopposed. Start is the statutory date (N.J.S.A. 40A:9-63.1).",
+   "sources": [
+    "https://nj.gov/state/elections/vote-county-election-officials.shtml",
+    "https://newjerseyglobe.com/campaigns/warren-republicans-including-mike-doherty-win-four-countywide-offices/"
+   ]
   },
   {
    "person": "james-r-kern-iii",
@@ -10147,6 +11904,34 @@
      "role": "director",
      "end": "2027-01-01"
     }
+   ]
+  },
+  {
+   "person": "jessica-l-cardone",
+   "office": "county_prosecutor",
+   "jurisdiction": "34041",
+   "area": "34041",
+   "start": "2024-09-30",
+   "basis": "secondary",
+   "notes": "Acting prosecutor from September 30, 2024; the county’s first woman prosecutor. Took office as prosecutor January 5, 2026, after the Senate confirmed her. Her five-year term ends about January 2031.",
+   "sources": [
+    "https://www.njleg.state.nj.us/senate-nominations",
+    "https://wrnjradio.com/?p=152433",
+    "https://newjerseyglobe.com/local/cardone-sworn-in-as-warren-county-prosecutor/"
+   ]
+  },
+  {
+   "person": "michael-j-doherty",
+   "office": "county_surrogate",
+   "jurisdiction": "34041",
+   "area": "34041",
+   "party": "R",
+   "start": "2022-12-01",
+   "basis": "secondary",
+   "notes": "State Senator until 2022-11-30. Elected Nov 2022 to the seat Kevin O’Neill held until he died. The county gives 2022-12-01 as his first day; Wikipedia, 2022-11-30.",
+   "sources": [
+    "https://newjerseyglobe.com/campaigns/warren-republicans-including-mike-doherty-win-four-countywide-offices/",
+    "https://en.wikipedia.org/wiki/Michael_J._Doherty"
    ]
   },
   {
