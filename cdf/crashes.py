@@ -11,8 +11,11 @@ place's share of disabled vehicles.
 Towns are matched to NJDOT's county and municipality codes by name. Districts
 and counties sum their towns, weighted by the share of each town inside them
 (``in`` in ``juris_<state>.json``: housing units, so a split city like Jersey
-City is divided by where people live, not where crashes are); wards take
-their town's figure in proportion to households.
+City is divided by where people live, not where crashes are). Wards split
+their town's figures by where its crashes were: each crash's police-reported
+coordinates (``olat``/``olon``, longitude's sign fixed) if they fall in one of
+its town's wards, else those from its route and milepost (``ilat``/``ilon``);
+crashes neither places in the town's wards are spread like the rest.
 
 Port Authority crossings (GWB, Lincoln Tunnel) have their own codes and are
 left out, of the towns and of the statewide total the shares divide.
@@ -33,9 +36,12 @@ from functools import partial
 from pathlib import Path
 
 import httpx
+import pandas as pd
 import pyarrow.parquet as pq
 
 from cdf.httpfile import USER_AGENT, HttpFile
+from cdf.paths import RAW
+from cdf.polygons import point_regions
 
 err = partial(print, file=sys.stderr)
 
@@ -72,6 +78,49 @@ def match_munis(codes: dict, juris: dict) -> dict[tuple[int, int], str]:
     return out
 
 
+def ward_shares(
+    state: str,
+    juris: dict,
+    placed: pd.DataFrame,
+    vehicles: pd.DataFrame,
+    fields: list[str],
+    name: str,
+) -> dict[str, dict[str, float]]:
+    """Each ward's share of its town's figures, per field: the share of the
+    town's crashes located in one of its wards that fell in this one (by
+    household count where none of a field's crashes were located)."""
+    towns = {j["parent"] for k, j in juris.items() if k.startswith("ward:")}
+    c = placed[placed.muni.isin(towns)].copy()
+    pts = pd.concat([
+        # Police coordinates often drop longitude's minus sign; all of NJ is west of Greenwich.
+        pd.DataFrame({"id": "o" + c.id.astype(str), "lat": c.olat, "lon": -c.olon.abs()}),
+        pd.DataFrame({"id": "i" + c.id.astype(str), "lat": c.ilat, "lon": c.ilon}),
+    ]).dropna()
+    wards = Path(RAW) / "wards" / "tmp" / f"wards_{state}.geojson"
+    where = point_regions(pts, {"ward": wards}, name, Path(RAW) / "crashes" / "tmp")
+
+    def ward(src: str, i, muni: str) -> str | None:
+        k = f"ward:{where.get(f'{src}{i}', {}).get('ward')}"
+        return k if juris.get(k, {}).get("parent") == muni else None
+
+    c["ward"] = [ward("o", i, m) or ward("i", i, m) for i, m in zip(c.id, c.muni)]
+    per_crash = vehicles.assign(dis=(vehicles.damage == DISABLING).fillna(False).astype(int)).groupby("crash_id").agg(veh=("damage", "size"), dis=("dis", "sum"))
+    c = c.join(per_crash, on="id")
+    c[["veh", "dis"]] = c[["veh", "dis"]].fillna(0)
+    c = c.assign(n=1, k=c.tk, i=c.ti, pk=c.pf, bk=c.bf)
+    located = c[c.ward.notna()]
+    err(f"wards: {len(located):,} of {len(c):,} crashes in {len(towns)} towns with wards placed in one of their town's")
+    ward_keys = [k for k in juris if k.startswith("ward:")]
+    in_ward = located.groupby("ward")[fields].sum().reindex(ward_keys, fill_value=0)
+    in_town = located.groupby("muni")[fields].sum().reindex(sorted(towns), fill_value=0)
+    out = {}
+    for key in ward_keys:
+        town = juris[key]["parent"]
+        hh = juris[key]["hh"] / juris[town]["hh"] if juris[town].get("hh") else 0
+        out[key] = {f: in_ward.at[key, f] / in_town.at[town, f] if in_town.at[town, f] else hh for f in fields}
+    return out
+
+
 def build(state: str, first: int, last: int, out_dir: Path) -> Path:
     if state != "34":
         raise ValueError("NJ only")
@@ -81,7 +130,7 @@ def build(state: str, first: int, last: int, out_dir: Path) -> Path:
 
     serious = [f"{w}s" for w in "dopbu"]
     crashes = pq.ParquetFile(HttpFile(f"{BASE}/crashes.parquet")).read(
-        columns=["id", "year", "cc", "mc", "tk", "ti", "pf", "bf", *serious],
+        columns=["id", "year", "cc", "mc", "tk", "ti", "pf", "bf", *serious, "olat", "olon", "ilat", "ilon"],
     ).to_pandas()
     if "id" not in crashes.columns:  # stored as the pandas index
         crashes = crashes.reset_index()
@@ -107,11 +156,8 @@ def build(state: str, first: int, last: int, out_dir: Path) -> Path:
         for k, w in shares.items():
             for f in fields:
                 totals[k][f] += w * row[f]
-    for key, j in juris.items():
-        if key.startswith("ward:"):
-            town = juris[j["parent"]]
-            share = j["hh"] / town["hh"] if town.get("hh") else 0
-            totals[key] = {k: share * x for k, x in totals[j["parent"]].items()}
+    for key, row in ward_shares(state, juris, placed, v, fields, f"crashes_{first}_{last}").items():
+        totals[key] = {f: row[f] * totals[juris[key]["parent"]][f] for f in fields}
     missing = [k for k in juris if k not in totals]
     if missing:
         err(f"no crashes for {len(missing)}: {missing[:10]}")

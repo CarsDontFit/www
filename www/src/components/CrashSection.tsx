@@ -55,7 +55,7 @@ export default function CrashSection({ jkey, jf, mapShown }: { jkey: string; jf:
         Yearly averages, {y0}–{y1}, from police crash reports (NJDOT, cleaned by the
         {' '}<a href="https://crashes.hccs.dev" target="_blank" rel="noreferrer">NJ crashes project</a>). They count
         crashes inside the area, including on highways through it; towns split between districts are divided by where
-        people live.{!mapShown && <> <a href={crashMapUrl(feature ? bboxOf(feature) : undefined)} target="_blank" rel="noreferrer">Map of every crash here</a>.</>}
+        people live.{kindOf(jkey) === 'ward' && <> A ward’s figures are its town’s, split by where the town’s crashes were; those without a usable location are spread in proportion.</>}{!mapShown && <> <a href={crashMapUrl(feature ? bboxOf(feature) : undefined)} target="_blank" rel="noreferrer">Map of every crash here</a>.</>}
       </p>
     </section>
   )

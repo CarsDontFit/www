@@ -54,7 +54,7 @@ from cdf.apportion import block_regions, blocks_csv
 from cdf.httpfile import USER_AGENT, download
 from cdf.juris import cocom_geojson, tiger_geojson
 from cdf.paths import DATA, RAW
-from cdf.polygons import _mapshaper
+from cdf.polygons import point_regions
 
 err = partial(print, file=sys.stderr)
 
@@ -63,6 +63,8 @@ NJT = "https://njt.hccs.dev"
 #: uses the newest and prints its id, to pin here.
 NJT_BUILD = "20261218-1523-B_20261203T192509Z-6b11c215-317771_r2"
 PRODUCTS = ("rail-stations", "rail-times", "bus-map", "bus-stops")
+#: Scratch CSVs for the point-in-polygon joins.
+TMP = Path(RAW) / "transit" / "tmp"
 
 MILE_M = 1609.344
 RAIL_M = MILE_M / 2
@@ -149,22 +151,6 @@ def bus_stops(bus: dict) -> pd.DataFrame:
     if not ((stops.per_hour - stops.perHour).abs() <= .05 + 1e-9).all():
         raise ValueError("bus-stops' perHour isn't midday buses over midday hours, rounded to 0.1")
     return stops
-
-
-def point_regions(points: pd.DataFrame, layers: dict[str, Path], name: str) -> dict[str, dict[str, str]]:
-    """Per point `id`: {kind: region GEOID}, from unsimplified `layers`."""
-    tmp = Path(RAW) / "transit" / "tmp"
-    tmp.mkdir(parents=True, exist_ok=True)
-    src = tmp / f"{name}.csv"
-    points[["id", "lon", "lat"]].to_csv(src, index=False)
-    out: dict[str, dict[str, str]] = defaultdict(dict)
-    for kind, polys in layers.items():
-        joined = tmp / f"{name}_{kind}.csv"
-        _mapshaper("-i", str(src), "string-fields=id", "-points", "x=lon", "y=lat", "-join", str(polys), "fields=GEOID", "-o", str(joined))
-        j = pd.read_csv(joined, dtype=str).dropna(subset=["GEOID"])
-        for i, g in zip(j.id, j.GEOID):
-            out[i][kind] = g
-    return out
 
 
 def region_layers(state: str) -> dict[str, Path]:
@@ -273,7 +259,7 @@ def build(state: str, build_id: str, njt: dict[str, dict], out_dir: Path) -> Non
     err(f"state: {dict(zip(COLS, regions[f'state:{state}']))}")
 
     # ── Stations and lines ──
-    where = point_regions(stations, layers, "stations")
+    where = point_regions(stations, layers, "stations", TMP)
     out = out_dir / f"rail_{state}.json"
     write_json(out, {
         "day": day,
@@ -288,7 +274,7 @@ def build(state: str, build_id: str, njt: dict[str, dict], out_dir: Path) -> Non
     err(f"wrote {out}: {len(stations)} stations, {len(lines)} lines, {out.stat().st_size:,} bytes")
 
     # ── Routes by region: a route's buses that stop in a region to pick people up ──
-    where = point_regions(stops, layers, "bus_stops")
+    where = point_regions(stops, layers, "bus_stops", TMP)
     stop_keys = [region_keys(where.get(i, {})) for i in stops.id]
     in_region: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
     for p in bus["patterns"]:

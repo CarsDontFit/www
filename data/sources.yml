@@ -207,7 +207,7 @@ sources:
     publisher: New Jersey Department of Transportation, from police crash reports (NJTR-1); cleaned and served by Hudson County Complete Streets' crashes project
     url: https://crashes.hccs.dev
     data: https://crashes-data.hccs.dev/raw/njdot/processed/
-    used_for: Crashes, deaths, injuries and disabled vehicles in each place (2021–2023), behind the "vehicles totaled" counter, which divides NJ's statewide total losses by each place's share of disabled vehicles. NJDOT publishes the coded reports through 2023; later years are only in its dashboard.
+    used_for: Crashes, deaths, injuries and disabled vehicles in each place (2021–2023), behind the "vehicles totaled" counter, which divides NJ's statewide total losses by each place's share of disabled vehicles. Towns' figures follow the reports' town codes; a ward’s are its town’s, split by where the town’s crashes were (police coordinates, else route and milepost; about 7 in 8 place in a ward). NJDOT publishes the coded reports through 2023; later years are only in its dashboard.
     automated: ok
   crash-cells:
     category: crashes

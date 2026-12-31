@@ -24,12 +24,14 @@ import re
 import shutil
 import subprocess
 import sys
+from collections import defaultdict
 from dataclasses import dataclass
 from functools import partial
 from os.path import exists, getsize, join
 from pathlib import Path
 
 import httpx
+import pandas as pd
 
 from cdf.paths import RAW, WWW_DATA
 
@@ -262,6 +264,22 @@ def _mapshaper(*args: str) -> None:
     sys.stderr.write(res.stderr)
     if res.returncode != 0:
         raise RuntimeError(f"mapshaper failed (exit {res.returncode})")
+
+
+def point_regions(points: pd.DataFrame, layers: dict[str, Path], name: str, tmp: Path) -> dict[str, dict[str, str]]:
+    """Per point `id`: {kind: region GEOID}, from unsimplified `layers`;
+    `points` has `id`, `lon` and `lat` columns. Scratch CSVs go in `tmp`."""
+    tmp.mkdir(parents=True, exist_ok=True)
+    src = tmp / f"{name}.csv"
+    points[["id", "lon", "lat"]].to_csv(src, index=False)
+    out: dict[str, dict[str, str]] = defaultdict(dict)
+    for kind, polys in layers.items():
+        joined = tmp / f"{name}_{kind}.csv"
+        _mapshaper("-i", str(src), "string-fields=id", "-points", "x=lon", "y=lat", "-join", str(polys), "fields=GEOID", "-o", str(joined))
+        j = pd.read_csv(joined, dtype=str).dropna(subset=["GEOID"])
+        for i, g in zip(j.id, j.GEOID):
+            out[i][kind] = g
+    return out
 
 
 def build_wards(
