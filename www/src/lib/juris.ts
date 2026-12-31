@@ -79,6 +79,13 @@ export interface ElectedsFile {
 
 export const STATE_FIPS = '34'
 
+const SUFFIX = /,?\s+(Jr\.?|Sr\.?|II|III|IV)$/
+
+/** "Thomas H. Kean Jr." → "Kean". */
+export function lastName({ name, lastName }: Person): string {
+  return lastName ?? name.replace(SUFFIX, '').split(/\s+/).at(-1)!
+}
+
 export function kindOf(key: string): JurisKind {
   return key.slice(0, key.indexOf(':')) as JurisKind
 }
@@ -161,6 +168,30 @@ export function seatsFor(electeds: ElectedsFile | null, key: string): Seat[] {
     || (roleStatus(a.role) === 'upcoming' ? 1 : 0) - (roleStatus(b.role) === 'upcoming' ? 1 : 0)
     || (a.role.title ? 0 : 1) - (b.role.title ? 0 : 1)
     || a.person.name.localeCompare(b.person.name))
+}
+
+/** A council's or commission's members. */
+const MEMBER_OFFICES = new Set(['Council Member', 'Municipal Commissioner', 'County Commissioner'])
+
+/** One of several on a council or commission (a mayor chosen from it isn't). */
+export function isMember(r: Role): boolean {
+  return MEMBER_OFFICES.has(r.office) && r.title !== 'Mayor'
+}
+
+/** A member's seat and title: "Ward A · Council President", "At-large". */
+export function memberLabel(r: Role, today = new Date().toISOString().slice(0, 10)): string {
+  const title = r.titleUntil && r.titleUntil <= today ? undefined : r.title
+  return [r.seat, title].filter(Boolean).join(' · ') || roleLabel(r, today)
+}
+
+/** A place's own officials and those of the districts it's divided into (a city's wards, a county's
+ *  commissioner districts), broadest office first; within an office, its own before its districts'. */
+export function placeSeats(electeds: ElectedsFile | null, juris: Record<string, Juris>, key: string): Seat[] {
+  const parts = Object.keys(juris)
+    .filter((k) => juris[k].parent === key && (kindOf(k) === 'ward' || kindOf(k) === 'cocom'))
+    .sort((a, b) => juris[a].name.localeCompare(juris[b].name, 'en', { numeric: true }))
+  const seats = [...seatsFor(electeds, key), ...parts.flatMap((k) => seatsFor(electeds, k))]
+  return seats.sort((a, b) => roleRank(a.role) - roleRank(b.role))
 }
 
 /** `key`, its parent, grandparent, … up to the state. */

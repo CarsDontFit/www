@@ -6,7 +6,7 @@
  * image of the wrong page.
  */
 import RESVG from '@resvg/resvg-wasm/index_bg.wasm'
-import { loadElecteds, loadJuris, personCard, photoDataUri, regionCardSvg, regionText, type Source } from './card'
+import { loadElecteds, loadJuris, personCard, photoDataUri, regionCardSvg, regionFaces, regionText, type Source } from './card'
 import { ensureWasm, FONT_FILES, svgToPng } from './render'
 import { parseCardPath } from './routes'
 
@@ -54,11 +54,12 @@ async function cardSvg(url: URL, env: OgEnv): Promise<string | null> {
     const src = source(env, url.origin)
     const site = env.SITE_NAME ?? DEFAULT_SITE
     const jf = await loadJuris(src)
+    const el = await loadElecteds(src)
     if ('juris' in ref) {
         if (!jf.juris[ref.juris]) return null
-        return regionCardSvg(src, jf, ref.juris, regionText(jf, ref.juris), { site, host: url.host })
+        const { faces, more } = await regionFaces(src, el, jf, ref.juris)
+        return regionCardSvg(src, jf, ref.juris, regionText(jf, ref.juris), { site, host: url.host, faces, moreFaces: more })
     }
-    const el = await loadElecteds(src)
     const p = el.people[ref.person]
     if (!p) return null
     const { key, text } = personCard(jf, p)

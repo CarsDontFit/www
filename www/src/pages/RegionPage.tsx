@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { CounterGrid, CounterRange, fmt, jan1, standardPresets, useCounterRange } from '../components/CounterGrid'
 import {
-  KIND_LABEL, ancestors, jurisTitle, kindOf, seatsFor, useElecteds, useJuris, useJurisByPath,
+  KIND_LABEL, ancestors, jurisTitle, kindOf, placeSeats, seatsFor, useElecteds, useJuris, useJurisByPath,
   type ElectedsFile, type JurisFile,
 } from '../lib/electeds'
 import { Link } from '../lib/route'
@@ -12,6 +12,7 @@ import { useCrashShare } from '../lib/crashes'
 import CrashMap from '../components/CrashMap'
 import LayoutPicker from '../components/LayoutPicker'
 import OfficialCards from '../components/OfficialCards'
+import SeatTickers from '../components/SeatTickers'
 import { usePageLayout } from '../lib/layout'
 import { Crumbs, FocusMap, Loading, NotFound, SeatList, useDocTitle } from './shared'
 
@@ -42,7 +43,8 @@ function RegionView({ jkey, jf, el }: { jkey: string; jf: JurisFile; el: Elected
   const chain = ancestors(juris, jkey).reverse()
   const range = useCounterRange(jan1())
   const crashes = useCrashShare(jkey)
-  const seats = seatsFor(el, jkey)
+  // A city's ward council members and a county's district commissioners, too.
+  const seats = useMemo(() => placeSeats(el, juris, jkey), [el, juris, jkey])
 
   // Who else represents this place: containing regions, then the districts
   // its housing falls in (with the share, where it's split).
@@ -95,6 +97,7 @@ function RegionView({ jkey, jf, el }: { jkey: string; jf: JurisFile; el: Elected
         </div>
         <CounterGrid stats={{ households: j.hh, vehicles: j.veh, carFree: j.cf, year: jf.year, approx, crashes }} range={range} />
       </div>
+      <SeatTickers seats={seats} juris={juris} place={jkey} />
     </section>
   )
   const map = <FocusMap jkey={jkey} jf={jf} />

@@ -6,12 +6,11 @@ import {
   CounterGrid, CounterRange, jan1, matchPreset, standardPresets, useCounterRange, type RangePreset,
 } from '../components/CounterGrid'
 import {
-  jurisTitle, kindOf, roleLabel, roleStatus, sortRoles, useElecteds, useJuris,
+  jurisTitle, kindOf, lastName, roleLabel, roleStatus, sortRoles, useElecteds, useJuris,
   type ElectedsFile, type JurisFile, type Person,
 } from '../lib/electeds'
 import { Link } from '../lib/route'
 import { electedOn, fmtDate, fmtMonth } from '../lib/terms'
-import { lastName } from '../components/Avatar'
 import DistrictBank from '../components/DistrictBank'
 import DistrictSketch from '../components/DistrictSketch'
 import CrashSection from '../components/CrashSection'

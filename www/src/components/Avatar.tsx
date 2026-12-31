@@ -1,11 +1,4 @@
-import type { Person } from '../lib/electeds'
-
-const SUFFIX = /,?\s+(Jr\.?|Sr\.?|II|III|IV)$/
-
-/** "Thomas H. Kean Jr." → "Kean". */
-export function lastName({ name, lastName }: Person): string {
-  return lastName ?? name.replace(SUFFIX, '').split(/\s+/).at(-1)!
-}
+import { lastName, type Person } from '../lib/electeds'
 
 /** A round portrait (or initials), ringed by party. Sized by `--avatar`. */
 export default function Avatar({ person, upcoming }: { person: Person; upcoming?: boolean }) {

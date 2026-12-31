@@ -2,10 +2,10 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { WebMercatorViewport } from '@deck.gl/core'
 import { bboxOf } from '../lib/geo'
 import { placeLabels, type LabelSpec, type PlacedLabel, type Rect } from '../lib/labels'
-import { roleStatus, type Seat } from '../lib/electeds'
+import { lastName, roleStatus, type Seat } from '../lib/electeds'
 import type { PolygonFeature } from '../lib/usePolygons'
 import type { Viewport } from '../lib/params'
-import Avatar, { lastName } from './Avatar'
+import Avatar from './Avatar'
 
 /** A region to name on the map. */
 export interface MapLabel {

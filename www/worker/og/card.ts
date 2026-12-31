@@ -1,14 +1,15 @@
 /**
  * OG cards for region (`/og/<kind>/<id>.png`) and official (`/og/e/<slug>.png`)
  * pages: the jurisdiction highlighted among its neighbors (left), its name,
- * what cars cost it per year, and its vehicle / car-free stats (right).
+ * what cars cost it per year, and its vehicle / car-free stats (right); a
+ * region's card also has a row of its officials' faces.
  */
 import { feature } from 'topojson-client'
 import type { Feature, FeatureCollection, Geometry, Position } from 'geojson'
 import { COUNTERS } from '../../src/lib/counters'
 import {
-    idOf, jurisTitle, kindOf, KIND_LABEL, polygonsUrl, roleLabel, roleStatus, sortRoles,
-    type ElectedsFile, type JurisFile, type JurisKind, type Person,
+    idOf, isMember, jurisTitle, kindOf, KIND_LABEL, lastName, placeSeats, polygonsUrl, roleLabel, roleStatus, sortRoles,
+    type ElectedsFile, type JurisFile, type JurisKind, type Person, type Role,
 } from '../../src/lib/juris'
 import { ACCENT, BG, EDGE, H, MUTED, PANEL, W, clip, r1, rect, text, textWidth, wrap } from './svg'
 
@@ -183,11 +184,27 @@ export interface CardText {
     scope?: string
 }
 
+/** One of a region's officials, as a face in a row. */
+export interface CardFace {
+    /** Portrait as a data URI; `null` = initials. */
+    href: string | null
+    initials: string
+    name: string
+    /** Last name, where the whole one doesn't fit. */
+    short: string
+    /** "Mayor", "Ward A", "At-large", "Sheriff". */
+    label: string
+    party?: string
+}
+
 export interface CardOpts {
     site: string
     host: string
     /** Embedded portrait (data URI) and its credit. */
     photo?: { href: string; credit: string }
+    faces?: CardFace[]
+    /** Officials not drawn (past `MAX_FACES`). */
+    moreFaces?: number
     today?: Date
 }
 
@@ -248,15 +265,89 @@ export async function regionCardSvg(src: Source, jf: JurisFile, key: string, t: 
         y += 136
     }
     const cfPct = (100 * j.cf / Math.max(1, j.hh)).toFixed(1)
-    parts.push(text(X, y, `${fmtInt(j.veh)} household vehicles`, 22, { fill: MUTED }))
-    parts.push(text(X, y + 30, clip(`${cfPct}% of households car-free${j.tracts ? ` · est. from ${j.tracts} tracts` : ''}`, RW, 22), 22, { fill: MUTED }))
+    if (o.faces?.length) {
+        parts.push(text(X, y, clip(`${fmtInt(j.veh)} household vehicles · ${cfPct}% car-free`, RW, 22), 22, { fill: MUTED }))
+        parts.push(facesSvg(o.faces, o.moreFaces ?? 0, X, y + 28, RW))
+    } else {
+        parts.push(text(X, y, `${fmtInt(j.veh)} household vehicles`, 22, { fill: MUTED }))
+        parts.push(text(X, y + 30, clip(`${cfPct}% of households car-free${j.tracts ? ` · est. from ${j.tracts} tracts` : ''}`, RW, 22), 22, { fill: MUTED }))
+    }
 
     const basis = `ACS 5-year ${jf.year} · AAA ${OWNERSHIP.basis}`
     parts.push(text(X, H - 40, clip(o.host, RW, 20, 600), 20, { fill: MUTED, weight: 600 }))
     parts.push(text(W - 48, H - 40, clip(basis, RW - textWidth(o.host, 20, 600) - 24, 16), 16, { fill: MUTED, anchor: 'end' }))
     if (o.photo) parts.push(text(X, H - 16, clip(o.photo.credit, RW, 13), 13, { fill: '#6a6c80' }))
+    else if (o.faces?.some(f => f.href)) parts.push(text(X, H - 16, clip('Portraits cropped; credits on each official’s page', RW, 13), 13, { fill: '#6a6c80' }))
     parts.push('</svg>')
     return parts.join('')
+}
+
+const RING: Record<string, string> = { D: '#4f83d1', R: '#cf5252' }
+export const MAX_FACES = 10
+
+/** A row of faces at (x, y), `w` wide: portrait (or initials) in a party-colored ring, last name, seat. */
+function facesSvg(faces: CardFace[], more: number, x: number, y: number, w: number): string {
+    const n = faces.length + (more ? 1 : 0)
+    const pitch = Math.min(112, w / n)
+    const d = Math.min(68, pitch - 8)
+    const r = d / 2
+    const out: string[] = []
+    faces.forEach((f, i) => {
+        const cx = x + i * pitch + pitch / 2
+        const cy = y + r
+        const ring = RING[f.party ?? ''] ?? '#6a6c80'
+        if (f.href) {
+            out.push(
+                `<clipPath id="face${i}"><circle cx="${r1(cx)}" cy="${r1(cy)}" r="${r1(r)}"/></clipPath>`,
+                `<image x="${r1(cx - r)}" y="${r1(cy - r)}" width="${r1(d)}" height="${r1(d)}" preserveAspectRatio="xMidYMin slice" clip-path="url(#face${i})" href="${f.href}" xlink:href="${f.href}"/>`,
+            )
+        } else {
+            out.push(`<circle cx="${r1(cx)}" cy="${r1(cy)}" r="${r1(r)}" fill="#2a2f4a"/>`)
+            out.push(text(cx, cy + d * 0.12, f.initials, Math.round(d * 0.34), { weight: 600, anchor: 'middle' }))
+        }
+        out.push(`<circle cx="${r1(cx)}" cy="${r1(cy)}" r="${r1(r - 1)}" fill="none" stroke="${ring}" stroke-width="2"/>`)
+        // A crowded row gets smaller text, last names, and abbreviated seats.
+        const [ns, ls] = pitch >= 80 ? [14, 13] : [12, 11]
+        const room = pitch - 3
+        const name = textWidth(f.name, ns, 600) <= room ? f.name : f.short
+        const label = textWidth(f.label, ls) <= room ? f.label : f.label.replace(/^District /, 'Dist. ').replace(/^Executive$/, 'Exec.')
+        out.push(text(cx, y + d + 4 + ns, clip(name, room, ns, 600), ns, { weight: 600, anchor: 'middle' }))
+        out.push(text(cx, y + d + 8 + ns + ls, clip(label, room, ls), ls, { fill: MUTED, anchor: 'middle' }))
+    })
+    if (more) out.push(text(x + faces.length * pitch + pitch / 2, y + r + 7, `+${more}`, 20, { fill: MUTED, weight: 600, anchor: 'middle' }))
+    return out.join('')
+}
+
+const SHORT_OFFICE: Record<string, string> = {
+    'U.S. Senator': 'U.S. Senate',
+    'U.S. Representative': 'U.S. House',
+    'Lieutenant Governor': 'Lt. Governor',
+    'State Senator': 'State Senate',
+    'Assembly Member': 'Assembly',
+    'County Executive': 'Executive',
+}
+
+/** A face's label: "Mayor", a member's seat ("Ward A", "At-large", "District 5"), or a short office. */
+function faceLabel(r: Role): string {
+    if (r.office === 'Mayor' || r.title === 'Mayor') return 'Mayor'
+    if (isMember(r)) return r.seat ?? r.office
+    return SHORT_OFFICE[r.office] ?? r.office
+}
+
+/** A region's current officials (its own, then its wards' or districts'), as faces with their portraits fetched. */
+export async function regionFaces(src: Source, el: ElectedsFile, jf: JurisFile, key: string, today = new Date()): Promise<{ faces: CardFace[]; more: number }> {
+    const ymd = today.toISOString().slice(0, 10)
+    const seats = placeSeats(el, jf.juris, key).filter(s => roleStatus(s.role, ymd) === 'current')
+    const shown = seats.length > MAX_FACES ? seats.slice(0, MAX_FACES - 1) : seats
+    const faces = await Promise.all(shown.map(async ({ person, role }) => ({
+        href: person.photo ? await photoDataUri(src, person.photo.url).catch(() => null) : null,
+        initials: person.name[0] + lastName(person)[0],
+        name: person.name,
+        short: lastName(person),
+        label: faceLabel(role),
+        party: person.party,
+    })))
+    return { faces, more: seats.length - shown.length }
 }
 
 /** Title / subtitle for a region card. */

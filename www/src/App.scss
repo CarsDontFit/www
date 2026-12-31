@@ -984,3 +984,90 @@ section:not(.two-maps) > .crash-map .crash-canvas { height: min(72vh, 1100px); }
   .official-cards { justify-content: flex-start; }
   .two-maps { grid-template-columns: 1fr; }
 }
+
+// A council's members in a place's head (`OfficialCards`), smaller than its leaders.
+.official-cards-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: .9rem;
+  max-width: 640px;
+}
+// Beside the title, wide enough for the members' grid to fill out.
+@media (min-width: 901px) {
+  .page-head.with-officials .official-cards-wrap { width: min(620px, 48vw); }
+}
+.official-cards.members {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: .5rem .9rem;
+  li { gap: .45rem; max-width: none; }
+  .oc-face { --avatar: 38px; }
+  .oc-title { white-space: normal; line-height: 1.2; }
+  .oc-name { font-size: .88rem; }
+  .oc-role { font-size: .75rem; }
+}
+@media (max-width: 600px) {
+  .official-cards.members { grid-template-columns: 1fr 1fr; }
+}
+
+// One running total per official (`SeatTickers`).
+.seat-tickers {
+  margin-top: 1.25rem;
+  h3 { margin: 0 0 .2rem; }
+  > p { margin: 0 0 .75rem; font-size: .8rem; }
+  > p.st-undated { margin: .6rem 0 0; a { color: var(--link); } }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: .75rem 1rem;
+  }
+  li {
+    min-width: 0;
+    padding: .55rem .7rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-surface);
+  }
+  .st-who {
+    display: flex;
+    gap: .45rem;
+    align-items: center;
+    color: var(--text);
+    text-decoration: none;
+    --avatar: 32px;
+    > span { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+    &:hover .st-name { color: var(--link); }
+  }
+  .st-name { font-weight: 600; font-size: .85rem; }
+  .st-seat { font-size: .72rem; color: var(--text-muted); }
+  .st-value {
+    margin-top: .35rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .st-basis { font-size: .7rem; color: var(--text-muted); span { white-space: nowrap; } }
+  // Officials sharing constituents and a start date: one card, across the row.
+  li.group {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem 1.1rem;
+    .st-value, .st-basis { flex-basis: 100%; }
+    .st-value { margin-top: .1rem; }
+  }
+}
+@media (max-width: 600px) {
+  .seat-tickers {
+    ul { grid-template-columns: 1fr 1fr; gap: .5rem; }
+    li { padding: .45rem .5rem; }
+    .st-value { font-size: 1rem; }
+  }
+}

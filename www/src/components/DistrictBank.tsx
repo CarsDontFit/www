@@ -1,10 +1,10 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import { FloatingPortal, flip, offset, shift, useFloating, useHover, useInteractions } from '@floating-ui/react'
-import { idOf, kindOf, roleLabel, roleStatus, seatsFor, type ElectedsFile, type JurisFile, type Seat } from '../lib/electeds'
+import { idOf, kindOf, lastName, roleLabel, roleStatus, seatsFor, type ElectedsFile, type JurisFile, type Seat } from '../lib/electeds'
 import type { DistrictLevel } from '../lib/params'
 import { Link } from '../lib/route'
 import { termShort } from '../lib/terms'
-import Avatar, { lastName } from './Avatar'
+import Avatar from './Avatar'
 
 /** One official: portrait (or initials), ringed by party, and last name. */
 function Face({ seat: { slug, person, role }, current }: { seat: Seat; current: boolean }) {
