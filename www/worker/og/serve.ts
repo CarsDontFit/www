@@ -6,7 +6,7 @@
  * image of the wrong page.
  */
 import RESVG from '@resvg/resvg-wasm/index_bg.wasm'
-import { loadElecteds, loadJuris, personCard, photoDataUri, regionCardSvg, regionFaces, regionText, type Source } from './card'
+import { loadCrashes, loadElecteds, loadJuris, personCard, photoDataUri, regionCardSvg, regionFaces, regionText, type Source } from './card'
 import { ensureWasm, FONT_FILES, svgToPng } from './render'
 import { parseCardPath } from './routes'
 
@@ -55,10 +55,12 @@ async function cardSvg(url: URL, env: OgEnv): Promise<string | null> {
     const site = env.SITE_NAME ?? DEFAULT_SITE
     const jf = await loadJuris(src)
     const el = await loadElecteds(src)
+    const cf = await loadCrashes(src)
+    const crashes = (key: string) => cf.juris[key] && { stats: cf.juris[key], years: cf.years }
     if ('juris' in ref) {
         if (!jf.juris[ref.juris]) return null
         const { faces, more } = await regionFaces(src, el, jf, ref.juris)
-        return regionCardSvg(src, jf, ref.juris, regionText(jf, ref.juris), { site, host: url.host, faces, moreFaces: more })
+        return regionCardSvg(src, jf, ref.juris, regionText(jf, ref.juris), { site, host: url.host, faces, moreFaces: more, crashes: crashes(ref.juris) })
     }
     const p = el.people[ref.person]
     if (!p) return null
@@ -66,7 +68,7 @@ async function cardSvg(url: URL, env: OgEnv): Promise<string | null> {
     const href = p.photo ? await photoDataUri(src, p.photo.url).catch(() => null) : null
     const terms = p.photo?.basis ? 'official portrait' : p.photo?.license
     const photo = href && p.photo ? { href, credit: `Photo: ${p.photo.credit} (${terms}), cropped` } : undefined
-    return regionCardSvg(src, jf, key, text, { site, host: url.host, photo })
+    return regionCardSvg(src, jf, key, text, { site, host: url.host, photo, crashes: crashes(key) })
 }
 
 export async function serveCard(request: Request, env: OgEnv, ctx: ExecutionContext): Promise<Response> {

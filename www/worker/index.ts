@@ -6,7 +6,7 @@
  * `run_worker_first` (`wrangler.toml`) sends pages and cards here; data,
  * fonts and hashed assets go straight to the asset server.
  */
-import { loadElecteds, loadJuris } from './og/card'
+import { loadCrashes, loadElecteds, loadJuris } from './og/card'
 import { cardPath, pageMeta, type OgMeta } from './og/routes'
 import { DEFAULT_SITE, type OgEnv, serveCard, source } from './og/serve'
 
@@ -16,8 +16,8 @@ async function resolveMeta(url: URL, env: OgEnv): Promise<OgMeta> {
     const site = env.SITE_NAME ?? DEFAULT_SITE
     try {
         const src = source(env, url.origin)
-        const [jf, el] = await Promise.all([loadJuris(src), loadElecteds(src)])
-        const m = pageMeta(url, site, jf, el)
+        const [jf, el, crashes] = await Promise.all([loadJuris(src), loadElecteds(src), loadCrashes(src)])
+        const m = pageMeta(url, site, jf, el, crashes)
         if (m) return m
     } catch (e) {
         console.error(`og meta ${url.pathname}${url.search}:`, e)

@@ -7,7 +7,8 @@
  */
 import { COUNTERS } from '../../src/lib/counters'
 import { jurisTitle, type ElectedsFile, type JurisFile } from '../../src/lib/juris'
-import { fmtBig, fmtDate, personCard, regionText } from './card'
+import type { CrashesFile } from '../../src/lib/crashes'
+import { fmtBig, fmtDate, fmtNum, personCard, regionText } from './card'
 
 export interface OgMeta {
     title: string
@@ -32,17 +33,20 @@ export function parseCardPath(path: string): CardRef | null {
 
 const OWNERSHIP = COUNTERS.find(c => c.key === 'ownership')!
 
-function regionStats(jf: JurisFile, key: string): string {
+function regionStats(jf: JurisFile, crashes: CrashesFile, key: string): string {
     const j = jf.juris[key]
     const cf = (100 * j.cf / Math.max(1, j.hh)).toFixed(1)
+    const c = crashes.juris[key]
+    const [y0, y1] = crashes.years
     return `${j.veh.toLocaleString('en-US')} household vehicles, ${cf}% of households car-free (ACS 5-year ${jf.year}). `
         + `≈ ${fmtBig(j.veh * OWNERSHIP.perVehicle, '$')} a year spent on car ownership.`
+        + (c ? ` ${fmtNum(c.k)} killed and ${fmtNum(c.si)} seriously injured a year in crashes (NJDOT, ${y0}–${y1}).` : '')
 }
 
 const STATE_KEY = 'state:34'
 
 /** OG meta for a page, or `null` for the site default. */
-export function pageMeta(url: URL, site: string, jf: JurisFile, el: ElectedsFile): OgMeta | null {
+export function pageMeta(url: URL, site: string, jf: JurisFile, el: ElectedsFile, crashes: CrashesFile): OgMeta | null {
     const path = url.pathname.replace(/\/+$/, '') || '/'
     const abs = (p: string) => `${url.origin}${p}`
     const pageUrl = abs(path)
@@ -54,7 +58,7 @@ export function pageMeta(url: URL, site: string, jf: JurisFile, el: ElectedsFile
         return {
             title: `${p.name}: ${text.subtitle} · ${site}`,
             description: jf.juris[key]
-                ? `What cars cost ${jurisTitle(jf.juris, key)}${text.since ? ` since ${fmtDate(text.since.ymd)}` : ''}. ${regionStats(jf, key)}`
+                ? `What cars cost ${jurisTitle(jf.juris, key)}${text.since ? ` since ${fmtDate(text.since.ymd)}` : ''}. ${regionStats(jf, crashes, key)}`
                 : text.subtitle,
             image: abs(cardPath({ person: person[1] })),
             url: pageUrl,
@@ -81,7 +85,7 @@ export function pageMeta(url: URL, site: string, jf: JurisFile, el: ElectedsFile
     const { title } = regionText(jf, key)
     return {
         title: path === '/' && key === STATE_KEY ? site : `What cars cost ${title} · ${site}`,
-        description: `${regionStats(jf, key)} Plus who represents it.`,
+        description: `${regionStats(jf, crashes, key)} Plus who represents it.`,
         image: abs(cardPath({ juris: key })),
         url: path === '/' ? url.href : pageUrl,
     }

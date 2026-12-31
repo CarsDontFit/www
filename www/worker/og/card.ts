@@ -1,12 +1,13 @@
 /**
  * OG cards for region (`/og/<kind>/<id>.png`) and official (`/og/e/<slug>.png`)
  * pages: the jurisdiction highlighted among its neighbors (left), its name,
- * what cars cost it per year, and its vehicle / car-free stats (right); a
- * region's card also has a row of its officials' faces.
+ * what cars cost it per year, its vehicle / car-free stats and crash deaths and
+ * serious injuries (right); a region's card also has a row of its officials' faces.
  */
 import { feature } from 'topojson-client'
 import type { Feature, FeatureCollection, Geometry, Position } from 'geojson'
 import { COUNTERS } from '../../src/lib/counters'
+import type { CrashesFile, CrashStats } from '../../src/lib/crashes'
 import {
     idOf, isMember, jurisTitle, kindOf, KIND_LABEL, lastName, placeSeats, polygonsUrl, roleLabel, roleStatus, sortRoles,
     type ElectedsFile, type JurisFile, type JurisKind, type Person, type Role,
@@ -38,6 +39,7 @@ export function loadJson<T>(src: Source, path: string): Promise<T> {
 
 export const loadJuris = (src: Source) => loadJson<JurisFile>(src, `/data/juris_${STATE}.json`)
 export const loadElecteds = (src: Source) => loadJson<ElectedsFile>(src, `/data/electeds_${STATE}.json`)
+export const loadCrashes = (src: Source) => loadJson<CrashesFile>(src, `/data/crashes_${STATE}.json`)
 
 type Feat = Feature<Geometry, Record<string, unknown>> & { id: string }
 
@@ -170,6 +172,9 @@ export function fmtBig(v: number, prefix = ''): string {
 }
 
 const fmtInt = (v: number) => Math.round(v).toLocaleString('en-US')
+/** "1.3" for small numbers, "15" for bigger ones (as on the page). */
+export const fmtNum = (v: number) => v > 0 && v < 10 ? v.toFixed(1) : fmtInt(v)
+const CRASH = '#ec8a7e'
 
 const OWNERSHIP = COUNTERS.find(c => c.key === 'ownership')!
 
@@ -205,6 +210,8 @@ export interface CardOpts {
     faces?: CardFace[]
     /** Officials not drawn (past `MAX_FACES`). */
     moreFaces?: number
+    /** The place's yearly crash figures, averaged over `years`. */
+    crashes?: { stats: CrashStats; years: [number, number] }
     today?: Date
 }
 
@@ -265,17 +272,27 @@ export async function regionCardSvg(src: Source, jf: JurisFile, key: string, t: 
         y += 136
     }
     const cfPct = (100 * j.cf / Math.max(1, j.hh)).toFixed(1)
-    if (o.faces?.length) {
+    if (o.faces?.length || o.crashes) {
         parts.push(text(X, y, clip(`${fmtInt(j.veh)} household vehicles · ${cfPct}% car-free`, RW, 22), 22, { fill: MUTED }))
-        parts.push(facesSvg(o.faces, o.moreFaces ?? 0, X, y + 28, RW))
+        if (o.crashes) {
+            y += 32
+            const { k, si } = o.crashes.stats
+            parts.push(text(X, y, clip(`${fmtNum(k)} killed · ${fmtNum(si)} seriously injured a year in crashes`, RW, 22), 22, { fill: CRASH }))
+        }
+        if (o.faces?.length) parts.push(facesSvg(o.faces, o.moreFaces ?? 0, X, y + 28, RW))
     } else {
         parts.push(text(X, y, `${fmtInt(j.veh)} household vehicles`, 22, { fill: MUTED }))
         parts.push(text(X, y + 30, clip(`${cfPct}% of households car-free${j.tracts ? ` · est. from ${j.tracts} tracts` : ''}`, RW, 22), 22, { fill: MUTED }))
     }
 
-    const basis = `ACS 5-year ${jf.year} · AAA ${OWNERSHIP.basis}`
+    const crashYears = o.crashes && `NJDOT ${o.crashes.years[0]}–${String(o.crashes.years[1]).slice(2)}`
+    const basisRoom = RW - textWidth(o.host, 20, 600) - 24
+    const basis = [
+        [`ACS 5-year ${jf.year}`, `AAA ${OWNERSHIP.basis}`, crashYears],
+        [`ACS ${jf.year}`, 'AAA $12K/vehicle', crashYears],
+    ].map(ps => ps.filter(Boolean).join(' · ')).find(b => textWidth(b, 16) <= basisRoom)
     parts.push(text(X, H - 40, clip(o.host, RW, 20, 600), 20, { fill: MUTED, weight: 600 }))
-    parts.push(text(W - 48, H - 40, clip(basis, RW - textWidth(o.host, 20, 600) - 24, 16), 16, { fill: MUTED, anchor: 'end' }))
+    parts.push(text(W - 48, H - 40, clip(basis ?? `ACS ${jf.year}`, basisRoom, 16), 16, { fill: MUTED, anchor: 'end' }))
     if (o.photo) parts.push(text(X, H - 16, clip(o.photo.credit, RW, 13), 13, { fill: '#6a6c80' }))
     else if (o.faces?.some(f => f.href)) parts.push(text(X, H - 16, clip('Portraits cropped; credits on each official’s page', RW, 13), 13, { fill: '#6a6c80' }))
     parts.push('</svg>')
